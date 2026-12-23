@@ -1,0 +1,21 @@
+# 218: Extremal essential hyperplane covers have exact two-port Hall skeletons
+
+Source [grow.tex](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000218-cube-essential-cover-size/tex/grow.tex), two and intro read. It proves the sharp minimum m=ceil(n/2)+1 for an essential real-hyperplane cover of the Boolean cube. We derive a necessary structural matching receipt for EVERY extremizer, not only the displayed paired construction.
+
+For a family of rows J let N(J) be its variable support. Call J crowded if |N(J)|<=2|J|-2. The source proves every cube cover has a nonempty crowded subset, and that a proper crowded subset of an essential cover grows by adding J outside it with at most 2|J|-2 NEW variables, after freezing at an uncovered vertex. Therefore if an essential cover has ANY proper crowded subset, iterate this growth until all m rows are included. The first two blocks already provide total |N(all)|<=2m-4, and later blocks only strengthen the deficit. Consequently for a minimum-size essential cover, with n=2m-2 (even) or n=2m-3 (odd), EVERY nonempty proper row subset satisfies
+|N(J)|>=2|J|-1.
+This is stronger than merely knowing the whole support deficiency.
+
+Call a proper nonempty set tight if its support has exactly 2|J|-1 columns. Fix any particular row a. Tight sets avoiding a have a common row b, if any such sets exist. Proof: their union is proper. Two disjoint tight sets cannot exist among them, since the union would have support <=2|union|-2 and thus be crowded. If two intersect, support submodularity and the just-proved inequality imply their intersection and union are tight:
+|N(A∩B)|+|N(A∪B)| <= |N(A)|+|N(B)| =2|A∩B|+2|A∪B|-2,
+and both terms on the left achieve their lower bounds. Inductively the whole finite family has nonempty tight intersection. Take b there. If no such set exists, any b different from a will do.
+
+## Named two-port ownership theorem
+
+Even n=2m-2: give rows a,b demand one each, and every other row demand two. For a nonempty proper row subset J the demand is 2|J|-|J∩{a,b}|. If J is not tight its support has >=2|J| variables, sufficient. If tight, it meets a or b, so again support meets demand. The whole family has demand 2m-2=n. Hall (duplicate each row according to demand) supplies a matching that assigns EVERY variable to a distinct requested row slot. Thus any row of the extremal cover may be chosen as one of exactly two distinguished single-port rows, with a suitable other row; all others receive two unique variables that occur in their own equation.
+
+Odd n=2m-3, m>=3: choose a,b as above and any distinct third row c, assign single demand to those three and double to all others. This meets all Hall inequalities and total demand n, so it also saturates every variable. The exceptional n=1,m=2 case is simply two essential point hyperplanes on a line and cannot have three distinct single-port rows.
+
+These matchings are only support assignments, not claims that the row coefficients are equal or opposite, or that every extremal support skeleton realizes a cover. But the two/three single-port distinction is forced by extremality and persists independently of all cancellation in the actual equations. In particular the support graph of an even extremal cover cannot decompose into independent disjoint row subfamilies of its own crowded types. All earlier row blocks of the source's staircase grow argument must collapse into one at the exact threshold.
+
+Three roots: [March simplex/cuboid inversion](https://github.com/eliottcassidy2000/math/commit/881e849eec0a4a57e055cfb1c4ea2c9b5f526fcf), [two-shore path supply](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/chan-pak-single-mark-two-shore-supply.md), [common-frame deck selector](https://github.com/eliottcassidy2000/math/commit/b40da265b2e714c91daa8ae4565c5a17c48af30e). Peer Hall-rectangle minimal obstruction (1ea931f4bb2fd6e1a9cc173eda9a711e1fe885b8) classified isolated failures of matching; here the exact essential-cover threshold instead guarantees a full allocation with only two or three distinguished rows. A sharp support theorem, not a complete geometric classification of minimum covers.
