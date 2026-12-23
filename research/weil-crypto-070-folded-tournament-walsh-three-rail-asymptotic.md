@@ -1,0 +1,31 @@
+# Folded self-converse tournament Walsh spectrum: three distinct relaxation scales
+Session 070. Pinned [heading](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000070-pke-from-worst-case-sparse-lpn/README.md) only; independent enumerative mathematics.
+
+Use the [canonical folded binary matrix](https://github.com/eliottcassidy2000/math/blob/main/research/self-converse-tournament-folded-binary-matrix-and-ratio-max.md): a self-converse tournament on n=2m+epsilon vertices is a simultaneous isomorphism class of a tournament and an undirected graph on m labels, with a vertex bit per label if epsilon=1. Relabeling acts on tournament bits by signed permutations and graph/color bits by unsigned permutations. Define the invariant Walsh multiplicities for random bit flips of these folded objects, not the ordinary tournament metagraph.
+
+Let N=2 binom(m,2)+epsilon*m, M=binom(m,2). The multigraded character polynomial is
+P(x,y,z)=(1/m!) sum_sigma ∏_edge-orbits O (1+sign(O)x^|O|)(1+y^|O|) ∏_vertex-cycles C(1+z^|C|)^epsilon.
+Here sign(O)=-1 iff return swaps endpoints. On total degree j the quotient flip eigenvalue is 1−2j/N, multiplicity [t^j]P(t,t,t). This follows by averaging the trace of signed permutations on the Walsh monomial basis; it also preserves both individual degree registers. At (1,1,1) this is S_n. These are nonnegative integer multiplicities by representation invariance.
+
+Normalize multiplicities to probability laws, and write TV from the corresponding fair binomial distribution. As m→∞ uniformly epsilon:
+- Total degree: TV ∼4 sqrt(2/pi) m · 2^(−2m−epsilon).
+- Directional (tournament-bit) degree alone: TV ∼8 m/sqrt(pi) · 2^(−2m−epsilon).
+- Graph-bit degree alone: TV ∼4 phi(1) m² · 2^(−4m+8−2epsilon), phi standard normal density.
+
+Thus two equally large off-diagonal rails have exponentially different symmetry signatures. The unsigned rail is blind to every transposition term, not merely smaller by a constant.
+
+## Signed transposition term
+On a transposition the pair of swapped labels contributes (1−t²); incident two-orbits contribute (1+t²)^(2(m−2)), unaffected edges contribute (1+t)^(2F), F=binom(m−2,2); the optional color contributes (1+t²)^epsilon(1+t)^(epsilon(m−2)). Let A=2F+epsilon(m−2), B=2(m−2)+epsilon. The signed coefficient difference normalized by identity total mass is
+2^(−B−2) times the step-two first difference of X+2Y, X~Bin(A,1/2), Y~Bin(B,1/2), independent. For the directional marginal set y=z=1: instead the factor is 2^(−2m+3−epsilon) times the step-one first difference of X'+2Y', X'~Bin(F,1/2), Y'~Bin(m−2,1/2). The graph marginal sets x=1 and annihilates any negative orbit outright.
+
+For step s=1,2 the L1 difference of a wide centered binomial X is asymptotic to 2s times its maximal point mass (each residue subsequence is unimodal), hence 2s sqrt(2/(pi A)). Convolution with the centered 2Y changes this by O(m^(1/2)/A)=O(m^(−3/2)): telescope translations and use ||Delta² law(X)||1=O(1/A), obtained by splitting X into two independent halves and multiplying first-difference norms. This retains the leading norm. Multiply by binom(m,2) transpositions and divide by two for TV. The other permutation terms are negligible: support size s moves at least s(2m−s−2)/2 unordered pairs, so both edge-bit rails together lose at least that many cycles in the mass bound. Sum m^s 2^(−s(2m−s−2)/2) for s≥3, splitting at m/2. Normalization differs from identity by the same negligible error (all transposition contributions vanish at 1). This proves the first two asymptotics.
+
+## The unsigned graph rail: exact leading three-cycle correction
+At x=1 only odd permutation cycle lengths remain. The leading nonidentity type is one 3-cycle; its relative weight against identity is (m)_3/3 · 2^(−4m+8−2epsilon). In the graph marginal this replaces d=m−2 independent triples of bits by a single shared bit of weight3 in each triple. Both laws share X~Bin(F0,1/2), F0=M−3d; the altered residual is 3 Bin(d,1/2), and the original is Bin(3d,1/2). The means agree; variance difference is 3d/2.
+
+A discrete second-order Taylor expansion of translations of law(X), about the common integer anchor floor(3d/2), gives their signed difference as (3d/4) Delta² law(X) with L1 error O(m^(−3/2)). Indeed the first-order term cancels, the second falling-factorial difference is the variance difference, and the third-order remainder is bounded by C E[(|H|+1)^3]||Delta³ law(X)||1. The centered residual H in either law has that moment O(d^(3/2)); split X into three binomial sums to get ||Delta³||1=O(F0^(−3/2)).
+For a binomial pmf p of width F0 the sign of p(k)−2p(k−1)+p(k−2) is the sign of (F0−2k+2)²−F0−2. Summing the negative interval telescopes the first differences at its two endpoints, where local Stirling gives Δp≈±4 phi(1)/F0. Since the total second difference sums zero, ||Delta² p||1∼16 phi(1)/F0. Thus the single three-cycle law is at TV ∼6d phi(1)/F0∼12 phi(1)/m. Multiply by its relative weight to get the stated third asymptotic. All other admissible nonidentity permutations have support≥5; split support at m/10 in the mass bound to get o(m² 2^(−4m)). The graph-rail normalization subtracts the identity probability law rather than introducing a first-order mean bias, so this argument accounts for it.
+
+Exact integer edge-orbit cycle-index replay at m=5,7,9,11,13,15 on both epsilon rails verifies nonnegative multiplicities. At m=15 total TV / predicted is .86311 (epsilon0), .83802 (epsilon1); directional ratios .86454 on both; graph TV 2.75195e−14 and 6.87987e−15. These finite values are not used for the estimates.
+
+Roots: [folded binary matrix](https://github.com/eliottcassidy2000/math/blob/main/research/self-converse-tournament-folded-binary-matrix-and-ratio-max.md), [signed first correction](https://github.com/eliottcassidy2000/math/blob/main/research/self-converse-signed-cycle-first-correction.md), [all-order defect hierarchy](https://github.com/eliottcassidy2000/math/commit/03895ec64cb5a1fb2cff12f16dfa4815edc22f73). This extends Riemann's transposition-dominant ordinary Walsh spectrum and Neményi's high/low stable endpoint distinction: the direction and graph rails now have explicitly different total variation clocks even at the same number of binary coordinates. Not a claim about the unweighted self-converse metagraph.
