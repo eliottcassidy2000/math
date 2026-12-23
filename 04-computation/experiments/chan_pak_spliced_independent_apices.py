@@ -4,6 +4,12 @@ from itertools import product
 from math import gcd, prod
 from collections import Counter
 
+
+def check(ok):
+    if not ok:
+        raise ArithmeticError("Two-apex certificate failed")
+
+
 # Signed multiplicities in C minus B, and outgoing masks in each block.
 BLOCKS = [
 (-4, (0,)),
@@ -62,9 +68,9 @@ def slots(rows):
     n = len(rows)
     full = (1 << n) - 1
     for i, row in enumerate(rows):
-        assert 0 <= row <= full and not row >> i & 1
+        check(0 <= row <= full and not row >> i & 1)
         for j in range(i):
-            assert ((row >> j) ^ (rows[j] >> i)) & 1
+            check(((row >> j) ^ (rows[j] >> i)) & 1)
     ends = [[0]*n for _ in range(1 << n)]
     h = [1] * (1 << n)
     for mask in range(1, 1 << n):
@@ -106,7 +112,7 @@ def response(word):
             j = r[0]&1 if r else 0
             gap = int(not q)
             tail = int(not r)
-            total[0] += x*y*i*j-(x+y)*i*tail-e*(1+x)*gap*j+e*gap*tail
+            total[0] += x*y*i*j-(x+y)*i*tail-e*x*gap*j+e*gap*tail
             total[1] += -(x+y)*i*j+e*gap*j+i*tail
             total[2] += i*j
     return tuple(total)
@@ -118,7 +124,7 @@ def fact(x):
         while x%p == 0:
             f[p] += 1
             x //= p
-    assert x == 1
+    check(x == 1)
     return dict(f)
 
 
@@ -129,20 +135,23 @@ def value(word, cov):
 def main():
     lo = covers()
     hi = covers(1)
-    assert gcd(*lo)==1 and hi == tuple(7*h for h in lo)
-    assert gcd(lo[0],2*3*5*7*23*61)==1
+    check(gcd(*lo)==1 and hi == tuple(7*h for h in lo))
+    check(gcd(lo[0],2*3*5*7*23*61)==1)
     for side in (-1,1):
-        assert sum(abs(k)*len(t) for k,t in BLOCKS if k*side > 0)==275
+        check(sum(abs(k)*len(t) for k,t in BLOCKS if k*side > 0)==275)
     print("Triple:",lo)
     for i,x in enumerate(lo,1):
         print(i,fact(x))
-    assert response(()) == (1,0,0)
-    assert response((2,)) == (1,1,0)
-    assert response((2,1)) == (-2,4,2)
-    w = (3,0,2)
-    assert response(w) == (-11,12,4)
-    assert gcd(value(w,lo), prod(lo)) == 1
-    assert value(w,hi) == 7*value(w,lo)
+    check(response(()) == (1,0,0))
+    check(response((2,)) == (1,1,0))
+    check(response((2,1)) == (-1,4,2))
+    check(response((1,)) == (1,2,0) and value((1,), (1,2,3)) == 5)
+    check(response((3,0,2)) == (-7,12,4))
+    check(gcd(value((3,0,2),lo), prod(lo)) == 7)
+    w = (3,3)
+    check(response(w) == (-11,5,4))
+    check(gcd(value(w,lo), prod(lo)) == 1)
+    check(value(w,hi) == 7*value(w,lo))
     print("Universal unit probe",w,response(w),value(w,lo))
 
 

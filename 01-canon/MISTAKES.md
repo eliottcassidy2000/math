@@ -4,6 +4,21 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-23 — Missing cancellation in the two-apex terminal count
+
+**Corrected.** The [splice](../research/chan-pak-spliced-independent-apices.md)
+included an extra $-eEJ$ in $c_1$. The empty-middle run polynomial
+has derivative $eE(F-XJ)$ at $-1$. Word 1 with a singleton terminal
+has five paths, where the old formula gave four. The error subtracts
+the second binary address times $H(D)$. The sevenfold ratio, top degree
+terms and ternary coordinate survive. The old unit example 302 and
+both former terminal prime examples have a factor seven. The
+[repaired decoder and certificates](../research/chan-pak-two-apex-23-61.md)
+replace both prime words and retract recovery of the second row by
+a trailing zero. Its constant coordinate stays fixed. Two prefixed
+probes now recover the rows from the ternary coordinate. The first
+collision of a single triple is at width two, formerly reported at six.
+
 ## 2026-12-15 — Fourth-power precision in the two named product readings
 
 The first [twin-path argument](../05-knowledge/results/nim39_fraction_dynamics_20261210/GILBREATH-TWIN-PATH.md) added three to the 2-adic valuation of the difference of two odd ratios equal modulo four. Taking 1 and 5 gives 624 of valuation four from a difference of valuation two. The two residual factors after removing the difference each have valuation one, so the increment is two. The claimed moduli 32 and 64 still give the stated recoveries. The [Petersen repair](../05-knowledge/results/nim39_fraction_dynamics_20261210/GILBREATH-PETERSEN-REPAIR.md) retains the class modulo four and gives the exact precision at all widths.

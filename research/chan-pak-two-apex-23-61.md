@@ -99,19 +99,29 @@ For example, take $X$ to be a large prime and the target class to be $X\bmod q$.
 
 ## 6. Two exact prime pairs
 
+**Correction to sections 6 and 8.** Removing an extraneous $-eEJ$
+in the [terminal transfer](chan-pak-spliced-independent-apices.md)
+adds $V$ times the first terminal coordinate to the previous reading,
+where $V$ is the binary value of the second row. Both former addresses
+give terminal counts divisible by seven. The table below replaces
+both, preserving the widths, weights, Nim sums, legality and digit
+lengths. The checker retains the two original words as negative
+controls. Section 8 replaces the input probes of the bounded-width
+inverse. The nine-probe proof and the 7, 23, 61 valuations are unchanged.
+
 **FINITE-EXACT.** Here are two fully specified addresses, encoded by $2u_i+v_i$. In each case the base host without the terminal has prime count $H$, the terminal $B$ gives a prime $p$, and $C$ gives exactly $7p$. The numeral is the contact word, not a base-four representation of the count.
 
 | Width | Contact word | Weight of each row | Nim sum of each row | $H$ | Digits of $p$ |
 |---:|---|---:|---:|---:|---:|
-| 23 | `20100000201210012001212` | 6 | 23 | 5701140377 | 170 |
-| 61 | `2030100210103010102020020010100010003030212120030002020010200` | 16 | 61 | 25833585616901144197523361851 | 188 |
+| 23 | `20300021010000030101202` | 6 | 23 | 7966397381 | 170 |
+| 61 | `2100201200000002000200210030010012121010303010030021212100020` | 16 | 61 | 25397541605748367500259313797 | 188 |
 
 Both rows have no adjacent ones. In both examples $p\equiv1\bmod7$. The $p,7p$ boards are strong and have orders 300 and 338 respectively. The [exact checker](../04-computation/experiments/chan_pak_two_apex_23_61.py) evaluates the ordered transfer, computes the two terminal products by subset recursion, and uses PARI/GP to generate and verify primality certificates for $H$ and $p$. Run `python3 -B 04-computation/experiments/chan_pak_two_apex_23_61.py` to print the full integers. The checker also tests the assignment counts through width four and the cubic and quadratic formulas for the [joint coefficient theorem](chan-pak-independent-splice-coordinates.md) through width nine.
 
 The certified bottom counts in width order are
 ```text
-11288925229822615000016175308613490792509724170615800032673271512177556362569432166463743985523851289087794489256652824839023597925240076619146404678707466247487712543491
-25096151428128643826785430286550428555260897696160452540862599747257703126899153516614054722384126783498331257229648203145940055590984794815645328557900985161668582842923271267992217033377
+13453993395062762773591834761627305133070152208651887383044550572017195577674432009180932233484942058975056032352897123132746091469642382369455565639286245876705623521629
+27960414908266875776757811421006624587778369803205160396479300921531794918871970909527754497426261639617008324228790825778736256501163759206754278439872321340306361581031781949336367973367
 ```
 
 ## 7. How many rows need to be unrestricted?
@@ -136,37 +146,63 @@ This separates two issues in the original prediction. The fourth letter is usefu
 
 ## 8. Recovering both rows from three ordinary counts
 
-**PROVED.** At a known width $n\le65t-4$ the following three ordinary counts determine both rows exactly:
+**PROVED after correction.** At known width $n\le65t-4$, these
+three ordinary counts determine the two rows exactly:
 $$
- L_t(w),\qquad L_t(w0),\qquad L_t(w^*).
+              L_t(w),\qquad L_t(10w),\qquad L_t(20w).
 $$
-Here 0 appends one chain site beating both apices, just before the terminal. The star exchanges the rows, equivalently reversing the arc between the apices and renaming them. The same $t$ works for every input at that width, with $t=1$ through **61**. This threshold is sufficient and need not be sharp. Each reading has the usual sevenfold companion. All three probes preserve the no-adjacent-ones condition. For strong boards one may prefix 30 before applying the theorem, counting the two prefix sites in the width. The three probes then start at 3.
+The prefixes are two separate letters each. All probes preserve
+no-adjacent-ones legality and have sevenfold companions. The same
+$t$ works for every word at that width, with $t=1$ through **61**.
+One may also include a fixed leading 30 in $w$ for strong boards,
+counting it toward $n$.
 
-Write $U=\sum_{i=1}^n 2^{n-i}u_i$ and $V=\sum_{i=1}^n 2^{n-i}v_i$, ordinary binary integers with leading zeros allowed. The inverse uses just
+The previous formula $V=c_1(w)-c_1(w0)$ is **retracted**. The
+right side vanishes even on the word 1, whose second row has value
+one. The corrected zero continuation is
 $$
- V=c_1(w)-c_1(w0),\qquad U=V+c_2(w^*)-c_2(w). \tag{2}
+ c_1(w0^r)=c_1(w),\quad c_2(w0^r)=2^r c_2(w),\quad
+ c_3(w0^r)=3^r c_3(w). \tag{3}
 $$
-In the [run formula](chan-pak-spliced-independent-apices.md) the only contribution to $c_2$ sensitive to exchanging the apex order is $eEJ$. Its sum is $V$, since gap 1 is empty, the first gap-2 site is the winning site $i$ for the second apex, and each later site has two choices. The rest of $c_2$ is symmetric. This proves the second identity.
+Indeed each zero placed in gap 0, 1 or 2 kills respectively $X$,
+both $Y,E$, or $F$, leaving $I,J$ unchanged. Now every monomial
+in $c_1$ must avoid two gaps, every one in $c_2$ avoids one, and
+$IJ$ allows all three. Exchanging the rows still gives
+$c_2(w^*)-c_2(w)=U-V$ from $eEJ$, where $U,V$ are the two binary
+integers. We make no injectivity claim for the old triple.
 
-Appending $r$ zero sites gives the exact formulas
+For a probe of length $m\le n+2$, the corrected assignment formula
+gives $|c_1|\le12\cdot3^m$ and $|c_2|\le4\cdot3^m$. Indeed $IJ$,
+$EJ$ and $IF$ are mutually exclusive and there are two orders.
+The certificate gives $A_3>3^{65}A_2$ and $A_2>3^{86}A_1$, so
 $$
- c_1(w0^r)=c_1(w)-(2^r-1)V,\quad
- c_2(w0^r)=2^r c_2(w),\quad c_3(w0^r)=3^r c_3(w). \tag{3}
+ \left|L_t/A_3^t-c_3\right|
+ <(4+12\cdot3^{-86t})3^{m-65t}<1/2 .
 $$
-Indeed $I,J$ are unchanged by a trailing zero in any gap. A trailing zero going into gaps 0, 1 or 2 kills respectively $X$, both $Y,E$, or $F$. Every monomial of $c_1$ must avoid two gaps except $-eEJ$, which avoids only gap 1. All terms of $c_2$ must avoid just one gap, and $IJ$ allows all three. This proves (3) and the first identity in (2).
+Round to obtain $c_3$. Subtract $c_3 A_3^t$, divide by $A_2^t$
+and round again since $12\cdot3^{m-86t}<1/2$. The remaining
+multiple of $A_1^t$ yields $c_1$.
 
-To extract each coefficient triple let the input length be $m\le n+1$. The formula gives $|c_1|\le12\cdot3^m$, $|c_2|\le8\cdot3^m$. The certificate gives the strict integer inequalities $A_3>3^{65}A_2$ and $A_2>3^{86}A_1$. Thus
+The free sites are shifted together in the quadratic sum for $c_3$,
+so their mutual contribution is unchanged. The leading 1 or 2 adds
+one set of cross terms:
 $$
- \left|\frac{L_t}{A_3^t}-c_3\right|
- < (8+12\cdot3^{-86t})3^{m-65t}<1/2.
+ c_3(10w)-c_3(w)=4F(u),\quad
+ c_3(20w)-c_3(w)=4F(v),\quad
+ F(x)=\sum_{i=1}^n 2^{i-1}3^{n-i}x_i.                         \tag{2}
 $$
-Round to the nearest integer. Subtract $c_3 A_3^t$, divide by $A_2^t$ and round again to obtain $c_2$, since $12\cdot3^{m-86t}<1/2$. The final remainder divided by $A_1^t$ gives $c_1$. Equation (2) then recovers both rows, hence their weights, Nim sums and Zeckendorf legality. This decoder works directly on the two prime examples in section 6.
+The first bit is the parity of $F(x)$. Subtract it times $3^{n-1}$
+and halve to recover the shorter address recursively. This recovers
+both rows, including their Nim sums and legality.
 
-**FINITE-EXACT boundary.** All single coefficient triples are distinct at each fixed width through five. The first collision at width six includes
-$$
- c(023120)=c(200130)=(-27,-20,126).
-$$
-The collision persists for **every** terminal and every ladder length. The second binary rows have different values, so a single appended zero separates this pair. The [checker](../04-computation/experiments/chan_pak_two_apex_23_61.py) tests the identities and the inverse through width six and on the two prime examples.
+**FINITE-EXACT.** The first single-triple collision occurs at width
+two, with $c(01)=c(20)=(1,2,0)$. All four width-one triples are
+different. Appending any number of zeros preserves this collision.
+The formerly cited pair 023120 and 200130 has first coordinates
+$-15$ and $-21$ respectively. The
+[checker](../04-computation/experiments/chan_pak_two_apex_23_61.py)
+tests the repaired decoder through width six and on the two prime
+examples.
 
 The three readings give an exact membership test for a prescribed **triple**. Decode, check that $U,V$ are $n$-bit integers and recompute all three readings. For one prescribed prime the other two readings are unknown. Obtaining their existence uniformly at the much larger widths where the number of presentations can match prime density is still open. In fact the rounding regime itself is sparse, since $L_t\ge A_1^t$ by placing a terminal run first after the entire chain, then $a,b$ in that order. Up to $X$ there are $O(X^{65\log 4/\log A_1})$ inputs in this regime by summing $4^{65t}$ over $t\le\log X/\log A_1$, with exponent below one. The inverse identifies precisely what the two extra readings buy and why mere digit recovery cannot complete Chan–Pak.
 

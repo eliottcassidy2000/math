@@ -20,9 +20,16 @@ $$
 $$
 Indeed a run repairs the last comparison of a gap and leaves its first comparison unchanged. Multiply the coefficient of $t^j$ by $Q_j(D)$ for $1\le j\le3$ and sum over both orders and every assignment. After the basis change the contributions to $(c_1,c_2,c_3)$ are
 $$
- \big(XYIJ-(X+Y)IF-e(1+X)EJ+eEF,\quad
+ \big(XYIJ-(X+Y)IF-eXEJ+eEF,\quad
  -(X+Y)IJ+eEJ+IF,\quad IJ\big).
 $$
+**Correction.** The original display subtracted an extra $eEJ$. The
+coefficient of $H(D)$ is the derivative of the run polynomial at $-1$.
+The empty-middle part is $eE(F-XJ)$. For the one-letter word 1 and a
+singleton terminal the old reading gave four paths. Splitting at the
+apices gives five. The sevenfold identity uses linearity in all three
+coordinates and survives unchanged.
+
 In particular the degrees in the two freely moving bit strings are bounded by four, three and two. For $c_3$ choosing the two first sites in gaps 1 and 2 gives
 $$
  c_3(w)=\sum_{i<j} 2^{j-i}3^{n-j}(u_i v_j+v_i u_j).
@@ -40,7 +47,7 @@ $$
 $$
 Run `python3 -B 04-computation/experiments/chan_pak_spliced_independent_apices.py` for the full integers and factorizations. Discovery used prime-exponent vectors in three separate rows, targeting an excess of one at seven in each row and zero elsewhere. To keep the resulting triple primitive, for each candidate prime except seven we excluded it from at least one row. At seven the lower first row was kept free of that prime. Integer lattice reduction found a short signed relation. Only the displayed witness and the integer recursion enter the proof. No minimality of 275 is claimed.
 
-Now $W_C(w)=7W_B(w)$ at every length. The empty word, one-letter word 2, and two-letter word 21 give rows $(1,0,0),(1,1,0),(-2,4,2)$ of determinant two. Since $H(B)$ is odd, the gcd of these three heights is one. Prepending any number of zero letters adds only sources in a forward chain. Even at every fixed length at least two the unrestricted family has gcd one. A single strong example at word 302 gives the row $(-11,12,4)$ and has lower count coprime to **all three** lower slot counts. This tests the fixed divisors directly.
+Now $W_C(w)=7W_B(w)$ at every length. The empty word, one-letter word 2, and two-letter word 21 give rows $(1,0,0),(1,1,0),(-1,4,2)$ of determinant two. Since $H(B)$ is odd, the gcd of these three heights is one. Prepending any number of zero letters adds only sources in a forward chain. Even at every fixed length at least two the unrestricted family has gcd one. A single strong example at word 33 gives the row $(-11,5,4)$ and has lower count coprime to **all three** lower slot counts. The former example 302 has corrected row $(-7,12,4)$ and shares a factor seven with the product of the three lower coordinates. This tests the fixed divisors directly.
 
 ## Growth and the remaining question
 
