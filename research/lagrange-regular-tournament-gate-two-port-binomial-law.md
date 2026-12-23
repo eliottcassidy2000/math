@@ -1,0 +1,16 @@
+# Regular tournament gate fibers: exact two-port binomial law
+
+Extends [S211's complete gate-score fiber](https://github.com/eliottcassidy2000/each-problem/blob/bf205fd51743c6893402346c2863e7da5d239a1c/chan-pak/archive-S211-complete-gate-score-fiber.md). For an odd regular core of size n=2k+1, let F0 be its labeled count and F1 the count with score k+1 at named u and k−1 at named v. The gate fraction is 1/[n+1+n(n−1)R], where R=F1/F0.
+
+**Exact law.** In a uniformly chosen regular tournament, let t count vertices other than u,v with opposite orientations to the two ports. Then R=E[(t+1)/(t+3)], and E[t]=k. In particular
+    (3n−1)/(4(n+1)) <= R <= (n+1)/(n+5).
+This yields two-sided quadratic rarity, with an improved ceiling on the gate fraction. It does not resolve Chan–Pak.
+
+**Proof.** Freeze the tournament on the n−2 nonport vertices. A vertex of frozen score k,k−1,k−2 must beat zero, one, or both ports respectively; all other frozen scores are invalid. Let t be the number of vertices that must beat exactly one. The prescribed total of both port scores makes t odd for every valid frozen core. If a vertices are beaten by both ports, then 2a+t+1=2k. Put j=(t−1)/2. With u beating v, the regular score at u allows j wins among the t free vertices; with v beating u, it allows j+1. The two contributions are equal, giving 2 binom(t,j). The shifted score at u needs one more win, giving binom(t,j+1)+binom(t,j+2). The ratio is (t+1)/(t+3). Average with weights proportional to the regular completion count, not uniformly over frozen cores. By permutation symmetry each nonport vertex has a uniform k-subset of outneighbors, so it beats exactly one named port with probability k/(n−2). Thus E[t]=k. The function (t+1)/(t+3) is concave, so Jensen gives the upper bound. Its chord between t=1 and n−2 gives the lower bound, since k is the midpoint. At n=3 the domain is a singleton and both bounds are equality.
+
+**Finite replay:** enumerate orientations on n−2 vertices, discard scores outside [k−2,k], and add the two binomial weights. Exact rows (n,F0,F1,full gate-score fiber): (3,2,1,14), (5,24,14,424), (7,2640,1720,93360), (9,3230080,2265200,195395200). At n=9 the regular completion weights at t=1,3,5,7 are 199360,1401120,1444800,184800.
+
+## Three archive routes
+- [S216 diagonal layer transport](https://github.com/eliottcassidy2000/math/blob/74e3a91a60a54f4ebffbf9561a57a20a925485ec/04-computation/tournament_diagonal_layer_transport_codex_s216.py): distinguish physical positions from orientations and retain the link arc between the two newly attached vertices.
+- [Syracuse mixed-read decoder](https://github.com/eliottcassidy2000/math/blob/dd9ae49bd9ddabd23023a66b6f67d51186c8fb3b/05-knowledge/results/ramanujan_syracuse_mixed_read_hypergeometric_decoder_reduction_20261211.md): condition on occupied slots before counting the subset choices; here it is essential to weight by completions rather than frozen cores.
+- [Golden-quintic twins](https://github.com/eliottcassidy2000/math/blob/c261426bb289451876e7a6ca314b8e1e95981368/research/chan-pak-golden-quintic-twins.md): separate two named port/slot readings and retain the statistic that distinguishes completions. Its value 424 counts two-slot covers on a six-block, a numerical echo, not the 424 gate-score realizations.
