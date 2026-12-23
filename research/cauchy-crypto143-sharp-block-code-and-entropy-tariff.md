@@ -4,19 +4,17 @@ Crypto-notes ordered cycle 000143 (184/223). Source: [pinned 000143](https://git
 
 ## Exact finite dual
 Let S be a nonempty finite set of feasible tuples. For probability vectors p_i on the coordinate alphabets, price a tuple s by L(s)=-sum_i log_2 p_i(s_i), using ideal real Kraft lengths. Then
-[
-min_{p_i}max_{sin S}L(s)=max_{muinDelta(S)}sum_i H(mu_i).
-]
+`min_p max_(s in S) L(s) = max_(mu in Delta(S)) sum_i H(mu_i).`
 For every mu the average length is at least the sum of marginal entropies by relative entropy. Conversely maximize that sum over mu. Every symbol occurring in S has positive marginal at a maximum: mixing in a tuple containing a missing symbol gains a term of order -epsilon log epsilon, while existing positive symbols have bounded derivatives. At the maximum mu*, the directional derivative towards point mass at s is precisely L(s)-sum_i H(mu*_i), with p_i=mu*_i. It is nonpositive for every s, giving the matching upper bound. This works for arbitrary feasible carriers, not merely graphs of functions.
 
 For a deterministic map from M inputs to outputs with positive fiber sizes n_z, price the entire input as one block and output independently. The optimum is exactly 2 log_2(sum_z sqrt(n_z)). Set A=sum sqrt(n_z), q_z=sqrt(n_z)/A and p_x=1/(A sqrt(n_f(x))). All feasible tuples then have product probability A^-2. Conversely if every product is at least c, 1≥c sum_z n_z/q_z≥c A² by Cauchy-Schwarz. For two-input AND the value is 2 log_2(1+sqrt(3))=2.89996862695 bits, saving 0.10003137305 relative to three independent fair bits. This sharpens the tenth-bit motif without depending on a larger circuit. For a k-input conjunction with all inputs one block, the saving tends to one bit.
 
 ## Exact arbitrary grouping
 Split a conjunction into r nonempty blocks, each with M_i=2^{b_i} symbols and one distinguished all-one symbol. Price each block independently plus the output. Put h for binary entropy and c for the probability of output 1. Let t_i be the success probability of block i, necessarily t_i≥c. By conditioning on success, its entropy is at most h(t_i)+(1-t_i)log_2(M_i-1), optimized at t_i=max(c,1/M_i). Thus the dual objective is bounded by
-[
+```
 F(c)=h(c)+sum_{i:cle1/M_i}log_2 M_i+
 sum_{i:c>1/M_i}[h(c)+(1-c)log_2(M_i-1)].
-]
+```
 Above 1/2 all terms decrease, below min_i 1/M_i the function strictly increases. In the remaining interval each upper bound is simultaneously attained: choose nested success events [0,t_i] in a common uniform [0,1] space, whose intersection has probability c because min t_i=c, and choose the other symbols uniformly on failure. Hence the exact minimax price is max F, not just a bound.
 
 F is strictly concave; its derivative is continuous across activation thresholds. At a fixed active set I the critical point is
