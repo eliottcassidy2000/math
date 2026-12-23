@@ -1,0 +1,16 @@
+# Exact tournament SCC-to-polytope face dictionary
+
+Ordered session 138/223, manifest 000097-shallow-prf-from-lpn, pinned crypto-notes a9d52cd52f439085d5bcb306a8c318cd258878e9 (manifest only). Independent tournament topology extending 096's weighted hypergraph allocation model.
+
+Take h labels with positive integer weights w_i=R_i-1 and hyperedge weights w(T)=product_{i∈T}w_i. The full allocation polytope P is x(S)>=f(S)=sum_{T⊂S}w(T), total f(V), as in 096. Given a tournament T on the labels, fix the recipient of each pair's whole weight at its arc winner (orient winner→loser). For every larger subset choose any distribution of its weight supported on the top strongly connected component of the induced subtournament (the unique component dominating all other induced components). Singletons fixed automatically.
+
+**Theorem.** The minimal face of P containing any such allocation x is determined exactly by the ordered strongly connected components of the original tournament. If they are C_1→C_2→...→C_k, then its proper tight subset inequalities are precisely the nonempty proper suffix unions C_j∪...∪C_k, j>=2. Its dimension is h-k. Thus transitive tournaments give vertices, strongly connected tournaments give relative-interior points, and intermediate SCC decompositions give exactly the intervening face dimensions.
+
+Proof: slack x(S)-f(S) is mass of all mixed hyperedges assigned inside S. If it vanishes, then every mixed pair must be won outside S, because weights positive. Therefore no arc points from S to its complement; in a tournament this is equivalent to S being a suffix union of SCCs. Conversely, if all mixed pair arcs point inward from the complement, every induced mixed hyperedge has its top SCC outside S; by the choice rule its allocation lies outside S. So the slack is zero. These are the entire tight proper subsets. Their k-1 incidence equations, together with total equality, are independent; the face dimension is h-k because the remaining inequalities are strict at x (P is full dimensional within the total hyperplane, due to its full-set simplex summand).
+
+## Quantitative strengthened version
+For any higher-subset allocation whatsoever, even if not supported on the top SCC, one has
+x(S)-f(S) >= sum_{i∈S,j∉S, i→j} w_i w_j.
+This is an exact sharp lower bound over arbitrary remaining allocations: choose every mixed larger hyperedge entirely outside S to attain it. Thus strongly connected tournaments remain interior independently of higher-subset choices. In a fixed pair-orientation chamber, the possible x are the translated Minkowski sum of simplices for |T|>=3; its integer points have integral allocations by the same Hall argument of 096. The scalar slack is a weighted directed-cut diagnostic, not a mere triangle count.
+
+Three historical roots: the original transitive→intransitive tournament metagraph/topology spectrum, higher hypergraphs in the corpus, and the distinction between named marked cuts and erased aggregate rank in absolute-shtuka local comparisons. This is a literal geometric face dictionary, rather than assuming an analogy to topology. It neither classifies all tournament isomorphism types by one vector nor proves a global conjecture.
