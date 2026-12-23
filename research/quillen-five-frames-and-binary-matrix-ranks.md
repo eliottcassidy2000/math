@@ -106,4 +106,3 @@ $f(x)=1+\sum_{i<j} x_i x_j$ in four variables. Indeed the support has weights 0,
 The $K$-groups supply exact integer valuations here. The binary homology is a separate construction. The graph at $d=32$ has $2^{32}$ vertices, one more than the order of $K_{63}$.
 
 **FINITE-EXACT checks.** Run `python3 04-computation/experiments/quillen_five_frames.py` from the repository root. The [script](../04-computation/experiments/quillen_five_frames.py) checks the arithmetic through dimension 256, the rank tables, all chart spans up to three by three and the first two frames including intermediate dimensions. No enumeration in dimension 32 is required.
-

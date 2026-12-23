@@ -74,4 +74,3 @@ The denominator means the subgroup killed by 5. It has order five even when the 
 | 2 | 52 | 238 | 4 | 5 | 24 | 40 |
 | 3 | 820 | 6102 | 12 | 42 | 404 | 600 |
 | 4 | 13108 | 130996 | 32 | 246 | 6528 | 12000 |
-

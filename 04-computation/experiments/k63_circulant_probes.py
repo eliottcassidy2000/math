@@ -68,7 +68,35 @@ def recurrence(a):
     return out
 
 
+def spare_columns(n, plane=False):
+    def add(x, y):
+        if plane:
+            return 3*((x//3 + y//3) % 3) + (x%3 + y%3) % 3
+        return (x+y) % n
+
+    neg = [next(y for y in range(n) if add(x, y) == 0) for x in range(n)]
+    slots = [x for x in range(n) if x < neg[x]]
+    counts = Counter()
+    for word in product((0, 1), repeat=len(slots)):
+        b = [0]*n
+        for x, bit in zip(slots, word):
+            b[x], b[neg[x]] = bit, 1-bit
+        good = [t for t in range(1, n) if not b[t] and
+                all(b[add(t, x)] != b[add(t, neg[x])] for x in slots)]
+        assert len(good) <= 1
+        counts.update(good)
+    for t in range(1, n):
+        x, order = t, 1
+        while x:
+            x = add(x, t)
+            order += 1
+        assert counts[t] == 2**((n//order - 1)//2)
+
+
 if __name__ == "__main__":
+    for n in range(3, 22, 2):
+        spare_columns(n)
+    spare_columns(9, plane=True)
     for i in range(2, 5):
         exhaustive_displacement(i)
     for i in (2, 4, 6, 8):
