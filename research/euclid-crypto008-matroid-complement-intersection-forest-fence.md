@@ -1,0 +1,24 @@
+# Matroid complement intersections and sharp forest residue fences (rotation 34/223)
+Source inspiration: [000008 README](https://github.com/anthropics/crypto-notes/tree/main/notes/000008-threshold-mpc-in-the-head), which distinguishes pairwise intersection from a fixed named common set. This note is an independent finite matroid/graph theorem, not a signing protocol or implementation.
+
+## Named deletion families
+Let M_1,...,M_r, N be matroids on finite E. Choose independent I_i in M_i and J in N; study the common residual E\(J ∪ ⋃I_i), equivalently intersection of complements. Its minimum size is exactly
+ Δ=max_{A⊂E} (|A|−rank_N(A)−Σrank_(M_i)(A)).
+Furthermore all possible residual sets are precisely spanning sets of the dual of the union matroid U=N∨M_1∨...∨M_r; the minimum-size ones are its bases.
+Proof: the allowed removed unions are exactly independent sets of U (overlap may be assigned arbitrarily to a single part; independence hereditary). Apply Edmonds' [matroid partition theorem](https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf) to the r+1 matroids plus a uniform rank t matroid. Coverage is possible iff |A|≤sum ranks+min(t,|A|) for every A, so least t=Δ. Complements of independent sets are spanning in the dual. For r uniform rank g deletion families and uniform rank f final removal this reduces to max(0,|E|−rg−f). This is a direct corollary/dictionary of matroid union, not a new matroid-union theorem.
+
+## Moore and tournament undirected carrier
+Let G be a simple d-regular d-edge-connected graph, n vertices, m=dn/2. Restrict r named deletion sets to forests. Then their maximal union occupies min(m,r(n−1)) edges, equivalently the least common residue is max(0,m−r(n−1)).
+To prove this through the rank bound, for edge subset A let c be number of components of (V,A), rank(A)=n−c. If c≥2, at least dc/2 crossing edges are absent. When r≤d/2 this gives |A|−r(n−c) ≤ m−r(n−1)+r(c−1)−dc/2 < m−r(n−1); for c=1 maximal deficiency is attained at A=E. When integer r>d/2, global E has nonpositive deficiency (n≥d+1), and every proper component S retains ≤ d(|S|−1)/2 edges by its cut, so all A have nonpositive deficiency. Uniform extra removal of f edges subtracts f from positive residue, truncated at zero.
+
+A stronger statement about *names*: for 1≤r≤d/2, every prescribed deleted set of at most d−r edges can be avoided by r edge-disjoint spanning trees. This is sharp: some set of d−r+1 incident edges cannot be avoided. For any partition into c≥2 components, original crossing count is ≥dc/2, so after deleting d−r edges it remains ≥r(c−1). The forest union formula (applied to remaining edges) then has rank r(n−1): for any A, its component partition supplies at least r(c−1) missing crossing edges, and hence deficiency ≤ |E_remaining|−r(n−1) at every subset, equality at full remaining edge set. The upper bound is the vertex cut with only r−1 edges left. Thus every named set of size ≤d−r can be included in some optimal residue. For even d, r=d/2, every subset of size d/2 is itself an optimal residue.
+
+Examples: degree-two cycle one forest leaves exactly1; Petersen (degree3,n10) one leaves6, two cover all; K3,3 one leaves4, two cover all. K5 two forests leave exactly2 and EVERY pair of edges is a possible residue. Conditional Moore57 n3250 has spectral gap50, hence cut bound ≥50s(n−s)/3250≥57 for 2≤s≤3248, singleton cuts57. Thus d-edge-connected. At r28 forest packets residue 92625−28·3249=1653, r29 zero, 29 arbitrarily prescribed edges can be included at r28 but some 30 cannot. No claim of graph existence. This gives an exact degree 2→3 / K5 vs K3,3 transition on graph edges rather than comparing vertex count only.
+
+Exact checks: 9882 cases (each labeled graph n=2..5, r=1..3, f=0..2). Exhaustive forest-colorability union dynamic program vs maximum rank deficiency. 57 eligible edge-connected regular graph/r pairs also match simple formula. Named fence proof is analytic.
+
+Three older roots:
+[Matroid residue tree Smith staircase](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/fermat-matroid-residue-tree-smith-triangular-cycle-rank.md) counts nullity at each node, while our dual union measures surviving direction.
+[Petersen cyclic contact fault budgets](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/petersen-fault-contact-mincut-cyclic-price.md) supplies the named cut cost distinction.
+[Named partition rank matroid flat budget](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/named-partition-rank-matroid-flat-crt-budget.md) likewise replaces scalar total by shared flat rank.
+Peer [score collision cut forest](https://github.com/eliottcassidy2000/math/commit/e7bd046e7a4f81e3f934442fad606f4863704615) gives pairwise edge-connectivity for score collisions; here simultaneous partitions and r forests turn connectivity into a residue-budget theorem.
