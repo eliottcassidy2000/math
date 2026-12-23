@@ -48,11 +48,12 @@
 | 006 | standalone prefix-fractal cover and rational deficit law | [Proof](https://github.com/eliottcassidy2000/math/commit/cbb30ff10c89a81ffecf6c6fae5751a6523c16c4). Rotation 32/223. |
 | 007 | standalone stopped-path Markov affinity and phase order | [Proof](https://github.com/eliottcassidy2000/math/commit/baa6a510950c608fe099f6262b52c4427258fa32). Rotation 33/223. |
 | 008 | standalone matroid complement intersection and graph forest fence | [Proof](https://github.com/eliottcassidy2000/math/commit/cc538e163712ad1a3c43e35dcd0cc31d42d0a32b). Rotation 34/223. |
+| 009 | standalone nested variable-outage Ferrers capacity theorem | [Proof](https://github.com/eliottcassidy2000/math/commit/88fc8c2f8156a15335a1189812c7e4fc9b152532). Rotation 35/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 35 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 36 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -138,3 +139,5 @@ Rotation 32/223: 006 tree `1b4e388582944b0c66713bd8b07390f802e07835`, next 007. 
 Rotation 33/223: 007 tree `1021e018b1d618c35c8b1b0ad256c8e31cc21654`, next 008. Exact stopped Markov path affinity resolvent and sharp cyclic ratio sort; α-order reversal on two phases; 69,760 permutation checks. 34 distinct overall.
 
 Rotation 34/223: 008 tree `37392b489075fbf6d062978f487d53e033f29494`, next 009. Matroid union dual gives all residual sets; exact regular edge-connected forest residue and sharp arbitrary prescribed deletion d−r; K5 every pair, conditional Moore57 residue1653 and 29 named. 9,882 exhaustive graph cases. 35 distinct overall.
+
+Rotation 35/223: 009 tree `69323575f720a506de8de06c27cfc3d726345607`, next 010. Nested largest-capacity exclusions simultaneously minimize every Hall cut; polynomial-size top-k inequalities for heterogeneous demands and outages, exact offline shortage. 15,780 comparisons over 350 instances. 36 distinct overall.
