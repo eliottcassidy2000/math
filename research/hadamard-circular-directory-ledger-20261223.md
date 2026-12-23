@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 104 / 223. Next cursor: 000044 (position 45). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 105 / 223. Next cursor: 000045 (position 46). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -108,3 +108,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |102|42|000041|Technology methods excluded; independent [all-order polynomial top rigidity](https://github.com/eliottcassidy2000/math/commit/2fd30ed9fa8644c28fa0e8621cd1f2f6002a0d4d).|
 |103|43|000042|Technology methods excluded; independent [dyadic parity renewal signature and prime replay](https://github.com/eliottcassidy2000/math/commit/689c33f1a651548832799ed4ac47cbfaabe19404).|
 |104|44|000043|Technology methods excluded; independent [all-degree polynomial Gilbreath wheel classification](https://github.com/eliottcassidy2000/math/commit/fac357337742a22eb78aa4c3af37be4c5d84d015).|
+|105|45|000044|Technology methods excluded; independent [eventual polynomial prefix cost](https://github.com/eliottcassidy2000/math/commit/9ce1ac80b7a16fe89f1ef94a57bcd329e49650f8).|
