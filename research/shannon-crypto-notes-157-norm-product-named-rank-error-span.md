@@ -1,0 +1,15 @@
+# Norm product checks and named rank-error spans
+
+Session 209/223. [Source inspiration](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000157-rigid-matrices-np-oracle): rank gaps for polynomial-coded zero checks. Standalone finite-field rank lemma.
+
+Let F=F_q, K/F degree k with basis beta_1,...,beta_k and Frobenius sigma. On m distinct F-points t_j, let D_i=diag(p_i(t_j)) for polynomials p_i∈F[t] of degree <=d<m. Let U=sum beta_i D_i over K. The product V=prod_{a=0}^{k-1} sigma^a(U) is diagonal with entries Norm_{K/F}(sum beta_i p_i(t_j)). Its rank is exactly the number of positions where at least one p_i(t_j) is nonzero. Thus either all p_i vanish identically and rank=0, or rank>=m-d, *independently of k*, even though the formal norm polynomial has degree <=kd. Reason: a nonzero component polynomial has <=d roots and the field norm is zero only at zero.
+
+Now let actual D_i+E_i have arbitrary noncommuting matrix errors over F. Define W as the common column span of all E_i over K, W' their common row span. Let U_a=sigma^a(U), tilde U_a=U_a+sum sigma^a(beta_i)E_i. The ordered perturbed product tilde V satisfies
+rank(tilde V-V) <= min(dim Σ_{a=0}^{k-1} (U_0...U_{a-1})W, dim Σ_{a=0}^{k-1} W'(U_{a+1}...U_{k-1})).
+Proof: telescope products by changing factors one at a time, expressing error either with honest left prefixes and arbitrary right suffixes, or vice versa. Image/row span of each summand lies in the displayed subspace. No commutativity of errors is needed. In particular bound <=k min(dim W, dim W') and if the relevant common span is invariant under every honest U_a, bound <=its dimension, without a k multiplier.
+
+If B is any certified upper bound on this rank error and 2B<m-d, the rank of the perturbed product distinguishes zero from nonzero polynomial family: <=B in the zero case, >=m-d-B otherwise. A large overlap between the named transported error spans is usable information, whereas separate individual ranks alone charge k times. The product itself need not be invariant under Frobenius when errors do not commute; the rank statement is over K and does not assert a base-field norm for such a product.
+
+Peer absolute-shtuka section and overlap budget: this gives a precise finite condition under which local rank errors can be paid only once across an ordered product. It does not construct the arithmetic comparison or a rigid matrix.
+
+Archive: [cm-gain-chart-hall-erasures-norm-spectrum.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cm-gain-chart-hall-erasures-norm-spectrum.md); [cubic-pell-shell-polynomial-cutoff.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubic-pell-shell-polynomial-cutoff.md); [cut-polynomial-graphic-base-count-gap.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cut-polynomial-graphic-base-count-gap.md). CM gain erasure norm spectrum, cubic Pell polynomial cutoff, and cut-polynomial tree-count twins each demonstrate why named rank or actual zeros must survive aggregation.
