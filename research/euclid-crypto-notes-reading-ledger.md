@@ -107,11 +107,12 @@
 | 000065 | [Moore pentagon parity exact cut-coset shells](https://github.com/eliottcassidy2000/math/commit/8d625d3ca0da4d71498db17c2e90fcf16cc1e1ea) | All 28 minimum parity shells at hypothetical57, star equality. |
 | 000066 | [Second Moore pentagon XOR shell](https://github.com/eliottcassidy2000/math/commit/e8d4b0b71f32bb734a5da9de94584b39e1c5222a) | Exact next minima and pendant equality; conditional57 outermost 48436 vs higher-fence48442. |
 | 000067 | [Double Moore shore grid transfer spectrum](https://github.com/eliottcassidy2000/math/commit/d52e3f4e7772ba447d30d758042b8d6811ec1506) | Exact grid spectrum, conditional57 connected, HS pair forces 2+3+5 C5 decomposition. |
+| 000068 | [Affine rainbow spread exact pair distribution](https://github.com/eliottcassidy2000/math/commit/4f00b9029848d6ea0c417ac48d345fc729af2936) | Cross-plane overlap distribution at q7 22050,5922,15141,105. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 94 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 95 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -322,3 +323,6 @@ Rotation 92/223: 066 tree `d35199df704b571ad0ccebdc6b19992cbaaa182c`, next 067. 
 
 
 Rotation 93/223: 067 tree `448104951b5de28fafa229b69dda6d098fae39b4`, next 068. Positive double-Moore shore equality grid spectrum exact from untouched adjacency. d57 G connected with 7^980, −8^(771+c); C5(G)+C5(H)=12154380, C6(G)−C6(H)−5C5(H)=409043600. For HS two anticomplete pentagons force untouched3 C5, grid5 C5. 94 distinct overall.
+
+
+Rotation 94/223: 068 tree `5bba3b01509f698ab795abd93437581c8509854f`, next 069. All odd q exact affine rainbow spread pair overlaps 0,1,2,q+1, counts from norm degeneracy plus two named moments; at7 22050,5922,15141,105. Disjoint fraction25/49. 95 distinct overall.
