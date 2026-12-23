@@ -133,3 +133,53 @@ $$\sum_{t\ge1}A_1^{-\beta(t-1)}\sum_{i=0}^t7^{-i\beta}.$$
 Conversely use $t=1,i=0$, prefix 30 and arbitrary legal or unrestricted tails as appropriate. All such boards are strong and $W_B\le C3^n$ for a fixed $C$. Choose $n=\lfloor\log_3(X/C)\rfloor$. This gives the matching number of presentations.
 
 This separates two issues in the original prediction. The fourth letter is useful even if only one row gains full freedom. But the distinct-value count, and especially its restriction to a single prescribed integer, needs a multiplicity or an inverse theorem beyond this estimate.
+
+## 8. Recovering both rows from three ordinary counts
+
+**PROVED.** At a known width $n\le65t-4$ the following three ordinary counts determine both rows exactly:
+$$
+ L_t(w),\qquad L_t(w0),\qquad L_t(w^*).
+$$
+Here 0 appends one chain site beating both apices, just before the terminal. The star exchanges the rows, equivalently reversing the arc between the apices and renaming them. The same $t$ works for every input at that width, with $t=1$ through **61**. This threshold is sufficient and need not be sharp. Each reading has the usual sevenfold companion. All three probes preserve the no-adjacent-ones condition. For strong boards one may prefix 30 before applying the theorem, counting the two prefix sites in the width. The three probes then start at 3.
+
+Write $U=\sum_{i=1}^n 2^{n-i}u_i$ and $V=\sum_{i=1}^n 2^{n-i}v_i$, ordinary binary integers with leading zeros allowed. The inverse uses just
+$$
+ V=c_1(w)-c_1(w0),\qquad U=V+c_2(w^*)-c_2(w). \tag{2}
+$$
+In the [run formula](chan-pak-spliced-independent-apices.md) the only contribution to $c_2$ sensitive to exchanging the apex order is $eEJ$. Its sum is $V$, since gap 1 is empty, the first gap-2 site is the winning site $i$ for the second apex, and each later site has two choices. The rest of $c_2$ is symmetric. This proves the second identity.
+
+Appending $r$ zero sites gives the exact formulas
+$$
+ c_1(w0^r)=c_1(w)-(2^r-1)V,\quad
+ c_2(w0^r)=2^r c_2(w),\quad c_3(w0^r)=3^r c_3(w). \tag{3}
+$$
+Indeed $I,J$ are unchanged by a trailing zero in any gap. A trailing zero going into gaps 0, 1 or 2 kills respectively $X$, both $Y,E$, or $F$. Every monomial of $c_1$ must avoid two gaps except $-eEJ$, which avoids only gap 1. All terms of $c_2$ must avoid just one gap, and $IJ$ allows all three. This proves (3) and the first identity in (2).
+
+To extract each coefficient triple let the input length be $m\le n+1$. The formula gives $|c_1|\le12\cdot3^m$, $|c_2|\le8\cdot3^m$. The certificate gives the strict integer inequalities $A_3>3^{65}A_2$ and $A_2>3^{86}A_1$. Thus
+$$
+ \left|\frac{L_t}{A_3^t}-c_3\right|
+ < (8+12\cdot3^{-86t})3^{m-65t}<1/2.
+$$
+Round to the nearest integer. Subtract $c_3 A_3^t$, divide by $A_2^t$ and round again to obtain $c_2$, since $12\cdot3^{m-86t}<1/2$. The final remainder divided by $A_1^t$ gives $c_1$. Equation (2) then recovers both rows, hence their weights, Nim sums and Zeckendorf legality. This decoder works directly on the two prime examples in section 6.
+
+**FINITE-EXACT boundary.** All single coefficient triples are distinct at each fixed width through five. The first collision at width six includes
+$$
+ c(023120)=c(200130)=(-27,-20,126).
+$$
+The collision persists for **every** terminal and every ladder length. The second binary rows have different values, so a single appended zero separates this pair. The [checker](../04-computation/experiments/chan_pak_two_apex_23_61.py) tests the identities and the inverse through width six and on the two prime examples.
+
+The three readings give an exact membership test for a prescribed **triple**. Decode, check that $U,V$ are $n$-bit integers and recompute all three readings. For one prescribed prime the other two readings are unknown. Obtaining their existence uniformly at the much larger widths where the number of presentations can match prime density is still open. In fact the rounding regime itself is sparse, since $L_t\ge A_1^t$ by placing a terminal run first after the entire chain, then $a,b$ in that order. Up to $X$ there are $O(X^{65\log 4/\log A_1})$ inputs in this regime by summing $4^{65t}$ over $t\le\log X/\log A_1$, with exponent below one. The inverse identifies precisely what the two extra readings buy and why mere digit recovery cannot complete Chan–Pak.
+
+### A fixed terminal also works at every width with nine local probes
+
+There is a second inverse with **no rounding** and no extra terminal blocks. Fix any $t\ge1$. For $b=0,1,2$ form the prefixed word $z_b=30b0\,w$ (four individual letters before $w$). Read $L_t(z_b0^r)$ for $r=0,1,2$. All nine boards are strong. For a legal word both rows remain legal in each probe. Equation (3) gives
+$$
+ R_b=\frac{L_t(z_b00)-3L_t(z_b0)+2L_t(z_b)}{2A_3^t}=c_3(z_b).
+$$
+This kills the constant and doubling terms. In the explicit quadratic formula the new site at position 3 pairs with position 1 and with the original sites at $4+i$. Consequently
+$$
+ \frac{R_1-R_0}{4}-3^{n+1}=F(u),\qquad
+ \frac{R_2-R_0}{4}-3^{n+1}=F(v),\qquad
+ F(x)=\sum_{i=1}^n 2^{i-1}3^{n-i}x_i .
+$$
+For two distinct words the exact 2-adic valuation of the difference of their $F$ values is the **first** differing index minus one. Its 3-adic valuation is $n$ minus the **last** differing index. In each case a unique term has minimum valuation. Thus $F$ modulo $2^a$ determines the first $a$ letters and $F$ modulo $3^b$ the last $b$ letters for $a,b\le n$. One recovers the full word whenever $a+b\ge n$. This gives a two-ended digit test on actual counts at a cost of at most six extra chain sites. All growth and sparsity bounds of section 7 still apply at fixed $t$. Even here it is the joint vector that is invertible.

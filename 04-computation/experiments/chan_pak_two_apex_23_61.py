@@ -97,12 +97,86 @@ def valuation(x,p):
     return d
 
 
+def decode_three(word, base):
+    """Recover both rows using only the three scalar observations and the width."""
+    x,y,z = base
+    assert z > 3**65*y and y > 3**86*x
+    flipped = tuple((v >> 1)+2*(v & 1) for v in word)
+
+    def read(w):
+        triple = transfer(w)[1:]
+        count = sum(a*b for a,b in zip(triple,base))
+        c = (count+z//2)//z
+        rem = count-c*z
+        b = (rem+y//2)//y
+        a,r = divmod(rem-b*y,x)
+        assert r == 0 and (a,b,c) == triple
+        return a,b,c
+
+    a,b,c = read(word)
+    a0,b0,c0 = read(word+(0,))
+    _,bs,cs = read(flipped)
+    assert (b0,c0,cs) == (2*b,3*c,c)
+    v = a-a0
+    u = v+bs-b
+    n = len(word)
+    assert 0 <= u < 2**n and 0 <= v < 2**n
+    assert word == tuple(2*((u >> j)&1)+((v >> j)&1) for j in reversed(range(n)))
+    ap,bp,cp = transfer(word+(0,0,0))[1:]
+    assert (ap,bp,cp) == (a-7*v,8*b,27*c)
+    return a,b,c
+
+
+def recover_from_probes(word,base):
+    def value(w):
+        return sum(a*b for a,b in zip(transfer(w)[1:],base))
+
+    def top(b):
+        w = (3,0,b,0)+word
+        diff = value(w+(0,0))-3*value(w+(0,))+2*value(w)
+        result,rem = divmod(diff,2*base[2])
+        assert not rem
+        return result
+
+    n = len(word)
+    r0 = top(0)
+    for b,bit in [(1,2),(2,1)]:
+        f,rem = divmod(top(b)-r0,4)
+        assert not rem
+        f -= 3**(n+1)
+        assert f == sum(2**i*3**(n-i-1) for i,v in enumerate(word) if v & bit)
+        left = n//2
+        right = n-left
+        x,y = f%(2**left), f%(3**right)
+        for i in range(left):
+            digit = x%2
+            assert digit == bool(word[i]&bit)
+            x = (x-digit*3**(n-i-1))//2
+        for j in range(right):
+            digit = y*pow(2,n-1-j,3)%3
+            assert digit == bool(word[n-1-j]&bit)
+            y = (y-digit*2**(n-1-j))//3
+
+
+def inverse_tests(base):
+    for n in range(7):
+        triples = {decode_three(w,base) for w in product(range(4),repeat=n)}
+        assert (len(triples)==4**n) == (n<6)
+        if n<=4:
+            for w in product(range(4),repeat=n):
+                recover_from_probes(w,base)
+    for w in ('023120','200130'):
+        assert decode_three(tuple(map(int,w)),base) == (-27,-20,126)
+    print("Three-read reconstruction through width six, first collision at six")
+
+
 def milestones():
     from subprocess import run
 
     base, other = covers(), covers(1)
     assert other == tuple(7*x for x in base)
     assert gcd(*base) == 1 and gcd(base[0], 30*7*23*61) == 1
+    inverse_tests(base)
     for prime, goal in ((7,(0,12,13)), (23,(0,5,14)), (61,(0,3,2))):
         assert tuple(valuation(v,prime) for v in base) == goal
     for n, weight, address, digits in [
@@ -116,6 +190,8 @@ def milestones():
             assert len(selected)==weight and reduce(xor,selected)==n
             assert all(j-i>1 for i,j in zip(selected,selected[1:]))
         h,*c = transfer(word)
+        assert decode_three(word,base) == tuple(c)
+        recover_from_probes(word,base)
         p,high = (sum(a*b for a,b in zip(c,t)) for t in (base,other))
         assert high==7*p and len(str(p))==digits and p%7==1
         print("width",n,"ordinary",h,"prime",p,"septuple",high)

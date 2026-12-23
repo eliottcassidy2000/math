@@ -96,4 +96,3 @@ $$
 is bijective on the residues modulo $23^a61^b7^c$. The three parameter steps within the rows of the table are $660/11=60$, $660/60=11$ and $660/6=110$, all units at the corresponding primes. The claim follows by the Chinese remainder theorem. Thus all these digits can be prescribed even on the exceptionally sparse upper layer. Prescribing them can still leave the compulsory integer factor that blocks a prime cofactor.
 
 **Reproduction.** Run `python3 -B 04-computation/experiments/chan_pak_two_apex_ternary.py` with NumPy. The test checks the matrix annihilators, the six-term coefficients, guard inequalities, the two leading heights and multiplicities through 25 within the stated ranges, and the residue and slope tables. The proof applies at all larger widths.
-
