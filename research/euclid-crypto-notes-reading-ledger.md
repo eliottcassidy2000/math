@@ -17,11 +17,12 @@
 | [000198 affine extractors](https://github.com/anthropics/crypto-notes/tree/main/notes/000198-affine-extractors-negligible-error) | README, all mathematical TeX and references; no Lean rebuild | [Frobenius stride rank and exact nested census](https://github.com/eliottcassidy2000/math/commit/cd18fbe66dd1f08b29bcf13a9ac0098971279cd3). Rotation 1/223. |
 | [000199 Ajtai–Linial](https://github.com/anthropics/crypto-notes/tree/main/notes/000199-ajtai-linial-optimal) | README, all substantive TeX and refs; no Lean rebuild | [Signed Walsh graded A000568 and exact tree frontier](https://github.com/eliottcassidy2000/math/commit/031ca39eebdfdb350e2316e16ab0815ee8a3bbdc). Rotation 2/223. |
 | [000200 adaptive coin flipping](https://github.com/anthropics/crypto-notes/tree/main/notes/000200-adaptive-coin-flipping-bound) | README, intro, idea, suspicion, proof, references; no Lean rebuild | [Record-minimum martingale with exact XOR overlap charge](https://github.com/eliottcassidy2000/math/commit/dc7fc6fc52919a6a92f5e08dac4aee8f6ba149b9). Rotation 3/223. |
+| [000201 Delsarte LP limit](https://github.com/anthropics/crypto-notes/tree/main/notes/000201-delsarte-lp-limit) | README, full mathematical TeX including obstacle ring, excess/arcs, frequency and code gap; refs; no Lean build | [Exact mod-three ripple of tournament parity fibers](https://github.com/eliottcassidy2000/math/commit/6f5f9569a53d7520bf495e1a63b2c3f6c4294172). Rotation 4/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 13 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 14 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -45,3 +46,5 @@ Rotation 1/223: 198 tree `76b661eb5e6c08c4058be3b6e4f3d581c572aef1`, next 199. M
 Rotation 2/223: 199 tree `266c8ab85d459c18dc9a00d48548b45a16e5b413`, next 200. Signed Walsh Hilbert polynomial, support tree criterion, sharp stabilization and last two arrival counts. All supports through n=6 independently replayed; integer cycle-type counts through n=14.
 
 Rotation 3/223: 200 tree `da5f381cb3944f911c5d4eb5b0288556fd4ec945`, next 201. General tangent record potential, exact simultaneous binary-kernel charge, graph/Rule90 applications and formal Collatz parity model, 61,236 integer comparisons.
+
+Rotation 4/223: 201 tree `d2d099f5614a1768c970c6b6ef019b54d039fa43`, next 202. Exact boundary-conditioned weight Fourier formula, max-cut theta asymptotics, exceptional sectors, sharp O(1/n) suppression. 33,866 boards and 62 exact Fourier sector identities verified.
