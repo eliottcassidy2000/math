@@ -145,11 +145,12 @@
 | 000103-o2h-constant-loss | [Tenth-generation Fibonacci orbit and 865507 physical witness](https://github.com/eliottcassidy2000/math/commit/6fbed0001340df4acfeca10244efb872cc8f48e9) | Manifest only; exact 2^143 orbit, five-fiber compiler, new physical lower horizon. |
 | 000104-six-round-feistel-ideal-cipher | [Eleventh-generation Fibonacci and 875672 witness](https://github.com/eliottcassidy2000/math/commit/4f5932018fb1b6a431cacf785a00698d3f39e234) | Manifest only; exact full2^232 orbit, reverse replay, new physical record. |
 | 000105-six-round-luby-rackoff-bound | [All-depth Rule30 period-one Fibonacci theorem](https://github.com/eliottcassidy2000/math/commit/94b368622b4271e5d6a98852b6df3d61aa8b3cee) | Manifest only; universal quartet-free iff period1 iff full connected+aperiodic; local gauge elimination proof. |
+| 000106-single-key-alternating-cipher | [Complete Rule30 unsigned linear quotient](https://github.com/eliottcassidy2000/math/commit/58218ba2d93810db06cfe2339d916d5d22e957e2) | Manifest only; universal affine quotient classifies all prefix components and periods. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 132 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 133 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -474,3 +475,6 @@ Rotation 130/223: 104 tree `e7907fbc38c5e2e44568ea11f65dfb67410c81c0`, next 105.
 
 
 Rotation 131/223: 105 tree `53e077cc41beb02897b71a20b583ba77ed614c90`, next 106. ALL-DEPTH exact period1 classification: quartet-free iff entire graph strongly connected and aperiodic; complete gauge elimination by local grandparent flips, induction via cycle span. Exact Fibonacci capacity and enumerator now universal, not merely finite. Physical stationary center prize remains open. 132 distinct overall.
+
+
+Rotation 132/223: 106 tree `fa048b62eebca7438920763b67755315c22bbae2`, next 107. ALL-depth complete unsigned Rule30 linear quotient theorem: M_l={q∈B_l:D_l q∈M_(l−2)}; no-cross-layer lemma forces every invariant/cyclic color to factor through M; component size2^(N−rankM)*h and exact h. Full tree rank and max period formula. All q4/q5/q6 and10k q7 controls. 133 distinct overall.
