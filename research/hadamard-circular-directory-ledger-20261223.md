@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 49 / 223. Next cursor: 000212 (position 213). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 50 / 223. Next cursor: 000213 (position 214). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -53,3 +53,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |47|210|000209|[Cut-cycle membership exact deterministic degrees and probabilistic separation](https://github.com/eliottcassidy2000/math/commit/211458ac80b2d6eed9e1f1179f3af32a41347a13).|
 |48|211|000210|[Exact score-fiber cubic Gowers norm and even-cycle radical](https://github.com/eliottcassidy2000/math/commit/92221e8b2221dba50be9947e93538af71a50d187).|
 |49|212|000211|[Exact all-field gated alternating tensor ranks](https://github.com/eliottcassidy2000/math/commit/220143adf01557eeb22915b71b728e6b91156e1e).|
+|50|213|000212|[All-degree graph quadratic Hilbert minimum and exact cubic wedge gap](https://github.com/eliottcassidy2000/math/commit/28f428d473b9f009c4c29c16d8a3f803dcf6bdc8).|
