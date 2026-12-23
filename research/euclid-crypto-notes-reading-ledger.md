@@ -100,11 +100,12 @@
 | 058 | [Rank2 exact Ferrers tariff](euclid-crypto058-rank-two-ferrers-exact-tariff.md) | All-order weighted crown and exact maxima; public matrix geometry |
 | 059 | [Rank-three 64-cell Ferrers threshold](euclid-crypto059-rank-three-ferrers-64-square-threshold.md) | Exact rank≤3 max18, 2 transpose classes; public Fano geometry |
 | 060 | [Complete 8x8 Ferrers extremizers](euclid-crypto060-complete-8x8-ferrers-extremizer-classification.md) | ALL maximum boards three self-transpose types, rank4/5/6 |
+| 000061 | [Exact full binary rank eight Ferrers tariff](https://github.com/eliottcassidy2000/math/commit/eff7969ae7da500cb74f337b574e2cef4ca79896) | Complete rank8 maximum18; 270 degree pairs, 35,882,879 nodes and 735 rejected candidates. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 87 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 88 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -294,3 +295,6 @@ Rotation 84/223: 058 tree `dcaa2eaa849af02e585d48df35247323582df416`, next 059. 
 Rotation 85/223: 059 tree `52d72dc0e4fdb0753af9e501d2309b3df41c31c7`, next 060. 8x8 Ferrers rank budget 0,0,16,18,20 for ranks≤0..4. Rank3 max18 and exactly2 row/col-permutation types transposes. 44 row GL3 orbits,132132 profile pairs,263431 orders, direct8! witness. 86 distinct overall.
 
 Rotation 86/223: 060 tree `6b0511c8ac86f05b9420e5f0f177112875975973`, next 061. Complete ALL 20-edit boards: balanced and precisely3 self-transpose row/col classes ranks4,5,6. 55 profiles,739758 nodes,139 leaves,15 local winners. Rank7 exact19, rank8 bracket18–19, (3,4^6,5) profile excluded at19. 87 distinct overall.
+
+
+Rotation 87/223: 061 tree `391b95c323b8484a44eab09ddbce71e25100ce50`, next 062. Full rank8 maximum18 exactly, all rank maxima 0,0,16,18,20,20,20,19,18. Transpose only, 270 profiles,35,882,879 nodes,735 leaves none at19. 88 distinct overall.
