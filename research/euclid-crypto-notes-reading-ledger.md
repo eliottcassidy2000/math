@@ -234,6 +234,8 @@
 | 000192 | [proof](euclid-crypto192-simplex-first-excited-hidden-pareto-frontier.md) | Manifest only; all-dimensional hidden Pareto shell. |
 | 000193 | [proof](euclid-crypto193-simplex-second-excited-pareto-and-incidence.md) | Manifest only; second shell Pareto cutoff. |
 | 000194 | [proof](euclid-crypto194-simplex-third-shell-triangle-incidence.md) | Manifest only; third shell exact incidence. |
+| 000195 | [proof](euclid-crypto195-semimagic-cofactor-rank-and-cubic-quartic-transition.md) | Manifest only; semimagic cofactor rank. |
+| 000196 | [proof](euclid-crypto196-cubic-bipartite-magic-flow-rough-trade.md) | Manifest only; cubic magic flow. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -742,3 +744,7 @@ Rotation 218/223: 192 tree 568be5ebd7f13fcb80edf328b73c6d97c6fba969; complete fi
 Rotation 219/223: 193 tree 71acfa207503d31673cea274a65921cf84f23e26; second-excited exact diagram count and Pareto cutoff. Next194. 220 distinct overall.
 
 Rotation 220/223: 194 tree 16dd1efedd336e9ea3b063800a7e5dc7f72d326a; third simplex shell two triangle chiralities and corner spike. Next195. 221 distinct overall.
+
+Rotation 221/223: 195 tree a6d1f8ae3667886f9aeff3b3e47bf16c129301f1; universal cubic cofactor rank and quartic obstruction. Next196. 222 distinct overall.
+
+Rotation 222/223: 196 tree ddf176995b7aa8bafd76ff81ed273bf294a40f21; universal cubic bipartite magic-flow trade template. Next197. 223 distinct overall.
