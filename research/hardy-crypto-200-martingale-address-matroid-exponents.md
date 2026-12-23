@@ -1,0 +1,31 @@
+# 000200: Sharp simultaneous tangent-potential exponents from a binary matroid
+
+Cyclic traversal 12/223. Source [Against Adaptive Corruptions, No Coin Flip Beats Majority by Much](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000200-adaptive-coin-flipping-bound), introduction, mathematical conditional-random-walk/record-minimum idea and cosh potential proof read. Pure martingale and XOR address geometry, not an improved protocol, attack, or corruption bound.
+
+Use positive marginal martingales L_i and their running minima m_i. Fix 0<alpha<1 and let Phi_i=(1-alpha)m_i^alpha+alpha L_i m_i^(alpha-1), the tangent potential that Fermat and Euclid generalized from the source. With m_i fixed, Phi_i is affine in L_i; resetting m_i to a new minimum decreases the old tangent value by concavity. Thus E[Phi'_i|past]<=Phi_i.
+
+## 1. Arbitrary simultaneous dependence
+For a permitted update set S, take weights w_i>=0 and potential product Phi_i^w_i. It is universally a supermartingale for arbitrary dependence of the simultaneous marginal updates iff sum_{i in S}w_i<=1 for every permitted S. Sufficiency: conditional generalized Hölder with a dummy constant of exponent 1-sum w_i gives
+    E prod_{i in S}(Phi'_i/Phi_i)^w_i <= prod E(Phi'_i/Phi_i)^w_i <=1.
+Necessity as a local update inequality: put all in S at the same L>m, and move all by the same fair ±epsilon, staying above m. With old minima fixed their potential ratios are equal to a nonconstant positive affine random variable of mean1. If the total exponent exceeds 1, strict convexity gives expected product >1. Any unaffected coordinates cancel. Therefore the exact feasible region is the fractional vertex packing polytope of the permitted-update hypergraph, not merely a bound using total number of registers.
+
+## 2. Sharp improvement for binary linear overlap
+Suppose fresh uniform Y in F2^d drives a simultaneous step, and coordinate i is updated as a function of a single fair sign (-1)^(v_i·Y), with v_i nonzero and fixed given the past. For fixed named v_i, the exact universal nonnegative exponent region is now
+    sum_{i in J} w_i <= rank_F2{v_i:i in J}  for all subsets J.
+This is the independent-set polytope of the address matroid. It can strictly improve on the arbitrary-dependence constraint.
+
+Proof: the matroid independent-set polytope equals the convex hull of the indicators of independent sets. Elementary separation proof: for any nonnegative objective, sort coefficients and telescope into prefix sums bounded by prefix ranks; greedy basis selection attains these ranks. For negative coefficients discard those coordinates. Thus every w satisfying the inequalities is a convex combination of independent-set indicators. On an independent set I the driving signs are jointly independent, so the expectation of the product of the associated potential ratios is at most 1. Conditional Hölder across the convex combination proves the weighted product supermartingale property.
+
+Necessity: if sum_J w_i > rank(J), use starting L_i/m_i arbitrarily large and common high/low two-point bet L'_i=2L_i-m_i on sign +, m_i on sign -. These are legitimate marginal martingale updates, do not lower minima, and the potential ratios tend to 2 and 0 respectively. The event all signs in J are + has probability 2^(-rank J). The product contribution from this event tends to 2^(sum_J w_i-rank J)>1. Leave the other coordinates fixed. Therefore no larger exponent region works uniformly.
+
+For three distinct addresses a,b,a+b, rank2, the uniform optimal exponent is 2/3 instead of 1/3 from arbitrary dependence; the three individual upper bounds are 1, their pair bounds 2, and the total bound2. A named family of k duplicated addresses instead has total exponent at most1. A complete nonzero address bank F2^d\{0} has uniform optimal exponent d/(2^d-1): every rank-j subset has at most 2^j-1 points and j/(2^j-1) decreases with j. At d=3 the seven addresses allow exponent 3/7, not 1/7. The complete map is exactly sensitive to which XOR dimensions are present, not to raw bank size. This is a general pure stochastic inequality, not an extension of the source's protocol setting.
+
+## 3. Checks and archive links
+The three-address example is sharp analytically: take sufficiently high L/m; exponent above 2/3 makes the all-plus probability 1/4 contribution exceed one. At equality 2/3 the weight vector averages the three two-address bases, so Hölder applies for every marginal fair update. The seven-address uniform result follows from the exact rank census of subspaces, no Monte Carlo approximation.
+
+- [Petersen endpoint affine relation masses](https://github.com/eliottcassidy2000/math/blob/main/research/petersen-endpoint-short-affine-relations-two-three.md) distinguishes named pair receipts from lower-mass global bases; our exponent polytope similarly prices the actual span of the address set.
+- [Fourth-star physical slot constraints](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/moore57_quadratic_tensors_20261125/HADWIGER-NELSON-PHYSICAL-SLOTS.md) distinguishes pairwise projections and shared slot witnesses; here all subset ranks, not just singleton/pair bounds, exactly characterize simultaneous weights.
+- [Common-frame integer grid amplification](https://github.com/eliottcassidy2000/math/commit/b40da265b2e714c91daa8ae4565c5a17c48af30e): a single frame rather than independent local observations preserves the whole rank across a grid. In the martingale setting the convex decomposition into independent address banks plays the corresponding role.
+- Euclid's [exact XOR cycle repair factor](https://github.com/eliottcassidy2000/math/blob/main/research/euclid-crypto-200-record-martingale-xor-cycle-charge.md) computes the unweighted product multiplier from the full signed kernel enumerator, even when it exceeds 1. The new exponent region is the sharp universal unscaled supermartingale substitute. Fermat's power-tangent family provides the one-coordinate potential. Shannon's fractional-matching conditional-mass graph supplies a complementary application for common overlap constraints.
+
+Next 201.
