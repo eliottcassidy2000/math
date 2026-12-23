@@ -23,6 +23,6 @@ For every exceptional prime p choose a decomposition into m_p unit trapezoids. P
 - [Ferrers positive strips and negative jump atoms](https://github.com/eliottcassidy2000/math/commit/2e570f3620f25f0bd79b32475529e40a6dc324bb): decompose second differences rather than re-read every cell.
 - [Spectral budget curvature shoulder](https://github.com/eliottcassidy2000/math/commit/9ecee466c4f0982abdc61a975c7f126caeb927c9): the affine span and nonlinear correction have different resource prices.
 - [Fixed integer mass closed-clock sharp curvature](https://github.com/eliottcassidy2000/math/commit/c54200bf3b2fc681c143da4f57325f3dcd18a4ec): transferring equal signed mass on actual named intervals, as here.
-- [Peer dyadic vote transpose](https://github.com/eliottcassidy2000/math/commit/a7b800c1b5fd1189d787a5d686017bb7db23a7f4) is in fact the named triangle multiplication dictionary; the analogous distinction here is between preserving counts of derivative pieces and mere support.
+- Peer Pascal valuation-clock variance separates aggregate counts from the adjacent-digit defect; here the curvature atoms likewise retain the named locations rather than only the total mass.
 
 Pure finite arithmetic graph model, not absolute-shtuka existence or an open-problem proof.
