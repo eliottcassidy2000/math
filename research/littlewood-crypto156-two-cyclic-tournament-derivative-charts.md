@@ -1,0 +1,15 @@
+# Two cyclic derivative charts: exact tournament recovery via partition seams
+
+Ordered session 197/223 · directory 000156-ma-not-fixed-polynomial-size (manifest-only scope). Independent extension of 155, with Petersen pairing clocks.
+
+Observe a labeled tournament using (I+R₁)^k A and (I+R₂)^k A in two cyclic row charts, k a power of two dividing n. In each chart the kernel is the vectors constant on the k residue classes modulo k along that cyclic order, since the derivative equals I+R_i^k. Let the two residue partitions, each k blocks of size b=n/k, form a bipartite incidence multigraph: each original vertex is an edge joining its two block labels. Write c for its component count. The common kernel has dimension exactly c, because equality of coordinates propagates precisely through these components. By 155 the joint tournament fibre has size 2^binom(c,2), with an optimal repair bank of one representative vertex per component. In particular, the two charts alone recover every tournament iff the incidence graph is connected (c=1).
+
+For a uniformly random second cyclic order, the labeled partition is a uniform balanced allocation, so the incidence multigraph is the b-regular bipartite configuration model. If b≥2, a disconnected component has equal numbers of left and right blocks; a union bound gives
+Pr(disconnected)≤Σ_{j=1}^{floor(k/2)} binom(k,j)^2 / binom(bk,bj).
+Indeed choose left and right block subsets and require that all bj elements in the left subset fill exactly the right subset. For b≥3 fixed this tends to zero: binom(bk,bj)≥binom(k,j)^b by partitioning bk objects into b groups, so the sum is bounded by Σ binom(k,j)^{2−b}=O(1/k) (j=1 term; j≥2 bounded by binom(k,2)^{2−b}).
+
+At the borderline b=2, the two partitions are two perfect matchings of 2k vertices. Their union is an alternating-cycle decomposition, including double-edge cycles. The exact polynomial counting the second matchings by component number is
+P_k(z)=z(z+2)(z+4)...(z+2k−2).
+Remove the final fixed pair: it either forms a separate common matched pair (weight z), or its two elements subdivide one edge of the second matching on the other 2k−2 vertices in 2(k−1) ways, preserving components. This proves the recurrence. The chance of full recovery is therefore 2^(k−1)(k−1)!/(2k−1)!!, asymptotic √π/(2√k), rather than tending to one. The entire fibre-size distribution follows by evaluating c through the polynomial's coefficient law and mapping c↦2^binom(c,2). This is a sharp 2-shore/3-shore transition for the same derivative bank.
+
+Roots: old square-matrix-to-two-tiling dictionary, named partner versus shore clock for Petersen repairs, and degree-2 odd-cycle vs cubic Moore transition. The result concerns labeled tournament recovery, not existence of the degree57 Moore graph or Gilbreath.
