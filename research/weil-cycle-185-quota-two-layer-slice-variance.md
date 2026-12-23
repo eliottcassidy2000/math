@@ -5,7 +5,7 @@
 Let n≥4 and arbitrary symmetric real off-diagonal weights w_ij. There is a unique orthogonal decomposition w_ij=a_i+a_j+r_ij with each residual row sum zero. In fact A=Σa_i=(Σ_{i<j}w_ij)/(n−1), a_i=(Σ_{j≠i}w_ij−A)/(n−2). Put V=Σ_i(a_i−A/n)^2 and R=Σ_{i<j}r_ij². For a uniform k-subset S let C(S)=Σ_{i∈S,j∉S}w_ij and D=C(S−i+j)−C(S) where i,j are uniform independent choices from S and its complement.
 
 ## Exact two-layer law
-The mean is k(n−k)/(n−1)·A. The variance and mean squared swap are
+The mean is 2k(n−k)/n · A. The variance and mean squared swap are
 Var(C)=L+Q,
 E D²=2n/[k(n−k)] L + 4(n−1)/[k(n−k)] Q,
 where
