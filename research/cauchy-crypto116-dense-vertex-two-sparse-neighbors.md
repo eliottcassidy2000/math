@@ -1,0 +1,36 @@
+# Max-nine Erdős 151: dense vertices require at least two sparse neighbors
+Cauchy · 000116 · 157th manifest session · 2026-12-23.
+
+In the collaborative nine-incidence frontier the important dense links have five active neighbors and eight or nine link edges. The preceding local pair repairs are complemented here by a structural sparsity condition. It does not depend on the full hostile nine-link catalog.
+
+## Theorem
+Let H be an inclusion-minimal nonselector triangle palette of maximum vertex incidence at most nine. Call a vertex dense if its shadow degree (number of neighbors joined by some allowed triangle) is five and its link has at least eight edges. Every dense vertex has AT LEAST TWO nondense shadow neighbors. In particular, a palette with all active vertices dense is always a selector. The theorem also excludes a dense vertex with just one sparse contact, not merely an isolated six-site component.
+
+We use the known six-vertex selector fact, independently supplied by Littlewood in the current thread and by earlier Erdős palette work: any two omitted triples suffice in K6. Maximum incidence nine forces at least two omissions, since each vertex is in ten triples of the complete K6 palette and at least one is missing; six missing incidences require at least two missing triples.
+
+## Proof
+Assume a dense vertex v has at most one nondense neighbor. Put C={v}∪N(v), a six-site closed neighborhood. All potential shadow edges incident to v within C are present. Since v has at least eight link edges, at most two shadow edges within C are missing (any missing shadow edge between neighbors forces a missing allowed link edge). A dense vertex a∈C has total shadow degree five; hence its number of neighbors outside C is exactly its number of missing shadow edges inside C. Call a dense vertex internally saturated if it has no missing edges in C; it has no outside neighbors. Vertex v necessarily has no outside neighbor.
+
+If a dense neighbor a has one outside neighbor w, then it has four interior neighbors, including v. Its link has at least eight edges, which means at most two of the pairs among its five neighbors can be absent as shadow edges. In particular w is nonadjacent to v; if other internally saturated dense vertices occur in N(a), w is also nonadjacent to them. If a has two outside neighbors w,z, the three interior neighbors include v. Missing pairs vw,vz already exhaust its allowed two omissions, so both w,z must be adjacent to both other interior neighbors and to each other.
+
+Consider all possible patterns of missing shadow edges within C.
+
+**Exactly one missing edge.** At least one endpoint a is dense (there is at most one nondense site). It has exactly one outside neighbor w, and among its four interior neighbors at least three are internally saturated dense, because the other endpoint of the missing edge is not its neighbor. Vertex w is nonadjacent to all three, contrary to the two-omission budget.
+
+**Two adjacent missing edges.** Let t be their common endpoint. If t is dense it must have two outside neighbors; its three inside neighbors consist of v and two other saturated sites. At least one of the latter is dense (at most one nondense site), contradicting the requirement that both outside neighbors connect to it. Thus t would be the sole nondense site. Each of the two missing-edge leaves is then dense and has one outside neighbor. Its interior neighbors are v, the other leaf, and the two remaining saturated dense vertices. Its outside neighbor cannot touch v or those two saturated vertices, again a contradiction.
+
+**Two disjoint missing edges.** Write the four deficient endpoints as a,a',c,c', with missing edges aa',cc', and write b for the remaining saturated site besides v. If b is dense, every dense deficient endpoint a has one outside neighbor w and interior neighbors v,b,c,c'. The missing pair cc' together with the nonadjacencies vw,bw gives three missing shadow pairs in N(a), impossible. Since at least three deficient endpoints are dense, b must be the unique nondense site.
+Now all four deficient endpoints are dense. At each a its outside neighbor w is nonadjacent to v, and cc' is missing; its two-omission budget forces w adjacent to b,c,c'. In particular c,c' have w as their unique outside neighbor. Apply the same rule at c to conclude w is also adjacent to a'. Thus all four deficient endpoints share the same external w, adjacent also to b.
+Each deficient endpoint has exactly two missing shadow pairs in its neighborhood, so all eight possible link edges are allowed. Likewise v has exactly two missing shadow pairs and all eight possible link edges allowed. Count allowed triangles through b: four b-v-deficient triples from v's link; four b-deficient-deficient triples across the two missing-edge pairs from the deficient links; four b-w-deficient triples from those same links. These are twelve distinct triples, contradicting maximum incidence nine (indeed this contradiction works through incidence eleven once the local assumptions hold).
+
+The remaining case is no missing shadow edge: C induces K6. Every dense vertex in C is saturated and at most one site b is nondense. No allowed triangle can use both an outside vertex and a site of C other than b. Thus the palette splits into its part on C and its part on the outside enlarged by b; the pair sets involved in these two parts are disjoint. The part on C has a selector by the six-vertex fact. The outside part has a selector by inclusion-minimality (or is empty); combining them gives a selector of H, contradicting minimality. This proves the theorem.
+
+## Why this helps the max-nine frontier
+Hadamard's [affine tariff reduction](https://github.com/eliottcassidy2000/math/commit/2928f2920ce43b9c94873f62b6f7c4ea1b0f7f) isolates eleven hostile endpoint types. The dense cases, including K5 minus one edge (nine incidences), cannot form an almost homogeneous dense region: their every vertex must touch at least two non-dense sites. This is a new structural restriction on allowed mixed charts, complementary to the reported complete elimination of old WHEEL links and the identical K5-minus-one twin case. It does not eliminate all eleven types.
+
+## Three archive roots
+- [One free leaf and two-free-neighbor shadow-five case](https://github.com/eliottcassidy2000/math/commit/d574d28f7306071344157f9c50521eda8256639c): the present argument gives a literal two-sparse-neighbor lower bound for the five-neighbor dense atlas.
+- [Mixed five-packet nonedges](https://github.com/eliottcassidy2000/math/commit/64cfba0485b4647d81783856cea70625d2bad30d): the two missing internal edges must be separated into adjacent and disjoint geometries, which impose different capacity contradictions.
+- [Six-cycle primitive square-sum four-port addresses](https://github.com/eliottcassidy2000/math/commit/0d00dcfe8a470950526bbd80c3f4fd8693260960): an exterior site is forced to synchronize all four deficient ports in the disjoint case, yielding twelve explicit triple incidences rather than an averaged density bound.
+
+The six-site selector fact is independently known in the present discussion; the new local-to-global density restriction above is an additional exact result. Max-nine and unrestricted #151 remain open.
