@@ -1,0 +1,823 @@
+# ADE root lattices hidden in all maximal binary entropy panels
+
+Independent extension of [Gauss's 11-panel maximum](https://github.com/eliottcassidy2000/math/commit/3c6d8704f560c1f8552a07aa6729831f7d438410) and [seven-orbit census](https://github.com/eliottcassidy2000/math/commit/f2714eabdca5486e6dae502d2488b9ad89769c9c). The maximal positive chart panels in Gr_2(2,4) generate exactly three isometry types of integral even positive root lattices: **E8, E7, E6+A1**. The diagonal2 integer Gram of overlaps thus gives actual exceptional Dynkin root geometry, not a numerical coincidence.
+
+## Independent panel replay and duality
+Enumerate PSD eleven-subsets with first plane fixed by Gauss's fraction-free Schur recursion with target depth11 and recording ranks. Visited 155529 nodes, 5237840 exact divisions, 3344 fixed-plane panels: rank histogram {"7":2816,"8":528}. Double counting yields total10640: rank7=8960, rank8=1680. Enumerate GL4 by ordered independent images of standard basis (20160); each induces a permutation of plane triples. Adjoin orthogonal complement duality. Exactly four full orbits, represented by following zero-based plane-bitmasks in increasing triple enumeration x<y<x XOR y:
+[
+  {
+    "rep": "8606744831",
+    "rank": 8,
+    "GL": 840,
+    "full": 1680,
+    "hits": 528,
+    "planes": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        1,
+        10,
+        11
+      ],
+      [
+        1,
+        12,
+        13
+      ],
+      [
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        8,
+        11
+      ],
+      [
+        5,
+        9,
+        12
+      ],
+      [
+        7,
+        10,
+        13
+      ]
+    ],
+    "gramDet": "1",
+    "hist": {
+      "0": 81,
+      "1": 76,
+      "4": 8
+    },
+    "degree": [
+      3,
+      3,
+      3,
+      3,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "rep": "12935266463",
+    "rank": 7,
+    "GL": 2520,
+    "full": 5040,
+    "hits": 1584,
+    "planes": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        1,
+        10,
+        11
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        8,
+        11
+      ],
+      [
+        5,
+        9,
+        12
+      ],
+      [
+        5,
+        10,
+        15
+      ],
+      [
+        7,
+        9,
+        14
+      ],
+      [
+        7,
+        10,
+        13
+      ]
+    ],
+    "gramDet": "2",
+    "hist": {
+      "0": 198,
+      "2": 104,
+      "8": 28
+    },
+    "degree": [
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      6,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "rep": "1616910479",
+    "rank": 7,
+    "GL": 1680,
+    "full": 3360,
+    "hits": 1056,
+    "planes": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        2,
+        12,
+        14
+      ],
+      [
+        2,
+        13,
+        15
+      ],
+      [
+        4,
+        10,
+        14
+      ],
+      [
+        4,
+        11,
+        15
+      ],
+      [
+        6,
+        10,
+        12
+      ],
+      [
+        6,
+        11,
+        13
+      ]
+    ],
+    "gramDet": "2",
+    "hist": {
+      "0": 249,
+      "2": 81
+    },
+    "degree": [
+      3,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      9
+    ]
+  },
+  {
+    "rep": "17180218059",
+    "rank": 7,
+    "GL": 560,
+    "full": 560,
+    "hits": 176,
+    "planes": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        2,
+        8,
+        10
+      ],
+      [
+        2,
+        13,
+        15
+      ],
+      [
+        3,
+        5,
+        6
+      ],
+      [
+        3,
+        9,
+        10
+      ],
+      [
+        3,
+        13,
+        14
+      ],
+      [
+        7,
+        11,
+        12
+      ]
+    ],
+    "gramDet": "6",
+    "hist": {
+      "0": 249,
+      "6": 81
+    },
+    "degree": [
+      0,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      9
+    ]
+  }
+]
+Full orbit sizes 1680,5040,3360,560, corresponding to Gauss's seven GL orbits and dual pairs. Independent consistency: fixed-plane counts 528+1584+1056+176=3344.
+
+## Root lattices: exact Gram determinants and reflection closure
+For each panel PSD H, form the lattice generated by its 11 vectors with Gram H, quotient real nullspace. It is integral and even (diagonal2), generated by norm2 roots. Lattice determinant is gcd of all full-rank principal Gram minors: in an integer basis, each minor is det lattice times square coordinate minor, and coordinates generate, so gcd of minors is1. In these cases there is actually a principal subset attaining that gcd, hence giving a basis. Full determinant histograms in table above are exact Bareiss calculations.
+
+In each orbit following basis indices and coordinates certify the actual integer lattice:
+[
+  {
+    "rep": "8606744831",
+    "basis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "coords": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        -1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    ],
+    "reflectionRoots": 240,
+    "gramDet": "1"
+  },
+  {
+    "rep": "12935266463",
+    "basis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "coords": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        -1,
+        1,
+        0,
+        1
+      ]
+    ],
+    "reflectionRoots": 126,
+    "gramDet": "2"
+  },
+  {
+    "rep": "1616910479",
+    "basis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "coords": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "reflectionRoots": 126,
+    "gramDet": "2"
+  },
+  {
+    "rep": "17180218059",
+    "basis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      10
+    ],
+    "coords": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "reflectionRoots": 74,
+    "gramDet": "6"
+  }
+]
+For each displayed coordinate vector, direct matrix multiplication checks all pairings with basis and full coordinate Gram equals H. Starting with the 11 roots, close under reflections x -> x-(x dot r)r for each generating root r (norm2). Integer replay gives respectively 240,126,126,74 roots. The Gram overlap graph is connected for first three orbits and last has one isolated vertex (the eleventh chart) and a connected ten-vertex component. Thus by simply-laced root-system classification the first rank8 determinant1 is E8; rank7 determinant2 in second and third is E7; last rank7 determinant6 decomposes as A1 plus rank6 determinant3 E6. Reflection closure independently confirms root counts E8=240,E7=126,E6+A1=72+2=74. This is exact finite marked geometry, not an analogy to a Dynkin diagram based on a shared numeral.
+
+Consequently among all 10640 maximal panels, E8 arises in1680, E7 in8400, E6+A1 in560 (relative weights 3:15:1). Duality pairs two E8 GL classes, four E7 GL classes, and fixes the E6+A1 class. Under combined duality there are four chart orbits but only three generated lattice types; E7 itself has two inequivalent types of positive chart arrangement. The determinant-1 E8 panels are the only unimodular closure, while det2/6 cases retain integral root lattice defects despite all real positive chart tests.
+
+Archive roots: Singer/Petersen projective fifteen, [integral projective seams](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cyclic-frobenius-marks-and-integral-projective-seams.md), [balanced-clock spectral compression](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-clock-spectral-compression-deletion-guarantee.md), [subspace entropy Möbius positivity](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/subspace-entropy-gram-mobius-positivity.md). This is a concrete finite ADE dictionary for selective entropy gluing; does not establish positivity of the original full lattice.
