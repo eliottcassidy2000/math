@@ -1,0 +1,15 @@
+# Competing period-three Gilbreath rails: exact prime-price constants
+
+Continuation of the sharp H+2 positive absolute cap and the exact admissibility cost of the {1,K−1,K} rail (1fc9ac…). The alternative {1,2,K} rail, which yields the same positive lifespan, has a smaller prime price. This connects the user's odd-cycle structure to a literal continuous-to-discrete Gauss-style integral.
+
+Fix K≥6. Consider 3R prime-position offsets from 3R−1 half-gaps of q(1,2,K) repeated. Write S=K+3. The offsets in units2q are {S j,S j+1,S j+3 : 0≤j<R}. For p|q or p|S there is no obstruction for odd p≥5; p=3 is also harmless when p|S because the starts collapse to {0,1}. For every odd p∤Sq, normalize by S^−1=a in F_p. The occupied residues are three cyclic intervals of length R starting at 0,a,3a modp. If G_p(a) denotes the largest cyclic gap between these starts (duplicates allowed), the tuple covers p exactly iff R≥G_p(a). Therefore the minimal q for this rail is exactly the product of odd primes p∤S for which R≥G_p(S^−1 modp). This is a finite all-prime criterion, not a fixed-wheel test.
+
+For fixed S and R→∞, write a=(h p+1)/S, h∈{1,...,S−1}, h p≡−1 modS. Put g(x)=max cyclic gap among {0,x,{3x}} on the unit circle. Then G_p(a)=p g(h/S)+O_S(1), uniformly for primes in that residue class. The O(1) errors at wrap points follow from continuity of the cyclic-gap function in circular coordinates. By the prime number theorem in fixed arithmetic progressions, the exact multiplier satisfies
+log q_min = C_S R + o_S(R),   C_S=(1/φ(S)) Σ_{1≤h<S,gcd(h,S)=1} 1/g(h/S).
+Proof: in the residue class p≡−h^−1 modS, the cutoff is R/g(h/S)+O_S(1); sum log p in that class. The two earlier rail variants have the same integer cap qK but different prime-price constants: the {1,K−1,K} rail gives C=2; this {1,2,K} rail gives, e.g., S=9 (K6) C=37/20=1.85; S=10 C=65/42≈1.54762; S=12 C=32/21≈1.52381.
+
+As S→∞, reduced residues h/S are equidistributed (elementary divisor inclusion-exclusion, discrepancy O(2^ω(S)/φ(S))→0), so C_S→∫₀¹ dx/g(x). Symmetry g(x)=g(1−x); on [0,1/3], g=max(2x,1−3x), with break1/5, and on [1/3,1/2] g=1−x. Thus the limit equals
+(2/3) log(5/2)+log(5/3)+2 log(4/3)≈1.697050257,
+strictly below2. This is a sequential limit, not a uniform growing-K prime arithmetic progression estimate. Changing phase of the finite periodic word shifts at most one interval-length endpoint per rail and does not change the fixed-S leading constant.
+
+The {1,2,K} rail also stays positive through depth K−2 (its first difference triple is {1,K−2,K−1}, then the previous staircase rule). Therefore two tapes with identical optimal linear depth/cap profile can have different exact exponential prime-admissibility costs, governed by a three-point circular-gap geometry. Under Dickson with composite guards, the all-prime-admissible strings would appear consecutively; no unconditional attainment of these least caps is asserted. Roots: the earlier 1/8 circular Gauss wedge, exact three-rail inverse clock, and positive absolute-vs-signed triangle dichotomy.
