@@ -1,0 +1,21 @@
+# 198: Sharp leading-form bias whenever a cubic has a linear seam
+
+Source [forms.tex](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000198-affine-extractors-negligible-error/tex/forms.tex), abstract, Frobenius and slice also read. The source defines rho(P) as normalized rank of multiplication by a homogeneous form in the characteristic-two exterior algebra, proving that every Boolean polynomial with leading form P has bias <=1-2rho(P). We give a class where this bound is EXACT, including forms with a seam visible at first only over an extension field.
+
+Let P be a nonzero cubic over F2 in A=F2[x_1,...,x_n]/(x_i²). Suppose there is a nonzero linear form ell over any extension K of F2 with ell P=0 in A_K. The map from degree one to degree four has an F2 matrix, so a nonzero kernel over K implies a nonzero kernel over F2. Choose such an F2 ell and complete it to coordinates u=ell,y_1,...,y_(n-1). Write P=uQ+R with Q quadratic, R cubic in the y's. Since uP=uR, the equation implies R=0; hence P=uQ.
+
+The alternating matrix of Q on these variables has even rank 2r and admits symplectic normal form Q=sum_{i=1}^r v_i w_i. (The exterior convention removes squares, and symplectic elimination consists of selecting a nonzero pair and clearing its cross entries.) The source's disjoint sum/product rank laws give exactly
+rho(P)= (1/2)*(1-2^(-r))/2 = (1-2^(-r))/4.
+Therefore every Boolean polynomial with this cubic leading form has bias <= (1+2^(-r))/2. Equality is attained: in the new F2 coordinates the Boolean polynomial f=u * XOR_i(v_i w_i) has that leading form, and probability of 1 is exactly (1-2^(-r))/4 by independence. Transforming back to the original variables only creates lower-degree differences from the given cubic. This proves the maximum absolute bias over all lower-degree corrections exactly.
+
+More generally if a degree d form factors into d-2 independent linear forms times a quadratic after quotienting them out, the identical argument gives rho=2^(-(d-1))*(1-2^(-r)), and exact maximum bias 1-2^(-(d-2))*(1-2^(-r)). This statement assumes rational factors; for an extension-only k-dimensional linear annihilator the kernel base-change argument supplies a rational k-dimensional annihilator, and its independent generators successively divide the form in the exterior algebra. Conversely divisibility by their product implies they annihilate it. Thus even for a seam that looks imaginary the test and the maximizing Boolean completion descend to F2.
+
+## Complete symmetric cubic, all n
+
+For P=e_3(x), in characteristic two e_1e_2=e_3 in the exterior algebra: each triple appears three times. Take u=e_1. Mod u substitute x_n=x_1+...+x_(n-1), so e_2 reduces to e_2 on n-1 variables (the extra term is a square and vanishes in the exterior algebra). Its alternating matrix has zero diagonal and ones off diagonal, rank 2 floor((n-1)/2). Hence the precise largest bias over all quadratic, linear and constant corrections of the complete symmetric cubic is
+
+(1+2^(-floor((n-1)/2)))/2.
+
+For n=3,4,5,6,7 this is 3/4,3/4,5/8,5/8,9/16. In particular a dense cubic with all C(n,3) monomials can never give a strong uniform bias bound against lower corrections: there is an exact single linear seam, a different obstruction from sparse disjoint monomial counts. The numerical ties 3/4 and 5/8 arise from symplectic rank plateaus rather than number of monomials.
+
+This is a pure exterior-algebra extremal theorem, not an affine-extractor improvement or a claim about prime parity. Three archive roots: [rank-one blind four-flag cancellation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/rank-one-blind-four-flag-circuit-dual-cancellation.md), [Petersen symplectic cut audit](https://github.com/eliottcassidy2000/math/commit/ffecbdc7f88ae19111e8cf8f399b0c11022ce207), [tournament triangle parity spectral cut](https://github.com/eliottcassidy2000/math/blob/main/research/kaczynski-tournament-triangle-parity-spectral-cut-read-packing.md). Peer Fermat's square-zero jet defect (rotation 30, 211) counted higher constraints even after the top multilinear derivative vanished. Here the opposite direction is exact: the top homogeneous cubic alone certifies the optimal lower-degree correction, provided the linear annihilator survives.
