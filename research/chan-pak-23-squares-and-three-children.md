@@ -38,7 +38,7 @@ If $y/E=r^2$ for rational $r$, then $z_n-r a_n$ tends to zero along any infinite
 If $y/E$ is not a rational square, put $\lambda=19601+385\sqrt E$. For any fixed gap $d>0$, two solutions at indices $n,n+d$ give a determinant
 $$
 z_{n+d}b_n-z_nb_{n+d}
-\ \longrightarrow\ 
+\ \longrightarrow
 \frac{x}{2\sqrt y}(\lambda^{-d}-\lambda^d)
 $$
 as $n$ tends to infinity through such pairs. This follows by expanding $z_n=\sqrt y\, b_n+x/(2\sqrt y\, b_n)+O(b_n^{-3})$. The left side lies on $h^{-1}\mathbb Z$, but the limit is irrational since $\lambda^d-\lambda^{-d}$ is a nonzero rational multiple of $\sqrt E$. Thus each fixed gap occurs only finitely often. The bad indices have gaps tending to infinity, hence density zero. A finite union still has density zero. Choosing a clean index with $b_n>10$ makes the labels disjoint and proves the induction.
