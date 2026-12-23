@@ -1,0 +1,41 @@
+# Orbit-preserving quotient tariffs on odd tournament wreaths
+
+Source: [crypto-notes 000178, chains and asymmetry](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000178-graph-isomorphism-n-log-n/tex). Its key progress measure counts A5 quotient steps which preserve a named orbit, in addition to logarithmic orbit shrinkage. Nonabelian simplicity is crucial. This note develops a different exact prime-quotient law for tournaments, not an improvement to the general graph-isomorphism algorithm.
+
+## 1. Read the whole recursive family from pairwise disagreements
+Let R_p for odd prime p be the carousel tournament on Z/p: x beats x+1,...,x+(p-1)/2. A vertex stabilizer fixes both its transitive incoming and outgoing tournaments, hence Aut(R_p)=C_p. Form R_{p_1}[R_{p_2}[...R_{p_d}]] using lexicographic substitution, with vertices mixed-radix words. Each block is regular. For two distinct words u,v, let their first different digit be i; let m=product_{j>i} p_j and t be the shorter cyclic distance of their i-th digits. Their row disagreement count, omitting u,v, is exactly
+```
+D(u,v)=2tm-1.
+```
+Indeed the two quotient rows differ at 2t-1 third digits, each contributing m entries; inside their own two blocks regularity contributes (m-1)/2 each. The intervals for successive levels are disjoint: at this level D+1 is between 2m and (p_i-1)m, whereas all deeper levels have D+1 at most m-1. So the entire prefix tree and step t are intrinsic to the tournament, and the automorphism group is exactly the iterated wreath of cyclic groups, one rotation at every internal vertex. Any base must meet each bottom block (independent bottom rotations), and one marked vertex per bottom block suffices, because all prefixes of those marks are fixed and each local rotation fixing one symbol is trivial. Thus the minimum pin count is n/p_d.
+
+This extends the ternary distance read in [historical session 90](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/session90_even_graphs_odd_descent_20261029/carriers/check_wreath_family.py) to arbitrary mixed carousel radices.
+
+## 2. Same-prime tower: a linear obstruction to a logarithmic pin potential
+Define lambda_l(G,x) exactly as in the source, except each H/N is C_l: N normal in H, N is transitive on O=x^H, and H_(O) is contained in N. Require a descending chain of such pairs. For a transitive pair H=N H_x, so H_x/N_x=C_l. As point stabilizers are nested along the entire chain, lambda_l <= v_l(|G_x|) even if orbits shrink between pairs.
+
+For G=Aut(R_p^{[d]}) on n=p^d points this says
+```
+lambda_p <= (p^d-1)/(p-1)-d.
+```
+Equality holds: G is a p-group of order p^((p^d-1)/(p-1)), with a regular subgroup of order p^d given by independent translations of every digit by the same amount on each level. Every subgroup of a finite p-group is subnormal with index-p steps: enlarge by the normalizer repeatedly, selecting an index-p extension, and reverse the chain. Every intermediate group contains the regular subgroup, so the orbit never shrinks and the action is faithful. This realizes the upper bound. At 27 the count is 10, at 125 it is 28; base sizes are 9 and 25 respectively. At depth d, splitting off the final level misses exactly p^(d-1)-1 quotient steps compared to lambda_p(d-1)+lambda_p(1). They are invisible to the block/within-block decomposition, in contrast to the A5 lemma.
+
+## 3. Mixed-prime tower: exact logarithmic recovery
+Let p != q be odd primes and G=C_p^{q^e} semidirect W_q(e), where W_q(e) is the full depth-e q-carousel wreath on the blocks (the tournament R_q^{[e]}[R_p]). Then for e>=1,
+```
+lambda_p(G,x)=e.
+```
+Proof of upper bound. For an admissible pair H/N with quotient C_p, pass to the faithful actions on O. Project O to its set B of bottom blocks. H is transitive there, and its projected group K is a q-group; hence |B|=q^j. The p-part D of H^O is the image of the base translations, an invariant subspace of F_p^B if O contains complete bottom blocks. If the orbit has fewer than p points per selected block, its size per block is 1: the kernel of the top projection is a p-group and the top stabilizer is a q-group, so the per-block orbit size divides p times a power of q and is <=p; more directly H_x maps to a subgroup of the top block stabilizer and any p-adic orbit factor is either 1 or p. To justify the stronger 1-or-p assertion, the subgroup preserving a block acts on that block by translations in C_p, and consequently its orbits have size 1 or p. In the singleton case the induced action on O embeds into the q-group on B and cannot have a C_p quotient. Thus O contains full blocks, and D is a K-invariant subspace of F_p^B, K transitive.
+
+The map to C_p kills the q part and is nonzero on D. Its restriction is a K-invariant linear functional. Since p does not divide |K|, averaging over K projects onto D^K, and every invariant functional is determined by this projection. Transitivity gives (F_p^B)^K equal to the constant line, and the averaging is normalized coordinate sum (|B| is prime to p). The quotient therefore removes the constant line, leaving D_N contained in the sum-zero space. Any subsequent pair on the same orbit B has its base subspace there, even if its top group shrinks but retains transitivity. All its invariant functionals vanish. There can be at most one counted pair per orbit size |B|=q^j, with j=1,...,e; j=0 has only a regular C_p action and cannot preserve the orbit after an index-p quotient.
+
+Proof of equality. Choose a nested sequence B_e superset B_(e-1) ... superset B_1 of prefix blocks, |B_j|=q^j, containing the named point. At first take H_e=G and N_e=ker(sum over B_e) on base vectors. It remains transitive: sum-zero vectors project surjectively onto each single block, and the top remains transitive. For each subsequent j, restrict the top group to the full q-wreath supported on B_j, retain all base vectors satisfying the previous nested parent sums, and impose one additional sum-zero constraint on B_j. The base projects onto every vector of F_p^{B_j} before the extra constraint: arbitrary entries on B_j can be offset at one coordinate of each successive ancestor outside its child to meet all prior sums. After the extra constraint it still projects onto each coordinate of B_j. Both groups have orbit B_j times the entire bottom alphabet, and the quotient is exactly its coordinate sum, trivial on the pointwise kernel. This gives e pairs.
+
+In particular 3- or 5-primary hidden transitivity can be linear in the pure 27/125 families but is only two steps at the mixed 75/45 families. This is not an identification of their automorphism towers: this is a downward quotient-chain invariant of the original action.
+
+## 4. Three archived links and consequences
+- [Session 90 marked converse holonomy](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/session90_even_graphs_odd_descent_20261029/carriers/check_wreath_family.py): the row-disagreement test gives the whole mixed prefix tree without selecting a root.
+- [Elliptic ordinary automorphism four-rung calculation](https://github.com/eliottcassidy2000/math/blob/main/research/elliptic-ternary-tournament-ordinary-aut-four-rungs.md): its outward tower is a separate operation; a sum-zero quotient can consume a hidden register in our inward direction while the orbit is unchanged.
+- [Weil's 27/125 conductor carry and Pollock ports](https://github.com/eliottcassidy2000/math/blob/main/research/weil-moore-27-125-spectral-carries-and-pollock-fermat-fibres.md): the mixed-prime average is exactly the kind of coordinate-sum observer that distinguishes a cyclic carry from several independent residues. In a same-characteristic layer averaging fails and unit-free augmentation retains the distributed quotient budget.
+
+Possible follow-up: find which marked quotient characters survive chains with mixed successive primes (not just one fixed bottom prime). A logarithmic orbit measure for the mixed rail might be useful in comparing ordinary Aut tower calculations with recursive reconstruction, but neither halting nor Collatz follows. All results above are finite group proofs uniform in depth. The general theorem in the source is reported as the authors' result; no Lean build is claimed here.
