@@ -40,6 +40,7 @@ Enumerate row-normalized sign charts; for one window lemma 1 allows row length l
 |11|89|1|
 |13|112490|1|
 |17|not enumerated|1|
+|19|not enumerated|12|
 
 For p=7, the nonflat point can be an entirely genuine positive-integer absolute fold, not just formal signs. One input is (1,66,132,209,264,354,400,401). Its seven intermediate sign rows are +++++++, ++-+--, +++++, ++--, +++, ++, +. The resulting coefficient vector is (−1,7,−7,−7,7,7,−7,1). Thus mod 7 it is indistinguishable from the ordinary signed Pascal stencil, but the integer coefficients differ sharply. Any finite sign chart is realizable on positive integer input: start at a positive apex, integrate its named signed increments backwards one row at a time, adding enough constant to make every entry positive. Actual consecutive primes are a far stronger input restriction.
 
@@ -67,4 +68,10 @@ At termination keep a0 proportional to (−1,1,0) and a1 proportional to (0,−1
 * [Exact Pascal capacities / circuit interfaces](https://github.com/eliottcassidy2000/math/commit/c9528e08d35e6a49ffb3a2f2babeaa512aa8fb36): literal odd Pascal cells and nested source-preserving inclusion. Our overlap graph tests exact source preservation across successive windows, and has only the flat loop through p=13 despite many individual clean windows.
 * [October endpoint versus prefix survival repair](https://github.com/eliottcassidy2000/math/commit/91e91f16be602d97f9cc8cdb306edcfc7055edd4): same coin process but distinct stopping events. Analogously a clean endpoint stencil in one window does not ensure a clean adjacent stencil, let alone a full strip.
 
-Open next: can two adjacent windows force flatness at every odd prime? The finite verification is not a proof for arbitrary p. More importantly, actual prime-gap folds need not be Frobenius-clean, so this quantifies a failure mode of a possible Gilbreath proof rather than assuming it away.
+## First counterexample to universal two-window flatness: p=19
+
+The simultaneous inverse recursion finds exactly **12** row-normalized charts at p=19 for two windows, of which 11 are nonflat. Three windows have exactly one chart; four also have one. For L windows initialize L vectors supported on j,j+p, use max(0,l−2L−1) free signs (the first and last L+1 signs form constant blocks) and require all L inverse vectors to sum to zero at every step. End with the L consecutive adjacent differences, each up to a sign. For L=3, all counts are one except length16, with two. For L=4 all counts are one. Thus two adjacent windows are sufficient through 17 but not at 19. The exact minimal strip width is three at 19. No claim that all larger primes obey a fixed-width rule.
+
+Correct length-indexed p=19 L=2 sequence: 20:1, 19:1, 18:30, 17:407, 16:2737, 15:7985, 14:12592, 13:9058, 12:4057, 11:838, 10:175, 9:26, 8:9, 7:2, 6:1, 5:1, 4:1, 3:1.
+
+Open next: bound maximum nonflat clean run length beyond p=19; the all-prime bound above is a genuine finite cutoff. More importantly, actual prime-gap folds need not be Frobenius-clean, so this quantifies a failure mode of a possible Gilbreath proof rather than assuming it away.
