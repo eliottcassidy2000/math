@@ -4,16 +4,15 @@ Hadamard's signed tournament Walsh character polynomial P_σ(t)=∏_O(1+ε_O t^|
 
 ## Fixed-point recurrence
 Let a_l count vertex cycles of length l, f_m=Σ_(l|m) l a_l the fixed points of σ^m, p_l/q_l the numbers of positive/negative directed-return edge orbits of length l. Define C_m=m[t^m]log P_σ(t), a formal power series. The signed edge trace of σ^m on the exterior square permutation representation is (f_m²−f_(2m))/2. Also Σ_(l|m) l p_l=binom(f_m,2). Indeed the unordered-edge fixed count of σ^m is binom(f_m,2)+(f_(2m)−f_m)/2, and the number of negative-return orbit points with l|m equals Σ_(l|m)l q_l=(f_(2m)−f_m)/2, since q_l=a_(2l). Therefore,
-2 C_m=f_m²−f_(2m)−2 f_(m/2)(f_(m/2)−1) if m even,
+2 C_m=f_m²−f_(2m)−2 f_(m/2)²+4 f_(m/2)−2 f_m if m even,
 2 C_m=f_m²−f_(2m) if m odd.
-For the derivation from log, positive orbit factors acquire coefficient sign (−1)^(m/l+1), so the signed edge trace is reduced by twice the positive orbit points of lengths dividing m/2. Negative factors already have negative coefficient for every multiple. This gives the formulas exactly.
+For the derivation from log, when m/l is even, the positive orbit factor has negative log coefficient while the corresponding signed edge trace is positive. The negative orbit factor also has negative log coefficient while its even-power signed trace is positive. Thus the signed trace is reduced by twice ALL unordered-edge orbit points of lengths dividing m/2. The ordinary edge fixed count given above yields the displayed formula.
 
-Fix an odd d. For two types with the same log coefficients through n, write x_j=f_(2^j d), y_j=f'_(2^j d), S_j=x_j+y_j, D_j=x_j−y_j. Both sequences x,y are nondecreasing. For each j with 2^j d≤n,
-D_(j+1)=S_j D_j−2(S_(j−1)−1)D_(j−1),
-where D_(−1)=0.
-If D_0=0, all D_j remain zero through the steps tested. Otherwise exchange the types so D_0>0. If S_0≥2 then D_1≥2D_0. Whenever D_j≥2D_(j−1)>0, monotonicity gives S_j−S_(j−1)≥D_j−D_(j−1)≥1. Thus
-D_(j+1)≥[S_j−S_(j−1)+1]D_j≥2D_j
-at every subsequent tested step. The only exceptional beginning is S_0=D_0=1. Then D_j=1 as long as S_j=1, and at the first tested step where S_j>1, D_(j+1)=S_j≥3, triggering growth. In particular, if the final difference D_(J+1)=D_J, then all differences were zero, or all were +1 after exchanging types.
+Fix an odd d. For two types with the same log coefficients through n, write x_j=f_(2^j d), y_j=f'_(2^j d), S_j=x_j+y_j, D_j=x_j−y_j. Both sequences x,y are nondecreasing. At j=0 (if d≤n), D_1=S_0 D_0. For j≥1 with 2^j d≤n,
+D_(j+1)=(S_j−2)D_j−2(S_(j−1)−2)D_(j−1).
+If D_0=0, all D_j remain zero through the tested steps. Otherwise exchange the types so D_0>0. If S_0≥2 then D_1≥2D_0. Whenever D_j≥2D_(j−1)>0 and S_(j−1)≥2, monotonicity gives S_j−S_(j−1)≥D_j−D_(j−1). The recurrence then yields
+D_(j+1)≥(S_j−S_(j−1))D_j≥(D_j−D_(j−1))D_j.
+The latter is at least 2D_j unless D_(j−1)=1 and D_j=2. This exceptional pair cannot arise at the initial growth step: if D_0=1 and S_0≥2 then parity gives S_0≥3. Later doubling steps have D_(j−1)≥2. The other possible beginning is S_0=D_0=1. Then D_j=1 as long as S_j=1, and at the first tested step where S_j>1 (necessarily odd and at least 3), D_(j+1)=S_j≥3, triggering the same growth induction. In particular, if the final difference D_(J+1)=D_J, then all differences were zero, or all were +1 after exchanging types.
 
 ## Finite prefix reconstruction
 Suppose two types agree through degree n; their formal log coefficients also agree there. First take d=1, J=floor(log2 n). No vertex cycle can have length 2^(J+1), so x_(J+1)=x_J and y_(J+1)=y_J. The recurrence says the two types agree on every pure power-of-two cycle count except possibly singleton count, which can differ only by one.
