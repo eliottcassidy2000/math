@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 75 / 223. Next cursor: 000015 (position 16). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 76 / 223. Next cursor: 000016 (position 17). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -79,3 +79,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |73|13|000012|Technology methods excluded; independent [exact regular completion preserving reversing involution](https://github.com/eliottcassidy2000/math/commit/e8fe0d75ea267833c07a55ed0cc2b8913f3bacb8).|
 |74|14|000013|Technology methods excluded; independent [exact prime symmetry surcharge](https://github.com/eliottcassidy2000/math/commit/7456182b3c12550dcb9160f723f424ac8905c7f5).|
 |75|15|000014|Technology methods excluded; independent [balanced-core doubling](https://github.com/eliottcassidy2000/math/commit/c1acb8ed9c7b4a953522054502b18ae7b73873f2).|
+|76|16|000015|Technology methods excluded; independent [random balanced-core rare triangle law](https://github.com/eliottcassidy2000/math/commit/0e53d9e425b2393b977aeb2e75f52f3e58a2f76e).|
