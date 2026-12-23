@@ -58,3 +58,13 @@ The construction is ordinary finite-field linear algebra. It does not establish 
 ## Binary fixed-deck strengthening, at the same 5d overhead
 
 Every named four-card deck is independent of A,B in characteristic q=2 (the binary field). The five normalized cross-ratio operators are T, U, T⁻¹U, (T−I)⁻¹(U−I), (T⁻¹−I)⁻¹(U⁻¹−I), up to a fixed ordering choice. Each is block upper triangular, with constant diagonal blocks from the degree-three and degree-two tags. On each tag all five corresponding four-shores are complementary; hence each diagonal cross-ratio has neither eigenvalue 0 nor 1. Over F₂ a degree-2 or degree-3 characteristic polynomial with neither root is necessarily irreducible, by the elementary factorization possibilities in these two degrees. Thus the two diagonal primary spectra are disjoint for every card. The Sylvester map X↦D_3 X−X D_2 is invertible (intertwiner kernel zero by coprime annihilator polynomials; equal source and target dimensions). Conjugating by an upper unitriangular matrix clears the off-diagonal block completely. This works on the repeated d copies as well. The five cards are individually fixed similarity classes while the entire joint category of pairs is retained. In particular one common deck at plane dimension 5d contains at least 2^(2d²)/|GL_d(2)| > 2^(d²) ordered isomorphism classes, and the full Hom spaces vary. This reduces the peer 28d fixed-deck bound specifically over F₂. The scalar field distinction in other characteristics means this argument is not automatically an all-q fixed-deck result.
+
+## Four arbitrary operators at the same cost
+
+There is no need to reserve the two remaining output coordinates for only one functional each. Complete ℓ to a basis ℓ₀=ℓ,ℓ₁ of E₂^*. Encode four arbitrary matrices by
+
+    L(x)= e₀ ℓ₀(x)
+        + e₁ [A₁ℓ₀(x)+A₂ℓ₁(x)]
+        + e₂ [A₃ℓ₀(x)+A₄ℓ₁(x)].
+
+The e₀ locking proof is unchanged, so G₃=G₂=H over F_q. The independence of ℓ₀,ℓ₁ now implies HAᵢ=Aᵢ'H for all four operators, and the converse is unchanged. Thus the fully faithful fivefold overhead works for the free algebra on four generators, and for modules over any algebra presented as a quotient of that free algebra. Over F₂ these objects still lie in one fixed named four-card deck at each d. The number of ordered configurations in that deck is consequently greater than 2^(3d²), by dividing the 2^(4d²) possible matrix quadruples by |GL_d(2)|. This is stronger than the previous two-operator lower bound and distinct from the peer's 6d three-operator construction. No optimality claim is made.
