@@ -23,6 +23,7 @@
 | [000204 locally testable codes](https://github.com/anthropics/crypto-notes/tree/main/notes/000204-testable-codes-log-redundancy) | README, substantive mathematical TeX incl. light/heavy windows, extensions, robust agreement, test, Tanner, expanders, refs; not Lean build | [Exact six-bit cubic Plücker separator, analytic proof](https://github.com/eliottcassidy2000/math/commit/c5899c7a8c72310b26dcde308a1c1cedba30f61c). Rotation 7/223; concurrent peer Walsh census credited. |
 | 205 | rank-one sum entropy and marked target banks | [Exact blur and local recovery](https://github.com/eliottcassidy2000/math/commit/53836ef7e4911cf52c92a74880865fa6152e3af5). Rotation 8/223. |
 | 206 | noncommuting common log-det shrink | [Geodesic convexity and exact bisector phase diagram](https://github.com/eliottcassidy2000/math/commit/d07cf7694f7cf9b4d01ef595ebba2910d290a585). Rotation 9/223. |
+| 207 (rotation revisit) | claw-free wave, Zeckendorf and star threshold | [Proof](https://github.com/eliottcassidy2000/math/commit/5215304e145e831c3938be97f5f27c23991362e1). Rotation 10/223, earlier pass separate. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -63,3 +64,5 @@ Rotation 7/223: 204 tree `3ebb45f11c01c0955230461c026fff06bce6bcf6`, next 205. P
 Rotation 8/223: 205 tree `67bc929998baf28f5966fbe85a9b1c5f4069f416`, next 206. Exact full rank-one shift TV and quotient entropy; transition near min rectangular shore, exact zero-target distance and disjoint recovery banks. 96 structural checks and 15 entropy checks.
 
 Rotation 9/223: 206 tree `88e38e3560b23442defc5c5d59844e1c76658f7e`, next 207. Single-common-block geodesic convexity, uniqueness, sufficient KKT for noncommuting PSD inputs; exact equal-strength two-ray phase transition. 616 KKT and 12,320 numerical comparisons.
+
+Rotation 10/223: 207 tree `4890a4dc4c92bdaea575c56cc0895bdd35dd36b8`, next 208. Exact linear sign optimum on all claw-free independence languages, Zeckendorf/Ferrers minor order, matching wave, first strict star counterexample at 7 sites. Exhaustive 2,131,018 graph/sign comparisons through 6 vertices. 19 distinct source directories overall, since 207 was already read before rotation.
