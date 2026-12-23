@@ -101,11 +101,12 @@
 | 059 | [Rank-three 64-cell Ferrers threshold](euclid-crypto059-rank-three-ferrers-64-square-threshold.md) | Exact rank≤3 max18, 2 transpose classes; public Fano geometry |
 | 060 | [Complete 8x8 Ferrers extremizers](euclid-crypto060-complete-8x8-ferrers-extremizer-classification.md) | ALL maximum boards three self-transpose types, rank4/5/6 |
 | 000061 | [Exact full binary rank eight Ferrers tariff](https://github.com/eliottcassidy2000/math/commit/eff7969ae7da500cb74f337b574e2cef4ca79896) | Complete rank8 maximum18; 270 degree pairs, 35,882,879 nodes and 735 rejected candidates. |
+| 000062 | [Ferrers refinement rank rounding and nearest repair census](https://github.com/eliottcassidy2000/math/commit/44680faaa0459b539d01f6a8a7f24a278417f0bb) | Exact k² tariff, min rank unchanged, all repair ranks bounded; three extremal histograms. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 88 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 89 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -298,3 +299,6 @@ Rotation 86/223: 060 tree `6b0511c8ac86f05b9420e5f0f177112875975973`, next 061. 
 
 
 Rotation 87/223: 061 tree `391b95c323b8484a44eab09ddbce71e25100ce50`, next 062. Full rank8 maximum18 exactly, all rank maxima 0,0,16,18,20,20,20,19,18. Transpose only, 270 profiles,35,882,879 nodes,735 leaves none at19. 88 distinct overall.
+
+
+Rotation 88/223: 062 tree `2f4d7dae703ee327df4de8b7df0e0df4db2c78b4`, next 063. Ferrers uniform blowup exactly k² distance, every transversal optimal, min repair rank unchanged, all ranks ≤floor((m+n)/2+mn/4). 73536,49232,33504 nearest labeled repairs of three extremizers; min ranks5,5,3. 89 distinct overall.
