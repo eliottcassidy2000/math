@@ -129,11 +129,12 @@
 | 000087-pke-from-ro-needs-quantum-key | [Rule30 interleaved rival race](https://github.com/eliottcassidy2000/math/commit/b37f59228462c1820f705e6990c0da4bc9445f87) | Manifest only; exact 1177-bit receipt, 149109358 decoder calls. |
 | 000088-unconditional-key-agreement-concrete | [New 410896 Rule30 standalone receipt](https://github.com/eliottcassidy2000/math/commit/9e0623eee94e03d973d28aa454fd57d3eb82c823) | Manifest only; 1523-bit receipt reconstructs actual witness; root48677 closed. |
 | 000089-unconditional-pke-constant-depth | [New 491949 Rule30 standalone receipt](https://github.com/eliottcassidy2000/math/commit/80cf47254d902dc33b721f14ede59f615ff8d3d4) | Manifest only; new physical horizon from different root, 1870-bit receipt. |
+| 000090-broken-pke-designs | [Exact ambient offspring transfer](https://github.com/eliottcassidy2000/math/commit/6d0a884fb7d0ca81170cbc66491a73ffef4883e8) | Manifest only; all-width first and second generation formulas, physical spine separate. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 116 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 117 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -410,3 +411,6 @@ Rotation 114/223: 088 tree `0c7511129a28c21237743b25b55fdc6e9b0d3367`, next 089.
 
 
 Rotation 115/223: 089 tree `9f5f79a4782f4e3d2b2f618285943f87d5a05a26`, next 090. New physical horizon491949 from root16360, standalone1870-bit receipt, SHA71bddacf556283c45587bb8e47d23ac26ea7f7371882b5b9fdabbc97f6b45730. Account101866994562 visits, five roots pending. Legacy H512 decoder 7079270546 vs race149109358. 116 distinct overall.
+
+
+Rotation 116/223: 090 tree `860bb8bdab87e45cbe018677ffab7f7085bc0c04`, next 091. All-P ambient Rule30 offspring and four 4×4 cyclic transfer matrices q2→3/8. Exact P1..11 DP, critical independent baseline versus actual named branch. 117 distinct overall.
