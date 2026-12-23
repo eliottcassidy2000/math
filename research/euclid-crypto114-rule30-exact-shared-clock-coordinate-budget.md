@@ -15,8 +15,7 @@ On one layer put S_a=G^a(S), n_a=|S_a|, Q_a=#complete quartets in S_a. Every ret
 If a layer supplies a nonempty collection J of required motif indices, then Q_(j-1)>=1 for each j in J, and n_max(J)>=1. Telescope to obtain
  |S|>=2^max(J)+sum_(j in J)2^j.
 Assign each required motif to some layer that supplies it. Sum these bounds; at least one layer contains the maximum required index j*=2^(r-1). Hence universal lower bound on union cost
- U_r=2^j* + sum_(j=1,2,4,...,j*)2^j,
-where the first term denotes 2 raised to j*. Equivalently U_r=2^(2^(r-1))+sum_(k=1)^r 2^(2^(k-1)). Values 4,10,38,534,66070. (r=0 needs zero coordinates.)
+ U_r=2^(2^(r-1))+sum_(k=1)^r 2^(2^(k-1)). Values 4,10,38,534,131350. (r=0 needs zero coordinates.)
 For a full tree with period 2^r, choose any available layer of spatial depth >=2j*. Begin with a single site at depth 2j* above that layer; descend two spatial levels at a time. For every site choose one sibling pair, but at each stage indexed by required j give one selected site both pairs instead. At stage j the populations obey equality in the above inequality, and G maps the lower selection back exactly. Hence every required quartet exists at its contraction scale, and the union has size U_r. This is optimal. For arbitrary pruned topology the criterion and lower bound remain valid, but availability may force a higher cost.
 
 Compare the summed-support optimum 4,12,44,556,131628 of 113: shared sites save almost half the lower-scale charges, but cannot remove the highest motif. No identification of different components is asserted.
