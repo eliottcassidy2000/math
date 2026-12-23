@@ -35,6 +35,7 @@
 | 216 (rotation revisit) | exact multicolor regular-block coupling and Moore rigidity | [Proof](https://github.com/eliottcassidy2000/math/commit/c421de47a945420da72c67d415b6edf5c2ef2674). Rotation 19/223. |
 | 217 (rotation revisit) | signed-orthant Gray-walk slice certificate | [Proof](https://github.com/eliottcassidy2000/math/commit/88a8ea56eba5b7d68ee1ce4f5eaa8807cc2d6710). Rotation 20/223. |
 | 218 (rotation revisit) | sharp essential covers with support ≤3 | [Cactus rigidity proof](https://github.com/eliottcassidy2000/math/commit/626e48be39eb6a2081d2970d90b09b4704da313a). Rotation 21/223. |
+| 219 (rotation revisit) | sharpened variable-rank polyhedron halving constant | [Proof](https://github.com/eliottcassidy2000/math/commit/4c68e3eb5613f03b1f1de298da1b0ca4e3ffc6d0). Rotation 22/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -99,3 +100,5 @@ Rotation 19/223: 216 tree `ca87638ba3db23cafdcaffa07f8e6aa32adfb14e`, next 217. 
 Rotation 20/223: 217 tree `7c6ef50410387e89ff57a8a0092c9e7b7ce15d4a`, next 218. Weighted Gray-walk optimal slicing certificate for few normal sign classes; two classes need n; third full eight patterns n<=m+min m_i; hexagon six-type case still n. Exact certificate optimality via projected-sign transitions; Gray checks through 12 groups. 23 distinct overall (217 previously read).
 
 Rotation 21/223: 218 tree `ea371bf413adeb2f20a1194114c5498ca3278363`, next 219. Every degree-two-variable essential cover row graph is cancellative cactus; full equality classified by centered doubled-tree diagonals. Exact max dimension for all rows support≤3 floor((3m−2)/2), including odd obstruction, chain construction verified m≤10. 23 distinct overall (218 previously read).
+
+Rotation 22/223: 219 tree `7f61622759304754240a5f09666c7bd1879b789f`, next 220. Optimize source recurrence with d_current=min(d,n_current), exact leading integral 10√6[(L−D)√D+(2/3)D^(3/2)], reduces n~d constant by one third. Optimal within recurrence, finite schedule DP through log n=5000. 23 distinct overall (219 previously read).
