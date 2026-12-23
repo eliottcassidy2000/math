@@ -1,0 +1,10 @@
+# Same-rank covariance defect: the complete plane sector
+Cycle 190/223; manifest 000175 (interpolation; title only). Independent finite geometry. The earlier archive already classifies entropy Gram inertia on the full subspace lattice (216e2cf9ded62f57b7b82400bc9aac1798c62957); here isolate the sharp defect when **all** charts have dimension two.
+
+Let V=F_q^n and let A be planes-by-lines incidence, N=[n choose1]_q, M=[n choose2]_q, D=[n−1 choose1]_q. Each row has q+1 ones; A^TA=(D−1)I+J, because each pair of distinct lines spans exactly one plane. For n≥3, A has column rank N. The rank-entropy kernel H(U,W)=dim(U∩W) on planes equals AA^T−(q−1)I: off diagonal two different planes meet in at most one line; diagonal AA^T gives q+1 instead of 2.
+
+For n≥3 its eigenvalues, with multiplicity, are D−1+N−(q−1) (1), D−1−(q−1) (N−1), and −(q−1) (M−N). The first two are positive for n≥3. For n=3 M=N and everything is positive. For n≥4 M>N (M/N=[n−1 choose1]_q/(q+1)>1). Thus a Gram test restricted to equal-dimensional charts already fails precisely at ambient n=4. For q=2,n=4, M=35,N=15: twenty negative directions, fourteen positive nonconstant directions and one positive constant direction. Every two-point test passes strictly.
+
+For any invariant kernel with diagonal 2, disjoint overlap zero and line intersection score c≥0, the matrix is c AA^T+(2−c(q+1))I. At n≥4 it is PSD iff 0≤c≤2/(q+1): necessity uses ker A^T, sufficiency uses nonnegative coefficients. Alternatively retain overlap1 and inflate diagonal exactly to q+1. This is a sharp independent sector of the earlier whole-lattice repair, not merely the same star counterexample.
+
+Archive roots: subspace entropy inertia 216e2cf9ded62f57b7b82400bc9aac1798c62957; prime-power Gram Fourier socle b3bf5009abdc9fbddfa65e043477f5beb375a532; reachability refinement lattice Möbius 68baf42879eecbba3f4b697c71e45d87ca1a34fc. Compare the peer's named maximal-row obstruction: imposing the correct uniform chart size does not remove residual incidence kernel directions.
