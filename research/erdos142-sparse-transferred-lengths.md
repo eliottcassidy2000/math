@@ -251,3 +251,82 @@ many bands gives an integer sequence with the same leading logarithmic
 defect but no constant relative correction. These are not asserted
 to be maxima of any progression-free problem. A further gain has to
 use information beyond these scalar estimates.
+
+## 6. The exact loss through a whole tree of parity repairs
+
+**PROVED.** Here take $k=3$ and $M=2^L n$. The
+[asymmetric matching formula, section 1](heraclitus-erdos142-one-lane-matching-and-scalable-cover-gap.md#1-exact-asymmetric-repair-mandatory-singletons-plus-bipartite-matching)
+keeps the actual midpoint relation. In particular we use the one-sided
+formula independently obtained there and in
+[Hadamard's computation](https://github.com/eliottcassidy2000/each-problem/commit/3953bf6c73c8b4c6b380d50d323cde0bf5be39a9).
+Sections 2–3 of the local note rule out using a joint fractional
+cover as an exact price for arbitrary parents.
+
+Start with **any** progression-free set $P_\varnothing$ of length
+$M$. Split it into parity classes, compress each to a set of length
+$M/2$ and extend each independently to **any** progression-free
+superset. Repeat on these new sets down to length $n$. Write $P_v$
+for the set at node $v$. Inclusion-maximal extensions always work.
+Cardinality-maximizing extensions are not required and might not
+contain the designated subset.
+
+At an internal node put
+$$
+ c_v=|P_{v0}|+|P_{v1}|-|P_v|\ge0.
+$$
+In the expansion back to the parent, write $E,O$ for the two child
+sets on the physical even and odd sites, respectively. Keep the
+specific even set $U=P_v\cap E$. Write $B(U)$ for the odd candidates
+that are midpoints of two distinct points in $U$. On $O\setminus B(U)$
+join two candidates precisely when their midpoint lies in $U$, giving
+a bipartite graph $G_U$ between odd residues 1 and 3 modulo four.
+With this $U$ the exact one-sided cost satisfies
+$$
+    |E\setminus U|+|B(U)|+\nu(G_U)\le c_v.                         \tag{7}
+$$
+Indeed the original odd set in $P_v$ is feasible, and after removing
+the mandatory midpoints the remaining optimization is a bipartite
+vertex cover. The same bound holds with the roles exchanged. At a
+cardinality-maximizing node there is equality, since a cheaper repair
+would improve that node. At other nodes an optimal replacement can
+lose a vertex needed by an ancestor. Keeping the actual prescribed
+set costs exactly $c_v$ and avoids that issue.
+
+The key point is to extend the **already enlarged** set at the next
+split. Summing charges gives the exact identity
+$$
+ \sum_{|v|<L}c_v+\sum_{|w|=L}(r_3(n)-|P_w|)
+                    =2^L r_3(n)-|P_\varnothing|.                  \tag{8}
+$$
+Every nonroot internal cardinality cancels once. Thus even summing
+over all depths and including all leaf deficits costs only one
+endpoint loss. In particular minimizing the left side over compatible
+trees gives $2^Lr_3(n)-r_3(M)$, also if all nonroot nodes must be
+inclusion-maximal. This last assertion follows by extending an actual
+optimizer downwards. Replacing the charges by unpinned local minima
+need not preserve compatibility.
+
+**Consequence for actual extremizers.** Fix $0<\sigma<1/2$.
+Outside $J^{1-\sigma+o(1)}$ shell indices in $[J,2J]$, take
+$\lfloor\log_2 n\rfloor=j$ and any
+$L\le J^{1/2-\sigma}-1$ with $M$ still in the band. For every
+$P_\varnothing$ of size at least $(1-\theta)r_3(M)$, the right side
+of (8) is
+$$
+                       O\big((\theta+1/\log J)r_3(M)\big).
+$$
+This follows from the nonadaptive consequence in section 1 at $i=1$.
+It bounds the **sum** of (7) over the tree with either orientation
+chosen separately at each node. There is no multiplier $L$.
+To see the strength of the quantifier, follow a uniformly random
+root-to-leaf path and normalize each $c_v$ by $r_3(M/2^{|v|})$.
+Its expected total normalized cost is at most
+$\sum c_v/r_3(M)$ since $2^{|v|}r_3(M/2^{|v|})\ge r_3(M)$.
+Markov's inequality gives the corresponding bound divided by $s$
+for the probability of ever paying even one normalized cost above
+$s>0$. The large-gap examples for arbitrary parent pairs do not
+contradict this near-optimal, compatible-tree statement.
+
+For exceptional shells (8) is still exact. A small cost there
+cannot be inferred from the identity. Controlling those endpoint
+losses, and then the much more precise signed residual, remains open.
