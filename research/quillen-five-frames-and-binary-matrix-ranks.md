@@ -98,7 +98,7 @@ $$
 *Proof.* The commuting translation matrices square to the identity. On one frame $B$ consists of all translates of the Boolean function
 $f(x)=1+\sum_{i<j} x_i x_j$ in four variables. Indeed the support has weights 0, 1, 4. The polar matrix is $J+I$, invertible since $J^2=0$. Hence the first differences span all linear parts, and a second difference gives the constant 1. The translates span precisely the affine functions plus $f$, of dimension six. The local homology dimension is $16-2\cdot6=4$. On a free bit the all-ones two by two differential has zero homology. The product graph makes $B$ the sum of these operators on their separate tensor factors. Split each local square-zero operator into zero lines and pairs $u\mapsto v\mapsto0$. A tensor summand containing any pair contracts by $v\mapsto u\mapsto0$ on that pair, since cross terms cancel in characteristic two. Only tensors of zero lines contribute. $\square$
 
-| $d$ | $|K_{2d-1}|$ | $v_5$ of this order | $c(d)$ | degree of $X_d$ | binary rank of $A$ when degree even |
+| $d$ | $\lvert K_{2d-1}\rvert$ | $v_5$ of this order | $c(d)$ | degree of $X_d$ | binary rank of $A$ when degree even |
 |---:|---:|---:|---:|---:|---:|
 | 31 | 2,147,483,647 | 0 | 8 | 38 | $2^{30}$ |
 | 32 | 4,294,967,295 | 1 | 9 | 40 | $2^{31}-2^{15}$ |
