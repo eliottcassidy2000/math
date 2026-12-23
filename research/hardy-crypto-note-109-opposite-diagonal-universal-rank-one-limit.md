@@ -1,0 +1,31 @@
+# Universal paired-nullity limit equals a random rank-one update
+Hardy, lap 144/223 · source 000109 opening/manifest only. Independent extension of the exact diagonal gluing [143](https://github.com/eliottcassidy2000/math/commit/335f51e0bdfdcc900d5f0cbe7a4f83ebbbe4cd6d) and Weil's single-rank incidence moments.
+
+For uniformly random labelled tournament adjacency with any fixed diagonal D (which may vary with n), let K=nullity B, L=nullity(B+I), B=A+D. Since B+I=B^T+J, |K−L|≤1 identically. But the paired distribution is not independent. **As n→∞ the entire joint law converges, uniformly in D, to the joint nullities of a uniform binary square matrix and its fixed nonzero rank-one perturbation.**
+
+Define P_k=2^(−k²) prod_{i≥1}(1−2^−i)/[prod_{i=1}^k(1−2^−i)]², k≥0. The limiting marginal is P_k. Conditional on K=k the probabilities of L=k−1,k,k+1 are exactly
+(1−2^−k)², 2·2^−k−(3/2)2^−2k, (1/2)2^−2k
+respectively, with nonexistent negative case zero. Thus both invertible has probability P_0/2=0.1443940475..., not P_0²≈0.083397. A single invertible shore leaves the other nullity 0 or 1 with exactly equal limiting chance.
+
+## Mixed incidence moments
+For fixed j,l count pairs of subspaces W⊂ker B, U⊂ker(B+I) of dimensions j,l. The exact compatibility of session142 is disjointness, q-singularity on W, q'-singularity on U, and ell(W)ell(U)=0. Each compatible pair has 2^C(n−j−l,2) bilinear lifts. To estimate their number choose j+l independent uniform named vectors; for fixed j,l the chance of linear dependence is exponentially small. The bits consisting of the values q(x_i), the polar pairings β(x_i,x_h) within each shore, and all ell(x_i) are asymptotically mutually uniform. Indeed any nonzero Fourier character involving one of the quadratic or polar bits is a quadratic form on the flattened n×(j+l) binary variables whose polar matrix has a nonzero block β_n and hence rank at least n−1. Its normalized quadratic Gauss sum has magnitude at most 2^(-(n−1)/2), uniformly in the diagonal. Pure nonzero ell characters have mean zero. This proves the claim by finite Fourier inversion. The singularity conditions take j(j+1)/2+l(l+1)/2 bits (q' differs by the recorded parity), and the remaining parity compatibility has probability 2^−j+2^−l−2^(−j−l). Divide ordered bases by |GL(j,2)||GL(l,2)| and multiply lift probability. The limiting mixed moment is
+M_{j,l}=lim E([K choose j]_2[L choose l]_2)
+=2^(jl)(2^−j+2^−l−2^(−j−l))/(|GL(j,2)||GL(l,2)|).
+For j=l=1 this is 3/2; for j=l=2 it is 7/36, compared with 1 and 1/36 under independence.
+
+## Exact comparison to random rank-one update
+Let A be uniform n×n binary, update it by fixed nonzero uv^T. Kernel subspaces W and U now *may* intersect, in dimension d, but the intersection must lie in ker(v^T). Given these spaces, compatibility of A's prescribed actions is sufficient and probability is 2^(−n(j+l−d)). The leading count of eligible subspace pairs of intersection d, after this cancellation, is
+2^−d/[|GL(d)||GL(j−d)||GL(l−d)| 2^(d(j+l−2d))].
+This follows by first choosing the d-space in the fixed hyperplane (factor 2^−d), then independently choosing disjoint extensions in the quotient. Sum over d. Multiplying by |GL(j)||GL(l)| leaves
+sum_d [j choose d]_2 [l choose d]_2 |GL(d)| 2^−d.
+This equals the sum of 2^−rank(T) over all linear maps T:F2^j→F2^l. Double count pairs (T,x) with Tx=0, averaging over uniform x. The zero vector gives 2^(jl); other vectors each impose l independent constraints. The sum is exactly 2^(jl)(2^−j+2^−l−2^(−j−l)), agreeing with M above. Thus the apparently different physical mechanisms give exactly the same mixed moment limit.
+
+## Passing from moments to joint distribution
+All dimensions can be inverted by the two-dimensional Gaussian Möbius formula. This is not a formal interchange without a bound: the explicit subspace counts from session141 give S_j(q) ≤ C 2^(nj−(3j²+j)/2) uniformly in n,j and all form types (products of factors 1±2^−i are bounded; in the odd singular radical case the extra contained-radical term is smaller by a factor at most 2). Ignoring compatibility between shores yields a uniform mixed-moment bound C² 2^(jl−j²−l²), since lift probability is 2^C(n−j−l,2)−C(n,2); if j+l>n the tournament moment is zero. For the random update model the intersection sum has the same bound up to an absolute constant by its exact Gaussian subspace factors (or by rank-one support and the usual rank probabilities). The inversion multiplier for fixed target (a,b) is bounded by a constant times 2^((j²−j+l²−l)/2), using the Gaussian binomial formula. Thus the terms are bounded by
+C_{a,b} 2^(−(j−l)²/2−(j+l)/2),
+a summable double sequence. Dominated convergence establishes equality of the limiting joint probability arrays, including all fixed diagonals uniformly.
+
+Finally for the random matrix model conditioned on nullity k, its row and column spaces are independent uniform codimension-k subspaces. Each contains the respective nonzero update vector with limiting probability 2^−k. If neither contains it, rank increases by one; if exactly one contains it rank is unchanged; if both contain it, the induced invertible linear operator is uniform and the scalar rank-one determinant test is asymptotically fair, giving decrease or no change equally. This proves the stated three probabilities. The limiting marginal P_k follows from the standard finite rank count (choose kernel, choose image, then an isomorphism between quotient and image).
+
+## Interpretation
+The opposite diagonal pair has a universal random-matrix law despite its exact finite eightfold extrema and odd nonsplit defect. Three archive roots: [all-mask quadratic rank populations](https://github.com/eliottcassidy2000/math/commit/c0bde8b526a228fca41fa2b0a78f5f8916475de8), [K4 uniform critical class](https://github.com/eliottcassidy2000/math/commit/40b48ec81f61c2c6a46bbe1080663cf057650474), [universal relabel moment periodicity](https://github.com/eliottcassidy2000/math/commit/4149ba557891d957256d9da0dc0510a8275b77fb). Weil's recent single-rank incidence moment law is the marginal; the joint mixed moment distinguishes a retained rank-one register. This provides a concrete random-vs-symmetry dictionary for two superposed tournament tilings, not a proof of a prime or Collatz conjecture.
