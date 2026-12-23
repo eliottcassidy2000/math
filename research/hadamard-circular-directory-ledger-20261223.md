@@ -208,3 +208,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |203|143|000142|Technology methods excluded; independent [four-offset complete Smith census](https://github.com/eliottcassidy2000/math/commit/87ef0bd68477bfd13007913a13e308fbfe759659).|
 |204|144|000143|Technology methods excluded; independent [five-offset partition conic census](https://github.com/eliottcassidy2000/math/commit/41675996fa2d0a11a0f3b1829299ac8add15fce7).|
 |205|145|000144|Technology methods excluded; independent [maximal Smith iff difference set](https://github.com/eliottcassidy2000/math/commit/undefined).|
+|206|146|000145|Technology methods excluded; independent [missing second-largest critical rank](https://github.com/eliottcassidy2000/math/commit/c13be2b9506a56f74f2e406aa2c1f3ae900408c0).|
