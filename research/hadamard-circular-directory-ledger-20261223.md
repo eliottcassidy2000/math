@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 56 / 223. Next cursor: 000219 (position 220). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 57 / 223. Next cursor: 000220 (position 221). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -60,3 +60,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |54|217|000216|[Sharp radial Gaussian edge-sum correlation ceiling on trees](https://github.com/eliottcassidy2000/math/commit/e43b2aecca077d0a4694b07b2d3a71e20727edf1).|
 |55|218|000217|[Score-fiber cycle-flip slicing lower and coordinate frontiers](https://github.com/eliottcassidy2000/math/commit/5a9a176ea418c47bc91ec125bfa517ac81eede8b).|
 |56|219|000218|[Essential cube pair-plane checksum exact forest-flow classification](https://github.com/eliottcassidy2000/math/commit/e469e845fa60f52d158e41f4aeb011e7378f597b).|
+|57|220|000219|[Exact score-polytope adjacency and triangle-reversal metric](https://github.com/eliottcassidy2000/math/commit/b42484de0283ca7cb05b84eb6915548204cc9611).|
