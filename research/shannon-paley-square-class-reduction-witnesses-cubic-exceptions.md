@@ -18,9 +18,9 @@ Every q listed is prime (trial division), q≡7 mod8, q≡1 mod r, a≠1 and a^r
 ```js
 function pow(a,b,p){let x=1;while(b){if(b%2)x=x*a%p;a=a*a%p;b=Math.floor(b/2)}return x;}
 function isPrime(p){if(p<2||p%2===0)return p===2;for(let i=3;i*i<=p;i+=2)if(p%i===0)return false;return true;}
-function affineRank(r,qs){let d=(r-1)/2,B=new Map();for(const [q,a] of qs){if(!isPrime(q)||q%8!==7||(q-1)%r||a===1||pow(a,r,q)!==1)throw Error("bad witness");let e=Array.from({length:r},(_,j)=>+(pow((1+pow(a,j,q))%q,(q-1)/2,q)===q-1));for(let s=1;s<=d;s++){let x=1n<<BigInt(d);for(let j=1;j<=d;j++)if(e(s*j%r))x|=1n<<BigInt(j-1);while(x){let i=x.toString(2).length-1;if(!B.has(i)){B.set(i,x);break}x^=B.get(i);}}}return B.size-1;}
+function affineRank(r,qs){let d=(r-1)/2,B=new Map();for(const [q,a] of qs){if(!isPrime(q)||q%8!==7||(q-1)%r||a===1||pow(a,r,q)!==1)throw Error("bad witness");let e=Array.from({length:r},(_,j)=>+(pow((1+pow(a,j,q))%q,(q-1)/2,q)===q-1));for(let s=1;s<=d;s++){let x=1n<<BigInt(d);for(let j=1;j<=d;j++)if(e[s*j%r])x|=1n<<BigInt(j-1);while(x){let i=x.toString(2).length-1;if(!B.has(i)){B.set(i,x);break}x^=B.get(i);}}}return B.size-1;}
 ```
-In the final code line, e is an array, so read e[s*j%r] (rather than a function call); the rank calculation used array indexing. [All results are actual elementary Legendre witnesses, no reliance on analytic distribution.] The 48 full cases require no more than the ranks of the listed witnesses even if not all tested q are retained. We do not infer missing-rank upper bounds from failed searches.
+All results are actual elementary Legendre witnesses, no reliance on analytic distribution. The 48 full cases require no more than the ranks of the listed witnesses even if not all tested q are retained. We do not infer missing-rank upper bounds from failed searches.
 
 ## The two genuine cubic relations
 For r=607 choose generator g=3; for r=937 choose g=5. Let C_i={g^j:j≡i mod3}⊂(Z/r)^*. Since −1∈C_0, let V_i be the product of the real normalized u_j=ζ^{−j(r+1)/2}(1+ζ^j) over representatives j∈C_i mod±. The three V_i are conjugates in the unique cyclic cubic subfield. The canonical Gaussian periods η_i=Σ_{j∈C_i}ζ^j satisfy Ση_i=−1. Straight integral convolution in Z[X]/(X^r−1) gives exactly
