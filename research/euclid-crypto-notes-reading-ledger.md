@@ -112,11 +112,12 @@
 | 000070 | [Affine rainbow automorphism 2-group restriction](https://github.com/eliottcassidy2000/math/commit/783b032bbb1fd6b1be0ef7b94196d3380ad92032) | No unipotent or order3/19; group embeds C16⋊C2. |
 | 000071 | [Affine rainbow symmetry at most one involution](https://github.com/eliottcassidy2000/math/commit/ac8a095803c37859ebae6d071023ec3c9a5e6cb7) | No C4 or V4, exact C4 minus-axis census fails at fifth pool. |
 | 000072 | [All affine rainbow symmetry excluded at7](https://github.com/eliottcassidy2000/math/commit/9251bd96dd95c3300d8cb0d95dc39f76b6918526) | Remaining C2 fails in all four normalized fixed-plane banks. |
+| 000073 | [No all-affine AG(3,3) rainbow resolution](https://github.com/eliottcassidy2000/math/commit/4373b18dc55dcc5cd1d31c7e9aebfded08a59a24) | Exact unrestricted-affine cover exclusion, C++2,010,723 and JS3,578,991 nodes. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 99 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 100 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -342,3 +343,6 @@ Rotation 97/223: 071 tree `c8e7b8f1d31847734db3d663669820227c0e3ec9`, next 072. 
 
 
 Rotation 98/223: 072 tree `41af9a84ea4068c8dc6bde875188634f09610677`, next 073. All affine automorphisms of any affine-linear AG(3,7) rainbow resolution must be trivial: four normalized horizontal spreads, 8 fixed-plane pools of 72 after filtering, exhaustive MRV stops before6 vertical selections in every case, exact Python and JS. 99 distinct overall.
+
+
+Rotation 99/223: 073 tree `0cfe0b376acb5d6a588b9906dc1914dc1c16c8a1`, next 074. AG(3,3) no all-affine-linear rainbow resolution even nonsymmetric. All first seeds affine equivalent. 1080 rows exact cover, C++2010723 nodes, independent JS3578991 nodes, none succeeds. Peer nonlinear witness has six affine/seven nonlinear charts. 100 distinct overall.
