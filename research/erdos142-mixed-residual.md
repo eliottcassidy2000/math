@@ -4,6 +4,8 @@
 
 The [frontier dossier](https://github.com/0thernes/erdos-142-frontier-dossier) gives a [fixed square-root residual](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/power_residual), a [two-power test](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/order_criterion) and a [square mean with a cubing sequence](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/orbit_transfer). We mix the powers **before squaring**. This uses an extra mixed evaluation at $n^6$ and recovers the two individual dilation laws without assuming a separate limit along a cubing sequence. The proof is on paper.
 
+The [sparse sampling theorem](erdos142-sparse-transferred-lengths.md) reduces the remaining pointwise test to a small adaptive set of lengths, including every exceptional shell.
+
 ## Statement
 
 Use natural logarithms. On the positive tail set

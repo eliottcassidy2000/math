@@ -30,6 +30,8 @@ of types is fixed before taking $X$ large. Neither the modulus range nor
 the roughness exponent is uniform in it. No assertion at an individual
 prescribed prime follows.
 
+The [fixed-length sampling application](erdos142-sparse-transferred-lengths.md) uses this gap bound to restrict the lengths queried in the progression problem. It only transfers proximity of integer lengths.
+
 ## Inheritance and the change of scale
 
 The [paired central sieve](chan-pak-paired-central-sieve.md) obtains
