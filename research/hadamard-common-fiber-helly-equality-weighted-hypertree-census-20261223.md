@@ -29,3 +29,6 @@ Unlike g=1, internal translation of the g-cell can stabilize a support if the pr
 - [Bott nonfree hole](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/bott-free-pairwise-helly-and-first-nonfree-hole.md): one residual cannot disappear into a common-factor quotient.
 
 Shannon's Moore pentagon exact tight-frame equality likewise distinguishes a single aggregate bound from the actual marked constraints all simultaneously tight. Here the saturated common cells supply a complete equality geometry in this discrete model.
+
+## Worked reduced 3,5,7 example
+At g=2 all four quotient junction shapes survive, with 144,824,400 labeled supports. At g=3 the 3-line cannot have degree2 (5 physical marks cannot fill two 3-cells), so three shapes remain, with 86,983,696,800 labeled supports. At g=4, 212,111,985,254,400. These are labeled, not cyclic orbit counts.
