@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 137 / 223. Next cursor: 000077 (position 78). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 138 / 223. Next cursor: 000078 (position 79). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -141,3 +141,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |135|75|000074|Technology methods excluded; independent [all coprime periodic Helly including even axis](https://github.com/eliottcassidy2000/math/commit/4bbd9be5fb45622523b4be1142e4701f30f7f0b4).|
 |136|76|000075|Technology methods excluded; independent [even-axis exact equality color defect](https://github.com/eliottcassidy2000/math/commit/18374e9fcbdea33cfbd53ee9ab0765dcce933551).|
 |137|77|000076|Technology methods excluded; independent [common-fiber weighted Helly theorem](https://github.com/eliottcassidy2000/math/commit/580701050a591feda460d0139e2c6686ac1215fa).|
+|138|78|000077|Technology methods excluded; independent [common-fiber equality and weighted hypertree census](https://github.com/eliottcassidy2000/math/blob/main/research/hadamard-common-fiber-helly-equality-weighted-hypertree-census-20261223.md).|
