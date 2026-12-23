@@ -1,0 +1,13 @@
+# Minimal named-prime bank for the complete bounded divisor clock
+
+Ordered session 183/223, directory 000142 (manifest-only scope). Independent extension of 141. This is not a sphere-recognition claim.
+
+Given positive m, observe whether p divides 2^m−1 for named odd primes p. The objective is to recover all bits 1[d|m] for 1≤d≤K, uniformly for m, and hence gcd(m,lcm(1,...,K)). Surprisingly, the minimal bank has exactly one prime for each prime-power ℓ^a≤K, ℓ prime and a≥1.
+
+Proof of sufficiency: for each prime power q=ℓ^a, Zsigmondy's theorem applied to 2^q−1 supplies a primitive prime divisor p_q with ord_{p_q}(2)=q. Its exceptional exponent 6 is not a prime power; exponent 2 is not exceptional here. Thus all prime power divisibility bits are read, and every composite d≤K is their conjunction. Distinct q correspond to distinct primes.
+
+Necessity, even if the observer is allowed the full valuation v_p(2^m−1): compare m=ℓ^a and m'=ℓ^{a−1}. For any p whose order is not exactly ℓ^a, either both values vanish, or its order divides ℓ^{a−1}. In the latter case the two valuations by lifting the exponent can differ only when p=ℓ. But ord_ℓ(2)>1 and divides ℓ−1 for odd ℓ, hence never divides an ℓ-power; and 2 does not divide either odd Mersenne number. So the comparison forces a named prime of exact order ℓ^a. Even if m must be at least 4, replace both exponents by their products with sufficiently large prime R not in the finite bank and larger than every order. Then all divisibility/valuation comparisons are unchanged. One prime cannot meet two different order demands. This establishes the lower bound for arbitrary fixed banks including primes with order>K. The theorem concerns fixed banks; the valuation-rich adaptive problem is separate.
+
+The count is Ψ_count(K)=Σ_{a≥1}π(K^{1/a}), with e.g. K=42: 13 primes plus powers {4,8,16,32,9,27,25} gives 20 marks; K=64: 18 primes plus {4,8,16,32,64,9,27,25,49} gives 27. The 6-hole exception is structurally harmless because its 2- and 3-bits glue by conjunction. This is an exact primitive-divisor counterpart to the earlier 2/6 automorphism tower exceptions, binary Sudoku-like 64-column ambiguity, and the complete common clock of the Mersenne doubled-Smith Ferrers model. It does not resolve the Fermat prime question: the witness primes need not be unique or small, and no known primitive-divisor theorem forces a Fermat number to have two factors.
+
+Primary source for the classical primitive-divisor input: K. Zsigmondy, Zur Theorie der Potenzreste (1892), Monatsh. Math. Phys. 3, 265–284. https://zenodo.org/records/2131326
