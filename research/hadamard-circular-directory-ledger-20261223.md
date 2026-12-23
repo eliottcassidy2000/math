@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 160 / 223. Next cursor: 000100 (position 101). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 161 / 223. Next cursor: 000101 (position 102). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -164,3 +164,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |158|98|000097|Technology methods excluded; independent [Moore57 residual7-adic and2-adic Smith profiles](https://github.com/eliottcassidy2000/math/commit/5ae13b8d7b3412c2df31e361fb2e2a60ef028f92).|
 |159|99|000098|Technology methods excluded; independent [integer quartic Smith divisor RH equivalence](https://github.com/eliottcassidy2000/math/commit/71872bd3692ec2291e13b61bd0982f57434796b3).|
 |160|100|000099|Technology methods excluded; independent [positive integer GRH residue energy square knots](https://github.com/eliottcassidy2000/math/commit/43769f27ebfc1678784ec84582f89804fecf3802).|
+|161|101|000100|Technology methods excluded; independent [power4 positive block energy GRH equivalence](https://github.com/eliottcassidy2000/math/commit/227f7b69ee08793984444d5a98a9a57bdfb0a986).|
