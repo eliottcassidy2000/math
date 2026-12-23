@@ -1,0 +1,24 @@
+# Exact third-moment shore chirality, six-unit quantization and prime-cycle rigidity
+Session 036. [Pinned heading](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000036-goldreich-from-sparse-lpn/README.md) only; independent pure cyclic combinatorics.
+
+For subsets A,S of the odd cyclic group Z/qZ, let a,s be their indicators, P(t)=sum_x a(x)s(t−x), N(t)=sum_x a(x)s(t+x), the sum and difference shore counts from the Latin-sheet model. Write T_A(u,v)=sum_x a(x)a(x+u)a(x+v), and J_A(u,v)=T_A(u,v)−T_A(−u,−v).
+
+**Theorem 1.** Sum and difference shores always have equal first AND second moments. Their third-moment defect is the exact Gram pairing
+sum_t N(t)^3−sum_t P(t)^3 = (1/2) sum_(u,v) J_A(u,v) J_S(u,v).
+In particular the self-case S=A is nonnegative, an exact squared norm of the converse-odd three-point register.
+
+Proof. First sums both |A||S|. Expanding the squares leads on either side to sum_d R_A(d)R_S(d), where R is the even difference-pair count. Expanding cubes and replacing second and third source positions by x+u,x+v yields sum T_A(u,v)T_S(u,v) for N and sum T_A(u,v)T_S(−u,−v) for P. Average the difference with its reflected version. QED.
+
+**Theorem 2.** Every third defect is divisible by6, even in the mixed case. Choose one representative of each non-self-reflected translation class of unordered triples and write its signed occurrence difference j_A. Then the defect is exactly 6 sum j_A j_S. Indeed T is invariant under six orderings of three distinct positions anchored at one of the three positions. Their orbit has size6 unless a translation permutes those three points, which implies they form a coset of a subgroup of order3; such triples are self-reflected anyway. Repeated-position patterns are even by R symmetry. Reflection exchanges distinct six-element orbits, giving 12 equal products with factor1/2. The sharp minimum positive self-defect is at least6 and attained by A={0,1,3} for every odd q>=7. For that mask the only non-self-reflected triple class carried by A occurs exactly once; equivalently P has three ones/three twos, N has six ones/one three, giving 30 and36.
+
+**Theorem 3 (prime-cycle converse rigidity).** If q is an odd prime then self-defect zero iff A is centrally symmetric up to cyclic translation. The forward implication for nonempty proper A uses the Fourier transform. Since the minimal polynomial of a primitive q-th root is 1+…+X^(q−1), all Fourier coefficients of a are nonzero (a vanishing nontrivial one would force all indicator coefficients equal). J_A=0 means triple correlation is real-even and its two-dimensional Fourier transform, the bispectrum a_hat(k)a_hat(l)a_hat(−k−l), is real. Define u(k)=a_hat(k)/conjugate(a_hat(k)); reality implies u(k)u(l)u(−k−l)=1 and u(−k)=u(k)^(-1). Thus u is a character of the additive cyclic group. Since q odd, translate A by the half-character to make every coefficient real. The translated real indicator is even by Fourier inversion. Conversely central symmetry makes T_A even directly, including the empty/full cases. QED.
+
+For the Singer difference set t=Q+1 at q=Q²+Q+1 from session035, the exact third defect is t(t−1)(t−2)=6 C(t,3), since N histogram is one t and q−1 ones while P has t ones and C(t,2) twos. This yields an explicit family whose first two moments agree, third differs by a literal tetrahedral number times6, and TV tends to one. A single observer's scalar expectation and variance can entirely miss the shore distribution.
+
+Orbit-reduced exact self-case tests through all odd q<=21: [{"q":3,"count":1,"non":0,"min":null,"ex":null,"bad":null},{"q":5,"count":3,"non":0,"min":null,"ex":null,"bad":null},{"q":7,"count":9,"non":2,"min":6,"ex":11,"bad":null},{"q":9,"count":29,"non":14,"min":6,"ex":11,"bad":null},{"q":11,"count":93,"non":62,"min":6,"ex":11,"bad":null},{"q":13,"count":315,"non":252,"min":6,"ex":11,"bad":null},{"q":15,"count":1095,"non":968,"min":6,"ex":11,"bad":null},{"q":17,"count":3855,"non":3600,"min":6,"ex":11,"bad":null},{"q":19,"count":13797,"non":13286,"min":6,"ex":11,"bad":null},{"q":21,"count":49939,"non":48916,"min":6,"ex":11,"bad":null}]. No asymmetric vanishing example in those ranges; only prime q theorem claimed generally (composite Fourier support may vanish). Counts are translation/complement orbit representatives, not all raw subsets.
+
+Roots:
+- https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-035-latin-sheet-shore-detection-singer.md
+- https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-009-projective-quorum-covariance-alias.md
+- https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-024-sixth-moment-shape-dyadic-resonance.md
+- Peer skew cube third-moment defect: https://github.com/eliottcassidy2000/math/commit/f98636972fd3d6c34ec07845e98dc33ef51caf6e
