@@ -1,0 +1,24 @@
+# Cyclotomic Cayley critical packets (rotation 31/223)
+Source: [000005 README](https://github.com/anthropics/crypto-notes/tree/main/notes/000005-pq-voprf). This is a standalone mathematical reading of the public power-residue character `z↦z^g`, not an evaluation of any cryptographic scheme.
+
+## The critical-group theorem
+Let p be an odd prime, g|p-1, H the multiplicative subgroup of size g, and S a nonempty union of m H-cosets in F_p*. Draw arrows x→x+s for s∈S. Its Laplacian L is the integral circulant |S|I−Σ_{s∈S}P^s. Let r be the first positive integer with Σ_{s∈S}s^r≠0 in F_p. Such an r exists by r=p−1. Then the p-primary part of the directed critical group is exactly (Z/p)^(r−1). In particular no p² elementary divisor occurs.
+
+Proof: modulo p the cyclic permutation module is F_p[T]/(T^p) with P=1+T. All coefficients of L below degree r vanish: binom(s,j) is a degree-j polynomial with zero constant for j>0 and leading coefficient 1/j!. At degree r the coefficient is nonzero. Therefore mod-p rank is p−r. Over Q there is just one null eigenvalue because a nonempty S generates the additive group (and equality in the triangle inequality for Σζ^{js} would require ζ^{js}=1 for all s). The torsion cokernel has r−1 p-divisible invariant factors. In Q_p(ζ), uniformizer ζ−1, L(ζ) has valuation r: terms at degrees j<r have coefficients divisible by p, hence valuation ≥p−1+j>r; constant exactly zero. Terms of higher degree have strictly greater valuation. Every nontrivial eigenvalue is conjugate; the norm has normalized p-valuation r. The cofactor is the norm divided by p (Fourier diagonalization, or matrix tree theorem), so the torsion has p-valuation r−1. Thus all p-divisible invariant factors are precisely p.
+
+## Sharp packets
+Only multiples of g can be r. Label the selected cosets by a_i^g, distinct m-th list of elements of μ_ell, ell=(p−1)/g. The first nonzero power sum of these labels occurs at j≤m by Newton identities (all relevant j<p); so r≤gm. For a proper union, complement power sums are negative at every positive k<p−1, so r≤g min(m,ell−m). If m≤ell/2, equality r=gm holds iff the selected labels are the complete roots of X^m−c, i.e. a multiplicative coset of the subgroup of order m (and m|ell). Proof: preceding Newton identities force all intermediate elementary symmetric functions to vanish; constant nonzero. Conversely a subgroup coset has first nonzero moment at its cardinality. Complement gives the other equality case.
+
+For a circulant tournament S⊔(−S)=F_p*, g=1 and m=(p−1)/2; even moments below p−1 vanish. Consequently the largest possible p-primary rank is (p−3)/2 and equality occurs exactly for squares or nonsquares, possible precisely p≡3 mod4. When p≡1 mod4 the rank is at most (p−5)/2 because r is odd. This is a rigidity theorem for *labeled circulant* tournaments, not arbitrary tournaments. More strongly, in the p≡3 mod4 case, any non-Paley circulant tournament has r≤m−2.
+
+## Exact finite replay
+For every skew choice of one from each ± pair for p=3,5,7,11,13,17,19, compute r via modular exponentiation and independently compute a reduced Laplacian determinant by fraction-free Bareiss. All 878 cases agree with v_p(det)=r−1. Histogram: [{"p":3,"hist":{"1":2}},{"p":5,"hist":{"1":4}},{"p":7,"hist":{"1":6,"3":2}},{"p":11,"hist":{"1":30,"5":2}},{"p":13,"hist":{"1":60,"3":4}},{"p":17,"hist":{"1":240,"3":16}},{"p":19,"hist":{"1":486,"3":24,"9":2}}].
+Implementation pseudocode: for mask=0..2^((p−1)/2)−1, S=[i if bit_i else p−i for i=1..(p−1)/2]; r=first k>=1 with sum(pow(s,k,p)) mod p nonzero; L_ij=|S| if i=j, -1 if (j−i) mod p belongs to S, else 0, i,j=0..p−2; assert valuation(Bareiss(L),p)=r−1.
+
+## Cross-session dictionary
+- [Abelian Frobenius character paths](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/abelian-frobenius-character-path-gluing.md): here a single cyclotomic orbit gives a norm AND exact Smith layer.
+- [Cubic character Schur transversals](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubic-characters-schur-orbit-transversals.md): label cosets, then use Newton identities instead of choosing individual roots.
+- [Bounded unit norm and marked 21-class](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/bounded-unit-orbit-norm-certificate-and-marked-21-class.md): norm valuation alone is supplemented by mod-p rank, forcing no hidden p² layers.
+- Peer augmentation/weighted digit theorem ([Euler's session](https://app.slack.com/archives/C0CR5PHT4LR/p1797996837385989)): same characteristic-p nilpotent circle; here the first surviving coefficient also determines integral critical-group torsion.
+
+Possible next target: classify maximal non-Paley r for p≡1 mod4 via vanishing odd power sums. No assertion about full Chan–Pak, Fermat primes, or absolute shtuka.
