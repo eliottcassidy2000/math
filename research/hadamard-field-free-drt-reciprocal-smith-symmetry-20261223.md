@@ -1,0 +1,13 @@
+# Field-free reciprocal Smith symmetry of doubly regular tournament Laplacians
+
+Extends [Euclid's all-prime marked inflation theorem](https://github.com/eliottcassidy2000/math/commit/47a00ddb198a87d7cf1fa963d84dcefaff1161b1). Let L row Laplacian of ANY doubly regular tournament order q=3 mod4 (possibly composite), c=(q+1)/4; fix p|q, f=v_p(q). Write nu_e for multiplicity of p-valuation e among q-1 nonzero Smith slots of full L (units retained). Then
+ **nu_0=nu_f+2, nu_e=nu_(f-e) for 1<=e<=f-1, and nu_e=0 outside [0,f].**
+This is exact field-free p-primary reflection symmetry, even without self-converse tournament isomorphism.
+
+Proof. On augmentation K=sum-zero, let T=L|K. DRT identities L²-qL+qc I=cJ and L+L^t=qI-J imply
+ (L^t)|K=qI-T=qc T^-1.
+Euclid's named supplying vector b=Le has exact order p^f and splits one longest cyclic summand of coker T. In K⊕Z_p e, full L block [[T,b],[0,0]] replaces exactly that one p^f factor by a unit and appends the free slot. Apply same fact to converse L^t (it too is DRT), with its own named vector. Full L and full L^t have identical Smith matrices because transpose. Hence T and (L^t)|K have identical Smith profiles: restore the unique spent p^f factor in place of one unit in each. But qc is q times a p-unit; elementary valuations of qc T^-1 are f-e reflected from T. Thus augmentation profile is symmetric e↔f-e, all exponents in [0,f], and converting to full L changes endpoints by +1 unit, -1 max exponent. This proves the boxed formula.
+
+Consequences: at prime order q (f=1), units=(q+1)/2 and p-torsion multiplicity=(q-3)/2, purely field-free. At q27 check Euclid's units8 and exponent3 multiplicity6; exponents1 and2 both6. Total p-length f(q-3)/2 follows immediately from the symmetry (as also implied by matrix-tree). For f odd the augmentation spectrum splits evenly across the middle cut; for even f only central e=f/2 is unpaired. This is duality of Smith valuations, not an equality of all marked generators between converse tournaments; no self-converse assumption needed.
+
+Roots: [marked integral projective seams](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cyclic-frobenius-marks-and-integral-projective-seams.md), [anisotropic transport saturation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/anisotropic-transport-saturates-periods.md), [balanced reflected traces](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-reflected-traces-odd-even-fault-distance.md). The pivot-spent unit is precisely why raw Smith symmetry needs two compensating endpoint marks.
