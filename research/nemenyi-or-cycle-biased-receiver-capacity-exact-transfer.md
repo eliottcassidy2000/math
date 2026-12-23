@@ -46,7 +46,7 @@ Implicit differentiation at z=1 gives
 
 Since lambda(1)=1, the first two cumulants per site are mu and mu+lambda''−mu². Substitution simplifies the latter to s(1−s)(5−2s)/(2+s)^3. Taking derivatives of the exponential remainder proves the moment statements; substituting imaginary t=u/sqrt(L) and Taylor expanding the analytic log proves the Gaussian limit. This argument remains valid at p=q when the two subdominant roots coincide: their modulus stays separated from the dominant root, and their trace contributions are counted with multiplicity.
 
-If a hypothetical independent repeat flag had marginal probability u=p²+q²=1−2s, its greedy density would be u/(1+u)=(1−2s)/(2−2s), rather than the true (1−s)/(2+s). Their difference is 2s(1−4s)/[(2+s)(2−2s)] ≥0, strict at a nonfair interior bias. Thus ignoring the local shared color information systematically underestimates capacity.
+If a hypothetical independent repeat flag had marginal probability u=p²+q²=1−2s, its greedy density would be u/(1+u)=(1−2s)/(2−2s), rather than the true (1−s)/(2+s). The true density minus the hypothetical density is −s(1−4s)/[(2+s)(2−2s)] ≤0, strict at a nonfair interior bias. Thus ignoring the local shared color information systematically overestimates capacity.
 
 ## Archive bridges
 
