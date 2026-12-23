@@ -24,7 +24,7 @@ Use a prefix $D$ on vertices 0 through 7 with outneighbor masks
 $$
                   (166,236,248,241,227,64,129,32).
 $$
-Each entry uses bit zero for vertex zero. This is the regular five followed by a directed triangle, all arcs forward between them. Give apices $a\to b$ the following **win** masks on $D$.
+Each entry uses bit zero for vertex zero. This is the cyclic regular five on $0,\ldots,4$ and a directed triangle on $5,6,7$. The five beats the triangle except for the single return $6\to0$. Give apices $a\to b$ the following **win** masks on $D$.
 
 | board | $a$ | $b$ |
 |---|---:|---:|

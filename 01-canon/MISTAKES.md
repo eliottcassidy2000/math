@@ -4,6 +4,14 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-23 — The return arc in the eight-vertex area block
+
+**Corrected.** The original prose for [the area trade](../research/chan-pak-eight-vertex-area.md)
+described an ordinal sum. Bit zero of mask 129 gives the exception $6\to0$,
+also visible in bit six of mask 166. The masks, certificate and formulas
+use this arc throughout. The block has 105 paths, whereas the literal
+ordinal sum would have $15\cdot3=45$. Keep the backward arc when rebuilding it.
+
 ## 2026-12-23 — Missing cancellation in the two-apex terminal count
 
 **Corrected.** The [splice](../research/chan-pak-spliced-independent-apices.md)
