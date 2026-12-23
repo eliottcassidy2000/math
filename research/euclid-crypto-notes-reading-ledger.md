@@ -115,11 +115,12 @@
 | 000073 | [No all-affine AG(3,3) rainbow resolution](https://github.com/eliottcassidy2000/math/commit/4373b18dc55dcc5cd1d31c7e9aebfded08a59a24) | Exact unrestricted-affine cover exclusion, C++2,010,723 and JS3,578,991 nodes. |
 | 000074 | [Exact two nonlinear charts at AG(3,3)](https://github.com/eliottcassidy2000/math/commit/ca41500b6195c578d731e8e0925405a529b5bd4e) | Ternary global line-weight obstruction and explicit optimal witness. |
 | 000075 | [Five-chart local rainbow trade barrier](https://github.com/eliottcassidy2000/math/commit/b3386ac9ab668a857eb48a97246a094d717dd274) | All pair trades preserve cost; root's ≤4 component has4 solutions, five exits change cost. |
+| 000076 | [Three-chart trade and minimum completion obstruction](https://github.com/eliottcassidy2000/math/commit/7061a693ba78332bbc90c293f010d3da66ccc736) | Only cost2↔3 triple moves, all118 minimum extensions fail; 3 and 7↔8 full witnesses. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 102 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 103 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -354,3 +355,6 @@ Rotation 100/223: 074 tree `c057a3cb00f7078741f6df12b57476027999a34a`, next 075.
 
 
 Rotation 101/223: 075 tree `758d6122a3dcf1cff8ca62a1e6114cdc21ce2726`, next 076. AG(3,3) global pair trade census226476 disjoint/1134 duplicated unions, all preserve nonlinear count. Sharp 2-defect root confined to four states under arbitrary ≤4-chart trades; exactly four cost-changing 5-chart trades yielding 4 or6, disjoint combinations yield8. Independent Python/JS. 102 distinct overall.
+
+
+Rotation 102/223: 076 tree `4a9c59ff98cf9ea048c51189454aae02178ee06a`, next 077. All q3 local triple cost changes 2↔3 by eight normalized cases. 118 original 2→3 triples, all fail ten-affine completion (52216 nodes), so every sharp minimum resolution triple-rigid. Explicit cost3 witness, actual full 7↔8 triple trade. 103 distinct overall.
