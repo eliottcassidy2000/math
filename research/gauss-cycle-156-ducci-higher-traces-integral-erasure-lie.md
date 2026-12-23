@@ -1,0 +1,29 @@
+# Pass 171/223 — universal third-trace prime37 obstruction and robust higher-trace integral gluing
+
+Manifest 000156 title only. Independent extension of [nine-row global determinant gluing](https://github.com/eliottcassidy2000/math/commit/c8f444baaaf70abd8afe2b29b6da4507b511cb7d).
+
+## Universal obstruction, not just the original 16 rows
+The first saturated unsigned kernel column equals the primitive first relation at degree8030, because H is upper triangular with H_11=1. That relation has exactly one odd coefficient: a_4=−822651. Every other coefficient is even (see pass160 exact relation). Thus for *every* prime p, the first component of its third-trace valuation on the saturated kernel, modulo2, is v_p(T3(4)) mod2. But T3(4)=37. Hence **prime37 is the only third-trace prime in the entire universe that reads this direction modulo2**. One erased valuation at37 kills universal integral recovery, regardless of how many other third-trace primes are supplied. The first coordinate has even real sign exponent, so restricting to the signed lattice does not remove the obstruction. This explains the earlier exact unique nonprimitive 15-subbank, rather than merely observing it.
+
+## Higher traces repair the missing direction
+For general trace order r, define e_j=(-1)^(j+1) (d−1)^(j−1) [C(d,j)−C(d,j+1)] for 1<=j<=d, and e_j=0 beyond d. This is the jth elementary symmetric function of the primitive inverse eigenvalues, by reciprocal polynomial coefficients. The Newton trace recurrence is
+T_r=sum_{j=1}^{r−1} (−1)^(j−1) e_j T_(r−j)+(−1)^(r−1) r e_r.
+For d4, T1=−2,T2=16,T3=37,T4=76=2²·19,T5=448=2^6·7. Consequently the fourth-trace valuation at19 and fifth-trace valuation at7 are further physical reads of the same mod2 direction. Computed exact saturated rows (on the eight-dimensional base kernel):
+[{"r":4,"p":19,"row":["-603441","276015","21307","223979","69019","120766","112646","-17279"],"d4":"76"},{"r":5,"p":7,"row":["-694947","317844","24557","257951","79478","139104","129730","-19899"],"d4":"448"}]
+All entries follow by evaluating the Newton recurrence (BigInt) at the 125 support degrees, taking p valuations and dotting with the saturated kernel. No general factoring of the larger trace integers is necessary.
+
+## Fault-tolerant integral chart budget
+Here a bank has distance δ_int if deleting fewer than δ_int rows always leaves a primitive integral spanning bank (all prime fields retain rank). This is stronger than rational full rank or rational error correction. It permits universal recovery of reductions at every prime after the corresponding number of erasures; a lie correction protocol based on local rank requires δ_int≥2L+E+1.
+
+Start with the sixteen third-trace rows of pass169, append fourth19 and then fifth7. Exact minimum bank sizes and counts:
+{"results":[{"k":1,"available":16,"best":9,"count":2658,"example":["3:449","3:317","3:29","3:23","3:1733","3:431","3:7","3:569","3:37"],"full":1},{"k":2,"available":17,"best":10,"count":72,"example":["3:29","3:23","3:1733","3:7","3:179","3:569","3:37","3:149","3:2","4:19"],"full":2},{"k":3,"available":18,"best":13,"count":11,"example":["3:317","3:29","3:23","3:431","3:7","3:179","3:569","3:337","3:37","3:2","3:67","4:19","5:7"],"full":3}],"fullres":[{"t":1,"best":9,"count":18486,"ex":["3:449","3:317","3:29","3:23","3:1733","3:431","3:7","3:569","3:37"]},{"t":2,"best":10,"count":169,"ex":["3:29","3:23","3:1733","3:7","3:179","3:569","3:37","3:149","3:2","4:19"]},{"t":3,"best":13,"count":11,"ex":["3:317","3:29","3:23","3:431","3:7","3:179","3:569","3:337","3:37","3:2","3:67","4:19","5:7"]}]}
+In particular original16 full distance1; adding fourth19 makes full distance2, and ten rows suffice for one-erasure universal gluing (72 options inside first17). Adding fifth7 makes full distance3 and thirteen rows suffice for one-lie universal modular gluing (11 options inside18). Minimum for one erasure inside18 remains ten (169 options), clean nine (18,486 options).
+
+Analytic check for the full17: if 37 is erased, the remaining original15 have maximal minor gcd2 and fourth19 breaks the one mod2 defect; if any other original row is erased, original fifteen are already primitive; if the added row erases, original sixteen span. Full18 distance3 was verified by exact minor gcd census, not just by counting odd-coordinate rows.
+
+## Exact census replay
+Use rows from pass169, append the two rows given above (labels trace-order:prime). Compute all absolute 8-row minors by the Bareiss routine there and store in G[mask]. For increasing masks with popcount>8 compute gcd over immediate submasks. This is valid because the 8-subsets of a set are the union of the 8-subsets of its immediate proper submasks. Then define dist[mask]=0 if G[mask]≠1; otherwise
+dist[mask]=1+min_{j in mask} dist[mask−j].
+Scan masks of size 16,17,18 subuniverses for minimum popcount with required distance. The replay used all 262144 masks of the 18-universe; exact integer arithmetic. The listed example bank at distance3 is a direct certificate.
+
+Archive roots: [Nemenyi fourth/fifth wreath tuple traces](https://github.com/eliottcassidy2000/math/commit/b89ddd3de83e68c663ef82bf68a5b05064fad3a2), [integral cube anchors under erasure](https://github.com/eliottcassidy2000/math/commit/3fc89abf0af5a40d9e9a54340e5232e1af3e597a), [reciprocal Gilbreath unimodular crown repair](https://github.com/eliottcassidy2000/math/commit/23aec4c222922262d52d84436e0d6c3f208d1d31). This is a finite example of how a single local defect is *forced* by an odd primitive relation, and the next trace orders give genuinely independent marked repairs instead of more of the same prime register. It is relevant to the absolute shtuka gluing program but not a proof of that theory. Next study all possible trace orders at the d4 bit, including periodic constraints on the parity of prime ownership.
