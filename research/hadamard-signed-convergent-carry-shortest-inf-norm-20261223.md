@@ -1,0 +1,17 @@
+# Sharp shortest signed-convergent carry in the infinity norm
+
+Circular pass 29, directory 000191. Source carries section suggests continued-fraction place values. Here only the independent integer lattice of signed recurrence vectors is studied, not mortality or machine simulation.
+
+Take ξ_0,ξ_1 an integral basis of Z² and ξ_(i+1)=ξ_(i-1)+a_i ξ_i for i=1,...,m, with |a_i|>=A>=4 and A=min|a_i|. A digit word d=(d_0,...,d_(m+1)) has zero vector sum iff
+```
+d = sum_i c_i(e_(i+1)-a_i e_i-e_(i-1)), c_i in Z.
+```
+These generating relations form an integral basis of the kernel: eliminate the highest ξ in decreasing order (its coefficient in the last relation is 1), leaving the independent ξ_0,ξ_1. In the interior d_i=c_(i-1)-a_i c_i-c_(i+1), with c_0=c_(m+1)=0. Boundary digits are -c_1,c_m.
+
+**Exact theorem.** The shortest nonzero digit relation has infinity norm either A or A−1. It is A−1 exactly when there is an interval of at least two consecutive indices on which the signs of a_i alternate, the two endpoints have |a_i|=A, and every interior index has |a_i|<=A+1. In all other cases it is A. In particular all coefficients of the same sign give exact cutoff A; if all magnitudes equal A then even one adjacent sign reversal lowers the shortest carry to A−1, never to A−2.
+
+Proof. A single basis relation at a minimum-magnitude index costs A, providing the upper bound. Suppose ||d||∞<=A−1. At a maximal coordinate |c_i|=H, the triangle inequality gives |d_i| >=(A−2)H. Since 2(A−2)>A−1 for A>=4, H=1 for nonzero c. Thus c_i∈{-1,0,1}. Consider any maximal consecutive run of nonzero coordinates. At an endpoint the only available neighboring contribution has magnitude <=1, so ||d||∞<=A−1 forces |a_i|=A and the contribution opposes the diagonal term. An isolated coefficient cannot work. At an interior index both neighboring contributions must oppose the diagonal term: their sum must be at least one in the relevant sign, and a sum of two ±1 can then only be +2. Hence |a_i|<=A+1. More explicitly the equations on a run are c_(i-1)=sgn(a_i)c_i when the left neighbor exists and c_(i+1)=-sgn(a_i)c_i when the right neighbor exists. Adjacent signs of a must alternate. Thus every run has the required structure. Its endpoints give digit magnitude A−1, excluding smaller norm. Conversely choose one qualifying interval, set its first c to 1 and propagate c_(i+1)=-sgn(a_i)c_i, and put all others zero. The interior digits have magnitude |a_i|−2<=A−1, endpoints A−1, outside neighbors magnitude <=1. This yields the desired relation. QED.
+
+There is also an exact quadratic-energy check for coefficients all one sign: ∑ c_i d_i=−∑ a_i c_i² because the two neighbor contributions telescope and endpoints vanish. For arbitrary sign the peak bound remains valid, but the signed local interval classification is stronger than a generic energy estimate. This is a finite static digit relation theorem. The source's dynamic constraints on block lengths impose additional restrictions, so it does not claim a counterexample to its distinct carry lemma.
+
+Archive: convergent shells and reversed rotation (unimodular place-value transport), cube staircase reflected carries (endpoint boundary bit), weighted Ferrers carry Collatz certificate (retain signed named comparisons). The complementary recent free-group/Collatz discussion showed that a missing denominator bit can persist through long joins; here every minimal carry is identified by the actual alternating signed interval and its endpoint sizes.
