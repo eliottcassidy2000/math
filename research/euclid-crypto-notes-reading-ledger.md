@@ -55,11 +55,12 @@
 | 013 | standalone Moore graph local-minimum process four moments | [Proof](https://github.com/eliottcassidy2000/math/commit/3075f068e87efd076a5bb307e1eb634450536844). Rotation 39/223. |
 | 014 | standalone sharp Pascal carry variance and phase rigidity | [Proof](https://github.com/eliottcassidy2000/math/commit/445d002abcb83fd0b9dd01b8a6b7be71f6c1ca16). Rotation 40/223. |
 | 015 | exact linear in-place register action and source tournament law | [Proof](https://github.com/eliottcassidy2000/math/commit/3af68c0a2fe1973ef1890eba0fcf89056d2decd4). Rotation 41/223. |
+| 016 | standalone projective Paley orbit and two-curve trace split | [Proof](https://github.com/eliottcassidy2000/math/commit/9a2850840d4980e102f5ff5179e16654fc4dc441). Rotation 42/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 42 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 43 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -159,3 +160,5 @@ Rotation 39/223: 013 tree `434c8e194130fa4ba012d99289dc9ed42915862e`, next 014. 
 Rotation 40/223: 014 tree `556cf58844f83414d1e6d36243d6db50a4ac5002`, next 015. Exact binary variance defect identity, strongest asymptotic carry variance 2D/3 and iff-o(D)-equal-adjacency rigidity; odd-prime midpoint optimum. Power-of-two target bounded exact variance. 32,766 checks. 41 distinct overall.
 
 Rotation 41/223: 015 tree `20ddc87b911073ce21ae328cef4453f3ef37fcb0`, next 016. Exact prefix scratch rank difference, free ordering one scratch universally; tournament zero scratch iff dominating source, all fields. 66,066 binary matrices checked and tournament widths through6. 42 distinct overall.
+
+Rotation 42/223: 016 tree `3ff2d3f3112628fd43840516262c98891dbd2989`, next 017. Order-three Mobius orbit cyclic Paley classification by nonsquare triple; elliptic+genus2 trace count exact majority split and congruences. 1464 charts through p199. 43 distinct overall.
