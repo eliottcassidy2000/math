@@ -34,7 +34,7 @@ Moving the root across a skeleton edge multiplies normalized amplitudes by s on 
 
 For a tree, eccentricity equals radius plus distance to the center set (single center or two adjacent centers). Therefore the number of extreme rays having primitive total r s^(R+j) on this same active subtree is exactly the number of splitter vertices at distance j from the center of B. Minimum primitive total is r s^R, maximum r s^diam(B). The root spectrum is a literal shell read of the contracted tree. Again the topology of S (including relay paths) and its normalized denominator geometry are not the same observer.
 
-Example r=3, B is a path of three splitters: E=(2,1,2), A=[[4,1,1],[2,2,2],[1,1,4]], determinant18, Smith (1,3,6). Primitive totals 12,6,12; a reroot can double one side's normalized weights and halve the other while preserving every local inequality. For r=4 the corresponding amplitude determinant is 128, prime factors only 2 as the formula predicts.
+Example r=3, B is a path of three splitters: E=(2,1,2), A=[[4,1,1],[2,2,2],[1,1,4]], determinant18, Smith (1,3,6). Primitive totals 12,6,12; a reroot can double one side's normalized weights and halve the other while preserving every local inequality. For r=4 the corresponding amplitude determinant is 192, prime factors 2 and 3 as the formula predicts.
 
 ## Cross-session links
 
