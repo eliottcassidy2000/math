@@ -180,11 +180,12 @@
 | 000138 | [proof](https://github.com/eliottcassidy2000/math/commit/f1899965cff662aaad74ebc5f310c9c0f714c47f) | Exact integral critical group; manifest only. |
 | 000139 | [proof](https://github.com/eliottcassidy2000/math/commit/7d217237fb325f356a34b16d9b8c297ffa5ee444) | Pruned graph odd torsion microcosm; manifest only. |
 | 000140 | [proof](https://github.com/eliottcassidy2000/math/commit/d75516d292775a3d0c7f0f7c3614b225f419b89a) | Arbitrary odd critical groups; physical record; manifest only. |
+| 000141 | [proof](https://github.com/eliottcassidy2000/math/commit/98524301b1ffab917905c06dae5b4249df9fff7b) | Low-rank odd torsion classification and verified receipt; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 167 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 168 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -580,3 +581,5 @@ Rotation 164/223: 138 tree 89c63e65e18411410b9514235bb555cb8d108b06; full 2-prim
 Rotation 165/223: 139 tree 6386c1a304338081cf9ab2f80ea7131d7f02ff5c; exact 2,3,5,7 integral Smith microcosm and unit-pivot odd reduction. Next 140. 166 distinct overall.
 
 Rotation 166/223: 140 tree 385c68b6bca79e73e00d86d34d1e9955a7dd51f1; all odd abelian torsion realizable and actual period256 record1808271. Next141. 167 distinct overall.
+
+Rotation 167/223: 141 tree bbfbce4b653759db05cac17268fcaea1d0accc74; rank2/3 torsion classification and standalone record receipt. Next142. 168 distinct overall.
