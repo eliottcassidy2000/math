@@ -194,11 +194,12 @@
 | 000152 | [proof](euclid-crypto152-andrica-global-variance-blindness.md) | Manifest only; variance blindness. |
 | 000153 | [proof](euclid-crypto153-all-moment-gap-transfer-sharpness.md) | Manifest only; all-order sharpness. |
 | 000154 | [proof](euclid-crypto154-andrica-exact-bounded-phase-bank.md) | Manifest only; exact bounded phase dual. |
+| 000155 | [proof](euclid-crypto155-andrica-phase-bank-exact-robust-pareto.md) | Manifest only; robust Pareto and rigidity. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 181 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 182 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -622,3 +623,5 @@ Rotation 178/223: 152 tree ec067369ee7e0bf8ecb83359046de9c6fcbfb0a9; all-polynom
 Rotation 179/223: 153 tree 2c868ca72ec85d740a4dea6dd3f5612a8522a373; all-order gap sharpness and joint moment preservation. Next154. 180 distinct overall.
 
 Rotation 180/223: 154 tree 4ddaeba41056f0569e11a8da6895c29569f0521b; exact bounded Fourier Chebyshev dual and unique invisible periodic holes. Next155. 181 distinct overall.
+
+Rotation 181/223: 155 tree 1e6c47ebed00025059e3dc8064d4ef7cc6e43d24; exact robust Fourier Pareto family and sharp square-root stability. Next156. 182 distinct overall.
