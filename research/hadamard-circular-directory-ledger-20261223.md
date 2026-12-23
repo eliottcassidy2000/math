@@ -172,3 +172,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |166|106|000105|Technology methods excluded; independent [global d5 opposite-eigenvalue variance bound](https://github.com/eliottcassidy2000/math/commit/7c01a464364a5424627c296642effa53f9b0ba2b).|
 |167|107|000106|Technology methods excluded; independent [d5 global boundary phase transition 15/4](https://github.com/eliottcassidy2000/math/commit/bb6c8a5e76366d0ca8e4df806dc71f52271a2f2c).|
 |168|108|000107|Technology methods excluded; independent [d5 global interior 2+2+1 moment tradeoff](https://github.com/eliottcassidy2000/math/commit/318102e182b769e5f6ce7db87d853eb21b8671ef).|
+|170|110|000109|Technology methods excluded; independent [complete all-phase unrestricted d5 variance](https://github.com/eliottcassidy2000/math/commit/3cc699c115334e1d99ab63de21e62e817de3c4cb).|
