@@ -142,3 +142,58 @@ Besides the arithmetic check, the script constructs the 19-vertex tournament and
 * [Condition on a prescribed join](chan-pak-conditioned-bridge.md) before computing a density. This permits a much faster growing modulus, at the cost of a different height guarantee.
 * [Four independent gaps](chan-pak-four-gap-lift.md) give unit gain and sevenfold multiplication simultaneously. The resulting first moment counts actual distinct lower tournaments but permits missing heights.
 * [Pascal tilings and Gilbreath](chan-pak-pascal-tiling-cuts.md) give a sharp warning about imposing a global gluing condition on a high-entropy family. Every cut decodes the marked tiling, yet pure Rule 90 forces a one-apex block into a rigid family that misses the entire sevenfold lane.
+
+## Three exact coordinates and every binary class of the last error
+
+**PROVED.** There is a second, asymmetric conclusion using the concurrent [prescribed-partner theorem, ``1–3](chan-pak-prescribed-partner-density.md). It measures multiplicity at a remaining integer, and also explains why an entropy argument based on cardinalities alone can fail.
+
+Fix $0<\alpha<1/3$. Write $Y=N^\alpha$ and $D=2^{\lfloor(1-3\alpha)\log_2(N)/16\rfloor}$. For **each** $r\bmod D$ and either sign, there are
+$$
+                     \gg \frac{N}{Y^{0.742}D^2}                 \tag{2}
+$$
+distinct ordered pairs of actual ports $(h,u),(b,v)$ with the following properties:
+$$
+ \begin{gathered}
+    hb_0+2uv=N,\quad b=b_0+2j,\quad j\equiv r\bmod D,\qquad
+             0<|j|\ll N/(YD),\\
+                  H_{\rm joined}=N+2hj.
+ \end{gathered}
+$$
+Here $(b_0,v)$ is a primitive formal port. Both actual tournaments are strong, on $O(\log N)$ vertices, with $G=1$. The actual left port is primitive. This alternative does not require actual right primitivity. The sign is that of $j$. A centered family with the same bound and no sign restriction can instead leave zero in the permitted interval.
+
+**Proof.** Use our box construction at scale $Y$ with $Y/2\le u\le Y$, a fixed slope interval in $(3/4,1)$ and a fixed auxiliary modulus (take $m=1$). This gives at least $Y^{1.258}$ distinct left ports. Use the prescribed-partner proof for each, replacing its dyadic condition by
+$$
+       h(b-1)/2+uv\equiv (N-h)/2+hr\pmod D .
+$$
+On the exact progression for $v$ this is precisely the desired condition on $j$. The change multiplies each dyadic Fourier term by a constant of modulus one. The zero frequency, absolute error bounds and prime-support law are unchanged. In particular a proportion tending uniformly to $0.638130016\ldots$ has $G=1$. This application counts distinct $v$ because the binary word is fixed by $v$ with its last bit zero.
+
+Use simultaneously the dyadic centers in $[0.70,0.80]$ separated by $8/D$. At center $c$ use the interval starting at $N/(2u+ch)$ with relative length $1/(100D)$ and shift the low-bit slope cell to $[c+1/D,c+2/D]$ or $[c-2/D,c-1/D]$ exactly as in the prescribed-partner proof. In the centered version shift the real center to $c+1/(2D)$ and use the cell starting at $c$. The $v$ intervals are disjoint for each left port since $h/u\ge1/2$. The estimates there are uniform in these choices of exterior bits. Thus there are $\gg D$ disjoint supplies of $\gg N/(Y^2D^3)$ choices per left port, proving (2).
+
+**How much entropy remains?** On the uniform set counted in (2) put $Z=(j-r)/D$, $0\le r<D$. There are $O(N/(YD^2))$ possible integers $Z$. Consequently the conditional Shannon entropy of the ordered port pair given $Z$ is at least
+$$
+                   0.258\log Y-O(1)
+$$
+in nats. At $\alpha=1/4$ some individual quotient in **each** binary class has $\gg N^{0.0645}$ distinct witnesses, even with the sign prescribed. This does not give those witnesses to $j=0$. In fact the two sign-restricted families satisfy the same surplus while deliberately excluding zero. They are explicit counterexamples to that inference. Nor is a common $j$ a common height unless $h$ is also fixed.
+
+The [slope budget in `4](chan-pak-prescribed-partner-density.md#4-a-necessary-amount-of-variation-in-the-real-slope) addresses a library with boundedly many left heights per $u$ and too few slope centers. Here the left box already supplies $\gg Y^{0.258}$ heights per $u$ **on average** and we use order $D$ centers. Thus neither sparsity restriction is needed for this multiplicity result. A lower bound at one specified integer in the centered family is still missing.
+
+## A complete finite comparator for Chan–Pak itself
+
+**PROVED.** The size restriction in the earlier comparator can be removed for the unrestricted spectrum. For any positive integer $T$ put
+$$
+          n=\max(1,\lfloor 3(T-1)/2\rfloor).
+$$
+One integer polynomial of degree at most four with $\binom n2+n2^{n-1}$ auxiliary variables and input $t$ has a rational zero above $t\in[1,T]$ precisely when $t$ is a tournament height. No integrality theorem about general rational variables is required.
+
+Indeed delete the singleton strong components of a realizing tournament. Its count is unchanged by multiplicativity. Every remaining vertex lies in a directed triangle. In a nonsingleton strong component the out-neighbors cannot all lose to the in-neighbors of the vertex, since then the out-neighbors have no exit. One edge from the former to the latter supplies the triangle. The [odd-cycle collection formula](../05-knowledge/results/chanpak_moving_root_and_module_interfaces_20261128/README.md#4-an-exact-module-substitution-interface-and-a-no-go-result-for-scalar-gadgets) gives at least $1+2c$ paths for $c$ triangles by retaining just the empty collection and single triangles. Thus at most $3c\le3(t-1)/2$ vertices remain. Pad to $n$ with successive sinks, including the all-transitive case.
+
+Use variables $a_{ij}$ for $i<j$ and write $a_{ji}=1-a_{ij}$. For every nonempty subset $S$ and $i\in S$ introduce $x_{S,i}$. Sum the squares of the residuals
+$$
+ a_{ij}(1-a_{ij}),\qquad
+ x_{\{i\},i}-1,\qquad
+ x_{S,i}-\sum_{j\in S\setminus\{i\}}a_{ij}x_{S\setminus\{i\},j}\quad(|S|>1),
+ \qquad \sum_i x_{[n],i}-t.
+$$
+A rational zero forces the bits and then the full path counts by increasing subset size. The reverse implication uses the realizing tournament itself. This gives an exact finite test at any requested bound, with exponentially many variables in that bound. Unlike the project's uniform definition of the integers this is a family of polynomials. The finite test does not supply zeros for all allowed inputs.
+
+The same residuals describe what is lost by reducing modulo two. At that place an even number of violated square tests can cancel in the sum. For a concrete comparison with the metagraph see the [spine-face calculation](chan-pak-rule90-spine-faces.md), which distinguishes parity from the integer two-unit gain.
