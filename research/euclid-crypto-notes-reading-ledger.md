@@ -157,11 +157,12 @@
 | 000115 | [proof](https://github.com/eliottcassidy2000/math/commit/cfe3fddcc18f9358aeeb5b849a6325cb46852de5) | Exact clock erasure distance; manifest only. |
 | 000116 | [proof](https://github.com/eliottcassidy2000/math/commit/917e55f17e382f66d0b464e34eec149a9a2f510b) | Mixed fault clock and physical root closure; manifest only. |
 | 000117 | [proof](https://github.com/eliottcassidy2000/math/commit/237942e9455e67d2d17a9817c8845550fbde464a) | Weighted coset decoder; manifest only. |
+| 000118 | [proof](https://github.com/eliottcassidy2000/math/commit/f79b55401ae339dad481ea40cdefafef50520e46) | Typical coset metric CLT; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 144 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 145 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -511,3 +512,5 @@ Rotation 141/223: 115 tree 9d8f126aff53cc986560508744a9d2aa2464d585; shared bank
 Rotation 142/223: 116 tree 53f98505937569e993849fceca0c645002e04aec; physical report distance and absolute phase obstruction; root22674 exact. Next 117. 143 distinct overall.
 
 Rotation 143/223: 117 tree 82a748ef820f5a4c68c19a0045e94331154a39c8; exact weighted semiring decoding and covering radius. Next 118. 144 distinct overall.
+
+Rotation 144/223: 118 tree 200b54f79b71ecc5af2864d87925be4c22ff36ba; exact typical coset metric density and CLT. Next 119. 145 distinct overall.
