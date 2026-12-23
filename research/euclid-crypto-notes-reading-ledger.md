@@ -214,11 +214,12 @@
 | 000172 | [proof](euclid-crypto172-odd-even-takagi-entropy-maxima.md) | Manifest only; exact odd-even entropy maxima. |
 | 000173 | [proof](euclid-crypto173-finite-depth-entropy-maximum-census.md) | Manifest only; finite maximum boundary states. |
 | 000174 | [proof](euclid-crypto174-takagi-maximum-deficit-selfsimilar-law.md) | Manifest only; exact near-max scaling. |
+| 000175 | [proof](euclid-crypto175-collatz-christoffel-first-crossing-carry.md) | Manifest only; sharp Collatz carry envelope. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 201 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 202 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -682,3 +683,5 @@ Rotation 198/223: 172 tree f58bfbbf125918b9a24662b977112df30c6dd702; odd unique 
 Rotation 199/223: 173 tree 42ba32eddf3363213d609f52735c150a01d23304; finite maximum census, corrected terminal extra states. Next174. 200 distinct overall.
 
 Rotation 200/223: 174 tree 4efe798d1defaa5b521aa90e4945d4b50e61f34f; exact self-similar deficit and linear stability. Next175. 201 distinct overall.
+
+Rotation 201/223: 175 tree 87a84788e581658a7fcae141f436e788fac08141; mechanical first-crossing exact carry envelope and Pareto threshold law. Next176. 202 distinct overall.
