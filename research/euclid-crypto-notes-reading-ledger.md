@@ -77,11 +77,12 @@
 | 035 | [Endpoint peeling through eight](euclid-crypto035-endpoint-peeling-eight.md) | Exact finite reconstruction, 7,336 tournament classes; no cryptographic algorithm |
 | 036 | [Rook cut cyclicity distance](euclid-crypto036-tournament-rook-cut-cycle-distance.md) | Exact all-order tournament cut theorem; no cryptographic construction |
 | 037 | [64 Petersen signed covers](euclid-crypto037-petersen-signed-cover-determinants.md) | Exact signed graph census and tournament seam obstruction; no cryptographic analysis |
+| 038 | [Kneser seam exact periodic sequence](euclid-crypto038-kn-duad-periodic-exact-sequence.md) | All-order rank theorem, size-five exactness; no cipher construction |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 64 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 65 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -225,3 +226,5 @@ Rotation 61/223: 035 tree `28a440aa75781fb196d818a840ba182bfe0e8475`, next 036. 
 Rotation 62/223: 036 tree `cafcbc78843c3572c965dc57a03310b8d6b5d366`, next 037. Cut-switch triangle support is exact rook edge boundary with sharp n−2 minimum and balanced maximum; signed total zero for all internal orientations iff board biregular. 1,031,642 checks. 63 distinct overall.
 
 Rotation 63/223: 037 tree `f54c25325f4d3972344cad4b1fd5ec16c81c48a5`, next 038. All64 Petersen signs classified by minimum seam and determinant; projective orientation cover 5184 vs bipartite 6144; four-cross-duad tournament seam map rank1, 512+512, misses surface classes. 64 distinct overall.
+
+Rotation 64/223: 038 tree `1d4d64152eb11c8f161061364060a4c2177d237c`, next 039. Q5 and P5 exact periodic rank1/5 maps; all S5/A5 intertwiners classified, nonlinear equivariant bijections impossible by orbit counts. All n≥6 ranks and composite formulas proved; order11 replay. 65 distinct overall.
