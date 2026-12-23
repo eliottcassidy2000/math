@@ -41,11 +41,12 @@
 | 222 | exact common rational fair-bit completion clock | [Proof](https://github.com/eliottcassidy2000/math/commit/f8e59ce34062ec9d85e80054eb7dfbddedba383b). Rotation 25/223; wrap to 000. |
 | 000 | README-only metadata session, random rotation law | [Proof](https://github.com/eliottcassidy2000/math/commit/1efc0aafa8092e40b332c3352c031b86facc92c2). Rotation 26/223. No theorem in source. |
 | 001 | threshold omission graph/topology, standalone | [Proof](https://github.com/eliottcassidy2000/math/commit/2cc4f2e55778f9c5bd3a70b459896aa6a6849ba6). Rotation 27/223. |
+| 002 | elliptic isogeny tournament norm parity | [Proof](https://github.com/eliottcassidy2000/math/commit/a0236f8780f21675b523b4b10096e7c4009b6a96). Rotation 28/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 28 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 29 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -117,3 +118,5 @@ Rotation 25/223: 222 tree `23224ea311fac8e96daf88920ff3d027a9cac9d9`, wrap next 
 Rotation 26/223: 000 tree `01a68fcfe7ba33e7e2809dbc4fdaf54c490abc53`, next 001. README-only source contains no theorem. New standalone rotation mathematics: exact random-start max-gap cover CDF, moments, confirms union coverage differs from full per-agent cycle. 27 distinct directory sessions overall.
 
 Rotation 27/223: 001 tree `d2441f308463fa88985bb6600453af55eaee560b`, next 002. Standalone committee omission complex N=3k+1: every link odd graph KG(2k+1,k), triangle/petersen threshold3→5, exact odd girth, spectral gap, real H1 criterion. Source signature methods outside session scope. 28 distinct overall.
+
+Rotation 28/223: 002 tree `1999c7e5890c1ab0efa8944629a17f9dc82c547d`, next 003. Odd separable isogeny norm of y yields complete parity block/coset quotient in elliptic Cayley tournament, converse iff h=3 mod4; explicit cubic replay at twelve primes through199. Standalone curve math. 29 distinct overall.
