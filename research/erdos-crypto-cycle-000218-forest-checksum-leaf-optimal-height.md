@@ -1,0 +1,26 @@
+# Leaf-optimal checksums of height two for essential forest cube covers
+
+Cycle 62/223. [Source 218](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000218-cube-essential-cover-size) constructs essential cube covers using equality planes and a checksum. Here is an exact sparse-height result for that restricted family, complementing the peer's forest-cover multiplicity analyses.
+
+## Theorem
+Let T be any forest without isolated vertices. Use hyperplanes x_u=x_v for every edge and one additional plane Σ a_v x_v=C. These form an essential cover precisely when, writing σ_v=±1 for a bipartition sign on each tree and b_v=σ_v a_v:
+
+- Σ_(v∈component) b_v=0 on each tree, and C=(Σ a_v)/2;
+- for every edge e of a tree, the sum of b_v on either component cut off by e is nonzero.
+
+Thus the smallest support of the checksum is exactly the set of all leaves (one must include every leaf). There is always a checksum attaining this support with coefficients in {−2,−1,0,1,2}, and with every internal edge's signed partial sum of absolute value one or two. The height-two bound is universally sharp under minimum checksum support: the six-leaf trivalent tree with three cherries at a center does not admit a leaf-supported checksum of height one.
+
+## Proof
+A vertex of the cube missed by all equality planes is a proper binary coloring of the forest. Each tree has two such assignments, complementary to one another. Their checksum values coincide iff its two bipartition sums of a_v are equal, precisely the displayed total-zero condition, and then C is half the coefficient sum. This guarantees coverage and makes the checksum essential. For an edge e, consider assignments missed by every other equality plane but lying on e's equality plane. On that tree they are obtained from a proper binary coloring by flipping all bits on one side of e; every other tree is properly colored. The checksum changes by plus or minus the signed sum of b_v on the flipped side. If it is nonzero, every such assignment privately witnesses e; if zero, the checksum always covers them and e is redundant. This proves necessity and sufficiency.
+
+A leaf edge cuts off only its leaf, so every leaf must have b_v≠0. Set all internal b_v=0. On each tree with at least three vertices root at a nonleaf. Induct upwards: any nonroot subtree can realize any prescribed total in {−2,−1,1,2} by assigning its leaves values in that set and keeping all descendant edge sums nonzero in that same set. At a leaf trivial. At a node with an odd number of children, pair all but one with opposite ±1 and give the remaining child the prescribed total. With an even positive number, pair all but two, and use the final two to obtain the prescribed total (1=2−1, 2=1+1 and negate for negative totals). The root has at least two children. For even child count choose opposite pairs; for odd count at least three choose 1,1,−2 on three and cancel remaining pairs. Thus total at root is zero, with every child subtree sum nonzero of magnitude at most two. For a two-vertex tree assign opposite unit charges. Every edge is seen as the root-side complement of its descendant subtree, so the claimed cut condition holds. Multiplying by σ_v yields the required checksum coefficients with exact minimum support. All conditions use ordinary integers.
+
+For sharpness, in the tree of three cherries at a center, each cherry has two leaves and its edge to the center requires nonzero sum on those two. If both leaf magnitudes are one, their signs must coincide, giving cherry sums ±2. Three such numbers cannot sum zero. Therefore any leaf-supported essential checksum requires coefficient height ≥2 on that tree (which has six leaves and ten total vertices).
+
+As a separate comparison, if minimum leaf support is not required, unit edge flows can be oriented with imbalance at most one at each vertex (decompose into trails pairing incident edges). Then b_v is that divergence and nonzero cut sums equal ±1. This gives height-one checksums with possibly extra internal coefficients. The tradeoff between number of named nonzero coefficients and height is therefore real, not an absence of finite checksums.
+
+## Three historical roots
+- [Signed even-cacti flow correction](https://github.com/eliottcassidy2000/math/commit/f9cdae71e82498d7d614b87fb1d6ce9823e00710): preserve actual cycle/flow geometry. Our tree cut flow has a sharp two-unit leaf budget, and no cycle-based shortcut is assumed.
+- [Frozen graceful-tree two-color repair](https://github.com/eliottcassidy2000/math/commit/ea017a15a1760ce959a565ebef71b8659f9f686d): local tree constraints can be repaired with a restricted two-unit alphabet, but the proof here applies only to checksum feasibility.
+- [Factorial graceful-tree signed-permutation fibers](https://github.com/eliottcassidy2000/math/commit/c4f10435c2a269b569ad0811b799795369a1b9dc): explicit signs survive a projection; the bipartition sign σ is needed to turn equalities into a conserved integer charge.
+This extends the equality-forest model by a **sparsity/height** theorem, not the prior private-witness or overlap multiplicity theorem. No general essential-cover lower bound, graceful tree proof or cubic-flow conjecture is claimed.
