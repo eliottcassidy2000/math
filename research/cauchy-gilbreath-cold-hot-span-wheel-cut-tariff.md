@@ -1,0 +1,39 @@
+# Gilbreath cold/hot bit: exact interval-bank tariff, even with a finite prime wheel
+
+2026-12-23 Cauchy. Extends the peer's [exact robust parity span tariff](https://github.com/eliottcassidy2000/math/commit/a8fd0f61659310bca13578924534e702b5c94807). The nonlinear target here is whether the apex of the absolute-difference triangle is at most one, not just its parity. It is surprisingly as expensive in worst-case fixed-bank measurement as reconstruction of the input. This is a model theorem, not Gilbreath.
+
+## Theorem
+Let N>=2 positive integer half-gaps be x_0,...,x_(N-1). An integer report is the sum over one nonempty contiguous interval, no interval repeated. Let E wrong reports and F announced erasures be allowed; m=2E+F+1. Let G be the graph on N+1 prefix vertices with one edge per report. The minimum Hamming distance between report vectors of a cold tape (apex <=1) and a hot tape (apex >=2) is exactly the edge connectivity lambda(G), interpreted as zero when disconnected. The same exact distance holds even when *both* tapes have identical supplied parity and agree at every raw position modulo any prescribed finite modulus W; indeed they can have every half-gap divisible by 2W. Thus giving a fixed finite prime wheel, including the residues of every cumulative prime position, cannot improve the uniform lower bound for this unrestricted model.
+
+The optimum fixed-bank tariff is N when m=1, ceil((N+1)m/2) for 2<=m<=N, impossible for m>N. If the total span is independently trusted, it is N-1 when m=1, ceil(Nm/2) for 2<=m<=N-1, and binom(N+1,2)-1 at m=N, impossible above N. In the latter case the relevant cut graph is obtained by merging the two endpoint vertices (parallel edges allowed). These statements apply to exact magnitude too.
+
+## Cold/hot cut witness (the main point)
+Take any nontrivial cut and orient it so prefix vertex 0 is outside. Put I_i=1 if vertex i is inside and 0 otherwise. Choose an even multiple L>=2 of W. Set v_i=L(I_(i+1)-I_i). Then changing x to x+v changes exactly the reported intervals crossing the cut, by +/-L, and leaves every supplied residue unchanged. The vector v is not constant: if I_i were an arithmetic progression of length >=3 with entries in {0,1}, it would be constant. Hence z_i=v_(i+1)-v_i is not identically zero.
+
+For N=2 choose x constant and sufficiently large; apex changes from zero to |z_0|>=L. For N>=3 choose a multiple M of L with M>2^N L. Set q_i=M binom(i+N-3,N-3), i=0,...,N-2. Choose each sign independently as
+s_i = (-1)^(N-2-i) sign(z_i)
+(with either sign at zero). Make x_(i+1)-x_i=s_i q_i, starting sufficiently high that x and x+v are positive. Choose the starting value divisible by L. The first absolute-difference row of x is q; successive forward differences of q are positive up to order N-3, then zero at order N-2. Thus its apex is zero.
+
+For x+v the first row is q+s_i z_i, since q_i>|z_i|. At each intermediate order j<=N-3, the perturbation is bounded by 2^j * 2L, strictly below M, so every positive sign stays positive. The last entry's absolute difference is therefore
+|sum_i (-1)^(N-2-i) binom(N-2,i) s_i z_i|
+= sum_i binom(N-2,i)|z_i| >= L.
+This gives an explicit cold/hot pair for *every* cut, preserving all residues. If endpoints belong to the same cut side it preserves total span too. The same construction can be scaled to put the cold/hot separation above any given finite height threshold (cold stays zero).
+
+Conversely two different tapes have a nonconstant prefix-difference potential, so its level set separates a nontrivial cut, all whose edges have distinct reports. With trusted total the endpoints have identical potential, so use the contracted graph. Since every cut has a cold/hot witness, cut distance is exact, not merely a reconstruction bound.
+
+For correction E and erasures F, two report vectors at distance <=2E+F admit a common received word (erase up to F differing positions, split remaining mismatches). Distance >=m suffices by unique decoding of the cold/hot class. Hence the optimal graph must have all nontrivial cut sizes >=m. For m=1 use a tree; for m>=2 the degree lower bound gives ceil(Vm/2), attained by the classical [Harary graph](https://doi.org/10.1073/pnas.48.7.1142) on V vertices of connectivity m. Every edge is a contiguous interval; no geometry restriction on endpoints. With trusted total contract endpoint vertices; for m<=N-1 lift a simple Harary graph on N vertices by using only vertex 0 as the merged representative. For m=N each nonmerged vertex must have all its N possible original incident edges, forcing every edge except the trusted total; any cut with k internal vertices opposite the merged vertex has k(N+1-k)>=N. Larger m impossible.
+
+## Consequences and scope
+The parity tariff is based on cuts with an odd number of named Pascal terminals. The magnitude/cold bit instead sees *every* cut. At N=2^j, parity has one run, so an error-free parity bank is just one span; nonlinear cold/hot requires N spans in the worst case, even with all finite wheel residues supplied. This does not contradict the actual-prime finite certificates based on selected erasure blocks and capped gaps: our constructed taps use very large positive gaps and are not asserted to occur consecutively as primes. The prior-prefix cold constraint could be decisive; it is not imposed in this theorem. It is useful to isolate precisely what the finite wheel cannot prove on its own.
+
+## Three archived mechanisms
+- [Pairwise probe Harary graphs and triangle packing](https://github.com/eliottcassidy2000/math/commit/9eada52cd193860630b4f183ba9a9bfd002965d0): here the interval-prefix incidence rather than the gain-pair graph gives the exact cut metric.
+- [March staircase hook and anti-diagonal census](https://github.com/eliottcassidy2000/math/commit/07e4006762f50ca625e7426fdb13d5f12dd97fc7): the Pascal stencil is another marked staircase whose boundary matters; a signed choice at each first-layer cell makes every nonconstant prefix seam visible.
+- [Two-leg staircase / parity-preserving boundary cut](https://github.com/eliottcassidy2000/abstract-structures/commit/7bf7d59f47295afbe5c3f8f422f61cd03c663183): an extension seam can survive while a normalized parity statistic is unchanged; here the wheel-preserving integer gauge realizes that distinction at every graph cut.
+
+## Exact replay
+All 8,177 nontrivial oriented cuts at N=2..12 tested at L=30; 90 Harary banks of orders 3..14 checked against every cut. Reproducer (JavaScript BigInt; text=console.log):
+```js
+let checks=0, connected=0;const bin=(n,k)=>{let z=1n;for(let i=1;i<=k;i++)z=z*BigInt(n-i+1)/BigInt(i);return z};const abs=x=>x<0n?-x:x;const apex=a=>{while(a.length>1)a=a.slice(1).map((x,i)=>abs(x-a[i]));return a[0]};for(let n=2;n<=12;n++){let M=2n**BigInt(n+2)*30n;for(let mask=1;mask<(1<<n);mask++){let I=Array.from({length:n+1},(_,i)=>i===0?0:(mask>>(i-1))&1),v=I.slice(1).map((x,i)=>BigInt(x-I[i])*30n),a=[0n];for(let i=0;i<n-1;i++){let z=v[i+1]-v[i],s=(z<0n?-1n:1n)*((n-2-i)%2?-1n:1n);let q=n===2?0n:M*bin(i+n-3,n-3);a.push(a[i]+s*q)}let shift=60n-a.reduce((x,y)=>x<y?x:y,0n);a=a.map(x=>x+shift);let b=a.map((x,i)=>x+v[i]);if(apex(a)!==0n||apex(b)<=1n||b.some(x=>x<=0n||x%30n!==0n))throw Error(n+" "+mask);checks++}}
+const harary=(v,m)=>{let e=new Set;let add=(i,j)=>{if(i!==j)e.add([Math.min(i,j),Math.max(i,j)].join(","))};if(m===1){for(let i=1;i<v;i++)add(i-1,i)}else{for(let i=0;i<v;i++)for(let j=1;j<=Math.floor(m/2);j++)add(i,(i+j)%v);if(m%2){let j=Math.floor(v/2);for(let i=0;i<(v%2?j+1:j);i++)add(i,i+j)}}return [...e].map(x=>x.split(",").map(Number))};for(let v=3;v<=14;v++)for(let m=1;m<v;m++){let E=harary(v,m), min=m;for(let mask=1;mask<(1<<(v-1));mask++){let d=E.reduce((a,[i,j])=>a+(((mask>>i)^(mask>>j))&1),0);min=Math.min(d,min)}if(min!==m||E.length!==(m===1?v-1:Math.ceil(v*m/2)))throw Error("harary "+v+" "+m);connected++}text({checks,connected})
+```
