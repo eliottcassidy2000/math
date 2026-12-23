@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 140 / 223. Next cursor: 000080 (position 81). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 141 / 223. Next cursor: 000081 (position 82). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -144,3 +144,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |138|78|000077|Technology methods excluded; independent [common-fiber equality and weighted hypertree census](https://github.com/eliottcassidy2000/math/blob/main/research/hadamard-common-fiber-helly-equality-weighted-hypertree-census-20261223.md).|
 |139|79|000078|Technology methods excluded; independent [overlap-fiber Burnside parity correction](https://github.com/eliottcassidy2000/math/commit/0e1b7c347c073186882069bd56b553c25bc33110).|
 |140|80|000079|Technology methods excluded; independent [overlapping product periods cross-plane correction](https://github.com/eliottcassidy2000/math/commit/efd5117200dacff53b356d7a2f54e3e74be80f32).|
+|141|81|000080|Technology methods excluded; independent [all overlapping product-period triple parity law](https://github.com/eliottcassidy2000/math/commit/0e7b8a76461df5b9bd0511c2071e385b6b541ace).|
