@@ -205,3 +205,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |200|140|000139|Technology methods excluded; independent [all prime automatic two-offset completion](https://github.com/eliottcassidy2000/math/commit/f8e49e5e43e0db150487c778b5b6f7040d3bbb7c).|
 |201|141|000140|Technology methods excluded; independent [offset seam spanning tree square law](https://github.com/eliottcassidy2000/math/commit/eccfc767bdadb992a9f88edd363b0c14c36201f7).|
 |202|142|000141|Technology methods excluded; independent [prime offset critical-group moment defect](https://github.com/eliottcassidy2000/math/commit/34aac84c439369b2210127b3b6aed786ab45f320).|
+|203|143|000142|Technology methods excluded; independent [four-offset complete Smith census](https://github.com/eliottcassidy2000/math/commit/87ef0bd68477bfd13007913a13e308fbfe759659).|
