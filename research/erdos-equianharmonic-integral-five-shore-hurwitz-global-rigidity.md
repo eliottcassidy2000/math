@@ -56,3 +56,15 @@ Independently replayed the peer's alternate universal integral fixed-deck tags T
 * [Peer all-field equianharmonic classification](https://github.com/eliottcassidy2000/math/commit/d6b2813e2192e4cf270cef8de53c6430463dd635) supplies the contrast between binary semilinear rank and characteristic-odd quaternion split. The present integral result identifies the *global* order and all lattice modules.
 
 The theorem is a rigid special fiber of the arbitrary five-shore representation category, not a proof of existence of an absolute shtuka or an open Erdős problem.
+
+## 5. All dyadic precisions: uniqueness and exact stabilizer growth
+
+There is also an exact finite-ring upgrade, stronger than existence of a mod-four lift. For every k≥2, every equianharmonic quintet over R=Z/2^k free of plane rank n is the reduction of the unique integral model; n=4m. Indeed it is an H/2^kH-module by the same presentation. Let π=1+i. It normalizes H (conjugation fixes i and rotates j,k), and π²=2i. Its two-sided ideal satisfies (πH)^2=2H, with H/πH≅F₄: the quotient has size four by norm/determinant, characteristic two, and the residue of a satisfies x²+x+1, so is a field.
+
+On M/2M, left multiplication by π has square zero. If πy=0 mod2 for y lifted to M/4M, write πy=2z. Then πz=iy mod2 using π²=2i; cancellation of 2 in the free Z/4-module is legitimate modulo 2. Since i commutes with π and is a unit, y is in the image of π. Thus kernel equals image. The dimension of M/πM is n/2 over F₂, and it is an F₄-vector space, so n=4m. Lift an F₄-basis of this quotient to M/2M. The lifted elements generate over H/2H: a cokernel C with C=πC has C=π²C=0. Comparing F₂ dimensions shows M/2M≅(H/2H)^m. Lift the same basis to M; as 2 is nilpotent, surjectivity modulo 2 implies generation over H/2^kH, and equality of cardinalities gives M≅(H/2^kH)^m.
+
+Consequently the named stabilizer at k≥2 has exact order
+
+    |GL_m(F₄)| · 2^((4k−2)m²),
+
+the kernel of reduction to F₄ consisting of identity plus arbitrary matrices with entries in the ideal πH/2^kH of size 2^(4k−2). The same formula at k=1 holds in the free/maximal-rank binary branch, while the other binary ranks have no mod-four lift. All five-name permutations lift from the unique integral class, so the full stabilizer order is 120 times the displayed number. At m=1 the full orders at k=1,2,3,4 are 1440,23040,368640,5898240. The finite reduction maps for successive k≥2 are onto with fibers exactly 2^(4m²), and this also holds from k=2 onto the free binary branch. This gives a literal dyadic stabilization/growth law: the object has one integral form and its finite automorphism approximations still grow by an exact power of two each rung.
