@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 112 / 223. Next cursor: 000052 (position 53). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 113 / 223. Next cursor: 000053 (position 54). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -116,3 +116,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |110|50|000049|Technology methods excluded; independent [random tournament Helly additive constant](https://github.com/eliottcassidy2000/math/commit/c683742aa007794e7cb432cad1de03e25613b5ef).|
 |111|51|000050|Technology methods excluded; independent [regular completion Gumbel symmetry shift](https://github.com/eliottcassidy2000/math/commit/b32f4a3818c127eb60ad02df76f0c094c3acff17).|
 |112|52|000051|Technology methods excluded; independent [prime carousel rigid-color robustness](https://github.com/eliottcassidy2000/math/commit/768099aa71f43306796c864f208985d27208c43f).|
+|113|53|000052|Technology methods excluded; independent [minimal maximal-radius carousel weight](https://github.com/eliottcassidy2000/math/commit/99dce2f84e472d6a9eca52b8f9dfa3d0453db747).|
