@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 168 / 223. Next cursor: 000108 (position 109). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 223 / 223. Full circular lap complete; returned to random start 000163 (position 164). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -172,6 +172,7 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |166|106|000105|Technology methods excluded; independent [global d5 opposite-eigenvalue variance bound](https://github.com/eliottcassidy2000/math/commit/7c01a464364a5424627c296642effa53f9b0ba2b).|
 |167|107|000106|Technology methods excluded; independent [d5 global boundary phase transition 15/4](https://github.com/eliottcassidy2000/math/commit/bb6c8a5e76366d0ca8e4df806dc71f52271a2f2c).|
 |168|108|000107|Technology methods excluded; independent [d5 global interior 2+2+1 moment tradeoff](https://github.com/eliottcassidy2000/math/commit/318102e182b769e5f6ce7db87d853eb21b8671ef).|
+|169|109|000108|Technology methods excluded; independent [sharp centered moment frontier and exact two-scalar reduction](https://github.com/eliottcassidy2000/math/commit/aa0e228999f0215f3eb2590c620e1bff18e86a6e).|
 |170|110|000109|Technology methods excluded; independent [complete all-phase unrestricted d5 variance](https://github.com/eliottcassidy2000/math/commit/3cc699c115334e1d99ab63de21e62e817de3c4cb).|
 |171|111|000110|Technology methods excluded; independent [all dimension rank2 Frobenius variance optimum](https://github.com/eliottcassidy2000/math/commit/249b55f3a5232c99d5872f0fbe4b074263597c25).|
 |172|112|000111|Technology methods excluded; independent [all-rank partial-trace SIC dictionary](https://github.com/eliottcassidy2000/math/commit/2de57e01203b1aaf22d2a31b875fa3bca2a3b4b5).|
