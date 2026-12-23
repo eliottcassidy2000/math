@@ -57,7 +57,7 @@ q | all four-member families | ordinary | common first pair
 5 | 1900 | 100 | 1900
 6 | 6525 | 225 | 6525
 
-Total 9,867 four-member families; every one passed the classification. Also all 64 ordered comparisons in the explicit triple family independently checked. Reproduce with JS:
+Total 8,867 four-member families; every one passed the classification. Also all 64 ordered comparisons in the explicit triple family independently checked. Reproduce with JS:
 
 ```js
 for (let q=2;q<=6;q++){
