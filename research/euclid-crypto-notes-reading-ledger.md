@@ -170,11 +170,12 @@
 | 000128 | [proof](https://github.com/eliottcassidy2000/math/commit/53a9b9f19aaf8fe0e38ea33a41cac072faf21673) | Exact Hausdorff dimension; manifest only. |
 | 000129 | [proof](https://github.com/eliottcassidy2000/math/commit/ea7a6781ce35a170a75672728d1bc065df9300f2) | Exact continuum distance distribution; manifest only. |
 | 000130 | [proof](https://github.com/eliottcassidy2000/math/commit/091dc23fd0615e868b4d5906700c99494c853a74) | Zero critical Hausdorff measure; manifest only. |
+| 000131 | [proof](https://github.com/eliottcassidy2000/math/commit/a54736df7bb5c58be1233b6314c687f13ab5a5a1) | Sharp logarithmic Hausdorff gauge; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 157 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 158 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -550,3 +551,5 @@ Rotation 154/223: 128 tree c445889df75d68964f988aa1421587c8ed764ab0; graph energ
 Rotation 155/223: 129 tree 8d316ba6843dfe7a1fbd567890ba3f51b8f7bb00; exact graph pair metric CDF and real moments. Next 130. 156 distinct overall.
 
 Rotation 156/223: 130 tree a5950ebf97ebbd164988316f23070f0b1c21a883; zero critical graph Hausdorff measure and local dimension stratification. Next 131. 157 distinct overall.
+
+Rotation 157/223: 131 tree 007952c1d470d51597966ca5299c75661c0fda16; sharp log power Hausdorff gauge zero through exponent1/infinite above. Next 132. 158 distinct overall.
