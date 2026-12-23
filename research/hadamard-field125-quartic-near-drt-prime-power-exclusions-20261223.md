@@ -1,0 +1,19 @@
+# Lap 80: a literal 27→125 finite-field symmetry bridge
+
+Cursor 000019-walking-out-of-minicrypt; no security-specific material analyzed; independent finite-field tournament result. Source-first roots: [random Pell parity complement](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/chowla-random-pell-uniform-frozen-parity-budget.md), [Beal cover elliptic doubling](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/beal-cover-elliptic-doubling-and-pell-fixed-pair.md), [centered trace lift](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-lift-moment-elliptic-trace-readout.md).
+
+Lap 79's quartic-character autocorrelation proof works unchanged over every finite field F_q with q=5 mod8 (replace a primitive additive exponential by a nontrivial additive character). The necessary and sufficient condition for this named quartic row to attain the near-DRT half-integral arc-variance bound remains |Im J(χ,χ)|=2, and |J|²=q. For q=125 this holds exactly.
+
+Explicit replay: F125=F5[t]/(t³+t+1); the cubic has no root mod5, so is irreducible. χ(x) is read from x^31 in F5, assigning 1→1,2→i,4→-1,3→-i. Among x≠0,1 the values χ(x)χ(1−x) have counts (36,32,25,30) in order (1,i,-1,-i), so J=11+2i. These counts were computed using exact three-coordinate arithmetic, with t³=-t-1. Thus every off-diagonal Gram entry is 1 or -3, every arc has exactly 30 or 31 length-two alternatives, half each. Meanwhile Paley(27) has all arcs exactly six alternatives (DRT). The noncyclic additive groups F3³ and F5³ give the same named degree-three field construction with two genuinely different extremal correlation types. Since 125=11²+2², its Gaussian Pythagorean trace is the reason the half-integral bound survives. The previous cyclic census on Z/25 is a different additive group.
+
+## Explicit prime-power exclusions from Gaussian factorization
+
+Suppose q=p^m=5 mod8 and the quartic bound holds. Then p=5 mod8, m odd, and J=A±2i with A odd. Since J and conjugate J are coprime in Gaussian integers (common factors divide 4i but norm q is odd), J is up to a unit a power of one Gaussian prime above p. Choose that prime with odd real coordinate and even imaginary coordinate; odd powers preserve this parity, so only real sign units can occur. If an odd prime ℓ divides m, write J=±(a+bi)^ℓ with a odd, b even, and norm(a+bi)=p^(m/ℓ). Its imaginary part is divisible by b, forcing |b|=2.
+
+Put b=2 (conjugate if needed), k=(ℓ−1)/2, and M=Im((a+2i)^ℓ)/2. Then M=±1 and
+   M=sum_{j=0}^k (-4)^j binom(ℓ,2j+1) a^(ℓ−2j−1).
+Modulo ℓ only the last summand survives, and Fermat gives M≡(-1)^k modℓ, thus M=(-1)^k. Modulo 8, only j=0,1 survive. Since a odd, M≡ℓ−4 binom(ℓ,3) mod8. The binomial is odd iff ℓ=3 mod4 (direct division by 6 or Lucas mod2), so comparing to (-1)^k forces ℓ=1 or 3 mod8. This excludes every exponent with prime factor 5 or 7 mod8, including all multiples of 5 and 7. If 3 divides m, then M=3a²−4=−1 yields a=±1, p^(m/3)=5; hence only q=125. The explicit field computation above proves sufficiency. Other prime exponents 1 or3 mod8 remain; not a complete classification or a theorem about the number of Fermat primes.
+
+For replay the character count can be generated with the following formulas: represent a+b t+c t² by the digit triple; convolve two triples, then for k=4,3 subtract the coefficient of t^k from positions k−3 and k−2; reduce the first three mod5. Exponentiate by repeated squaring for the 31st power; iterate all 125 triples and omit x=0 and 1.
+
+This makes the user's 27/125 comparison exact for Shannon's stretch-two parameter and the integral variance defect. The prime-power exclusion does not require a general lifting formula for Jacobi sums or any asymptotic prime distribution.
