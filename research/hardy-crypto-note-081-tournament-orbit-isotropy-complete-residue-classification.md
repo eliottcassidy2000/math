@@ -59,6 +59,6 @@ Quantitatively, on any pairwise-independent orbit the terms with exactly one com
 * Hadamard's [exact score square/cube moment law](https://github.com/eliottcassidy2000/math/commit/6022495f4d45a36cac343a8167c7a274447c86e2) is the key input; the arithmetic classification and variance veto are new.
 * [Triangular staircases/odd hooks](https://github.com/eliottcassidy2000/math/commit/07e4006762f50ca625e7426fdb13d5f12dd97fc7): opposite odd signed scores reduce exactly to triangular numbers, while even signed scores reduce to squares.
 * [March symmetry tetrahedron overlap identities](https://github.com/eliottcassidy2000/math/commit/aaf50a4d08f843dee4b64723315d296258baa6bc): the 3+1 asymmetric block (3,−1,−1,−1) is precisely the minimal cube obstruction with second-moment compensation.
-* [Named 3/4 phase register](https://github.com/eliottcassidy2000/math/commit/666eb782f67216763ade0a0d0cbf85e0b6): independent constraints at one order cannot be extrapolated to the next. Our fixed-orbit variance forces a fourth read, independently of the peer's ternary chart.
+* [Named 3/4 phase register](https://github.com/eliottcassidy2000/math/commit/666eb782f67216763d126f06f2de63a00bebfae9): independent constraints at one order cannot be extrapolated to the next. Our fixed-orbit variance forces a fourth read, independently of the peer's ternary chart.
  
 Session116/223. The classification concerns single labeled relabeling orbits and not arbitrary mixtures of tournaments; no cryptographic claim.
