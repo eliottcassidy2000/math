@@ -1,0 +1,12 @@
+# Pass205 — maximal Smith defect iff cyclic difference set
+Roots: cyclotomic fiber-sum gluing, quadratic-character crown banks, colored partition palette. Independent pure math.
+
+Let c(a)=#ordered offset pairs with difference a, k=|D|, 2<=k<p. Regard f(a)=k²1[a=0]-c(a) as a function F_p→F_p, represented by unique polynomial P of degree <=p-1. By finite-field power sums, for first nonvanishing moment m of pass202,
+deg P=p-1-m.
+Indeed zero moments j<m kill precisely leading coefficients p-1,p-2,...,p-m, and the mth moment reads coefficient p-1-m with minus sign (for m=p-1 the constant). P even because c symmetric. This identifies the critical p-primary rank m-1 directly with the complementary polynomial degree.
+
+Maximum rank p-2 occurs iff P constant. For a≠0 all c(a) are integers between 0 and k-1, so equality modp forces them literally equal to λ=k(k-1)/(p-1). Conversely this difference-set condition gives f(ζ)=pλ and m=p-1. Hence **maximal elementary p-torsion is equivalent to the cyclic difference-set property**. Its tree count is exactly k p^(p-2) λ^(p-1). This subsumes Heawood7, Singer13, Paley11 and their complementary sets.
+
+For a nonconstant P of degree d=p-1-m, each fiber contains at most d points. At all nonzero arguments its values belong to at most k residue classes (counts 0..k-1); the exceptional origin adds at most one. Thus p<=dk+1, and d is even, yielding m<=p-1-2 ceil[(p-1)/(2k)]. For d=2, a nonconstant even quadratic has (p-1)/2 distinct values on nonzero arguments, so near-maximal rank p-4 requires k>=(p-1)/2. Complementing D changes f only by a constant modp (since c_complement(a)=p-2k+c(a)), hence preserves m and strengthens this bound with min(k,p-k) when both have size>=2. In particular a non-difference-set with p-4 rank must lie in the balanced two sizes (p±1)/2.
+
+Independent support bound: let s be the number of distinct nonzero squared differences. The first s power-moment equations in these s values have invertible Vandermonde after multiplying weights by their nonzero values, so m<=2s<=k(k-1). At equality m=2s, the first s-1 moments vanish and weights are proportional to the reciprocal of x·Π_(y≠x)(x-y), by Lagrange interpolation. If all squared differences are distinct up to reversing one pair, all weights equal one, so their set is a multiplicative coset of an s-th-root subgroup (by Newton) and 2s divides p-1. Thus extreme torsion forces exact multiplicative spacing, not merely many vanishing tests.
