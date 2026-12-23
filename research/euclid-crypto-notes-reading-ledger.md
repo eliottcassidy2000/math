@@ -103,11 +103,12 @@
 | 000061 | [Exact full binary rank eight Ferrers tariff](https://github.com/eliottcassidy2000/math/commit/eff7969ae7da500cb74f337b574e2cef4ca79896) | Complete rank8 maximum18; 270 degree pairs, 35,882,879 nodes and 735 rejected candidates. |
 | 000062 | [Ferrers refinement rank rounding and nearest repair census](https://github.com/eliottcassidy2000/math/commit/44680faaa0459b539d01f6a8a7f24a278417f0bb) | Exact k² tariff, min rank unchanged, all repair ranks bounded; three extremal histograms. |
 | 000063 | [Finite clone cutoff for Ferrers repair rank spectra](https://github.com/eliottcassidy2000/math/commit/e1cb96381a8dbb539690cd754ba9250b20fdc06c) | Stabilizes at factor5 for 8×8; rank≤15; exact all two-row profiles. |
+| 000064 | [Moore graph pentagon erasure clique closure](https://github.com/eliottcassidy2000/math/commit/ee21b21d2d8a724b32c1aab23818357e05420071) | Recover after 3079 erasures at conditional d57; sharp one-step cutoff3024. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 90 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 91 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -306,3 +307,6 @@ Rotation 88/223: 062 tree `2f4d7dae703ee327df4de8b7df0e0df4db2c78b4`, next 063. 
 
 
 Rotation 89/223: 063 tree `e34860c469b095fc686564cb33301f374d1e1715`, next 064. All optimum Ferrers clone rank spectra stabilize at factor 1+max(floor(m/2),floor(n/2)), ranks≤m+n−1; 8×8 cutoff5, max≤15. Exact two-row rank3 iff balanced opposite columns and common-one column; all small rectangles through3×4 checked. 90 distinct overall.
+
+
+Rotation 90/223: 064 tree `ae7204d24aad3f2993212825ce631df3a5a07bbd`, next 065. Moore graph recovery: threshold cooccurrence2 then common-neighbor closure and degree repair recovers after E<(d−1)(d−2) erasures, d≥5. One-round sharp E<(d−2)². Conditional57 3079 vs3024. HS 25-erasure obstruction repaired. 91 distinct overall.
