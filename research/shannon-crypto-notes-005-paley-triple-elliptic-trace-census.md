@@ -1,0 +1,16 @@
+# Paley triple seam, exact elliptic trace census at 27
+Lap 57/223 · [000005 overview](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000005-pq-voprf). Power-residue symbols in the source motivate independent finite-field graph geometry; no analysis of hidden shifts or protocols.
+
+Let q≡3 mod4 be an odd prime power, χ quadratic character extended by zero; Paley arc a→x when χ(x−a)=1. For an unordered distinct triple {a,b,c}, let U,D be its common out/in neighbor counts respectively. The nonsingular cubic E:y²=(x−a)(x−b)(x−c) has trace t=q+1−#E(F_q). Then
+U−D=−t/4,
+U+D=(q−7)/4 for transitive triples, (q−3)/4 for cyclic triples.
+Proof: expand the two products Π(1±χ(x−a))/8 over x outside the triple. Difference leaves single and cubic terms divided by four; single terms cancel in aggregate under χ(−1)=−1, cubic sum =−t. Sum leaves constant plus three pair products divided by four; each pair sum over the field is −1 (elementary quadratic character identity). Removing the third marked vertex subtracts its product of incident signs. Sum of the three removed terms is +1 when transitive (two extremes and middle) and −3 when cyclic (all opposite signs). This yields formula.
+
+Exact second moment over uniformly chosen unordered triples: E[t²]=q−3/(q−2). Proof using ordered distinct triples for convenience, expand the square of the cubic character sum by x,y. For x=y the sum over distinct a,b,c is (q−1)(q−2)(q−3). For x≠y, write u_a=χ((x−a)(y−a)); Σu_a=−1, Σu_a²=q−2, Σu_a³=−1. Ordered-distinct triple sum is (Σu)^3−3Σu Σu²+2Σu³=3(q−3). Thus full second moment numerator q(q−1)(q−3)(q+1); divide q(q−1)(q−2). The cyclic proportion is (q+1)/(4(q−2)): subtract q*C((q−1)/2,2) transitive triples from C(q,3).
+
+At q=27, U+D is 5 on transitive and 6 on cyclic. Hasse's |t|≤2√q and the exact parity of U−D force t=±4 on transitive and t=0,±8 on cyclic. The moment forces P(|t|=8)=6/25 and P(t=0)=1/25. Negation reverses all arcs and trace sign, so exact census among 2925 unordered triples:
+- transitive: 1053 each of t=−4,+4;
+- cyclic: 351 each of t=−8,+8, 117 of t=0.
+This is an actual arithmetic trace distribution read from tournament local surroundings without enumerating elliptic curves. It is not an absolute shtuka or global RH argument.
+
+Peer [odd cycle/divisor folded characteristic polynomial](https://github.com/eliottcassidy2000/math/commit/2deeb61d59c9b5924b7855ba961948a3087d94da) connects spectra and named graphs; the present signed common-neighbor statistic reads the elliptic Frobenius trace. Archive roots: [berggren-middle-edge-five-elliptic-factors-and-rank-barrier.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/berggren-middle-edge-five-elliptic-factors-and-rank-barrier.md); [abelian-frobenius-character-path-gluing.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/abelian-frobenius-character-path-gluing.md); [centered-lift-moment-elliptic-trace-readout.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-lift-moment-elliptic-trace-readout.md). Berggren elliptic factors motivate actual point counts, abelian Frobenius clock retains marked transport, centered lift moment reads the missing trace. No hidden-shift or cryptanalytic implications.
