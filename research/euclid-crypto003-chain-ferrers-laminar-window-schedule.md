@@ -1,0 +1,30 @@
+# 003 — Exact abstract chain scheduling: Ferrers width tariffs, laminar windows and one crossing mark
+
+Source [000003 overview](https://github.com/anthropics/crypto-notes/tree/main/notes/000003-fast-mlkem-mldsa), tree 58c3cce5035ef10b7a1725a0b72cf429c694a0af. The source describes parallel batches and serial work as a scheduling problem. This session is standalone elementary bipartite matrix/scheduling theory only: no cryptographic implementation, architecture tuning, operating on secret data or protocol technique. We use no source implementation or timing claim. The general independent-chain model is an abstract toy, not a claim that all actual tasks in the source fit it.
+
+Three older roots: [common-start-nested-window-pareto.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/common-start-nested-window-pareto.md); [laminar-radix-capacity-and-crossing-marks.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/laminar-radix-capacity-and-crossing-marks.md); [two-batch-alternating-threshold-exact-chain-knapsack.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/cut-codes/two-batch-alternating-threshold-exact-chain-knapsack.md). Nested common-start clocks retain one physical start; laminar radix capacity gives zero-loss profiles with crossing-set obstruction; two-batch threshold chains use exact knapsack. We close exact slot feasibility and one additional crossing-window profile in the abstract model.
+
+## Exact Hall-Ferrers schedule test
+
+There are n independent chains with l_i unit-length tasks, tasks within each chain sequential in order. Time t=1..T is a batch of nonnegative capacity c_t; chain i can use times in W_i, with at most one of its tasks per time. Task order within the chain can be imposed by sorting its assigned distinct times. A schedule exists iff for every subset of chains S,
+ sum_(i∈S) l_i <= sum_t min(c_t, #{i∈S:t∈W_i}).
+Proof use an integral flow network source→chains capacity l_i, chains→their permitted times capacity1, times→sink c_t. For a fixed subset of chains kept on the source side, each time's best cut contribution is the min(c_t, number of incident selected chains). Therefore every cut has capacity >=total demand iff the displayed inequalities, and max flow integrality gives an actual binary matrix of occupied slots. The inequality retains the one-slot-per-history constraint: merely mastering total work misses chain-specific ceilings.
+
+With all W_i the same full window, let l_i sorted descending and L_s sum first s. Then only n inequalities L_s<=sum_t min(c_t,s) are needed, because chosen s rows have the same RHS. In particular for constant width B, the exact minimum makespan is max(max_i l_i,ceil(sum l_i/B)). This is the usual Ferrers margin criterion restricted to arbitrary known capacities.
+
+With available widths b<B and costs alpha<=beta, pick t total calls and h wide calls. There is an exact scalar condition:
+ t>=max l_i, and
+ h>=max(0, max_{b<s<=n} ceil((L_s-bt)/(min(s,B)-b))).
+When no s>b take this maximum to be zero. Feasible iff this integer h_min<=t. For fixed t the best cost is alpha*t+(beta-alpha)*h_min, and the global optimum is the min across t from longest chain to max(longest chain,ceil(total/b)). Beyond the all-narrow feasible endpoint more calls cannot improve cost. For s>=B only the largest s matters, so there are at most B-b inequalities plus the total-volume cap. Example lengths (10,10,10), widths2,4, ten batches: total volume alone suggests five wide calls, but the s3 inequality correctly requires TEN. A matrix identity on row prefixes now prices whole chain constraints, not merely slot total.
+
+## Exact laminar-window DP and one crossing group
+
+Assume permitted time sets form a laminar family (nested or disjoint), augment to a rooted laminar hierarchy with all individual time leaves, putting each chain at its exact window node. At node v let L_v(k) be the sum of its k longest locally attached chains. Let F_v(a) be maximum Hall deficit contributed by its subtree, conditional on a selected chain count a from strict ancestor windows. For an internal node,
+ F_v(a)=max_{0<=k<=number local} [L_v(k)+sum_children F_child(a+k)].
+At a single time leaf t replace the sum by -min(c_t,a+k).
+Proof any set of selected chains S contributes sum lengths minus sum clipped slot degrees. Within a given window only number selected matters for the penalty, so choose k longest. In a child subtree every ancestor-selected chain touches each of its times. Different children have disjoint time sets, so maxima add. At leaves the clipped term is precisely the Hall penalty. Consequently max Hall deficit equals F_root(0); the empty subset gives zero, and a schedule exists iff F_root(0)=0. The DP preserves a single integer ancestor-count register and is exact even when many chain labels share windows.
+
+Now allow ONE extra arbitrary crossing window W, carrying any number of additional chains. Condition on exactly h selected from that group, take the h longest lengths there, and replace every leaf penalty by -min(c_t,a+k+h*1[t∈W]). The same recursion is exact, then maximize over h. More generally q distinct crossing windows need one selected-count coordinate for each, not a full 2^n subset search; enumerate those q counts outside. This is a constructive answer in the abstract model to the archive’s laminar zero-loss card's question about the next crossing mark. It is not a claim that the previous algebraic radix profile is equivalent to this schedule.
+
+Replay: independently brute every subset of chains for 2,500 random eight-slot laminar fixtures with up to ten chains, versus hierarchical DP; all agree. The proof, rather than empirical computation, covers arbitrary crossing windows by the explicit additional count state. No crypto performance or security conclusions follow.
+Next 004.
