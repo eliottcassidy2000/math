@@ -180,3 +180,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |175|115|000114|Technology methods excluded; independent [two-mark parity theorem](https://github.com/eliottcassidy2000/math/commit/dafbe0983f806bc040d7c7d60d93c5b41f329fb8).|
 |176|116|000115|Technology methods excluded; independent [zero-row triangle phase](https://github.com/eliottcassidy2000/math/commit/d1b0d5d5a88be999231fb151d4a85504f249d7af).|
 |177|117|000116|Technology methods excluded; independent [odd phase descent](https://github.com/eliottcassidy2000/math/commit/b56bc1c911bb50c4b881cc278d23569aaa403328).|
+|178|118|000117|Technology methods excluded; independent [first mixed phase obstruction](https://github.com/eliottcassidy2000/math/commit/db0904a7ba8d2187dc11ac531a4be17bd88ae150).|
