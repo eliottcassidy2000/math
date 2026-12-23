@@ -35,7 +35,7 @@ After all remaining axes, ledger is <=t−g(s+r−4)/2−sum_remaining(L_d−g).
 
 For even g both subtracted terms are1, yielding U−2. For odd g they are both1/2, or one1/2 and one1 (at most one even d_i). The integer ceiling is U−1. In either case contradiction t<T_g. This proves theorem at every tape length and alphabet.
 
-Example reduced 3,5,7: g=1 T=6, g=2 T=12, g=3 T=17 (one less than independent scale18), g=4 T=22 (two less than24), g=5 T=28 (two less than30). The exact gluing inflation cost is piecewise linear with parity, not simply multiplication.
+Example reduced 3,5,7: g=1 T=6, g=2 T=12, g=3 T=17 (one less than independent scale18), g=4 T=23 (one less than24), g=5 T=28 (two less than30). The exact gluing inflation cost is piecewise linear with parity, not simply multiplication.
 
 For even g=2v and all reduced odd, T_g= v*(sum d_i−2k+2)+k−2; for odd g=2v+1, T_g=g*(sum d_i−2k+2)/2+k/2−1. The common cell's size g becomes the component register, preserving the missing mixed overlap.
 
