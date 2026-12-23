@@ -1,0 +1,44 @@
+# Lonely-runner marked CRT component block peel
+
+2026-12-23. Extends [Riemann S235's shared-prime chamber formula](https://github.com/eliottcassidy2000/each-problem/commit/2a1f5222c24cceba4991280b8085aa6957ff053d) from evaluation of the entire joint measure to a conditional measure/strictness reduction via marked core speeds. The one-speed gcd deletion and small-prime multi-speed shift counting are known (e.g. [The lonely runner conjecture holds for nine runners, Lemmas 4–5](https://borowiecki.dev/pdf/2512.01912#page=2)); our result retains independent overlapping prime components and sharp phase-wise costs rather than asserting the known one-runner result is new.
+
+## 1. Exact finite lift decomposition
+
+Let C be a nonempty set of positive integer speeds (the core), O the outside speeds. For every speed i prescribe one bad arc I_i of length w_i on R/Z; endpoints may be chosen half-open for measure. Put G=gcd(C). At any base time t, all G translates t+j/G, j=0,...,G−1, leave EVERY core phase unchanged. For outside i set
+ q_i=G/gcd(G,v_i), s_i=v_i/gcd(G,v_i) mod q_i.
+Then s_i is a unit mod q_i. The outside bad predicate on j is exactly j mod q_i in a set B_i(t) whose s_i-multiple is a string of consecutive circular residues. Its size lies between floor(q_i w_i) and ceil(q_i w_i). No other data from the physical speed is used after this marked residual phase is retained.
+
+Form the graph on outside indices connecting i,j iff gcd(q_i,q_j)>1. Treat q=1 as its own component. For each connected component A put Q_A=lcm_(i∈A) q_i, and define
+ K_A(t)={j mod Q_A : j mod q_i not in B_i(t) for every i∈A}.
+The Q_A are pairwise coprime and their product divides G. Hence exactly
+       fraction of all G translates good for O = ∏_A |K_A(t)|/Q_A .
+This is an equality on every frozen core fiber (not just an expectation or pairwise-independence approximation). To see it, reduce uniform j in Z/G to the product of the Z/Q_A by CRT; the map is onto with equal-sized fibers. Each condition depends only on its own component.
+
+In particular define b_A=max(0,1−Σ_(i∈A) ceil(q_i w_i)/q_i). By the union bound inside each actual component,
+       μ(C∪O) ≥ μ(C) ∏_A b_A .
+Indeed average the exact fiber fractions over t, using invariance of the core indicators and Lebesgue measure. If every b_A>0 then EVERY individual good core time has a good outside lift, for half-open bad arcs. With closed lonely requirement ||v_it||≥α use the open bad interval (−α,α), with the same upper cardinality bound. The maximum-margin comparison holds even without positive measure at the chosen core witness.
+
+**Exact phase-oblivious gate:** For fixed q_i,s_i and widths, let B_i^max be the inverse image under s_i of any cyclic string of exactly ceil(q_i w_i) residues. Every possible bad word is either such a string or contained in one. All maximal strings are attainable by arbitrary arc phases (for noninteger q_i w_i place an endpoint strictly in the appropriate open interval; for integer length use half-open arcs). Thus every choice of phases leaves a good outside lift iff, in EACH component A separately, no choices of maximal strings B_i^max cover the whole Z/Q_A after the indicated pullbacks. This is a finite exact necessary/sufficient phase-robust criterion, not merely a sufficient union bound. When endpoints are open and q_i w_i integral the same maximum is attained by generic phase. The q=1 case with w>0 may cover its full component, as it should.
+
+The union criterion is sharp given only q_i,w_i in the equal-q/same-reduced-slope class: choose disjoint intervals of the specified maximal lengths until the total fills the whole cyclic group. If their length sum is below q, the minimum good fraction equals the union-bound factor; if at least q it can be zero. Across independent components these adversarial phases can be independently chosen. Distinct physical speeds with same residual slope are obtainable by adding suitable multiples of G. This sharpness is for arbitrary phases, not a claim that a centered unshifted lonely runner row realizes the extremal scheduling.
+
+## 2. Gcd-chain specialization
+
+For O consisting of one i, q_i= gcd(C)/gcd(C∪{i}), exactly the unique highest-exponent residual denominator n_i in S235. For all widths ≤1/2 and q_i≥2 the factor is positive. Thus the earlier one-coordinate gcd deletion can be iterated *without* redoing the full h-clock. A deletion from a current set is legal if it raises its gcd; equivalently one speed has a unique minimum prime valuation. This property persists after deleting any other speed as long as at least two remain. Any subset of ≥2 speeds in which every prime minimum occurs at least twice is protected: no member can be the unique minimum in a superset. The union of protected subsets is protected by the same argument. Consequently the greedy singleton peeling stops at the unique largest protected subset, if one exists; if none exists the process ends at a singleton (which one may depend on order and is trivial to handle). Each deletion's q ratios telescope:
+   ∏_(steps) q_i = gcd(terminal)/gcd(initial).
+The marked measure factors are multiplicative along the deletion chain; at least one factor of two per step, so its length is at most log2 of that gcd ratio. This is an order-independent description of the nontrivial primitive core, not a claim that every speed set has a small core.
+
+The component-block criterion above can delete more than this singleton rule. E.g. two remaining speeds not divisible by 3 both have q=3 on a core multiple of3; neither can necessarily peel individually, but both at once extend every core phase at bad width≤1/3 by the one-forbidden-point-per-speed count.
+
+## 3. Strictness certificate for 13 moving speeds
+
+With target α=1/14, all bad widths w=1/7. To rule out a first counterexample (conditional on smaller cardinalities' LRC bounds), take any G and core C consisting of the speeds divisible by G, nonempty and proper. If each connected component of outside periods q_i=G/gcd(G,v_i) has Σ ceil(q_i/7)/q_i<1, the lower-order core has a strict positive-measure witness at 1/14 and the full row does too. This breaks a single global union-budget into genuinely independent resources. Different outsiders in one component still need the exact cover test.
+
+Example: C=30·{1,2,3,4,5,6}, O={15;10,20;6,12,18,24}, 13 distinct speeds total. Residual periods are one q=2, two q=3, four q=5, and different groups independent. Their allowed fractions are bounded below by 1/2,1/3,1/5, giving ≥1/30 of every core-good fiber. A naive global forbidden union bound charges 1/2+2/3+4/5>1 and says nothing. Singleton peeling alone also does not remove either of the multi-member groups directly. More strongly at margin α=1/10, each group still has at most one forbidden residue per runner (q_i*2α≤1), while the AP core has margin1/7. A concrete witness is t=5/21 (from core optimum 1/210 by adding7/30), with actual margin 1/7 (check all named speeds). Direct rational sweep for α=1/14 on denominator 25200 gives core-good duration 11520/25200 and full-good duration 4576/25200. The sweep checks the midpoint of each interval; all endpoints lie on the denominator grid since each speed divides 1800. Universal lower guarantee μ_core/30 is much weaker than actual measure but independent of signs, actual speeds within the period groups, and core time. This is an explicit sufficient class and a better reduction, not a general proof of LRC.
+
+## 4. Three older splices and exact peer comparison
+
+- [July tight-AP free-rider Lean CRT pin](https://github.com/eliottcassidy2000/math/commit/c189d224848a08850b57b4b669d4524ac62fcc9c) steers one outside runner while preserving a 13-grid optimum. The new fiber subgroup fixes arbitrary core phases and splits multiple outsiders by their actual periods; no tight AP assumption.
+- [Session233 coprime physical moving interfaces](https://github.com/eliottcassidy2000/math/commit/64e98b1f6c73599d6174b89453d7bc494aa929e2) composes literally compatible named controls with coprime scales 37/45. Here CRT components exhibit coexisting independent choices, not a transfer of tournament counts to speeds.
+- [July quarter-fold metric irreducibility](https://github.com/eliottcassidy2000/math/commit/6cdf5d39e624856085c6185372f74a9196ff3825) warns that composite CRT symmetry alone does not split the LRC objective. Our product equality applies ONLY where indicators literally depend on pairwise-coprime component periods in the fixed-core fiber.
+- Peer S235's shared-prime H preserves the whole conditional joint measure; the present block peel retains a smaller, exact phase-fiber criterion after the core is fixed. Known one-speed deletion and small prime shift counting are credited above. The new feature is component-local exact set-cover and multiplicative read budget, not a claim to a universally new gcd reduction.
