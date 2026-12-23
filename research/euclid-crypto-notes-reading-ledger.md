@@ -14,11 +14,12 @@
 | [000207 mod-three correlation](https://github.com/anthropics/crypto-notes/tree/main/notes/000207-mod-three-correlation-bound) | README and all mathematical TeX (digit, waves, blocks, fields, circuits, open, references); formal build pending | [All-characteristic translated layer distance and odd-prime weighted wave](https://github.com/eliottcassidy2000/math/commit/c52b18e100282ce8b75fb2add004ff61ffa1a7d4); concurrent distance proof credited to peer. |
 | [000196 symmetric group diameter](https://github.com/anthropics/crypto-notes/tree/main/notes/000196-symmetric-group-diameter) | README, intro, idea, notation, levels, trace, whole, diameter, limits, related, refs; formal build pending | [Sign-aware Young-square trace cutoff and multishore entropy](https://github.com/eliottcassidy2000/math/commit/0c3d30afd0cc985430c32801ffbe812f52f2d1e6). |
 | [000219 polyhedron diameter](https://github.com/anthropics/crypto-notes/tree/main/notes/000219-polyhedron-diameter-bound) | README and all mathematical TeX (partition, colors, layers, dichotomy, rounds, counting, diameter, limits), intro/refs; independent formal build pending | [Exact tournament cycle geodesic triangulation and hub detour](https://github.com/eliottcassidy2000/math/commit/720c97179ec06d2d2e59137d08022f9635fb4c16). |
+| [000198 affine extractors](https://github.com/anthropics/crypto-notes/tree/main/notes/000198-affine-extractors-negligible-error) | README, all mathematical TeX and references; no Lean rebuild | [Frobenius stride rank and exact nested census](https://github.com/eliottcassidy2000/math/commit/cd18fbe66dd1f08b29bcf13a9ac0098971279cd3). Rotation 1/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 10 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 11 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -33,3 +34,8 @@ Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update,
 196 tree SHA `ddf176995b7aa8bafd76ff81ed273bf294a40f21`. Ninth mathematical pass, including the full trace, Young levels and whole-group argument, not independent formal proof validation.
 
 219 tree SHA `7f61622759304754240a5f09666c7bd1879b789f`. Tenth mathematical pass; weighted link, hard-core fingerprint and common named facets, exact triangulation lift and wheel detour.
+
+## Sequential rotation (owner direction December 23)
+Randomly drawn starting index 198. Order 198–222, then 000–197. Complete each individual substantive research session before advancing. Prior passes do not count toward this new rotation.
+
+Rotation 1/223: 198 tree `76b661eb5e6c08c4058be3b6e4f3d581c572aef1`, next 199. Mathematical source read and new rank lemma with exact census, all 236 tested frequency cells agree.
