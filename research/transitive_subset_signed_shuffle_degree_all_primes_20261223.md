@@ -30,3 +30,15 @@ The first degrees at k=3,4,5,6,7,8,9 are:
 The cubic tetrahedron layer is characteristic-two-specific; over odd fields its Boolean degree is four. At six sites characteristic three has a degree drop, because the three pairs' factorial is divisible by three. This is a literal pairing-and-digit carry obstruction, rather than a count-level equality.
 
 Important scope: this is multilinear degree on Boolean arc coordinates, not the degree of an arbitrary extension of the function to all of F_p^N in an additive Gowers test over that vector space. For odd p the Boolean cube is not an additive subgroup. The theorem provides a canonical multilinear extension; no claim about correlation or inverse bounds follows automatically.
+
+## Finite replay
+Exact integer Möbius transform of the indicator of transitive tournaments on k=3,4,5,6 (generated from the k! linear orders). Degree and leading-support count, as pairs (degree,count):
+
+| k | p=2 | p=3 | p=5,7 |
+|---|---|---|---|
+|3|(2,3)|(2,3)|(2,3)|
+|4|(3,12)|(4,3)|(4,3)|
+|5|(7,60)|(8,15)|(8,15)|
+|6|(11,180)|(10,720)|(12,15)|
+
+Also read 210 exchange.tex, sides.tex and the main rank-defect contraction argument in test.tex: the two independent row/column quotient erasures and gluing via the relation-space image, then four mixed quotient bounds plus three mutual-information terms. This is the source's matrix stability proof, distinct from our signed shuffle computation. Remaining formal proof sections pending.
