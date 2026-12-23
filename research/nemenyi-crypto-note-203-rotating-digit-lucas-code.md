@@ -1,0 +1,21 @@
+# Rotating Frobenius charts: Lucas digit counts and exact even-cycle distance
+
+2026-12-23. Circular pass 22/223 (second, independent session on note 203). [Source 203](https://github.com/anthropics/crypto-notes/tree/main/notes/000203-tanner-codes-constant-rate), reread rate.tex on Frobenius-twisted local Reed–Solomon charts. This is an exact local simultaneous-chart intersection, not the global noncommuting Tanner rate theorem.
+
+Let h be a prime power, r>=2, q=h^r, and 1<=B<=A<h. Take the space of functions f:F_q→F_q such that for every i=0,...,r-1, t↦f(t^(h^i)) has reduced polynomial degree <K=A h^(r−1)+B h^(r−2). Call this the rotating chart code. Monomials of degrees 0,...,q−1 form the evaluation basis. Frobenius substitution cyclically rotates the r base-h digits of a positive exponent below q−1 (zero and q−1 stay distinct); thus the code is spanned by exactly the exponent words whose every rotation is lexicographically below K. These are precisely cyclic digit words in {0,...,A} such that each occurrence of A is followed by a digit in {0,...,B−1}.
+
+**Exact dimension.** It equals L_r, where L_0=2,L_1=A,L_r=A L_(r−1)+B L_(r−2). The digit adjacency matrix has every row for an ordinary digit 0,...,A−1 equal to all ones, and row A equal to the indicators of 0,...,B−1. Closed walks of length r count the legal cyclic digit strings, so the dimension is trace(T^r). On vectors constant on ordinary digits the operator is the two-state matrix [[A,1],[B,0]], and its image lies there. Thus trace(T^r)=λ_+^r+λ_-^r where λ²=Aλ+B. A=B=1 gives the ordinary Lucas numbers: the code's exponent bank is exactly independent sets of the cycle C_r, a genuine Zeckendorf/Ferrers seam rather than a heuristic numerical echo.
+
+**Exact largest exponent.** The legal lexicographically largest word for even r alternates A,B−1. For odd r it has the same alternating prefix of length r−1 then ends in A−1 (A at the last position cannot be followed by the first A). This is also a complete upper bound on possible degree. For even r the maximum E is (Ah+B−1)(q−1)/(h²−1), so minimum nonzero Hamming weight is >=q−E.
+
+**Sharp distance for B=1 and even r.** In this case d_min = q − Ah (q−1)/(h²−1). Put N=(q−1)/(h²−1), and use the norm x↦x^N from F_q onto F_(h²). Select A distinct nonzero constants c in F_h (possible because A<h). The product
+P(x)=product_c ( (x^N)^h + x^N − c )
+has degree AhN. Its exponents arise by taking a monomial of (Y^h+Y-c) products with total selected powers i+j<=A; exponent in Y is ih+j, so both digits <=A, and if one digit equals A the other is 0. Multiplication by N repeats this pair of digits around all r cyclic positions without carries. Hence P is in the rotating chart code. Each nonzero trace value c has h distinct nonzero preimages in F_(h²); each of those has N distinct preimages under the norm. Different trace values are disjoint, so there are exactly AhN zeros, attaining the degree bound. This extends two-chart norm fibers to a true many-chart Fibonacci/Lucas support and trace-norm construction.
+
+**Replay:** 100 parameter choices h=2,...,5, r=2,...,6, 1<=B<=A<h. Direct enumeration of all exponent words verified the dimension recurrence and maximum-degree formula. Field proof assumes h a prime power, and the digit-law replay is valid independently of field structure. For B>1 or odd r we assert the dimension and degree bound, not general distance attainment.
+
+## Three old structural joins
+- [March k-nacci root convergence](https://github.com/eliottcassidy2000/math/commit/76960cb5621908c9b8c9d2b8dfcebd5496d4c89e): the exact two-state recurrence has the same growth root as a marked cyclic digit language.
+- [Curried Pascal zero-defect horizon](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/curried-pascal-zero-defect-horizon.md): all rotated local coefficient windows must be retained, not just one endpoint.
+- [Prime-residue OR and Pascal pulses](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/prime-residue-or-pascal-pulse.md): Lucas/Fibonacci indexing is a literal local adjacency rule in this code, not a statement about actual prime gaps.
+The result extends the two-chart Reed–Solomon intersection and exact two-digit norm results already in the project. It does not settle the global offset/rate tradeoff.
