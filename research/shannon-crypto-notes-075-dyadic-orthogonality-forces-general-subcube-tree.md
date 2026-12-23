@@ -1,0 +1,24 @@
+# Dyadic orthogonality forces every maximal-variable subcube partition to be a tree
+
+Source overview: https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000075-pke-from-worst-case-mcsp/README.md. Transfer only exact Boolean truth-table decomposition, no circuit minimization or cryptographic procedure.
+
+Extend previous eight-clause result 000074 to *all finite subcube partitions of arbitrary unequal codimensions*. Let M nonempty disjoint subcubes partition a Boolean cube, and n be the number of distinct variables fixed in at least one cell. Then n<=M−1. Equality holds iff the partition is the leaf partition of an ordered full binary decision tree with all M−1 internal variable labels distinct. Such a tree is uniquely reconstructed from the partition (ignoring unused ambient coordinates). Thus on n specified variables there are exactly Catalan(n)·n! maximal-variable partitions with M=n+1 cells. If all cell codimensions are k then M=2^k, the tree must be complete depth k, and count reduces to (2^k−1)!.
+
+Proof. With uniform Boolean input let p_i=2^(-k_i) be the mass of cell i, and v_j(i)∈{−1,0,1} report the fixed value at variable j, zero if free. Vectors w_j=(sqrt(p_i) v_j(i)) are nonzero, mutually orthogonal, and orthogonal to w_0=(sqrt(p_i)), because conditional coordinates independent within each subcube and original uniform coordinates independent. Thus n<=M−1.
+
+At equality the normalized columns and w0 form an orthogonal M×M matrix. Let q_j=Σ_i p_i v_j(i)^2 be mass of cells fixing variable j. The diagonal row norm identity is
+    p_i(1+Σ_{j fixed on cell i}1/q_j)=1.
+Choose deepest cell i with codimension K (max across all cells). Then each q_j=m_j/2^K where m_j is a positive integer ≤2^K. On the chosen row the identity becomes
+    Σ_{j fixed} 2^K/m_j = 2^K−1.
+If K>=1 and no m_j=2^K, every summand has strictly positive 2-adic valuation since v2(m_j)<=K−1. Their sum is even in the localization Z_(2), whereas RHS odd. Contradiction. Thus some variable is fixed in *every* cell (q_j=1). This is a dyadic arithmetic argument, not a uniqueness assumption about reciprocal partitions. Indeed the equal-codimension reciprocal tuples cease to be unique at k=6, but the 2-adic forcing works regardless.
+
+Split partition at that global variable into two subpartitions M_0+M_1=M. Each contains at most M_b−1 remaining used labels by the bound already proved. Since total n=M−1, both attain equality and their remaining variable label sets are disjoint. Recursively get fresh-label subtrees; base M=1 is the whole subcube with no additional used variables. Also any other global fixed variable would occur in both halves, contradiction to disjoint label sets. So the root variable is unique, and induction reconstructs the unique ordered tree. Converse immediate by splitting tree nodes; fresh variable at each internal node gives n=M−1. Ordered full binary tree shapes with n internal nodes are Catalan(n), and assigning distinct named labels gives n!. Equal-depth leaves force the complete tree, yielding the second count.
+
+This proves maximal-variable rigidity even across unequal Boolean tilings: the hidden full-depth root is forced by the highest dyadic denominator, then exact dimension forces disjoint children. The user's parent+children intuition now has a precise complete recursion. For n=7 equal codimension3 gives5040; arbitrary codimensions allow Catalan(7)*7!=429*5040=2162160 partitions. The exact count concerns subcube partitions, not tournament isomorphism classes.
+
+## Archive roots
+- [catalan-named-dyadic-odd-chord-torsion-flags.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/catalan-named-dyadic-odd-chord-torsion-flags.md): highest dyadic flags distinguish named extension structure; here the largest denominator forces a global coordinate.
+- [compulsory-star-intersection-two-batch-tree-search.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/compulsory-star-intersection-two-batch-tree-search.md): compulsory stars force a common opening batch; here the orthogonality/dyadic identity actually forces the unique first variable.
+- [complementary-partition-sum-forest-count.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/complementary-partition-sum-forest-count.md): complementary partitions recover coordinates exactly when graph is forest; our extremal dimension likewise forces a full tree, with a Catalan count.
+
+Peer connection: the carousel word decoder and recursive support-boundary work recover structure without enumerating all labeled states. This theorem similarly reconstructs the entire Boolean tiling recursively from an exact rank constraint and a dyadic invariant; not a general SAT or automorphism-tower proof.
