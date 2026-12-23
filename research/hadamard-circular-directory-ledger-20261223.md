@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 97 / 223. Next cursor: 000037 (position 38). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 98 / 223. Next cursor: 000038 (position 39). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -101,3 +101,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |95|35|000034|Technology methods excluded; independent [simultaneous residue and magnitude Hamilton approximation](https://github.com/eliottcassidy2000/math/commit/1143b934ca9ec7d6276ec75a14f716cea2f5305c).|
 |96|36|000035|Technology methods excluded; independent [two-matrix Hamilton gluing and free fine bit](https://github.com/eliottcassidy2000/math/commit/67fc376b10b84f56c24240b85275d507fc9e8a22).|
 |97|37|000036|Technology methods excluded; independent [coprime fine-grid normalized band](https://github.com/eliottcassidy2000/math/commit/ae765fbc53cb08e277a15811d69e475475d22fea).|
+|98|38|000037|Technology methods excluded; independent [shortest dyadic reset words through18](https://github.com/eliottcassidy2000/math/commit/e0bb2135b11b8b3c49fe9ac20260678ee93b5d8d).|
