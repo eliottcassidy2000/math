@@ -10,7 +10,7 @@ At q=e^(−t) the positive trace series factors into P(q) Θ_r(q) with P=prod_m 
 For S the standard independent-variable calculations, or Riemann sums, give
 μ=E S=A/t²+O_r(t^−1),
 σ²=Var S~2A/t³.
-In detail the scaled mean integrands are u/(e^u+1), u/(e^u−1), integrable and decreasing, so error O(t) in their Riemann sums. The variance integrands are u² e^u/(e^u±1)² and their integrals equal twice the corresponding mean integrals by integration by parts. Also the sum of centered absolute third moments of the individual weighted occupations is O_r(t^−4): for tm≤1 a weighted geometric has third moment bounded by a constant t^−3, and for tm≥1 its third moment is bounded by a constant m³e^(−tm); Bernoulli terms satisfy the same aggregate bound. Thus the standardized third-moment sum is O_r(t^1/2)→0.
+In detail the scaled mean integrands are u/(e^u+1), u/(e^u−1), integrable with finite total variation, so error O(t) in their Riemann sums. The variance integrands are u² e^u/(e^u±1)² and their integrals equal twice the corresponding mean integrals by integration by parts. Also the sum of centered absolute third moments of the individual weighted occupations is O_r(t^−4): for tm≤1 a weighted geometric has third moment bounded by a constant t^−3, and for tm≥1 its third moment is bounded by a constant m³e^(−tm); Bernoulli terms satisfy the same aggregate bound. Thus the standardized third-moment sum is O_r(t^1/2)→0.
 
 For the theta variable E Y=O_r(t^−1) by comparison of Gaussian lattice sum with its quadratic-energy moment (or Poisson summation for the shifted theta and its derivative). This holds also for the trivial r=1,2 lattice where Y=0.
 
