@@ -1,0 +1,22 @@
+# Cycle 061 — mixed-degree diagonal shells: reciprocal-degree budget
+
+Manifest 000061 in pinned crypto-notes inventory (title only; no operational material used). Pure integer polynomial geometry extending session 060 and the independently obtained peer cubic case. Roots: [weighted-homogeneous Jacobian chart](https://github.com/eliottcassidy2000/math/commit/ff418d0e7852180482d6c6fe7878b1d8c3c7139a), [mixed-degree ramification packing](https://github.com/eliottcassidy2000/math/commit/142915adc449df653d48ea8bb8745eb52c6fe1ae), [four-site valuation shells](https://github.com/eliottcassidy2000/math/commit/ae071c6054324e10af92485230e206086577ff85). Compare the simultaneous-shore constraints in the current seminar: different degrees have to share a minimum valuation rather than each choosing a separate clock.
+
+Let Q(x)=sum_{i=1}^r A_i x_i^{d_i}, p not dividing any d_i, A_i units, d_i>=2.
+Define alpha=sum_i 1/d_i, E_l=sum_i ceil(l/d_i), I_l={i:d_i divides l}, L=lcm_i d_i. Let
+ B_I(a)=p^{1-|I|} #{u in F_p^I, u!=0, sum_{i in I} A_i u_i^{d_i}=a}; B_empty=0.
+For density D_k(t)=p^{-(r-1)k} #Q(x)=t mod p^k the ALL-depth exact formula is
+ D_k(t)=sum_{0<=l<k,p^l|t} p^{l-E_l} B_{I_l}(t/p^l mod p) + 1[p^k|t] p^{k-E_k}.
+
+Proof: the event all monomials have valuation >=l is exactly x_i in p^ceil(l/d_i) Z_p, mass p^{-E_l}. After dividing output by p^l, the only active terms modulo p are those indexed by I_l. At least one of their source coordinates must be a unit to make the minimum valuation exactly l. On every such residue chart at least one derivative is a unit, so the output quotient is uniform on its leading-digit class. The shell therefore contributes the stated factor p^l times its mass and leading digit density. The terminal shell l>=k maps entirely to zero. These partition all inputs, including arbitrary cancellation of equal minimum terms.
+
+Consequences:
+* alpha<1: finite moment order s>1 has threshold 1/(1-alpha), bounded below it, Theta(k) at equality, and Theta(p^(((1-alpha)s-1)k)) above. The min-entropy deficit is (1-alpha)k log p+O(1).
+* alpha=1: all finite moments bounded. The maximum density grows Theta(k), hence min-entropy loses log k+O(1), iff the full diagonal equation has a nonzero zero over F_p. More precisely D_k(0)=(k/L)*sum_{l=0}^{L-1} p^{l-E_l} B_{I_l}(0)+O(1). If no nonzero zero exists then every such B vanishes and all densities stay bounded.
+* alpha>1: uniform convergence to continuous density with error O(p^(-(alpha-1)k)).
+
+For these claims E_l=alpha*l+O(r) and E_(l+L)=E_l+alpha*L. A target of valuation h sees only l<=h, and the measure of valuation h is at most p^-h. For alpha<1 these estimates bound the moments by a geometric series; to get the matching lower bound use l multiples of L, t=p^l u with u=A_1 mod p, giving a nonzero leading chart and disjoint shells of mass (1/p)p^-l. The terminal zero gives the matching maximum. For alpha=1 the formula gives O(h+1), whose every finite moment is bounded; a nonzero zero at full I appears at l=0 mod L, and conversely a nonzero zero on any I extends by zero coordinates. When none exists, at a nonzero target only l=h can contribute, and the terminal coefficient is bounded. For alpha>1 the omitted sum from k onward and the terminal term are a uniformly summable geometric tail. The limit is continuous as uniform limit of locally constant functions.
+
+Examples: degrees (2,3,6) have alpha=1 exactly (the triangle/hexagon Euclidean reciprocal-angle relation) and the borderline logarithm depends on the actual marked projective zero test. Degrees (2,3,5) have alpha=31/30, guaranteeing continuous density but slow uniform depth rate p^-k/30. Degrees (2,4,4) again alpha=1 (square tiling). Degrees (3,3,3) alpha=1 (triangular tiling). These are exact reciprocal-budget identities, NOT a proof of a Moore graph classification or Fermat/Pollock conjectures. The observed 3->5 geometry hence has an actual local analytic counterpart: different exponent menus can sit exactly on, or arbitrarily near, the same reciprocal-budget wall.
+
+Finite check: mixed degree tuples (2,3),(2,4),(3,5),(2,3,6),(3,3,4),(2,2,3),(3,4,5),(2,3,4,5),(4,4,4,4),(3,5,7); coefficient signs alternate, primes 2,3,5,7 where eligible; k=1..4 and exact counts <=2^52. 76 complete direct convolution histograms, 30,180 target counts, no mismatch. This is local distribution, no claim about global integer or prime adjacency.
