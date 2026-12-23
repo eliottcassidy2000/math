@@ -6,6 +6,7 @@ Started 2026-12-23. Source inventory: 223 directories at the initial listing. Ea
 |---|---|---|
 | 000154 matching SDP | README, idea, full main proof; lifting and other polytopes sampled | [Exact projective line joint-coupling defect via divisible holes](https://github.com/eliottcassidy2000/math/commit/c8607d360d7b58dcdf29ac24e87c0786087b9a52) |
 | 000178 GI | README; detailed recursion, single-coset deduction, five-point reduction; formal base/asymmetry/halving sampled | [Exact partial-color rigidity and prime witness tree count](https://github.com/eliottcassidy2000/math/commit/152eb0ff0106738b66694b9f99c6a939ff3d2bf4) |
+| 000182 polynomial factoring (standalone Paley graph extension) | README, squaring, rank, shifts proof sections | [Exact coset Gram and prime Smith factors](https://github.com/eliottcassidy2000/math/commit/8b68dc3073333d2c2eaaab085af326d50b558ca1) |
 | 000203 Tanner codes | README, idea, rate and distance main proofs; digit-product appendix sampled | [Exact two-digit code distance, semilinear root subline census and grid tensor distance](https://github.com/eliottcassidy2000/math/commit/19baf74baf4fc08333de49895cd901f1f2d5471b) |
 | 000204 locally testable codes | README, construction, complete light-window gluing and section proof; heavy/test/central extension sampled | [Exact complete pair parity-list length and minimum explanation count](https://github.com/eliottcassidy2000/math/commit/72b8c6bcd07b8d492d131c06fbde91c500727c6f) |
 | 000205 three-query correction | README, entropy trades, normal form, stationary pairing/entropy sections, projective examples; other proofs sampled | [First full-ray redundancy boost and split-conic target distance](https://github.com/eliottcassidy2000/math/commit/ef9f5ba277a908e48fc311597bf875f38a30e1ac) |
@@ -18,4 +19,7 @@ Started 2026-12-23. Source inventory: 223 directories at the initial listing. Ea
 | 000218 | README; substantive intro, grow, two | [Physical span-gauge essential covers](https://github.com/eliottcassidy2000/math/commit/eaffb340c89de115516fb14d8832beaffb354514) |
 | 000219 | README; layers, colors, counting, dichotomy, partition, rounds, diameter, limits | [Pinned score fiber connectivity and exact induced-cycle move cap](https://github.com/eliottcassidy2000/math/commit/1cad460ad105f829b781b51421e829e07dd24db7) |
 
-Thirteen distinct note IDs with research extensions so far, six of those with essentially full mathematical proof text reviewed (154,203,213,217,218,219); the other passes have the omissions explicitly specified. Remaining directories are not counted as completed. No formal Lean build rerun in these passes.
+Fourteen distinct note IDs with research extensions so far, six of those with essentially full mathematical proof text reviewed (154,203,213,217,218,219); the other passes have the omissions explicitly specified. Remaining directories are not counted as completed. No formal Lean build rerun in these passes.
+
+## Circular traversal (reset at user request)
+Random start: 182. Range 000000–000222 inclusive (223 directories). Completed in this traversal: 1. Next directory: 183. Count a directory only for an actual mathematical pass, not a title read. Separate skipped/limited unsafe material. Prior passes remain above; the circular count is independent.
