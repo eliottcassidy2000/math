@@ -86,11 +86,12 @@
 | 044 | [All tetrahedral prime-power rails](euclid-crypto044-tetrahedral-all-prime-power-rails.md) | Complete global reduction to prime-index Pell rail plus eight exceptions; no decoding analysis |
 | 045 | [Complete score upgrade optimizer partitions](euclid-crypto045-score-upgrade-all-optimizer-partitions.md) | Exact odd/even maximum and all maximizing score shapes; no key-hiding analysis |
 | 046 | [Near-max score partition spectrum](euclid-crypto046-score-near-max-partition-spectrum.md) | Exact all-order odd/even first deficit band, public tournament geometry |
+| 047 | [Composite carousel top Betti decoder](euclid-crypto047-carousel-top-composite-decoder.md) | Exact normalized first-disagreement and sharp top window; no code analysis |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 73 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 74 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -252,3 +253,5 @@ Rotation 70/223: 044 tree `7f6a202777691e8d4fb1835dabe03887f11e3b14`, next 045. 
 Rotation 71/223: 045 tree `0f58e8bafd9519b27b47f56eaa26b76e31c4c20c`, next 046. Mandatory zero seam and signed run staircase gives simple all-order U max; all even maximal shapes exactly 2p(m)−1, strong2p(m)−3, odd unique regular. Score census through12. 72 distinct overall.
 
 Rotation 72/223: 046 tree `c05814a2422e4bfb2bac4586392530a2f970a403`, next 047. Near-maximum score U spectrum odd p(r)^2 for r<m, even 3p(r)^2+2p(r)[p(m+r)−2P(r)] for r<m−2; strong replaces3 by1. Exhaust n≤14. 73 distinct overall.
+
+Rotation 73/223: 047 tree `20afdb65395a7f2b5eafecab96fdab18baa74f44`, next 048. All composite odd carousel words from normalized top Betti coefficients; first discrepancy 2P−1 common inner prefix product; sharp cache window 2Q/c(Q)−1 smallest composite divisor. 441 words and 4281 pairs. 74 distinct overall.
