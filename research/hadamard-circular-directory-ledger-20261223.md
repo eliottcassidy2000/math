@@ -176,3 +176,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |171|111|000110|Technology methods excluded; independent [all dimension rank2 Frobenius variance optimum](https://github.com/eliottcassidy2000/math/commit/249b55f3a5232c99d5872f0fbe4b074263597c25).|
 |172|112|000111|Technology methods excluded; independent [all-rank partial-trace SIC dictionary](https://github.com/eliottcassidy2000/math/commit/2de57e01203b1aaf22d2a31b875fa3bca2a3b4b5).|
 |173|113|000112|Technology methods excluded; independent [ETF zero minor seam](https://github.com/eliottcassidy2000/math/commit/dc3b2a2365dcd11bf246847056b6aece09d15a71).|
+|174|114|000113|Technology methods excluded; independent [two-shore ETF boundary](https://github.com/eliottcassidy2000/math/commit/a862e621b46112a353b1784e8391abaf705afdef).|
