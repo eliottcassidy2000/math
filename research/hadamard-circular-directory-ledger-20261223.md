@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 54 / 223. Next cursor: 000217 (position 218). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 55 / 223. Next cursor: 000218 (position 219). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -58,3 +58,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |52|215|000214|[Signed Gram list weighting with one spare per wall](https://github.com/eliottcassidy2000/math/commit/b3b6f1b6a4bf5a30b4fba10d2481bb07f6c80f25).|
 |53|216|000215|[Robust arbitrary modular outdegree targets from residual cut density](https://github.com/eliottcassidy2000/math/commit/04c4fc3ffdad4798b6a0b86fc5a44b8ad49131f0).|
 |54|217|000216|[Sharp radial Gaussian edge-sum correlation ceiling on trees](https://github.com/eliottcassidy2000/math/commit/e43b2aecca077d0a4694b07b2d3a71e20727edf1).|
+|55|218|000217|[Score-fiber cycle-flip slicing lower and coordinate frontiers](https://github.com/eliottcassidy2000/math/commit/5a9a176ea418c47bc91ec125bfa517ac81eede8b).|
