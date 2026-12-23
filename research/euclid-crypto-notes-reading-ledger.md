@@ -15,11 +15,12 @@
 | [000196 symmetric group diameter](https://github.com/anthropics/crypto-notes/tree/main/notes/000196-symmetric-group-diameter) | README, intro, idea, notation, levels, trace, whole, diameter, limits, related, refs; formal build pending | [Sign-aware Young-square trace cutoff and multishore entropy](https://github.com/eliottcassidy2000/math/commit/0c3d30afd0cc985430c32801ffbe812f52f2d1e6). |
 | [000219 polyhedron diameter](https://github.com/anthropics/crypto-notes/tree/main/notes/000219-polyhedron-diameter-bound) | README and all mathematical TeX (partition, colors, layers, dichotomy, rounds, counting, diameter, limits), intro/refs; independent formal build pending | [Exact tournament cycle geodesic triangulation and hub detour](https://github.com/eliottcassidy2000/math/commit/720c97179ec06d2d2e59137d08022f9635fb4c16). |
 | [000198 affine extractors](https://github.com/anthropics/crypto-notes/tree/main/notes/000198-affine-extractors-negligible-error) | README, all mathematical TeX and references; no Lean rebuild | [Frobenius stride rank and exact nested census](https://github.com/eliottcassidy2000/math/commit/cd18fbe66dd1f08b29bcf13a9ac0098971279cd3). Rotation 1/223. |
+| [000199 Ajtai–Linial](https://github.com/anthropics/crypto-notes/tree/main/notes/000199-ajtai-linial-optimal) | README, all substantive TeX and refs; no Lean rebuild | [Signed Walsh graded A000568 and exact tree frontier](https://github.com/eliottcassidy2000/math/commit/031ca39eebdfdb350e2316e16ab0815ee8a3bbdc). Rotation 2/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 11 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 12 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -39,3 +40,5 @@ Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update,
 Randomly drawn starting index 198. Order 198–222, then 000–197. Complete each individual substantive research session before advancing. Prior passes do not count toward this new rotation.
 
 Rotation 1/223: 198 tree `76b661eb5e6c08c4058be3b6e4f3d581c572aef1`, next 199. Mathematical source read and new rank lemma with exact census, all 236 tested frequency cells agree.
+
+Rotation 2/223: 199 tree `266c8ab85d459c18dc9a00d48548b45a16e5b413`, next 200. Signed Walsh Hilbert polynomial, support tree criterion, sharp stabilization and last two arrival counts. All supports through n=6 independently replayed; integer cycle-type counts through n=14.
