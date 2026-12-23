@@ -27,6 +27,7 @@
 | 208 | sharp anchored quadratic noise and stability radius | [Proof](https://github.com/eliottcassidy2000/math/commit/d1c8d36b1dea55f6d26bf7537d30606c8550fd79). Rotation 11/223. |
 | 209 | independent factor OR scale budget | [Sharp logarithmic integral](https://github.com/eliottcassidy2000/math/commit/eb03662c7386ba5a4c1b37dfe24ae1c76e2f1695). Rotation 12/223. |
 | 210 | factor-two shrink sharpness and Catalan clock | [Exterior Pascal proof](https://github.com/eliottcassidy2000/math/commit/ce21acb00ec6abcedaad5d56c492b1aa050b032b). Rotation 13/223. |
+| 211 (rotation revisit) | exact active square-zero jet reduction | [Proof and quartic census](https://github.com/eliottcassidy2000/math/commit/8af536dbcdadff9431a25769057a7713b3f7f8f9). Rotation 14/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -75,3 +76,5 @@ Rotation 11/223: 208 tree `4e13b33b41315734c86a75560732e11c40b2ca64`, next 209. 
 Rotation 12/223: 209 tree `e7491f336134aa135e0f70abe28fba00ff471944`, next 210. Exact leading high-reliability constant for independent Bernoulli OR factors: 0.863785551142 L ln n. Uniform harmonic lower bound and log-spaced rate upper construction; 209,664 weight cases replayed. 21 distinct source directories overall.
 
 Rotation 13/223: 210 tree `8f43ab1c8c21d43043b0754bde531a6520f48c38`, next 211. Noncommutative rank of exterior wedge family exactly computed on every parameter subspace, factor-two source lemma sharp, Catalan odd-increment even-plateau law. 4,096 exact increments. 22 distinct source directories overall.
+
+Rotation 14/223: 211 tree `59500ac2c0a6482db75cc4eaada83b50dc644752`, next 212. Exact all-depth conditional reduction on isotropic singleton rank using ring automorphism; depth 4,5 closed; six-site no-singleton quartic Fourier types ranks6,10,14. 1,052,672 pair assignments and 32,768 rank masks. 22 distinct source directories overall (211 was previously read).
