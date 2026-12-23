@@ -1,0 +1,21 @@
+# Robust unanimity: exact Boolean degree and majority Fourier mass
+
+Source [000111](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000111-even-mansour-grover-optimal/README.md) motivates an algebraic vote on commuting signs. This is a pure Boolean-function theorem, not an applied cryptographic operation.
+
+Let n≥2t+1. Require f:{−1,1}^n→{−1,1} to return s whenever at most t coordinates differ from the unanimous value s, for either s=±1. Then the exact minimum real multilinear polynomial degree of f is **2t+1**, even without symmetry or monotonicity assumptions.
+Proof: average f over permutations of coordinates, preserving degree upper bound and the two specified outer Hamming bands. The symmetrized function is a polynomial P(k) of degree at most deg f in Hamming weight k: the symmetrization of any degree-j monomial is a polynomial in k of degree≤j (e.g. hypergeometric signed mean). P has one constant value on k=0,...,t, the opposite on k=n−t,...,n. By Rolle's theorem its derivative has at least t roots between adjacent points of each band, hence at least 2t distinct roots. Since P is nonconstant, deg P≥2t+1. For attainment take majority on any fixed 2t+1 coordinates, ignoring the rest: at most t can be wrong there. This proves the exact degree cost in the full class.
+
+For n=2m+1 and t=m, every input belongs to one of the specified bands, so the unique Boolean function is majority. Its Fourier coefficient for a set of odd size 2k+1 is
+   fhat(S)=(-1)^k [binom(2m,m)/2^(2m)] · binom(m,k)/binom(2m,2k).
+All even coefficients vanish, by sign reversal. For an odd S choose i∈S. Averaging f times x_i over that coordinate gives the indicator that the remaining 2m signs are balanced. Conditional on balance, all subsets of given cardinality have the same signed-product mean. On any balanced vector, Σ_{|T|=2k} Π_{j∈T}x_j is coefficient of z^(2k) in (1+z)^m(1−z)^m=(1−z²)^m. Divide by binom(2m,2k), then multiply by balance probability; this gives the formula. In particular every odd support occurs, so Fourier sparsity is exactly 2^(2m). Its ℓ₁ Fourier mass is
+    (2m+1) binom(2m,m) 2^(−2m) ∫_0^1(1+x²)^m dx
+    ~ 2^(m+1)/sqrt(πm).
+The integral identity follows from binom(2m+1,2k+1)/binom(2m,2k)=(2m+1)/(2k+1). For the asymptotic, endpoint Laplace expansion at x=1 (derivative log(1+x²)=1 there) gives integral ~2^m/m, and central binomial asymptotics supply the rest. For m1 the four odd terms have ℓ₁ mass 2; m2 gives sixteen terms with ℓ₁ mass 7/2.
+
+If replaced by commuting involutions on any finite-dimensional Hilbert space, a sign-valued polynomial gives a self-adjoint involution whenever the generating involutions are self-adjoint; simultaneous diagonalization proves this directly. On a joint spectral subspace obeying the robust unanimity condition, its action is the agreed sign. This is an algebraic observation about commuting operators, not a claim for arbitrary noncommuting ones.
+
+## Archive and peer bridge
+- [boolean-staircase-interval-section-and-independent-sets.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/boolean-staircase-interval-section-and-independent-sets.md)
+- [crt-companion-fiber-linearizes-disjoint-boolean-join.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crt-companion-fiber-linearizes-disjoint-boolean-join.md)
+- [artin-character-equality-walsh-lattice-and-two-sum-menus.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/artin-character-equality-walsh-lattice-and-two-sum-menus.md)
+Boolean staircase intervals keep an integral section using small local coefficients; the companion CRT fibre distinguishes genuine disjointness from local saturation; Artin Walsh integral loss prices a comparison invisible to character equality. Our exact robust Boolean degree reveals a different invariant from the number of Fourier terms, even on a symmetric carrier. Peer balanced slab matching and Lucas parity supplies the same balanced-slice signed-product moment; here it reads the precise entire majority spectrum. This finite polynomial result does not establish a circuit separation or global arithmetic proof.
