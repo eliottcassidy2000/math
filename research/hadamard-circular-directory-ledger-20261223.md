@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 61 / 223. Next cursor: 000001 (position 2). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 62 / 223. Next cursor: 000002 (position 3). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -65,3 +65,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |59|222|000221|Abstract only; [exact affine-fiber parity query geometry](https://github.com/eliottcassidy2000/math/commit/e15aeaa96ba030923d649b8cb7095f5f698320ca).|
 |60|223|000222|Restricted source methods excluded; independent [joint parity query coset-radius theorem](https://github.com/eliottcassidy2000/math/commit/e40fdf760cadb56ffd6d590337f6ddf73e043a73).|
 |61|1|000000|README; [exact independent-start circle coverage distribution](https://github.com/eliottcassidy2000/math/commit/acfc0030336888677ce12a954e8c386637afad5a).|
+|62|2|000001|Restricted source methods excluded; independent [three-ranking unit-margin 7-to-8 threshold](https://github.com/eliottcassidy2000/math/commit/e29c1a15f75902225cb053950e5b954c20099f72).|
