@@ -74,3 +74,27 @@ In particular at R=100 the sharp worst value is 283 (99,88,96), exceeding the pe
 * [Peer permutation-return signed mass ideal](https://github.com/eliottcassidy2000/math/commit/6450d0edd48357e4548783e6480cc938f19cf54f) identifies gcd feasibility in a connected component; the new theorem prices the direct sum of components when local budgets are measured together, not separately.
 
 The resource lower bound is purely signed integral and genuinely local-to-global. It neither constructs a graph violating Erdős #151 nor assumes that signed feasibility implies a two-color selector.
+
+Exact finite replay for the one-component table (JavaScript):
+```js
+function solve(R){
+ let primes=[];for(let p=2;p<=R;p++)if(primes.every(q=>q*q>p||p%q))primes.push(p);
+ function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+ let best=2*R-1,who=[R,R-1];
+ function evaluate(ps,P){
+  let opts=ps.map(p=>{let b=P/p,out=[];for(let t=Math.floor(R/b);t>=1;t--)if(t%p)out.push(t*b);return out});
+  if(opts.some(a=>!a.length))return;
+  let suffix=Array(opts.length+1).fill(0);for(let i=opts.length-1;i>=0;i--)suffix[i]=suffix[i+1]+opts[i][0];
+  function dfs(i,sum,g,sel){if(sum+suffix[i]<=best)return;
+   if(i===opts.length){if(g===1){best=sum;who=[...sel]}return}
+   for(let x of opts[i]){if(sum+x+suffix[i+1]<=best)break;dfs(i+1,sum+x,gcd(g,x),[...sel,x])}
+  }dfs(0,0,0,[]);
+ }
+ function rec(ps,P,start){if(ps.length>=3)evaluate(ps,P);
+  for(let i=start;i<primes.length;i++){let p=primes[i],p1=ps[0]??p;
+   if(P*p/p1>R)break;rec([...ps,p],P*p,i+1)}
+ }rec([],1,0);return {R,best,who};
+}
+console.log([10,20,30,50,75,100,105,120,150,200,250,300,400,500,750,1000,1500,2000].map(solve));
+```
+This recursion prunes only when the largest feasible retained-prime product exceeds R, or the sum of largest remaining sizes cannot improve the current exact maximum.
