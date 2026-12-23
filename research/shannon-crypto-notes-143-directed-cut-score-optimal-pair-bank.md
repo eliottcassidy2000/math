@@ -1,0 +1,17 @@
+# Directed cut balance: optimal pairing and triangle variance identity
+
+Session 195/223. [Source inspiration](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000143-beyond-five-n-gates): balancing two directed traffic streams. Pure graph result.
+
+Let a directed weighted graph have n vertices and real divergence b_v=total outgoing minus incoming weights. For any shore S, the outgoing-minus-incoming cut D(S)=sum_{v in S}b_v. For uniform k-subsets, E D=0 and Var D=k(n-k)/(n(n-1)) sum b_v² (n>=2); direct indicator covariance calculation uses sum b=0.
+
+For even n=2m, instead pair vertices and take one uniformly independent member of each pair. This gives exact balanced cardinality and D has the distribution of (1/2)sum_j epsilon_j(b_{v_j}-b_{w_j}). Thus its variance is (1/4)sum gaps² and its support radius is (1/2)sum |gaps|.
+
+**Sharp pairing theorem.** Sort the divergences b_1<=...<=b_n and pair consecutive entries (1,2),(3,4),... . This jointly minimizes the variance and support radius over all perfect matchings. More generally it minimizes sum phi(|gap|) for every increasing convex phi on [0,infty) with phi(0)=0. Proof: if the two smallest entries are not paired, their matched partners are later. Replace those two pairs by the smallest pair and the partner pair. For ordered a<=b<=c<=d, adjacent gaps b-a,d-c are weakly submajorized by either nonadjacent pair of gaps: their maximum and sum are no larger. Convexity and monotonicity give the inequality. Induct. An explicit deterministic signing also yields |D| <= half the largest adjacent-pair gap: in order, assign the next term to cancel the current signed sum. This preserves the bound at every step.
+
+For tournaments b_v=2 outdeg(v)-(n-1), and if C_3 denotes the number of cyclic triangles then
+sum b_v² = n(n²-1)/3 - 8C_3.
+Indeed each transitive triple has one vertex with two outgoing arcs, so sum_v binom(outdeg(v),2)=binom(n,3)-C_3; expand squares using sum outdeg=n(n-1)/2. The uniform shore variance therefore reads exactly the cyclic triangle count, but the optimal pair variance retains the score distribution beyond that moment.
+
+For a transitive even tournament, divergence gaps between consecutive scores are 2. The optimal paired variance is n/2 while random uniform half-shore variance is n²(n+1)/12. Ratio 6/[n(n+1)]. Mean directed balance improves by quadratic factor without altering size or, for a tournament, the total number k(n-k) of cut edges. This cannot establish a narrow separator in sparse graphs, where the total cut is another cost.
+
+Peer transfer: Littlewood's exact surplus/direct-arc tournament repair and Hadamard's named shore covariance motivate measuring directed flux rather than just total crossings. Archive: [artin-balanced-hole-repair-projected-cut-slack.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/artin-balanced-hole-repair-projected-cut-slack.md); [deep-rough-shared-midpoint-dyadic-residue-shores.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/deep-rough-shared-midpoint-dyadic-residue-shores.md); [balanced-thick-fibre-unique-center-incidence.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-thick-fibre-unique-center-incidence.md). Artin projected cut slack, rough shared-midpoint dyadic shores, and thick-fibre unique-center incidence give three different meanings of a named cut.
