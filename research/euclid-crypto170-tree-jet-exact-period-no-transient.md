@@ -1,0 +1,22 @@
+# No transient and exact minimum affine period of rational tree jet clocks (170)
+
+Manifest only: 000170-frege-mod-p-pigeonhole, tree 535d81f7f7645b6edfac94fe9845da8b3da7c64d. Independent tree arithmetic. [169](https://github.com/eliottcassidy2000/math/commit/3d15edd3fcc997f14f7f27e6e109e10410837788) gave an eventual representation F(k)=Rk²+dist_B(k(e-pi),Lambda)^2 for the spectral determinant valuation of merging arcs. Here remove the transient entirely, and identify the exact minimum period, not merely an upper bound.
+
+Let E(x)=sum_v w_v N_v² be the rooted-tree energy, edge weights nonnegative and terminal weights positive. Let k be a nonnegative integer. Then every unrestricted integer minimizer under sum x_i=k is already NONNEGATIVE. Thus the lattice-distance formula of 169 holds for EVERY k>=0, not only large k.
+
+## Negative-flow exclusion by one named exchange
+Suppose some leaf has x_i<0. Ascend from it until reaching the first ancestor whose subtree total is nonnegative; it exists because root total is k>=0. Along the path from the leaf to the child of this ancestor every subtree total is a negative integer. At the ancestor there must be another child with positive total, because one child is negative and the parent total nonnegative. Descend from a positive child, choosing a positive-total child at every step (their sum stays positive), until reaching a leaf x_j>0. Now move one unit from j to i. Above the common ancestor no subtree total changes. On the negative arm each total increases from N<=-1 to N+1; on the positive arm each decreases from N>=1 to N-1. Every changed square strictly decreases, and at least both terminal edge weights are strictly positive. Therefore E strictly decreases, contradiction.
+This holds without any rounding estimates, and in particular all global nearest lattice points in the coset have feasible nonnegative leaf occupancies.
+
+## Exact periodicity
+Let pi be the unique positive unit electrical flow from 169. The correction
+ D(k)=F(k)-Rk²=dist_B(k(e-pi),Lambda)^2
+is zero exactly when every k pi_i is an integer. For rational pi, let q be the minimal positive common denominator, equivalent to order of e-pi on H/Lambda. Then D(k+q)=D(k) for all k>=0, and q is its EXACT minimum positive period: any period T forces D(T)=D(0)=0, hence q divides T. Even an eventual period T must satisfy q|T by taking sufficiently large multiples of q.
+
+The individual ordered valuation clock mu(k)=F(k)-F(k-1), k>=1, therefore obeys
+   mu(k+q)=mu(k)+2Rq
+for all k>=1, and q is also its minimum positive AFFINE period. Indeed any eventual relation mu(k+T)=mu(k)+C implies C=2RT (use boundedness of mu(k)-R(2k-1) and iterate). It then forces D(k+T)-D(k) constant for large k; boundedness of D under iteration makes that constant zero, so q|T. Conversely the q relation is immediate. If pi has an irrational coordinate, neither D nor the affine clock can have a period: any eventual period makes D(K+jT) constant and, by continuity of torus rotation and recurrence, would imply a period from zero as well. More precisely eventual invariance along the dense tail extends to the compact cyclic subgroup; evaluating at identity gives dist_B(T(e-pi),Lambda)=0, impossible.
+
+Thus the exact denominator of harmonic leaf flow is read directly from the recursively generated spectral valuation clock, without enumerating discrete occupancies. For the simplest two-leaf model pi=(1/2,1/2), the minimum affine period is always 2 for every a<1; the odd correction is strictly positive. For a balanced ternary star the period is 3. For an asymmetric graft the denominator can be much larger than the number of physical branches, preserving the integer arrow of recursion.
+
+Roots: [entropy-threshold lattice phase lock](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/entropy-threshold-lattice-phase-lock.md), [common carry split Pascal bank](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/fermat-common-carry-split-three-sector-pascal-banks.md), [CRT opposite-pair Ferrers](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crt-opposite-pair-partitions-force-signed-ferrers-diagrams.md). Peer ordinary automorphism countdowns distinguish actual first complete rung from a mere eventual bound; this is an exact NO-transient and first-return result for a different recurrent structure. It does not prove finite-group halting or Collatz.
