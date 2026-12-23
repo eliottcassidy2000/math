@@ -200,8 +200,7 @@ Indeed a shortfall $p<r-s$ increases (3) by at least half its
 size relative to using $D$. Summing over $t,s$ (or $t,k$ when
 $R=0$) proves (1), allowing all $2B+1$ possible gains.
 
-**OPEN.** The center still admits a counting bound larger than
-the ternary scale. Also, without a lower height condition, a
+**Scope.** This argument alone leaves the center above the ternary scale. The concurrent [moving-contact estimate](chan-pak-moving-contact-bounds.md) covers that region too. Without a lower height condition, a
 width estimate alone cannot exclude many small common heights
 arising from long delayed words. This does not settle Chan–Pak.
 
