@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 59 / 223. Next cursor: 000222 (position 223). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 60 / 223. Next cursor: 000000 (position 1). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -63,3 +63,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |57|220|000219|[Exact score-polytope adjacency and triangle-reversal metric](https://github.com/eliottcassidy2000/math/commit/b42484de0283ca7cb05b84eb6915548204cc9611).|
 |58|221|000220|[Quantum cycle-state entropy exact double incidence nerve](https://github.com/eliottcassidy2000/math/commit/2838496e9784c93487f8ecf35761a8fd26a03178).|
 |59|222|000221|Abstract only; [exact affine-fiber parity query geometry](https://github.com/eliottcassidy2000/math/commit/e15aeaa96ba030923d649b8cb7095f5f698320ca).|
+|60|223|000222|Restricted source methods excluded; independent [joint parity query coset-radius theorem](https://github.com/eliottcassidy2000/math/commit/e40fdf760cadb56ffd6d590337f6ddf73e043a73).|
