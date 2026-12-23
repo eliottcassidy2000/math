@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 84 / 223. Next cursor: 000024 (position 25). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 85 / 223. Next cursor: 000025 (position 26). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -88,3 +88,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |82|22|000021|Technology methods excluded; independent [one-apex Hamilton cut law](https://github.com/eliottcassidy2000/math/commit/cc617a5c12b0ac8c3b9534c76ca9b2491cb86e69).|
 |83|23|000022|Technology methods excluded; independent [spectral cut cap 7162](https://github.com/eliottcassidy2000/math/commit/cb56bb7ac54679100ae2a3c9c00f410fb5da0dd2).|
 |84|24|000023|Technology methods excluded; independent [odd-even second-largest Hamilton count](https://github.com/eliottcassidy2000/math/commit/a9b5be4deefc7e9c6086813611f6c8f22b896563).|
+|85|25|000024|Technology methods excluded; independent [asymmetric dyadic Hamilton word register](https://github.com/eliottcassidy2000/math/commit/32a63fd11f3160ee03cd07b8dd34663171c9e5f7).|
