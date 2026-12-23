@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 32 / 223. Next cursor: 000195 (position 196). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 33 / 223. Next cursor: 000196 (position 197). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -36,3 +36,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |30|193|000192|All-prime consecutive-offset LCM loss convex-order minimum|9203ea4319b9cba3c2f5a292efcb0dda94af9454|
 |31|194|000193|Vector lamps all-subspace simultaneous union-error rank|42d7f5a9b9a40c4db88ede753ef69d2f17bb65bf|
 |32|195|000194|Generalized Howie tower canonical locally indicable quotient|4cd04282dde95f823f421ccb93db05b8303a8ba4|
+|33|196|000195|Additive quotient exact degree and regular module remainder|ea966356600bccabb0b81bfdc625f358eced23ab|
