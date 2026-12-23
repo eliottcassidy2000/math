@@ -20,7 +20,7 @@ Two pentagons on opposite sides of a system, with their perfect matching, induce
 
 Conversely an induced Petersen containing a seed P has its complementary pentagon Q perfectly matched to P (the usual Petersen property, or count from unique-common-neighbor); hence Q is a full component of X. So these are all induced Petersens through P.
 
-HS has 1260 pentagons (each vertex belongs to 3·6²=126 of them, or by the Moore pentagon count), each belongs to exactly ONE system, each system has ten. Therefore
+HS has 1260 pentagons (each vertex belongs to C(7,2)·6=126 of them, or by the Moore pentagon count), each belongs to exactly ONE system, each system has ten. Therefore
 * 126 systems, pairwise disjoint as sets of named pentagons (not necessarily as sets of graph edges);
 * 4 anticomplete pentagon partners per pentagon, hence 2520 unordered anticomplete pairs;
 * 5 perfectly matched pentagon partners per pentagon, hence 3150 unordered matched pairs;
