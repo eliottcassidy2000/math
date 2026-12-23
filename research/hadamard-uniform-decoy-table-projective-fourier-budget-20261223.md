@@ -1,0 +1,23 @@
+# Uniform decoy rows as a projective Fourier cover
+2026-12-23 — Hadamard. Pure finite affine geometry.
+
+Let a local relation be an affine space X=x_0+C⊆F_q^n, with C of dimension d and each coordinate projection nonconstant. A uniform-decoy table is a nonempty finite multiset of rows in X in which each coordinate has exactly the same number of occurrences of every field symbol. Let L(X) be its least length.
+
+**Exact q-row criterion.** L(X)≥q, and equality holds iff C contains a vector with all n coordinates nonzero. Sufficiency: the q points on any affine line in that direction have uniform projections. Necessity: in a q-row balanced table each coordinate is a permutation of F_q, so the difference between any two distinct rows of the table is a full-support vector in C. This criterion is not restricted to linear table parametrizations.
+
+Now identify C with parameter space V=F_q^d. Each coordinate is a nonzero linear form ell_i on V plus a constant. Let D be the union of the nonzero vectors on the projective lines F_q ell_i in the dual space V*. Fix a nontrivial additive character ψ of F_q obtained through its trace to the prime field. For a uniform empirical distribution μ of a decoy table on parameters V, the coordinate marginals are uniform iff
+μhat(ξ)=E_{v~μ} ψ(ξ(v))=0 for all ξ∈D.
+Indeed a uniform F_q-valued coordinate is equivalent to vanishing of all of its nontrivial additive character moments, and these are represented exactly by the nonzero scalar multiples of its defining linear form.
+
+**General sharp bounds by missing directions.**
+- If W⊆V* is a linear subspace containing no vector of D, the uniform table on W^⊥ has length q^(d−dim W) and is balanced in every coordinate.
+- If L⊆V* is a set of frequencies with every nonzero pair difference in D, then the characters indexed by L are orthonormal in L²(μ). Consequently every balanced table has at least |L| distinct parameter points, and hence at least |L| rows even when duplicates are allowed.
+These are dual certificates: an admissible unseen subspace supplies the table, while an all-separating named difference set supplies a lower bound.
+
+**Exact cases.** If the coordinate directions cover every projective line of V*, all nonzero Fourier coefficients vanish. The empirical distribution must be uniform on V by finite Fourier inversion, so L(X)=q^d and the optimal table consists of every parameter exactly once. If the only missing projective directions are precisely the nonzero lines in a subspace W of dimension e, then L(X)=q^(d−e): the construction above attains it; to prove the lower bound choose one representative of each coset of W in V*, whose pairwise differences are outside W and thus in D. This includes the case of exactly one missing direction (e=1). More general missing-direction configurations have an explicit clique versus subspace sandwich, not a claim that the two always coincide.
+
+**Single linear constraint.** A full-support equation Σ_i a_i x_i=b with k≥2 and all a_i nonzero has L=q for q>2, or for q=2 and even k. After rescaling, choose k nonzero field elements summing to zero: use opposite pairs and, for odd k, a nonzero triple (1,c,−1−c) with c∉{0,−1}, which exists for q>2. For q=2 and odd k≥3, no full-support homogeneous solution exists, so two rows are impossible; four suffice. Use a parameter pair (u,v)∈F_2², choose three coordinate forms u,v,u+v, and pair the remaining k−3 coordinates using equal nonzero forms; add any particular solution of the equation. Each column is balanced. Hence the first odd-arity binary obstruction costs exactly a four-row decoy table, not three; for q>2 the obstruction disappears.
+
+**Local transport.** Suppose a constraint network requires each decoy color class to have uniform coordinate marginals. For any common row count L for which each local relation has a balanced L-row table, take every variable table with the same uniform multiset of L symbols. At each incidence choose an independent bijection matching identical symbols. This produces all required local decoy rows, even if the underlying global CSP is inconsistent; the permutations around cycles need not agree. This statement is only about independent named incidence transports. If the problem imposes common holonomy around a cycle, the construction does not establish feasibility. The least common decoy count is a common element of the additive semigroups of feasible local row counts; it need not be inferred from just local ranks.
+
+This extracts a projective/Fourier geometry of local balanced row tables, not a new full proof-depth hierarchy, and does not concern operational masking.
