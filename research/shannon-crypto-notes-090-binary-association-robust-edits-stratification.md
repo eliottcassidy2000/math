@@ -1,0 +1,23 @@
+# Binary association: sharp label, outcome and latent-family budgets
+
+Source [000090](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000090-broken-pke-designs/README.md) reports observational counts and acknowledges hindsight and correlated families. The following concerns only arbitrary two-by-two statistical tables, not cryptanalytic methods or conclusions about individual systems.
+
+Let N observations have g marked group memberships, T positive outcomes, and a observations with both. D=Na−gT=ad−bc in the conventional four cells (a,b,c,d). Assume D>0 and both groups nonempty.
+
+1. Fixed group and outcome totals. Exchange the group labels of one positive marked observation and one negative unmarked observation. Each exchange lowers D by exactly N, and no exchange can lower it more. The exact minimum number of such exchanges to reach D≤0 is ceil(D/N). Both required types occur in sufficient numbers: D/N≤min(a,d). A swap changes two named records.
+2. Outcome totals fixed; arbitrary individual group relabeling. Moving a marked positive out lowers D by N−T; moving an unmarked negative in lowers D by T. Both opposite moves increase D. If T≤N/2, the maximal gain per relabel is N−T, attainable ceil(D/(N−T)) times since D=a(N−T)−bT≤a(N−T). If T≥N/2 the corresponding optimal move is an unmarked negative into the marked group, with budget ceil(D/T). Thus exact minimum ceil(D/max(T,N−T)) for the determinant sign (allowing empty groups as zero determinant). If nonempty groups are required and the attaining move empties one, either a nonempty alternative of the same cost exists or use the next admissible pair of integer move counts; the examples below remain interior.
+3. Group totals fixed; arbitrary flip of individual outcomes. Exactly similarly, the minimum is ceil(D/max(g,N−g)), since flipping unmarked negatives positive lowers D by g and flipping marked positives negative lowers D by N−g. The sign remains a two-group comparison throughout.
+
+At the first table (37,28,4,56), D=1960: 16 swaps, 24 individual group relabels, or 31 outcome flips. At the second (70,222,12,174), D=9516: 20 swaps, 25 group relabels or 33 outcome flips. These are edit budgets, not estimates of actual bias.
+
+## Hidden-family separation theorem
+Suppose there is a latent family Z, with distributions P and Q in the marked and unmarked group. Assume positivity of both groups in each used family and conditional positive-outcome rates u_z≤v_z (no positive association within any family). Then the observed excess Δ is at most TV(P,Q). Indeed
+  Δ=Σ P_z u_z−Σ Q_z v_z ≤ Σ(P_z−Q_z)v_z ≤ TV(P,Q).
+More generally Δ≤TV(P,Q)+Σ P_z(u_z−v_z)_+, and if v lies in [l,r], replace TV by (r−l)TV. These upper bounds are sharp as inequalities on distributions: for any P,Q take common rate at the upper endpoint on P>Q and lower endpoint otherwise, then add an allowed within-family difference on the chosen set. In particular the minimal TV compatible with an arbitrary nonnegative gap Δ and common family-specific outcome rates is Δ itself, attained with two families whose rates are 0 and 1 and whose conditional distributions differ by Δ. With all four within-family cells positive, approach this optimum by shrinking the endpoint rates slightly and keeping the observed group averages fixed (interior averages).
+For the two printed tables Δ=D/(g(N−g)) = 98/195 and 793/4526 respectively (approximately .50256 and .17521). Hence a complete reversal via family composition alone requires at least these amounts of between-group family TV, regardless of family count. This is strictly a necessary statistical condition, not a causal inference.
+
+## Archive links
+- [biased-boolean-compression-of-trace-fibers.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/biased-boolean-compression-of-trace-fibers.md)
+- [connected-minor-one-quota-marginal-contrast-inversion.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/connected-minor-one-quota-marginal-contrast-inversion.md)
+- [cubical-marginals-decision-packing-gap.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubical-marginals-decision-packing-gap.md)
+The biased trace-fiber compression suggests preserving named labels when using a mass shift; connected-minor marginal inversion prices missing interactions, and the cubical decision-packing gap warns that a one-bit sign decision may retain a large hidden table. The peer forest overlap work distinguishes named layer alignment from aggregate counts: the latent-family TV theorem makes that distinction exact for two-group observational tables.
