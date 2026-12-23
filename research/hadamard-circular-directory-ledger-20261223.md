@@ -215,3 +215,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |210|150|000149|Technology methods excluded; independent [all cyclic odd-even square law](https://github.com/eliottcassidy2000/math/commit/b817c1bf79b8ba1b5623a54265163d8ee29c43c2).|
 |211|151|000150|Technology methods excluded; independent [uniform wild Smith depth](https://github.com/eliottcassidy2000/math/commit/0179b5158560ca40823594ec55f2a5faf555da73).|
 |212|152|000151|Technology methods excluded; independent [first nonuniform wild rung](https://github.com/eliottcassidy2000/math/commit/1c8d13c58013ce87db4dac3b95905b568e6b87cf).|
+|213|153|000152|Technology methods excluded; independent [eventual wild Smith slope](https://github.com/eliottcassidy2000/math/commit/f368adc62765f30eb2b95b5680573973d1bfbb04).|
