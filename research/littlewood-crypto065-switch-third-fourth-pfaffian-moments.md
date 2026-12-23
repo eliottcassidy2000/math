@@ -33,3 +33,5 @@ At n9 the two six-magnitude3 Gram classes have μ3=27/8 and 75/8. Three classes 
 
 ## Dictionary
 The recent projective triple-moment detector, the older 4-vertex tilings and 6-vertex tournament threshold, and the 8-copy Gilbreath named overlap all meet in a boundary character computation. Here each new order reads actual simple cycle or Pfaffian incidence, not just a scalar score. This is independent finite graph harmonic analysis and not a cryptographic claim or an unrestricted proof of the maximum-diamond conjecture.
+
+**Exact cospectral witness.** For keys600626,1193058,8541282, the four power traces of G are identically (72,744,8808,115656). Since at n9 G has one zero and four paired positive eigenvalues, these four traces determine its entire spectrum by Newton identities. Nevertheless fourth moments 67.59375 and 79.59375 differ. Thus even FULL Gram spectrum does not determine switch triangle distribution.
