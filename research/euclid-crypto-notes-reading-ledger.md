@@ -57,11 +57,12 @@
 | 015 | exact linear in-place register action and source tournament law | [Proof](https://github.com/eliottcassidy2000/math/commit/3af68c0a2fe1973ef1890eba0fcf89056d2decd4). Rotation 41/223. |
 | 016 | standalone projective Paley orbit and two-curve trace split | [Proof](https://github.com/eliottcassidy2000/math/commit/9a2850840d4980e102f5ff5179e16654fc4dc441). Rotation 42/223. |
 | 017 | index theme: exact two-backward-arc Hamilton path law | [Proof](https://github.com/eliottcassidy2000/math/commit/6f99cfe015ab48c72d7b17d6e66ef0c34f162c25). Rotation 43/223. |
+| 018 | standalone complete 3/4-site Rule90 spacetime circuit classification | [Proof](https://github.com/eliottcassidy2000/math/commit/0da04f9188845982969ca88bec6f90f40c018f62). Rotation 44/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 44 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 45 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -165,3 +166,5 @@ Rotation 41/223: 015 tree `20ddc87b911073ce21ae328cef4453f3ef37fcb0`, next 016. 
 Rotation 42/223: 016 tree `3ff2d3f3112628fd43840516262c98891dbd2989`, next 017. Order-three Mobius orbit cyclic Paley classification by nonsquare triple; elliptic+genus2 trace count exact majority split and congruences. 1464 charts through p199. 43 distinct overall.
 
 Rotation 43/223: 017 tree `e544c73618e0c4c647776569895f1e29f98ccbaf`, next 018. Index thematic session: complete positive Hamilton path formulas for disjoint/crossing/nested two disjoint reversals with nonconsecutive endpoints, exact one-edit census; 13/15 strong pair and dyadic separation family. 840+120 checks through order10. 44 distinct overall.
+
+Rotation 44/223: 018 tree `8cac856bf8bc48502ab9d823d8c49a4a23f565c2`, next 019. Public Boolean arithmetic theme only; complete normalized F2[x] three/four spacetime circuits, dyadic triangles, disjoint power-of-two rectangles and shared primitive 3,3 exception. 2,988 distinct quartet census. 45 distinct overall.
