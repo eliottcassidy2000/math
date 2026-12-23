@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 144 / 223. Next cursor: 000084 (position 85). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 145 / 223. Next cursor: 000085 (position 86). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -148,3 +148,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |142|82|000081|Technology methods excluded; independent [cyclic three-mark Gram positivity wall](https://github.com/eliottcassidy2000/math/commit/7d3ade5f74bfa21872f4c55a0a2fb2cd3f752d29).|
 |143|83|000082|Technology methods excluded; independent [all-order cyclic mark Gram walls](https://github.com/eliottcassidy2000/math/commit/2e8db4cc4eddc37550a2aa13707b88d6e10140bd).|
 |144|84|000083|Technology methods excluded; independent [full subset-orbit Gram spectrum](https://github.com/eliottcassidy2000/math/commit/ccadd646e615996b36ada5c5e6fa9034360299fc).|
+|145|85|000084|Technology methods excluded; independent [minimum odd Gram witness alternating cube](https://github.com/eliottcassidy2000/math/commit/546a6011d41d9915986ddf67255221271eb8b207).|
