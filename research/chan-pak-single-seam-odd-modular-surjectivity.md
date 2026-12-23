@@ -1,0 +1,17 @@
+# Every residue modulo an odd modulus occurs in the Chan–Pak single-seam family
+
+This complements the [top-two single-seam theorem](https://github.com/eliottcassidy2000/math/commit/792a090841a7b873f36677558de5208b26b558ac): although the integer values may have gaps, there is no obstruction modulo any odd modulus. In fact every pair of marked shore coordinates (h,l) occurs modulo M for any odd M. One can keep the partner fixed at width three.
+
+Read a binary shore from most significant to least significant, starting at 1. Keep its current integer B=2p+t with t its last bit, and its total weighted inversion sum Q. Appending bit e gives p'=2p+t, t'=e. For e=1 there is no new inversion. For e=0 the new zero sees all prior ones at weights 2^max(0,j−1), where j was the prior bit index starting at zero from the right. Thus Q'=Q+p+t. This is the recurrence behind the marked counts h=1+2Q,l=1+B. We may start at prefix 10 (p=1,Q=1), and append words that always end in zero.
+
+On this zero-ended state use coordinates (p,u) with u=Q−p. Appending 0 or 10 respectively gives the affine permutations modulo any odd M,
+
+    A(p,u)=(2p,u),      B(p,u)=(4p+1,u−p).
+
+These are genuinely attainable generators. Their inverses are attainable by positive repetitions because the state space modulo M is finite and the maps are permutations. Set T=B A^(-2), giving T(p,u)=(p+1,u−p/4). Reach p=0 by a power of T. The two maps A T A^(-1) and T² induce the same p→p+2, with u increments −p/8 and −p/2−1/4 respectively. At p=0, applying A T A^(-1) and then (T²)^(-1) returns p to zero and adds 1/4 to u. This is a unit modulo M: repeat it to obtain every u at p=0, then translate p to its desired residue using T, preadjusting u by the resulting known offset. This proves transitivity, including when 3 divides M, without isolating only the linear-in-p shear term.
+
+Thus (p,Q) reach all M² states, and (h,l)=(1+2Q,1+2p) also reach all M². All witnesses still start with 1 and end in 0, and one may always insert an identity word to ensure width at least three. The fixed width-three partner 110 has (h,l)=(5,7) and works for all odd M at once: H=5h+7l−1, and 5 and 7 generate the unit ideal. Prescribe h,l by Bezout for each target count residue. This proves modular surjectivity for a single fixed partner, not that any specific odd integer occurs.
+
+An independent exact state search checked complete (h,l) coverage at odd M=3,5,7,9,11,13,17,19,23,25,27,31,37,41,49. For a constructive width bound, from prefix 10 perform BFS on the M² zero-ended states using A,B. Transitivity yields a shortest path of at most M²−1 generators, so a shore of width at most 2M² suffices for every reached state other than the original prefix. With the fixed partner one may avoid that padding: at each target H there are M pairs (h,l), so for M>=3 choose a state different from prefix 10, and the path then has positive length. M=1 is trivial.
+
+Archive bridges: [one signed Collatz return clock](https://github.com/eliottcassidy2000/math/commit/4d15f00c7c8c4655d002ddc364b6aca8e6d4d6ed) suggests looking for translation exactly when a scalar closure would forget position; [the reflected-fold rank/unrank formula](https://github.com/eliottcassidy2000/math/commit/4a5252465bfcd44902ce47a90cb441a0295b002b) distinguishes locating an index from knowing the exact integer fiber value; [the local operator repair](https://github.com/eliottcassidy2000/math/commit/60ad3b0bd8c6349425c94723cd2b7ef8e79d8190) motivates keeping a named exterior partner fixed.
