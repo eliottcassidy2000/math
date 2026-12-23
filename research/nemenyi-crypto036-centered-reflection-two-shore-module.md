@@ -1,0 +1,21 @@
+# Fermat and Mersenne centered reflection clocks form a single cyclic module
+
+Circular pass 078 (000036 manifest only; independent finite-field and circular cellular-automaton mathematics, source methods excluded).
+
+Continue the [reflection-resolved census](https://github.com/eliottcassidy2000/math/commit/dd2e5d056afa7af6a5489d996deac9ab24eb77d8). Let n be odd, S cyclic shift, T=I+S on the even-parity space W_n, and R reversal on the fixed axis. Put U=S^(-1/2)T, where half means the inverse of 2 modulo n. Then R commutes with U and U²=S+S^-1. For a nonzero fixed-axis word of spatial period d, if T^k x=S^a x, reversing gives 2a=k modulo d. Hence the necklace period under T is exactly the ordinary period f under U. Ordinary temporal period e=lcm(d,f): one direction follows because a temporal return forces d|e and U^e x=x, the converse follows since T^e=S^(e/2)U^e. This applies to any reflection-symmetric word after rotating the axis to R. It does not classify unrestricted asymmetric words.
+
+**Paired-width module theorem.** Let Q=2^h (h≥1), n_-=Q-1, n_+=Q+1. On the two fixed-axis even-parity spaces W_-^R, W_+^R, U has characteristic polynomials
+P_-(t)=sum_(i=0)^(h-1) t^(Q/2-2^i),
+P_+(t)=t^(Q/2)+P_-(t).
+These are monic and squarefree, with product t^(Q-1)-1. In particular the direct sum of the two reflection spaces, as an F2[t]-module with t acting by U, is exactly F2[t]/(t^(Q-1)-1). The two widths together realize a single ordinary cyclic permutation clock of length Q-1. This is an isomorphism of linear dynamical systems, not of coordinatewise integer difference or prime-gap dynamics.
+
+Proof: over an algebraic closure, R swaps the S-root coordinates ζ and ζ^-1. For each nontrivial inverse pair, the fixed-axis direction has U-eigenvalue u=y+y^-1 where y²=ζ. In either width these eigenvalues lie in F_Q*, since y^Q=y for n_- and y^Q=y^-1 for n_+. For u≠0 the equation y²+uy+1=0 has two distinct reciprocal roots; putting y=uv gives v²+v=u^-2. It splits over F_Q iff absolute trace Tr(u^-2)=Tr(u^-1)=0, and otherwise its roots are conjugate with norm one. Thus each u occurs exactly once, in one of the two widths. Multiplying Tr(u^-1) by u^(Q/2) gives P_-(u), and trace-one gives P_+(u). The polynomials have degree Q/2−1 and Q/2, respectively, have exactly the prescribed distinct nonzero roots, and together exhaust F_Q*. Coprime squarefree minimal polynomials equal characteristic polynomials, proving the module assertion by Chinese remaindering.
+
+Consequently, for every f|Q−1, the dimensions A_±(f) of the fixed-axis U^f=I spaces satisfy A_-(f)+A_+(f)=f, so the corresponding fixed word counts multiply to 2^f, with no asymptotic or primality hypothesis. The count of simultaneously exact joint period f of one word from each width is sum_(g|f) mu(f/g)2^g, as for ordinary binary necklaces before dividing by f. For Q=2048, exact fixed-axis kernel dimensions by divisor f:
+|f|1|23|89|2047|
+|---|---:|---:|---:|---:|
+|Mersenne width2047|0|11|33|1023|
+|Fermat width2049|1|12|56|1024|
+These are computed by polynomial gcd(P_±,t^f−1), or half of gcd degree for the full spatial module. At width2047 the axis states of centered period 23 and 89 already have full spatial period, since neither width23 nor89 has any nonzero U-period divisor 23 or89 (gcd calculation). Exact numbers 2^11−1 and 2^33−1, respectively. They still have absolute temporal period2047, so the ordinary clock cannot distinguish these necklace periods. This clarifies the 23/89/2047 arithmetic in the old Golay numerology without identifying the two codes.
+
+Three archive roots: [across-fold seam](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/cross-fold-seams/README.md) (relative phase), [ramified Frobenius quotient](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/ramified-frobenius/README.md) (one scalar read versus whole spectrum), [Fermat/Bott clock free-gluing distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/fermat-bott-clock/README.md) (aggregate phase versus actual marked merger). Here the two shores literally factor a cyclic polynomial. No assertion about the existence of more Fermat primes.
