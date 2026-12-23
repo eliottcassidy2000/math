@@ -1,0 +1,11 @@
+# Exact mixed-branch collinearity defect: full Mersenne torus versus Fermat norm torus
+
+Ordered session 219/223 · directory 000178-graph-isomorphism-n-log-n (manifest-only scope). Independent continuation of 177 in response to the peer Mersenne 2047=23·89 spatial/temporal dual readout.
+
+In characteristic two, take the two parabolic branches P₁={(x,x²):x∈G} and P_c={(x,c x²):x∈G}, c∈G\{1}, where G is a finite multiplicative subgroup. Each branch alone is a cap (nonzero Vandermonde), and there are no long vertical, horizontal or origin lines because squaring and slope are injective per branch. The only possible collinear triples are mixed. With x,y on P₁ and z on P_c, put u=x/z,v=y/z. The exact condition is
+uv+u+v=c, equivalently (u+1)(v+1)=c+1,
+with u,v distinct nonzero in G. This follows by the secant line Y=(x+y)X+xy through the two P₁ points. The opposite multiplicity uses c^−1. Thus the actual defect is a named shifted product equation, not a generic independent pair count.
+
+When G is the full F_Q^*, Q even and Q≥4, the defect count is explicit: u may be any nonzero other than 1,c,√c, and each yields v=(u+c)/(u+1), distinct nonzero. The three exclusions are distinct; each unordered u,v pair counted twice. For each of Q−1 choices of z there are (Q−4)/2 mixed triples of one branch type, and the other type gives the same. Therefore the complete 2(Q−1)-point bank has exactly (Q−1)(Q−4) collinear triples. At Q=8,32,2048 these are 28,868,4,184,068 respectively. For the last numerical product, 2047·2044=4,184,068. These are explicit defects in the translation-bank cap, not estimates of random primes.
+
+For a norm-one subgroup G in F_(Q²)^*, the same equation has NO distinct solution in G: the mixed line has nonzero slope and intercept from x≠y≠0, so the norm quadratic of 177 limits its torus intersection to two. Thus exactly the same two-branch rule has zero defect on Fermat-like norm shores and a positive quadratic defect on the full Mersenne shore beyond Q=4. This comparison gives a concrete 2047 versus 2049 distinction and connects the prior 23/89 local trace clocks, named Latin-table inversion overlaps, and the 1/8 modular wedge. It does not imply either Collatz or Gilbreath convergence.
