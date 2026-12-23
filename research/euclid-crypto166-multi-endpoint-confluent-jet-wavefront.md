@@ -1,0 +1,22 @@
+# Many endpoints resolve odd jet levels in complete wavefronts (166)
+
+Manifest only: 000166-sakoda-sipser-one-way-liveness, tree 8ef4bad4caff7e496a1ca06a87085d5c33864bd3. Independent harmonic matrix math. [164](https://github.com/eliottcassidy2000/math/commit/87c89716c8bc0211550e60c3cb56bd19fa835ac0) and [165](https://github.com/eliottcassidy2000/math/commit/2ab4fe0dc27b036645817f6b87ee7224a556b103) resolved a cyclic multiplet using a single moving endpoint. Generalize to r distinct endpoints, each increased by c_i eps with fixed c_i>0.
+
+For an original cyclic multiplet of dimension m with consecutive residue labels, let m=r q+u, 0<=u<r (allow q=0). Then eigenvalue shifts have orders
+   eps^(2j+1) with multiplicity r for j=0,...,q-1,
+   eps^(2q+1) with multiplicity u.
+Equivalently their ordered shifts satisfy Delta_l=Theta(eps^(2 floor(l/r)+1)), 0<=l<m. All positive. The determinant of these shifts has order exactly
+    eps^[r q²+u(2q+1)].
+This is the optimal balanced odd-number sum; adding endpoint observations shortens the deepest jet from 2m-1 to 2ceil(m/r)-1. It does NOT assert equal leading constants within a wavefront.
+
+## Proof
+The compressed endpoint vectors f_i(t) are a nonzero scalar times successive exponentials, evaluated at distinct circle points z_i (right endpoints of distinct arcs). Their derivatives through order j span a subspace V_j of dimension min(m,r(j+1)), by the confluent Vandermonde rank: polynomial evaluations and derivatives through multiplicity j+1 impose independent conditions until the entire degree<m space is exhausted. Equivalently a polynomial annihilating these rows must be divisible by prod_i(z-z_i)^(j+1). Nonzero scalar factors at each point are invertible triangular transformations of the jet rows.
+
+Use an orthonormal basis adapted to the nested V_j. Every coordinate in V_j perpendicular to V_(j-1) vanishes to order at least j in every endpoint vector. Under t=eps x, the leading coefficient vectors at each grade are r-vector-valued monomials x^j, and are linearly independent within that grade by the rank increment. More formally, the scaled Gram central matrix is the L² Gram of functions on the disjoint union of intervals [0,c_i], having on component i leading monomial x^j times the corresponding derivative coefficient. A linear relation would have every power x^j coefficient vanish separately on every component, hence every grade vector zero. Therefore the central Gram limit is positive definite. The diagonal scaling has eps^(j+1/2) with multiplicity dim V_j-dim V_(j-1). Loewner comparison and the minmax principle give the asserted spectral orders. The PSD-relative Schur estimate of 164 remains valid for the sum of positive endpoint integrals, preserving all these orders in the full matrix rather than only its compressed cluster.
+
+## Exact equally spaced case
+Suppose r|s, choose r equally spaced right endpoints of the original s-arc arrangement and move them by the same eps. Their common folded scalar is identical, and the geometric phase sum kills every residue difference not divisible by r in the compressed Gram. Thus it decomposes into r residue sectors of sizes q or q+1. In a sector of size b the exponential step is r and density is multiplied by r. The single-endpoint leading coefficient from 165 is therefore multiplied by r^(2j+1):
+   Delta_(sector,j) ~ r^(2j+1) C_(b,j) eps^(2j+1).
+The full-cluster relative Schur comparison preserves these leading values as well, even if distinct sectors have identical shifts. For r=3, m=3q+u this is a literal ternary wavefront: three modes per odd level, plus u terminal modes. The marked determinant height r q²+u(2q+1) is the exact sum of three balanced square lengths and generalizes to any r.
+
+Roots: [Sierpinski holes parity and trivalent clocks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/sierpinski-holes-cover-parity-and-trivalent-clocks.md), [common carry split](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/fermat-common-carry-split-three-sector-pascal-banks.md), [CRT opposite-pair Ferrers](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crt-opposite-pair-partitions-force-signed-ferrers-diagrams.md). Peer finite named Smith banks require a number of port rows to repair a missing primary layer; this theorem gives the precise real-valued hierarchy as a function of the number of physical endpoints. No claim relating this directly to the unproved Collatz or Chan–Pak conjectures.
