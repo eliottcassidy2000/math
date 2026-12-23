@@ -64,11 +64,12 @@
 | 022 | standalone tournament skew determinant 2-adic local law | [Proof](https://github.com/eliottcassidy2000/math/commit/1c0f842ac5a835c92433f759fbc59ee5eef2ba5e). Rotation 48/223. |
 | 023 | standalone all-order Rule30 alternating boundary derivatives | [Proof](https://github.com/eliottcassidy2000/math/commit/273958e3c111368c63564db9ab805b21bdb65235). Rotation 49/223. |
 | 024 | standalone tournament joint kernel vs XOR rank law | [Proof](https://github.com/eliottcassidy2000/math/commit/651cd5a624deddc9c88be18396b66faa8b66cb08). Rotation 50/223. |
+| 025 | standalone Rule90 accumulated overlap fractal | [Proof](https://github.com/eliottcassidy2000/math/commit/88a6d7397e46dc3bbeed9a51ff89fac2254a86e3). Rotation 51/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 51 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 52 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -186,3 +187,5 @@ Rotation 48/223: 022 tree `2a0c57bae2e083a21ef25d5d4679f6b3677ff7f3`, next 023. 
 Rotation 49/223: 023 tree `edbde820d42ce5497dceb9201e48cf70b9e37ec3`, next 024. Exact all-order alternating boundary derivative Pascal identity for eight left-permutive nonlinear rules; high-order moving collar periodic truth table, 85344 comparisons. 50 distinct overall.
 
 Rotation 50/223: 024 tree `802b653e6ed2f0c633d2e7fca2c32899f0f4ecff`, next 025. All-order joint tournament kernel distribution via singular-subspace Gaussian moments, sharp rare noninjectivity, sum alternating contrast, exhaustive ordered pairs through5. 51 distinct overall.
+
+Rotation 51/223: 025 tree `3dbf7b58c26db8de8de2b04c8a38e5bc20048b8d`, next 026. Pure Rule90 accumulated noise overlap, exact strongest displacement, two-state L² exponent (17+sqrt73)/2, purely singular displacement measure and correlation dimension .968943. 52 distinct overall.
