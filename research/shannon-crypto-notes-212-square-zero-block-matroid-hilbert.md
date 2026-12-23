@@ -2,7 +2,7 @@
 
 Circular pass 41/223. [Source 212](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000212-weak-froberg-conjecture): revisited intro, derivative idea, Boolean round trip, arbitrary-degree growth. A new exact family inside the Boolean square-zero model, not a general Froberg equality theorem.
 
-Let R=F[x_{ij}:1≤i≤m,1≤j≤d]/(x_{ij}²) over characteristic2, blocks of d variables. Write y_i=∏_j x_{ij} (degree d). Take s degree-d forms f_ℓ=Σ_i C_{ℓi} y_i, with column matroid of C. Set P=(1+z)^d−1−z^d, Q=1+z^d.
+Let R=F[x_{ij}:1≤i≤m,1≤j≤d]/(x_{ij}²) over characteristic2, blocks of d variables, d≥2 (the formula also holds at d=1, but strict matroid comparisons need d≥2). Write y_i=∏_j x_{ij} (degree d). Take s degree-d forms f_ℓ=Σ_i C_{ℓi} y_i, with column matroid of C. Set P=(1+z)^d−1−z^d, Q=1+z^d.
 
 **Theorem.** Exact Hilbert series of R/(f_1,...,f_s) is
 ```
