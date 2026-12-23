@@ -201,11 +201,12 @@
 | 000159 | [proof](euclid-crypto159-andrica-toeplitz-exact-cap-correction.md) | Manifest only; exact cap correction. |
 | 000160 | [proof](euclid-crypto160-andrica-finite-cap-exact-satellites.md) | Manifest only; exact saturated satellites. |
 | 000161 | [proof](euclid-crypto161-interval-toeplitz-exact-nodal-inertia.md) | Manifest only; exact nodal inertia. |
+| 000162 | [proof](euclid-crypto162-multi-arc-toeplitz-multiplicity-transition.md) | Manifest only; multi-arc multiplicity. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 188 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 189 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -643,3 +644,5 @@ Rotation 185/223: 159 tree 7605b2269ad3458fd76455185bb5050c2b561a5f; exact inver
 Rotation 186/223: 160 tree f88f434fa4c75e81ad59868ce0fe27a615b43077; exact finite cap optimizer and inside-port cubic witness. Next161. 187 distinct overall.
 
 Rotation 187/223: 161 tree 92f059aaafc6822f2d81ebec03273f1c430db6f3; complete Toeplitz nodal inertia and every eigenvalue simple. Next162. 188 distinct overall.
+
+Rotation 188/223: 162 tree 3a3b3cc1b1a1c531d05963fc1afc6ef00627b862; sharp topology-component multiplicity and cyclic sector splitting. Next163. 189 distinct overall.
