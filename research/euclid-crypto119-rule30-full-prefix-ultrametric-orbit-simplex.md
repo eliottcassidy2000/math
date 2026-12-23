@@ -1,0 +1,25 @@
+# Exact 2-adic metric and Euclidean simplex of every full-prefix Rule30 clock (119)
+
+Manifest only: 000119-low-degree-dealers-exponential-shares, tree 122840f7cd36f72f1fb95b787ac2a930531988c3. Independent public graph and metric combinatorics, not cryptographic analysis. [116](https://github.com/eliottcassidy2000/math/commit/917e55f17e382f66d0b464e34eec149a9a2f510b) gave worst-orbit physical report-coset distances, and [117](https://github.com/eliottcassidy2000/math/commit/237942e9455e67d2d17a9817c8845550fbde464a) the exact individual coset decoder. In a FULL prefix topology every orbit has exactly the SAME metric, not just the same period.
+
+Let spatial depth t be fixed, with common period P=2^r>1. For two quotient states on the same orbit at time difference s nonzero mod P, put a=valuation_2(s), j=2^a. Their physical Hamming coset distance is
+ D_a = 2^(t-j)-2^(j-1), independent of the orbit, phase and odd part of s.
+Put D_r=0 for equal times. This makes every orbit an identical finite dyadic ultrametric clock.
+
+## Proof from the marked difference and min-plus decoder
+For any full physical layer of width n=2^k, all grandparent groups have two complete pairs. The first j-1 contracting layers' quartet syndromes are zero for the difference of the two quotient states: a canonical lift from contraction level b is a J_(b+1) whose period divides j if b+1<j. At contraction j-1 every such J_j flips (because shift^j+I=Delta^j and Delta^j J_j=1), also for odd multiples of j. Thus all its quartet syndrome bits are one.
+
+In the unweighted decoder, when a quartet parity difference is zero and all current unary excesses equal W with preferred bit zero, the selected grandparent variable has cost 2W z. Recurse with excess doubled and no offset. After j-1 such stages, excess is 2^(j-1). At the next stage, every quartet parity is one, hence charge 2^(j-1) independently of canonical choice, and all next excesses become zero. The remaining lower syndrome costs nothing. Therefore if k>=2j, this layer's exact cost is 2^(j-1) n/4^j=n/2^(j+1). For k<2j all its motif reads have periods dividing j, so cost zero. Sum across k=2j,...,t:
+ sum 2^(k-j-1)=2^(t-j)-2^(j-1).
+This equals the worst-stride min-cut from 115, but here equality is proved for every individual orbit pair. Monotone decreasing D_a and the ordinary dyadic valuation inequality v2(x+y)>=min(v2(x),v2(y)) give the ultrametric triangle inequality. Odd steps attain the total full quotient covering radius. Pruned topologies need not have this equal-excess reduction; do not extend the exact formula to them without proof.
+
+## Squared Euclidean structure and exact spectrum
+Write w_k=(D_(k-1)-D_k)/2 for k=1,...,r. Embed time v by its residue-class indicator in each orthogonal block R^(2^k), scaled by sqrt(w_k). Two times first differ at residue precision a+1 and hence squared distance equals sum_(k>a) 2w_k = D_a. Their centered Gram matrix has eigenvalues
+ lambda_k = sum_(ell=k)^r w_ell * 2^(r-ell), multiplicity 2^(k-1), k=1,...,r,
+and one zero constant mode. Indeed the class-equality matrix at precision ell acts by 2^(r-ell) on functions constant modulo 2^k with zero sum over every preceding class when ell>=k, and annihilates them otherwise. These are exactly the Haar difference spaces. All lambda_k positive since D is strictly decreasing. Therefore the minimal Euclidean dimension realizing these distances as squared distances is P-1: centered Gram rank determines it. This is a simplex with precisely marked dyadic shells, not a regular simplex unless r=1.
+
+Example t=4, period4: D=(7,2,0), w=(5/2,1). Gram eigenvalues6 (once),1 (twice). For t=8, period8: D=(127,62,8,0), w=(65/2,27,4), Gram eigenvalues188,58,4 with multiplicities1,2,4. The diagonal entries of centered Gram are the same; every orbit gives the identical metric despite its many distinct actual cosets.
+
+The geometry is also a hierarchical cut metric (each level separates different residue classes), but no assertion is made that a single fixed representative per coset realizes all pairwise Hamming minima simultaneously. That is a separate lifting problem.
+
+Archive roots: [graded versus actual finite coset tiling](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/graded-quotient-versus-finite-coset-tiling.md) warns against a common representative assumption; [dyadic phase basis with independent norm addresses](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/dyadic-phase-basis-disjoint-norm-addresses.md) prices highest surviving bit; [coset-tree tournament simplex locks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/coset-tree-packet-locks-tournament-simplex.md) decomposes actual metric into filtered character detail. Hardy's all-diagonal nilpotent tournament orbit classification shows the complementary distinction: common global convergence does not force local-face agreement. Our exact full-tree metric is considerably stronger than mere common period, and its proof uses the actual lower-lift signs.
