@@ -133,11 +133,12 @@
 | 000091-monotone-attacks-early-warning | [Third-generation parity defect](https://github.com/eliottcassidy2000/math/commit/b00f7f28473332135a112e707ed978010162eea9) | Manifest only; exact 80-matrix transfer, even19/64 odd5/16. |
 | 000092-alekhnovich-kem-size-lower-bound | [Fourth-generation gauge limits](https://github.com/eliottcassidy2000/math/commit/33333c646becf94dce2a29585bdf6d4bdc4b1da9) | Manifest only; even1023/4096 odd17/64, all-depth doubly stochastic transfer. |
 | 000093-no-early-degree-falls | [Fifth-generation mod-four gauge](https://github.com/eliottcassidy2000/math/commit/52fc92642a4cadd034269577b42354451422b5fe) | Manifest only; exact mod4 survival fractions, simultaneous augmented GF2 cycle ranks. |
+| 000094-sponge-quantum-indifferentiable | [All-depth dyadic theorem and 799056 witness](https://github.com/eliottcassidy2000/math/commit/33c084d9a9e51681b6658d7aba081b8a0247db9c) | Manifest only; exact 2-group spectral theorem, 17² half-factorization, new physical witness. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 120 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 121 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -426,3 +427,6 @@ Rotation 118/223: 092 tree `6683fe26ae567e34776fab4bb1765a3fff153ee3`, next 093.
 
 
 Rotation 119/223: 093 tree `60ba8d2acdf6cc85cf742c31351dad6bde61b350`, next 094. Fifth-generation ambient survival mod4 split1824015/8388608,114019/524288,237/1024 odd. Exact 255 topologies,1331712 states,274 SCCs, augmented GF2 gauge plus finite P1..9 checks. 120 distinct overall.
+
+
+Rotation 120/223: 094 tree `d9fb772824f4e39e567a24e98583d11003e9c4df`, next 095. All-depth dyadic spectral theorem. Actual q5 mod4 numerator17² factored into two weighted sibling halves; numerology 619d7f8573f037e94500ce93f433882229a47bd7. New physical horizon799056 width799059, SHA f3f0cd0ded39cdf3f39a0e01f30ced920fdd8f5f9f15c9fc0526bb2358d2a2ab; standalone3083-bit receipt. Account138016417067, four roots remaining. 121 distinct overall.
