@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 43 / 223. Next cursor: 000206 (position 207). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 44 / 223. Next cursor: 000207 (position 208). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -47,3 +47,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |41|204|000203|[Balanced mechanical twist factors optimize Tanner offsets](https://github.com/eliottcassidy2000/math/commit/fd43665f0a2bb4080c905b5c83c66e51d3b1099d).|
 |42|205|000204|Abstract only; [odd Ferrers triangle parity-test equality construction](https://github.com/eliottcassidy2000/math/commit/15df5601bb8ff0d4acfb16fbd9b17b0552ba2708).|
 |43|206|000205|Abstract only; [Moore graph exact disjoint edge-parity receipt budgets](https://github.com/eliottcassidy2000/math/commit/3157aa08d3b3c931cbe8cc8be79287a8c1a57fb0).|
+|44|207|000206|[Sharp overlap-clique projection gluing inequality](https://github.com/eliottcassidy2000/math/commit/683f8a8eb9523960ae587c213705eac7ea4cfa55).|
