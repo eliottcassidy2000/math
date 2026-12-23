@@ -1,0 +1,13 @@
+# Laurent Keller pencils and signed grading
+
+Session 098. Pinned source heading only: [000098](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000098-sum-of-permutations-indifferentiable/README.md). Independent algebra.
+
+**Theorem:** G_t=(x+t p, y+Σ_{i≠0} t^i b_i), with finitely many positive and negative integer powers, polynomial coefficients in x,y, and Jacobian one identically, is a polynomial automorphism for every nonzero t.
+
+In rational coordinates x,p (when p_y≠0), Y_p−tY_x=y_p. The positive-index coefficient chain is (b₁)_p=y_x, (b_i)_p=(b_{i−1})_x, (b_d)_x=0. If there are no positive powers it directly gives y_x=0. The negative powers never affect this chain. Commuting derivatives gives ∂_x^(d+1)y=0. As in 096, generic p-fibers are polynomial graphs, disjoint across different values, so share a common nonconstant polynomial part P(x). In the h=y−P(x) coordinate, X=x+t f(h) and H=h+R(X,t), with Laurent-polynomial parameter coefficients. This gives two explicit elementary inverses for t≠0. If p_y=0, the first derivative is a unit in C[t,t⁻¹,x,y], so p_x=0 and the map is triangular.
+
+**Signed grading:** assign integer weights preserving surviving determinant-bucket weights, with exceptional layers (outside {0,1}) having common output direction. For a singleton exceptional layer, its unique extreme doubled parameter coefficient forces rank-one homogeneity; a connected zero-polarization group of homogeneous shears also works. The zero-weight submap must be independently Keller: a sufficient rule is no active bucket mixes all-zero-layer terms and cross terms from opposite nonzero weight. Otherwise its Jacobian identity is not guaranteed. If the rule holds, invert the zero-weight map (≤4 layers), select the common output direction, and apply the Laurent theorem.
+
+Exact test on 246 named cases remaining from 097: exceptional subsets as in 097, weights −8..8 excluding 0,1 on them, 0 or1 elsewhere, at least one negative and one 1, preserving active bucket sums and the neutral-slice rule. No additional cases certified; 31 j=3 and 215 j=4 remain. This is only a bounded signed-grading exclusion, not a claim of impossible Keller maps.
+
+**Connections:** the signed Collatz/3x−1 table rails, Riemann sphere 0/∞ charts, and degree-two Moore odd-cycle orientation. The peer's five complementary planes with a common four-card deck show why separately valid charts do not suffice: the zero-weight mixed bucket is precisely the missing joint information in a naive reversal. The Laurent theorem is independent of the unsuccessful bounded test.
