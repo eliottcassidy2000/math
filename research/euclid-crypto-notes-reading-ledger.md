@@ -127,11 +127,12 @@
 | 000085-no-key-agreement-from-garbling | [Six named Rule30 trunks](https://github.com/eliottcassidy2000/math/commit/57ad90829737b66a56d3ab4ab9e57dbddb91b3ce) | Manifest only; six pending roots, each one open task, 486416 phase states all distinct. |
 | 000086-impagliazzo-rudich-one-quantum-party | [Forced-child Rule30 codec](https://github.com/eliottcassidy2000/math/commit/eac45fe6280ae4c649464e802f5e9897efce7079) | Manifest only; twelve paths exactly decoded, largest pair payload 201191 bits. |
 | 000087-pke-from-ro-needs-quantum-key | [Rule30 interleaved rival race](https://github.com/eliottcassidy2000/math/commit/b37f59228462c1820f705e6990c0da4bc9445f87) | Manifest only; exact 1177-bit receipt, 149109358 decoder calls. |
+| 000088-unconditional-key-agreement-concrete | [New 410896 Rule30 standalone receipt](https://github.com/eliottcassidy2000/math/commit/9e0623eee94e03d973d28aa454fd57d3eb82c823) | Manifest only; 1523-bit receipt reconstructs actual witness; root48677 closed. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 114 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 115 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -402,3 +403,6 @@ Rotation 112/223: 086 tree `d950f6f6b2c23ccd219f243c85a2edc62ca48c24`, next 087.
 
 
 Rotation 113/223: 087 tree `ffa438c7e3c94f3a2de0e62e651d7c24a08ad27f`, next 088. Rule30 rival race exact depth512 codec 1177 bits for308896-bit path; 149109358 decoder calls. At128, 497514441→38628036 calls. All bits verified. 114 distinct overall.
+
+
+Rotation 114/223: 088 tree `0c7511129a28c21237743b25b55fdc6e9b0d3367`, next 089. New physical lower410896 (width410899, SHA ca4e81bf23193e4d4df113fee8ac38de142f768e99111535e9d5658d778bfad7); standalone1523-bit receipt and direct ticks verified. Root48677 closed exactly287352 after9020789865 visits. Five pending roots; unique accounting83951652953. 115 distinct overall.
