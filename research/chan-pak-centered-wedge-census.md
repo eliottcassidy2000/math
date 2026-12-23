@@ -19,6 +19,13 @@ Only integral $b_0$ enter the error histogram. At $e=0$ the joined
 tournament has exactly $N$ paths. We count distinct port data, with
 no identification of these counts with unmarked isomorphism classes.
 
+The [paired central sieve](chan-pak-paired-central-sieve.md) gives
+an unbounded family with large fibers for both targets. For a
+prescribed prime the [seven comparison cuts](chan-pak-centered-comparison-rank.md)
+give a conditional result, with finite tests on actual tournaments.
+See also the [one-apex census through one hundred million](chan-pak-zero-fiber.md)
+for a different set of restrictions on the two sides.
+
 ## 1. Which arrows reverse?
 
 On positive integers the loop-free multiplication graph embeds in

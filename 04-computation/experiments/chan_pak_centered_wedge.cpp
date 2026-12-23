@@ -213,11 +213,51 @@ void intact() {
     require(success==110540 && total==148925,"intact count");
 }
 
-int main() {
+// Comparison tables for three successive octal digits, in row-major order.
+// Emit counts before looking for agreement at the current digit.
+void comparisons(int n) {
+    using Matrix = array<array<int,8>,8>;
+    array<Matrix,3> hist{};
+    for (auto [u,h]:ports) {
+        int lo=max({3,h/2+1,(n+2*u+h-1)/(2*u+h)})|1;
+        int hi=n/(2*u);
+        for (int v=lo;v<=hi;v+=2) {
+            int r=n-2*u*v;
+            if (r%h) continue;
+            int c=r/h;
+            if (!c || gcd(c,v)>1) continue;
+            auto [b,f]=apex(v);
+            if (gcd<int64_t>(b,f)>1) continue;
+            int e=(b-c)/2;
+            if (e< -256 || e>=256) continue;
+            int x=b/2,y=c/2;
+            for (auto& table:hist) {
+                ++table[x%8][y%8];
+                if (x%8!=y%8) break;
+                x/=8;
+                y/=8;
+            }
+        }
+    }
+    for (const auto& table:hist) {
+        cout<<n;
+        for (const auto& row:table)
+            for (int a:row) cout<<' '<<a;
+        cout<<'\n';
+    }
+}
+
+int main(int argc,char** argv) {
     string code;
     while (cin>>code) read_board(code);
     sort(ports.begin(),ports.end());
     ports.erase(unique(ports.begin(),ports.end()),ports.end());
+    if (argc!=1) {
+        require(argc==2 && string(argv[1])=="--comparisons","unknown mode");
+        require(ports.size()==698497 && ports.back().first==7963,"library");
+        for (int p:{1000003,7000021,1956653,13696571}) comparisons(p);
+        return 0;
+    }
     cout<<"ports "<<ports.size()<<", largest second "<<ports.back().first<<'\n';
     require(ports.size()==698497 && ports.back().first==7963,"library");
     for (auto [u,h]:ports) present[u][h/2]=true;
