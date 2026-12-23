@@ -1,0 +1,23 @@
+# Cycle 070 — exact universal rational ambiguity for arbitrary prime menus
+
+Manifest 000070 title only, pinned archive. Pure rational spectral algebra. Roots: [affine orbit enumerator](https://github.com/eliottcassidy2000/math/commit/e07a0b4cae768add8636a9cc0ad596c7fed2d80e), [cyclotomic unit norm signature](https://github.com/eliottcassidy2000/math/commit/75c673450c8bd843c3d348c53a5cfa874cd06efc), [Galois orbit packet disjointness](https://github.com/eliottcassidy2000/math/commit/ec26ba41d54ef109aca545f8a47e187b63039244). Completes the rational multidepth floor left open in 068 and 069.
+
+THEOREM. For any nonempty finite set of distinct prime depths P, put D=product P. Among monic rational polynomials of equal degree, the first degree at which two distinct polynomials can have identical powered spectra at every depth p in P is EXACTLY phi(D)=product_(p in P)(p-1). Thus all lower ranks are injectively readable from the full bank, and every higher rank has collisions by padding. This holds even if 2 is not in P. No hypothesis on the modulus of roots.
+
+Upper bound: cycle 069's explicit Gauss-sum construction for all odd primes in P gives pair P_+(X), P_-(X) of degree product(p-1), identical powered spectra at each such prime and additionally depth2. If P={2}, take X-1 and X+1. Including 2 does not change phi(D). All counterexamples can be chosen monic integral with nonzero roots.
+
+Lower bound: cancel common roots of a rational collision pair. On each D-th-power coset alpha*mu_D, a signed integer multiplicity tensor F on product F_p has zero line sums in each coordinate, exactly by 068. All algebraic conjugations preserve F's signs and multiplicities (since both polynomials rational). Fix a nonzero coset, let M be its Galois orbit size, and let H be the finite affine image of its stabilizer on the coordinate product. The multiplier projection U of H has index <=M in product F_p^*: restriction of absolute Galois group to mu_D is surjective, and the stabilizer of the coset has index M. The translation kernel T=H intersect product F_p is a subgroup of a product of distinct prime-order groups, hence exactly a product of full F_p coordinates for some subset I.
+
+For p outside I, coordinate translations are determined by the multiplier tuple, because two elements with same multipliers differ by T. Thus coordinate affine image is abelian (its commutators are translations in T, trivial on p). If the p-coordinate multiplier projection is nontrivial, choose one nonidentity multiplier. It has a unique fixed point c_p in F_p, and commutation implies every affine action on that coordinate fixes c_p. If multiplier projection is trivial, no fixed-point condition is required.
+
+Choose a nonzero cell x of F avoiding all these designated fixed points simultaneously. This is always possible by successively correcting a forbidden coordinate: its line sums to zero, so a nonzero entry has at least one other nonzero entry on that line, differing only in that coordinate. Already corrected coordinates are untouched.
+
+The affine stabilizer H_x injects into U (a nonzero translation fixes no cell). For p outside I, its multiplier necessarily equals1: either that multiplier is always1, or fixing x_p!=c_p requires1. Thus |H_x|<=product_(p in I)(p-1). Since |H|=|T| |U|=product_(p in I)p * |U|, the orbit of x inside its coset has size >=|U|. Across the M conjugate cosets, the full orbit has size at least M|U|>=phi(D).
+
+CRUCIAL SIGN STEP: the full orbit is not an unsigned support count. Every conjugate of the chosen nonzero cell has exactly the SAME signed multiplicity. Hence whichever polynomial contains that orbit after cancellation must contain at least phi(D) roots. Since both have the same degree, n>=phi(D). This avoids the factor-of-two loss from bounding total absolute mass alone. Together with the construction, exact.
+
+Examples first failure degrees:
+  {2,3,5}:8; {3,5}:8; {2,5,7}:24; {3,5,7}:48; {2,3,5,7,11}:480.
+The 2-depth costs no new rational spectral capacity in this unrestricted class, but the signed tensor still has the extra axis. This separates rank capacity from number of physical reads. In terms of user goals, the first 3->5 transition comes with the exact multiplication by 4 in rank cost, 5->7 by6, matching the rational cyclotomic factor rather than unmarked count.
+
+This extends 067's single-prime threshold and closes all prime-menu ranks, not just 2,3,p. For composite depths or spectra restricted to a single finite-field norm, additional obstructions may arise; not claimed here. The Gauss construction is explicit in arbitrary finite prime menu by 069's integer Newton recurrence. No source crypto construction read or used; no global absolute-shtuka conclusion.
