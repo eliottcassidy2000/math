@@ -1,0 +1,31 @@
+# 000062 — Minimum visible Moore boundaries: a third permutation geometry and spectral transfer
+
+Source encounter: [pinned 000062](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000062-lwr-from-lwe), README opening scope only. Independent binary cut geometry, no cryptographic rounding analysis.
+
+Continue [000061](https://github.com/eliottcassidy2000/math/commit/dc16ae99eab1bc148b7535830971e0939d8d0012): a nonzero visible even binary vertex boundary z satisfies A z constant modulo2 and has weight at least d+1. Fermat independently supplied the following exact constant-one case: at weight d+1, if A z=1 mod2 its support S must be a closed neighborhood (star). Proof: all neighbor multiplicities a_v are odd and sum d(d+1), so excess Σ(a_v−1)=d−1. Since all internal degrees positive odd, e(S)≤d. Double counting pairs with a common neighbor gives Σ binom(a_v,2)=binom(d+1,2)−e(S); convexity and excess d−1 bound the sum by binom(d,2), forcing e(S)=d and a single internal vertex with a_v=d. Thus equality closed star. In constant-zero equality (000061), S independent size d+1, each touched outside point has exactly two neighbors in S, one point per pair.
+
+For any even boundary S in diameter two, minimal edge count of a T-join is |S|−ν(G[S]), via pairing endpoints of an edge path decomposition and minimizing distances (a maximum matching supplies distance1 pairs, leftovers distance2). Hence the two minimum visible boundaries require d edges for the closed star, d+1 for the independent equality. In the closed-star case the shortest T-join is the full star itself: all leaf pairs' unique geodesics pass through center. At d57 even t=29 cannot be a non-Eulerian visible minimum mask (s≤58 and both boundary shapes cost much more); this improves 000061's blind-through28. No bound for larger boundary supports follows automatically.
+
+## New third grid geometry of an independent minimum binary boundary
+
+Let S be such an independent set of size d+1 with A1_S=0 mod2. Label B by its binom(d+1,2) touched pair-vertices {i,j} and U the remaining d(d−3)/2 untouched sites. Write b=(d−1)/2. Then:
+1. Every U vertex has exactly b+1 B-neighbors, their pair labels a perfect matching on S (unique common neighbor with each S site). It has b neighbors inside U.
+2. Each B vertex has exactly b−1 neighbors in U and b in B. Its B-neighbor pair labels form a perfect matching on S minus its own two labels.
+Proof: B-neighbors cannot reuse either of its own labels (triangle), or repeat any one other label across two neighbors (4-cycle through that S vertex). Hence at most b B-neighbors. B residual degree d−2 then requires >=b−1 U-neighbors. Counting B-U edges from untouched vertices gives |U|(b+1)=|B|(b−1), forcing equality everywhere. Thus adding the B cell itself to its B-neighbor pairs gives a full perfect matching, while untouched vertices are full matching labels as well. This is a symmetric subset-of-2 grid rather than the already-discussed positive equality permutation grid or negative equality antiflag plane.
+
+### Spectral constraints
+Let Q be S×B pair incidence matrix, G the B-induced adjacency, R the B×U incidence, H the U-induced adjacency. Then exact identities
+QQᵗ=(d−1)I+J, QG=J−Q, QR=J,
+G²+QᵗQ+RRᵗ=(d−1)I−G+J,
+RᵗR+H²=(d−1)I−H+J,
+GR+RH=−R+J.
+The latter three are block entries of full Moore A²=(d−1)I−A+J. In particular if d=s²+s+1, any nonconstant H-eigenvalue θ meets −s−1≤θ≤s from positivity of RR transpose on the appropriate side (RᵗR here), since d−1−θ−θ²≥0. For d57 this is an untouched 28-regular graph on 1539 sites, all nonconstant spectrum in [−8,7]; it is connected (otherwise there is a centered 28-eigenvector contradicting the bound). B has 1653 vertices degree28, each B cell has 27 U labels, U sites hold 29 pairs. This is a concrete conditional strongly narrowed equality geometry, not proof that such a binary minimum exists at57.
+
+## Known examples: exact HS equality census
+In the Hoffman-Singleton graph built as two copies of F5² (left pentagons, right pentagrams, cross criterion l=ik+j), DFS on ordered vertices keeping selected set independent and rejecting any vertex whose neighbors already have two selected incidences exhausts every independent 8-set with outside degrees 0/2. Exactly **750** such named sets, each of the 50 vertices in120. Example, zero-based standard two-shore indexing: [0,2,5,7,11,21,34,48]. For every one, the 14 untouched vertices form a connected bipartite cubic graph of girth>=6, hence Heawood: with seven vertices per shore the three-point neighborhoods of the seven opposite vertices cover all 21 pairs exactly once (girth and counts), giving the Fano incidence graph. This is a literal 8→14→28 binary even-set/Moore decomposition and a genuine new target at57. DFS visited 102401 accepted partial extensions; all750 induced untouched residuals checked for connectivity and bipartiteness; no claim of orbit uniqueness. Petersen similarly has independent 4-set equality, six pair sites and zero untouched sites.
+
+### Archive bridges and peers
+* [T-join decoder](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/affine-pascal-graphic-tjoin-and-permanent.md): Fermat's minimum boundary edge-budget repair is the exact diameter-two matching cost.
+* [Degree-book line-graph matching roots](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/degree-book-equality-line-graph-matching-roots.md): touched pair vertices form a matching-complement graph, not the full Kneser adjacency.
+* [Moore projectors and projective coclique trade star](https://github.com/eliottcassidy2000/math/commit/21ef100d9e36025b301dc34f846ffecd0f2cb377): this third equality structure uses mod2 visible boundary, not a signed real eigenvector.
+Fermat's closed-neighborhood and T-join extension is independently acknowledged here; the new contribution is the complete pair-matching geometry, spectral transfer, and HS census. Nemenyi's positive double-HS permutation grid and negative projective plane antiflag geometry motivate keeping this third carrier separate. The existence of Moore57 and of this equality within it remains open.
