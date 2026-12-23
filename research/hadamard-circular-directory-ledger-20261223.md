@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 149 / 223. Next cursor: 000089 (position 90). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 150 / 223. Next cursor: 000090 (position 91). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -153,3 +153,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |147|87|000086|Technology methods excluded; independent [six-point cyclic triple Gram domino threshold](https://github.com/eliottcassidy2000/math/commit/68a91c79417d6809462267c49b233a33c6f4ab10).|
 |148|88|000087|Technology methods excluded; independent [complete minimal cyclic triple Gram staircase](https://github.com/eliottcassidy2000/math/commit/b4dca9695795464a3ee4654fbb7084a5d58a2927).|
 |149|89|000088|Technology methods excluded; independent [Moore pentagon poset shortcut and rectangular witness](https://github.com/eliottcassidy2000/math/commit/a36b6b41459ec817aa936ffe11b1f80be24f171d).|
+|150|90|000089|Technology methods excluded; independent [Moore shortcut defect energy and degree transport](https://github.com/eliottcassidy2000/math/commit/9c9bee2dcdb6167e3bc925257bedbfb0c4a8d8e6).|
