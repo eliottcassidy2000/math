@@ -74,11 +74,12 @@
 | 032 | exact all affine-flat rank and integral line lattice | [Proof](https://github.com/eliottcassidy2000/math/commit/ea33642029cc4c845d8546f2d8dd852bb11616d2). Rotation 58/223. |
 | 033 | exact triangle-module distribution and ordinary orbit entropy | [Proof](https://github.com/eliottcassidy2000/math/commit/1417bb9e8eb63fad9e4043b48dea46e21857863c). Rotation 59/223. |
 | 034 | uniform sparse-seed all-output Rule30/Gilbreath Smith | [Proof](https://github.com/eliottcassidy2000/math/commit/6e40d138c9efbef433b8116660c2382e55d78f2b). Rotation 60/223. |
+| 035 | [Endpoint peeling through eight](euclid-crypto035-endpoint-peeling-eight.md) | Exact finite reconstruction, 7,336 tournament classes; no cryptographic algorithm |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 61 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 62 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -216,3 +217,5 @@ Rotation 58/223: 032 tree `a12a061f32ce64dad90ce12f5487bc8999f6e4f4`, next 033. 
 Rotation 59/223: 033 tree `332745ba0508574b8887e6c262794aa5d381c31d`, next 034. Exact triangle module factorial moments and joint independent rotation defect; sharp labeled/unlabeled TV~2λ and KL~(2/ln2−log2 3)λ, λ single module mean. All tournaments n≤6 checked. 60 distinct overall.
 
 Rotation 60/223: 034 tree `bd69bd41dad931a03a8a93c18bdb210551925174`, next 035. Entire Rule30 output square two-seed bank unimodular, Gilbreath cap-two output Smith (ones N+1, twos C(N,2)), exact all universal affine linear congruences. Determinant replay through18/10, analytic all heights. 61 distinct overall.
+
+Rotation 61/223: 035 tree `28a440aa75781fb196d818a840ba182bfe0e8475`, next 036. Every tournament through eight uniquely determined by named two-marker Hamilton cut register using singleton peeling; 456 and 6880 classes checked, 116 and 596 initially ambiguous, all resolve. 62 distinct overall.
