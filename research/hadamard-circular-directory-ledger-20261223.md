@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 63 / 223. Next cursor: 000003 (position 4). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 64 / 223. Next cursor: 000004 (position 5). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -67,3 +67,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |61|1|000000|README; [exact independent-start circle coverage distribution](https://github.com/eliottcassidy2000/math/commit/acfc0030336888677ce12a954e8c386637afad5a).|
 |62|2|000001|Restricted source methods excluded; independent [three-ranking unit-margin 7-to-8 threshold](https://github.com/eliottcassidy2000/math/commit/e29c1a15f75902225cb053950e5b954c20099f72).|
 |63|3|000002|Field implementation excluded; independent [Lucas prime-index Pisano split, 521 and 384](https://github.com/eliottcassidy2000/math/commit/5f4adff485867a22bf0d0322847fc86041752cce).|
+|64|4|000003|Implementation excluded; independent [tournament triangle product Boolean/integer rectangle gap](https://github.com/eliottcassidy2000/math/commit/a7b800c1b5fd1189d787a5d686017bb7db23a7f4).|
