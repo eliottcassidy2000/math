@@ -1,0 +1,19 @@
+# Three higher-trace repair primes cannot share a single order
+
+Extension of Gauss's [universal prime37 obstruction](https://github.com/eliottcassidy2000/math/commit/9d46bd3306575894691fb5db359388109a2f5482). At d=4 the elementary coefficients are (-2,-6,27,-27); hence all Newton power sums obey T_(r+4)=-2T_(r+3)+6T_(r+2)+27T_(r+1)+27T_r, starting (4,-2,16,37). The three individual repair marks are at (r,p)=(3,37),(4,19),(5,7). They **cannot all be compressed into one trace order**, even allowing arbitrary positive orders.
+
+## Exact finite recurrence certificate (all r)
+Use the four-consecutive-trace state modulo p. Its initial state returns after:
+7: period 114; zero indices [5,17,23,35,38,44,47,62,74,80,92,95,101,104]
+19: period 1143; zero indices [4,26,33,40,71,72,76,82,87,134,139,142,151,163,206,225,233,242,260,301,355,368,408,412,415,449,477,483,485,494,510,530,546,550,583,627,651,674,696,712,718,724,747,760,790,811,846,880,894,899,926,939,955,970,984,998,1000,1016,1027,1030,1062,1069,1070,1079]
+37: period 1368; zero indices [3,8,14,31,49,87,111,134,154,164,167,169,201,226,244,295,296,328,343,379,445,467,473,483,497,518,573,596,597,605,659,681,684,707,781,808,820,854,863,1085,1127,1147,1168,1192,1330,1339]
+The zero lists are obtained by the four-term recurrence, not primality guesses. At 7 and 37 the shared congruence modulus is gcd(114,1368)=114. The only allowable residues of r modulo1368 for simultaneous divisibility are 473,518,605,707,1127. All are 2 or 5 mod9. But the 19 zero positions modulo1143 (a multiple of 9) avoid both 2 and 5 mod9. Thus 7*19*37 never divides T_r. In particular even allowing higher odd valuations, a single trace order cannot provide all three named prime sensors. Each pair does occur; therefore two distinct orders are necessary and sufficient for divisibility by these three primes across the bank, and also for valuation-one witnesses: pairs of simple valuations occur as certified below.
+
+## Exact depth-two residue and first-order lift
+For p=7,19,37, the entire companion matrix raised to L is identity mod p (check on the four standard states). Mod p² write it I+pD. Then for r=j+tL, T_r=T_j+t p (D state_j)_0 mod p². A nonzero slope at a zero residue mod p gives precisely p-1 valuation-one lifts; a zero slope gives p or zero.
+{"p":7,"L":114,"step":[6,4,0,6],"zeros":14,"simple":10,"flatZero":2,"flatNonzero":2,"valuation1":0.09273182957393483}
+{"p":19,"L":1143,"step":[9,13,11,0],"zeros":64,"simple":62,"flatZero":0,"flatNonzero":2,"valuation1":0.05313809458028273}
+{"p":37,"L":1368,"step":[17,14,8,13],"zeros":46,"simple":44,"flatZero":0,"flatNonzero":2,"valuation1":0.03275644065117749}
+The state returns mod p² at Lp. Counts of v_p=1 per Lp are 74,1154,1658. Pairwise CRT counts of joint valuation-one residues per corresponding lcm are 1406 (7,19),864 (7,37),11605 (19,37); triple count zero. Replay: for each p iterate the recurrence mod p² over Lp, retaining indices with T_r mod p² in {p,2p,...,(p-1)p}. For each pair count matching residues modulo gcd(Lp,L'q). For triples the mod-p certificate already proves incompatibility. This is a strict common-order obstruction, not a claim that the whole eight-dimensional integral bank has distance three merely from these readings.
+
+Roots: [whole-context trace normalization](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/context-trace-faults-and-binary-normalization.md), [cyclic phase and mixed defects](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cyclotomic-trace-vs-two-quadrature-wheel-read.md), [Frobenius fixed-point gate](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/affine-frobenius-fixed-points-price-root-gate.md). This supplies a genuine joint CRT failure at the named integral seam, even when each pair separately has a common order.
