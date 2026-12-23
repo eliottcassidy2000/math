@@ -282,6 +282,50 @@ Chan–Pak. A target-independent list of too few slopes removes the very
 answers required for the last step. Allowing the full range of slopes
 or many first counts for the same second coordinate evades this bound.
 
+### The information an exact lift must retain
+
+**PROVED.** There is an entropy version with arbitrary left ports and
+joint finite-place observations. Choose any distribution on targets $N$
+in a fixed lane at scale $X$ and select a witness for each one, allowing
+randomization. Assume $u\ll X^\alpha$, $v\ll X/u$ and a canonical
+binary right input. Let $D=2^k$, $m$ odd with $mD\le X^{1-\alpha}$,
+both fixed across the distribution. Keep
+
+* $K$, the first $k$ contact bits, equivalently $v-1\bmod D$,
+* $Z=v\bmod m$, equivalently the tuple at all prime powers of $m$,
+* $j$ in $N=h b(v)+2uv-2hDj$, where $b(v)$ is the one-apex reading.
+
+Pad by trailing ones if needed, which leaves $b(v)$ unchanged.
+Write $\mathcal H$ for Shannon entropy in nats. If
+$L_X=\sum_{u\le C X^\alpha}1/u$ covers the allowed left range,
+there is a constant $C'$ determined by the size bounds such that
+$
+ \mathcal H(h\mid u)+\mathcal H(K,Z,j\mid u,h)
+ \ \ge\ \log(mD)-(\log X-\mathcal H(N))-\log(C'L_X).          \tag{2}
+$
+Indeed given $(u,h,K,Z,j)$ the possible $v$ lie in one class
+modulo $mD$, with at most $C' X/(u mD)$ choices by the size bound.
+Each determines the target. The chain rule now gives (2) since
+$\mathcal H(u)-\mathbb E\log u\le\log L_X$, by comparison with
+the probability mass proportional to $1/u$.
+
+For uniform targets on any set of $\gg X/\log X$ primes in a lane,
+the loss in (2) is only $O(\log\log X)$. With $j=0$ and binary inputs
+on both sides, $\mathcal H(h\mid u)=0$. The right bits and odd residues
+then require joint conditional entropy at least
+$\log(mD)-O(\log\log X)$. In particular a small menu of slopes
+cannot be compensated by repeating a single odd-place answer.
+This necessity holds even if every witness has $G=1$.
+
+The observation is invariant under a full [Rule 90 boundary](chan-pak-rule90-spine-faces.md#from-signs-to-absolute-differences).
+Replace $K$ by the leftmost bit in each of the first $k$ rows of the
+absolute-difference table on those bits. Row $i$ reads
+$\sum_{a=0}^i\binom ia w_a\bmod2$. Its coefficient on $w_i$ is one,
+so this change of coordinates is triangular and invertible.
+Keeping just the final apex retains at most $\log 2$ nats. This is an
+exact comparison of two observations on the same contact words.
+It supplies no estimate for the prime sequence in Gilbreath's conjecture.
+
 ## 5. Exact zeros in finite examples
 
 **FINITE-EXACT.** The right and left words can be recovered just by

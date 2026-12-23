@@ -93,7 +93,24 @@ def mixed():
     print('mixed switch ranks through 101 and dyadic matrix entries through 8')
 
 
+def rule90():
+    for k in range(1,12):
+        seen = set()
+        for w in product((0,1),repeat=k):
+            trace = []
+            x = w
+            while x:
+                trace.append(x[0])
+                x = tuple(abs(a-b) for a,b in zip(x,x[1:]))
+            check(tuple(trace)==tuple(sum(t for j,t in enumerate(w) if j&i==j)%2
+                                      for i in range(k)),(k,w))
+            seen.add(tuple(trace))
+        check(len(seen)==1<<k,k)
+    print('invertible binary left boundaries through 11 bits')
+
+
 def main():
+    rule90()
     mixed()
     words = [w for n in range(1,4) for w in product((0,1),repeat=n)]
     for a,b in product(words,repeat=2):
