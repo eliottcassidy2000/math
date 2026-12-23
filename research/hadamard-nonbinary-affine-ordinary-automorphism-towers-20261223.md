@@ -1,0 +1,20 @@
+# Ordinary automorphism towers of affine linear groups at every nonbinary field, dimension>=3
+
+Extend [Gauss's exact binary AGL3(2) tower](https://github.com/eliottcassidy2000/math/commit/7ed4853e31c56788a395b4f8aaaab35199a24879) from E8 cover's 1344 symmetry group. For every q=p^f>2 and d>=3, let V=F_q^d as elementary abelian p-group, G=V⋊GL_d(q). Then
+ Aut(G)=V⋊GammaL_d(q)=AΓL_d(q),
+ and AΓL_d(q) is complete. Thus if f=1, G itself is complete; if f>1, it reaches a complete group in precisely one canonical ordinary Aut step. This includes possible p dividing f, with no noncanonical parameter reset.
+
+## Characteristic translation register
+GL_d(q) has no nontrivial normal p-subgroup: any p-subgroup acting linearly in characteristic p has a nonzero fixed vector (orbit count on V), and if normal its fixed space is a GL-invariant nonzero subspace, hence all V. The semilinear H=GammaL also has no such subgroup: a normal p-subgroup intersects GL trivially, hence commutes with GL (both normal); centralizer of GL in the semilinear action consists of F_q^* scalars, order prime-to-p. Thus for affine V⋊H or V⋊GL, V=O_p(G) characteristic. Faithful quotient action and no nonzero common fixed vector imply centerless. Every ordinary automorphism then has linear action alpha on V in GL_(df)(p), quotient action determined by alpha h alpha^-1, and a crossed homomorphism (1-cocycle) recording the image of complement. Conversely such normalizing alpha and cocycle give all automorphisms.
+
+## No outer cocycle at q>2
+For L=GL_d(q), choose central scalar z≠1, so z-I invertible on V. For any crossed homomorphism b, compute b(zg)=b(gz):
+ (z-I)b(g)=(g-I)b(z).
+Hence b(g)=(g-I)v for v=(z-I)^-1 b(z), a coboundary. For H=GammaL, subtract a coboundary from any cocycle so it vanishes on normal GL. Then for h in H,n in GL, the equality b(hn)=b((hnh^-1)h) shows b(h) is fixed by GL, hence0. Thus all cocycles on both groups are principal. This explicitly uses q>2; at q2 the central scalar argument vanishes and Gauss's extra four-bit derivation register is real.
+
+## Exact normalizers
+The commutant in End_Fp(V) of SL_d(q) is F_q acting by scalars: commuting with each transvection I+a E_ij first forces coordinatewise identical additive maps, then commuting with all a forces that map F_q-linear, hence scalar. This is checked on single-coordinate vectors. Since d>=3, SL_d(q) is perfect (each elementary transvection a commutator [I+aE_ij,I+E_jk] on three distinct indices; elementary matrices generate), and both GL and GammaL have this as their terminal derived subgroup: quotient by SL is abelian or metabelian F_q^*⋊Gal. Therefore any F_p-linear normalizer of either group normalizes SL and its scalar commutant field. Conjugation induces a field automorphism, so alpha is semilinear. Conversely all semilinear maps normalize GL and GammaL. Thus both normalizers exactly GammaL.
+
+Combining normalizer and principal cocycle calculations proves Aut of either affine group equals V⋊GammaL, with inner automorphism subgroup corresponding to V⋊H. In semilinear case this is whole group and centerless, so complete. For f>1 the first index is f (outer group Gal), and for f=1 all inner already. This shows no unbounded countdown or halting encoding in this particular ordinary affine-layer family, even though broader finite group towers remain separate.
+
+Roots: [marked cocharacter central gluing](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/determinant-central-gluing-parity-vs-marked-cocharacter.md), [anisotropic transport saturation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/anisotropic-transport-saturates-periods.md), [abelian character Frobenius paths](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/abelian-frobenius-character-path-gluing.md). In this family the extra field symmetry is the only ordinary missing layer away q2, while the q2 cocycle is the separate named residue.
