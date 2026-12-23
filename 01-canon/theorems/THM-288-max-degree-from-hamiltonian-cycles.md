@@ -1,14 +1,16 @@
 # THM-288: Maximum-Degree Multilinear Coefficients and the Reversal Cancellation
 
-**Status:** PROVED (algebraic + verified n=5,6,7)
+**Status:** PROVED with corrected Statement A and proof (2026-12-23).
 **Filed by:** opus-2026-04-04-S2
 **Depends on:** THM-287, OCF
 
 ## Statement A (Max-degree coefficients at odd n)
 
-At odd n, all maximum-degree (d_max = n-1) multilinear coefficients of H(t) are ±2.
-They come exclusively from single Hamiltonian cycles (n-cycles) that use exactly
-one base-path arc.
+For odd n at least five the maximum degree is n−1. A coefficient at
+this degree is nonzero exactly on a spanning path of chord tiles. Its
+value is ±2. An all-tile Hamiltonian cycle can contribute one degree below
+its canceled leading term. The previous restriction to cycles having one
+base-path arc is **RETRACTED**. At three vertices there is only one tile.
 
 ## Statement B (Reversal Cancellation Theorem)
 
@@ -44,40 +46,23 @@ at two positions — contradicting that all vertices are distinct.
 
 Since all L-cycles on the same tile set pair up with zero net contribution, the sum vanishes. ∎
 
-## Proof of Statement A (sketch)
+## Proof of Statement A
 
-At odd n = 7 (and analogously for all odd n):
+Sum over permutations giving Hamilton paths. For a monomial on n−1
+distinct tiles to occur, all those tiles must be used consecutively as
+the edges of the permutation. There are just two orders on a spanning
+path. Reversal preserves the sign of the leading coefficient because
+n−1 is even. There is no higher degree. Listing the even labels first,
+then the odd labels, each increasingly from label zero, supplies such a
+path for n at least five. See the [ordered slot extension and
+counterexample](../../research/chan-pak-rule90-spine-faces.md).
 
-1. **d_max = n-1 = 6.** The maximum multilinear degree equals 2⌊(n-1)/2⌋ = n-1 (THM-260).
+## Historical computations
 
-2. **Single Hamiltonian cycles dominate.** By THM-287's generalization (degree-k coefficients
-   get contributions from |I| ≤ k), and since n-cycles use all vertices (conflicting with
-   every other cycle), the only independent sets contributing are |I| = 1 singletons.
-
-3. **All-tile-arc n-cycles cancel.** By Statement B (n is odd), the degree-n contributions
-   from all-tile Hamiltonian cycles vanish. So effective max degree from n-cycles is n-1
-   (from cycles using exactly 1 base-path arc and n-1 tile arcs).
-
-4. **Each contributing cycle gives ±1.** A Hamiltonian cycle with 1 base-path arc and
-   n-1 tile arcs has indicator χ_C with degree-(n-1) term = (-1)^f times the product of
-   all n-1 tile variables, where f is the count of forward tile arcs.
-
-5. **Weight 2¹ = 2.** Each single cycle in the OCF contributes weight 2. So each
-   degree-(n-1) coefficient is ±2.
-
-## Computational Verification
-
-**n=7:** All 323 degree-6 coefficients come from single 7-cycles.
-265 valid 7-cycles: 92 with degree 6 (1 base-path arc), 66 with degree 7 (0 base-path arcs).
-The 66 degree-7 cycles cancel in pairs (33 pairs) via the reversal involution. ✓
-
-**n=5:** All 7 degree-4 coefficients are ±2, from single 5-cycles. ✓
-
-**n=6:** Max degree is 4 (= 2⌊5/2⌋ = n-2 for even n).
-At even n, degree-(n-1) = 5 cancels (5-cycles with 0 base-path arcs have odd L=5).
-Degree-n = 6 terms from 6-cycles do NOT cancel by simple reversal (L=6 is even),
-but are canceled by interactions with independent pairs. The even-n case requires
-additional structure beyond the reversal involution.
+The magnitude observations survive. The earlier cycle-source argument
+and the speculation about even cycles at n=6 are superseded. The odd
+cycle formula uses no even cycles. At n=5 the seven degree-four
+coefficients are ±2. At n=6 the maximum degree is four.
 
 ## The Degree Hierarchy
 

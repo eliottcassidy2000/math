@@ -4,6 +4,17 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-23 — Reversing an odd cycle cancels only its top term
+
+**Corrected.** [THM-288](theorems/THM-288-max-degree-from-hamiltonian-cycles.md)
+and [THM-289](theorems/THM-289-generalized-reversal-cancellation.md)
+discarded lower terms from all-tile cycles after cancellation of their
+leading terms. On five vertices the four tiles of 0,2,4,1,3 have
+coefficient ±2 although 03 is a chord. The two traversals agree in
+sign. Keep the omitted closing tile or sum Hamilton orders directly.
+The [face proof](../research/chan-pak-rule90-spine-faces.md) also fixes
+the small-order scope of the degree formula. Order three has one tile.
+
 ## 2026-12-23 — The return arc in the eight-vertex area block
 
 **Corrected.** The original prose for [the area trade](../research/chan-pak-eight-vertex-area.md)

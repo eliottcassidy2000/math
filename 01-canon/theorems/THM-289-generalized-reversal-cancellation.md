@@ -1,12 +1,12 @@
 # THM-289: Generalized Reversal Cancellation Theorem
 
-**Status:** PROVED (algebraic, for all n)
+**Status:** PROVED for nonempty packings. Degree corollary repaired 2026-12-23.
 **Filed by:** opus-2026-04-04-S3
 **Depends on:** OCF, THM-287, THM-288
 
 ## Statement
 
-For any independent set I = {C₁,...,C_k} of vertex-disjoint directed odd cycles, where
+For any nonempty independent set I = {C₁,...,C_k} of vertex-disjoint directed odd cycles, where
 every cycle uses ONLY tile arcs (zero base-path arcs), the total contribution to any
 multilinear coefficient at the top combined degree is zero:
 
@@ -33,62 +33,32 @@ since the sum factorizes over the independent cycles (vertex-disjoint ⟹ tile-d
 
 ## Consequence: The Degree Cap
 
-**Corollary (Degree Cap Theorem):** The maximum degree of H(t) as a multilinear polynomial
-is exactly 2·⌊(n-1)/2⌋.
+**Corollary (Degree Cap Theorem, corrected).** On the fixed Hamiltonian
+spine the maximum degree for n at least four is 2⌊(n−1)/2⌋. Orders one
+and two have degree zero and order three has degree one.
 
-**Proof:**
+**Proof.** Each Hamilton order uses at most n−1 tiles. When n is even
+the terms of degree n−1 cancel in pairs by reversing the spanning path.
+When n is odd and at least five, use the spanning chord path of
+[THM-288](THM-288-max-degree-from-hamiltonian-cycles.md). At even n at
+least six take that path on the first n−1 labels, leaving an isolate.
+Both directions have the same sign and the possible attachments at the
+two ends contribute twice in total, by reversal. At n=4 take 2,0,3
+with 1 isolated. See [the full argument](../../research/chan-pak-rule90-spine-faces.md).
 
-1. **Upper bound.** Any tile subset S with c_S ≠ 0 must be coverable by a cycle packing
-   (independent set) where NOT all arcs are tile arcs. By the Generalized Reversal
-   Cancellation, all-tile-arc packings cancel. Therefore, at least one cycle in the
-   packing uses a base-path arc, which reduces its tile-arc count by 1.
-
-2. **Maximum odd cycle lengths:** At odd n, the longest odd cycle has n vertices and n arcs.
-   With 1 base-path arc, it contributes degree n-1. At even n, the longest odd cycle has
-   n-1 vertices and n-1 arcs, contributing degree n-2.
-
-3. **Pairs and larger packings:** For a packing of k cycles, each contributing ≥1 tile to S,
-   the combined degree is Σ (tile arcs per cycle). With at least one base-path arc per cycle
-   to avoid cancellation, the maximum is Σ (L_i - 1). For disjoint cycles on n vertices:
-   Σ L_i ≤ n, so Σ(L_i-1) = Σ L_i - k ≤ n - k ≤ n - 1 (for k ≥ 1).
-
-   For odd n: maximum from single n-cycle with 1 base-path arc = n-1 = 2⌊(n-1)/2⌋. ✓
-   For even n: maximum from single (n-1)-cycle with 1 base-path arc = n-2 = 2⌊(n-1)/2⌋. ✓
-
-4. **The bound is tight:** Verified computationally at n=3,...,7 (THM-260). ∎
-
-## The Complete Inclusion-Exclusion Picture
-
-The multilinear polynomial H(t) has three structural layers:
-
-**Layer 1: The constant.** c_∅ = 1 (transitive tournament has 1 HP).
-
-**Layer 2: Cycle-pinned terms.** Each nonzero c_S comes from cycle packings where
-every cycle uses at least one base-path arc. The base-path arc "pins" the cycle's
-orientation, preventing reversal cancellation.
-
-**Layer 3: The bandwidth.** Maximum degree = 2⌊(n-1)/2⌋. Above this, even pinned
-packings can't reach the required degree.
-
-## Structural vs Cancellation Zeros
-
-At n=5 (252 degree-5,6 subsets):
-- Structural zeros (no valid packing exists): ~90%
-- Cancellation zeros (packings exist but cancel): ~10%
-- The cancellation zeros come from the Generalized Reversal mechanism.
-
-At n=6 (trivially zero above degree 4):
-- ALL zeros at degree ≥ 5 are explained by either:
-  (a) No cycle packing can cover the tile subset (structural), or
-  (b) All-tile-arc packings cancel by reversal (cancellation).
+**RETRACTED** from the original proof and its Layer 2 discussion is the
+inference that all contributing cycles must use a base-path arc.
+The reversal identity cancels only the top combined degree. Lower terms
+can omit a closing tile, already on 0,2,4,1,3 at order five. The
+earlier unsupported percentages by cause of zero are withdrawn.
 
 ## The Error That Revealed the Structure
 
 Initial analysis incorrectly included 6-cycles (EVEN length) in the OCF decomposition.
 The OCF H = I(Ω, 2) involves only DIRECTED ODD CYCLES. Even-length cycles don't appear.
-Once this error was corrected, the degree-5 cancellation at n=6 follows entirely from
-the reversal of 5-cycles (odd length, all-tile-arcs cancel). No inter-level cancellation
-between single cycles and pairs is needed.
+Once this error was corrected, the degree-5 cancellation at n=6 can be seen directly
+by reversing the orders as above. Reversal also handles each leading
+all-tile odd-cycle factor in a packing.
 
 ## See Also
 - THM-288 (max-degree from Hamiltonian cycles, odd n)
