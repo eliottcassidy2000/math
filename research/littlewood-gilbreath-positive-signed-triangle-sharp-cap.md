@@ -6,7 +6,7 @@ Let G_0,...,G_(N−1) be positive normalized half-gaps, every G multiple of q. A
 max_j G_j ≥ q Σ_(r=0)^H binom(N−1,r).
 The sharp minimizer is G_j=q Σ_(r=0)^H binom(j,r), with convention binom(j,r)=0 for r>j.
 
-Proof by downward discrete integration: row H has every entry≥q. If row h+1 has the claimed polynomial lower bound qΣ_(r=0)^(H−h−1) binom(j,r), then row h starts at ≥q and increases by that row, so at position j it is ≥q+q Σ_(i<j)Σ_(r≤H−h−1) binom(i,r)=qΣ_(r=0)^(H−h) binom(j,r+1) with the constant accounted for, i.e. qΣ_(r=0)^(H−h)binom(j,r). More explicitly the sum identity is q+qΣ_(r=0)^(H−h−1)binom(j,r+1). Equality holds for the displayed polynomial, whose differences are exact lower-degree binomial sums. Thus the lower bound holds pointwise and is attained simultaneously. Total prime span is at least 2q Σ_(r=0)^H binom(N,r+1), also attained.
+Proof by downward discrete integration: row H has every entry≥q. If row h+1 has the claimed polynomial lower bound qΣ_(r=0)^(H−h−1) binom(j,r), then row h starts at ≥q and increases by that row, so at position j it is ≥q+q Σ_(i<j)Σ_(r≤H−h−1) binom(i,r)=q+qΣ_(r=0)^(H−h−1)binom(j,r+1)=qΣ_(r=0)^(H−h)binom(j,r). Equality holds for the displayed polynomial, whose differences are exact lower-degree binomial sums. Thus the lower bound holds pointwise and is attained simultaneously. Total prime span is at least 2q Σ_(r=0)^H binom(N,r+1), also attained.
 
 At full height H=N−1 this gives G_j=q·2^j exactly, cap q2^(N−1), span 2q(2^N−1). This sharp minimum is not only an integer tape; the entire family of prime-position offsets
 B_i=2q(2^i−1), 0≤i≤N,
