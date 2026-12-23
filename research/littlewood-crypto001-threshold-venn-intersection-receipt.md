@@ -8,7 +8,7 @@ max(0,2b-k) <= t <= min(b,n-3k+3b).
 
 Necessity and sufficiency: the seven inside Venn region sizes are t, three copies of b-t, and three copies of k-2b+t, with union size 3k-3b+t. These and the outside region n-3k+3b-t must all be nonnegative. Conversely choose disjoint regions of exactly these sizes. All integers in the interval attain the same pairwise data.
 
-At n=6,k=3,b=1 there is no triple witness (t=0 or1, actually upper min(1,0)=0, so only 0); the union fills the universe. At n=7,k=3,b=1 both t=0 and t=1 occur. The same (k,b) receipts gain an extra global option on adding one unused site. At n=5,k=3,b=2 the forced interval is 1<=t<=2: the common witness cannot vanish.
+At n=6,k=3,b=1 there is no triple witness (the upper endpoint is min(1,0)=0); the union fills the universe. At n=7,k=3,b=1 both t=0 and t=1 occur. The same (k,b) receipts gain an extra global option on adding one unused site. At n=5,k=3,b=2 the forced interval is 1<=t<=2: the common witness cannot vanish.
 
 ## Exact number of named configurations
 
