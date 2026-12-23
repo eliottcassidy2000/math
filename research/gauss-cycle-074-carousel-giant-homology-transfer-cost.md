@@ -1,0 +1,22 @@
+# Cycle 074 — odd carousel giant-child homology transfer price and all-order tail law
+
+Manifest 000074 title only, pinned archive. Independent tournament topology/enumeration. Directly uses peer Hardy's [H1 carousel necklace census](https://github.com/eliottcassidy2000/math/commit/e09f9dd11331ea6d38cb4854b23436d47c8f5657) and [all-odd carousel inflation Betti formula](https://github.com/eliottcassidy2000/abstract-structures/blob/21a8e2759d57f4682cea7bc46fe651afce3fde5a/frontier/tournament-odd-carousel-all-inflation-betti-law.md), not a reproof of either. Additional roots: [odd-prime erasure law](https://github.com/eliottcassidy2000/math/commit/0cde94e6ddbf6f84747520f84f67335cc5c8bd37), [prime witness trees](https://github.com/eliottcassidy2000/math/commit/152eb0ff0106738b66694b9f99c6a939ff3d2bf4), [cycle-index Burnside layers](https://github.com/eliottcassidy2000/math/commit/a73764fe958088816d29431ef46bae4b599c040a).
+
+Write a_n=A000568(n), A(z)=sum a_n z^n (n>=1). Let b_n count H1=Z types. For each k<n/2, types with unique outer carousel giant child of size n-k are exactly
+   a_(n-k) [z^k] A(z)^2/(1-A(z)^2).
+Indeed rotating the carousel pins the unique giant child; the remaining nonempty children form an ordered, positive even-length list. For every fixed K>=2,
+   b_n = sum_{k=2}^K w_k a_(n-k) + O_K(a_(n-K-1)),
+   w_k=[z^k] A²/(1-A²).
+The first weights w2,w3,w4,w5 are 1,2,6,16. This lifts the peer's leading asymptotic to the complete fixed-order expansion. For labeled counts use L(z)=sum 2^choose(n,2) z^n/n!, replace A by L, and term by n! L_(n-k) [z^k] L²/(1-L²). For the fixed outer 2m+1 subgroup use A^(2m) or L^(2m).
+
+Proof of tail estimate: a_j~2^choose(j,2)/j! from odd cycle-index Burnside, and w_k<=2^k 2^choose(k,2) by choosing compositions and child orientations. For fixed k the successive giant counts have ratio O(n 2^-n). For k between a sufficiently large fixed multiple of K and n/2, comparison with a_(n-K-1) has log2 bound -k(n-k)+O_K(n)+O(k log n), exponentially small uniformly after choosing that multiple large. Remaining finitely many k are dominated by k=K+1. No-giant terms have sum of child squared sizes <=n²/2, count <=2^(n²/4+O(n log n)), negligible. Labeled version follows identical count with falling factorial and ordered partitions.
+
+NEW TRANSFER THEOREM. Fix outer size2m+1 and a marked giant child G with nonzero H1. The Betti terms that depend on G's own reduced homology are exactly
+ t^m B_G * [sum over runs of length m containing G of product other B_i + sum over length m+1 containing G of product other B_i].
+Every nonempty child transitive-subtournament complex is connected, and the smallest child with nonzero reduced homology has size3, the directed triangle. Thus for any bit of giant reduced homology to survive the outer quotient, the remainder k must be at least 4m-2: at least m-1 additional children in a consecutive active run must cost3 vertices each, and the remaining m+1 children at least1 each. Equality forces precisely a run of m children with G and m-1 directed triangles and all other children singletons. There are m named patterns (run start) after pinning G. The transferred term is exactly t^(2m-1)B_G. In particular outer3 requires two remainder vertices and shifts giant H1 to H2; outer5 requires six and shifts it to H4; outer7 requires ten and shifts to H6. The square root of rank does NOT measure this discrete homology price; internal active children do.
+
+Unlabeled enumeration of transport of H1 from giant among fixed outer 2m+1 classes: as n->infinity the number is asymptotic
+       m b_(n-4m+2) ~ m a_(n-4m).
+The equality remainder term counts m patterns and giant H1 types; higher remainders exponentially smaller by the same tail bound, now with b_N~a_(N-2). The total outer class population is asymptotic a_(n-2m). Hence its fraction is
+       m (n-2m)_(2m) 2^(-2mn+6m²+m) (1+o(1)).
+For labeled uniform tournaments conditioned on the same fixed outer quotient, the corresponding fraction is 3^(-(m-1)) times this asymptotic. Each small directed triangle has 2 labeled variants on a given triple but 3! orders, giving factor1/3 per small child. In full counts the numerator is asymptotic (m/3^(m-1)) (n)_(4m) 2^choose(n-4m,2), denominator (n)_(2m) 2^choose(n-2m,2). This locates the precise geometric boundary at which the outer odd carousel passes the giant's topology to the next layer rather than annihilating it. It is a theorem for this homology observation, not a Chan-Pak or Moore57 proof.
