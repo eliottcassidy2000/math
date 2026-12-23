@@ -103,3 +103,21 @@ d a b c e
 * [Peer Keller polynomial graph separation](https://github.com/eliottcassidy2000/math/commit/dc286d988580eb6bc0ea2f7919a9a09579ead623): pairwise disjoint graph fibers force genuinely compatible common coordinates in its stated setting. The finite linear analog is graph(M) disjoint from graph(N) iff M−N invertible. Five pairwise complementary shores require an extra N with N,N−I,N−M invertible, and simultaneous similarity of M,N replaces the single-polynomial partition classification. This is a concrete next test of how the 3→4→5 transition increases the required information, rather than a claimed reduction from polynomial Keller maps.
 
 The original open problems remain open. This is a finite-field family with an explicit all-dimensional recursive orbit formula and sharp odd/even stabilization law.
+
+## All-q full-group fixed series, without enumerating irreducibles
+
+The simultaneous full-S₃ fixed series D has a compact form that complements the peer single-element Euler products. For U=P¹−{0,1,∞}, use the quotient function
+
+    J(x)=(x²−x+1)^3/(x²(x−1)^2).
+
+It is invariant under x↦1−x and x↦1/x and has degree six, so F_q(x)/F_q(J) has Galois group S₃ (including characteristics two and three). Each geometric fiber is an S₃ orbit, since the invariant field is exactly F_q(J); U maps onto the affine J-line. For a degree-m closed point of that line with geometric fiber size k, the total degrees of the closed points above it is km. Frobenius and S₃ commute, and S₃ acts transitively on these closed points. Hence the partition on the whole orbit contributes exactly P(z^(km)), regardless of the Frobenius cycle structure.
+
+Outside branch values k=6. In characteristic 2 the only remaining branch value is 0, with k=2; in characteristic 3 it is 0 with k=1; otherwise J=0 has k=2 and J=27/4 has k=3. To check this, the three involutions fix respectively the pairs {1/2,∞}, {1,−1}, {0,2}, interpreted projectively in the given characteristic; the two 3-cycles fix roots of x²−x+1. Delete 0,1,∞ and inspect coincidences in characteristics 2 and 3. Since the affine-line closed-point Euler product is 1/(1−qz), the full-group series is D(z)=∏_(j≥1) H(z^j), where
+
+```
+char 2: H(z)=(1−z^6)/((1−qz^6)(1−z²));
+char 3: H(z)=(1−z^6)/((1−qz^6)(1−z));
+otherwise: H(z)=(1−z^6)^2/((1−qz^6)(1−z²)(1−z³)).
+```
+
+Thus the whole-group stabilizer count is computable by a single quotient-line Euler product. Together with the peer identity, order-two and order-three series, this gives *all four* orbit sizes for every q, not only the unordered total. The q=2 coefficients agree with the independent enumeration above. The characteristic-two full-stabilizer series simplifies to ∏_(j≥1)(1+z^(2j)+z^(4j))/(1−qz^(6j)); the two-term branch fiber and sixfold generic fiber are explicit. Characteristic three has a genuine one-point fixed branch.
