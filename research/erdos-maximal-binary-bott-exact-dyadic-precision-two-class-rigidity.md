@@ -50,3 +50,7 @@ Example: v2 needs modulus4 maximum, then fails modulo8; v6 survives through modu
 * [Independent mod4/mod8 nine-bank lift graph](https://github.com/eliottcassidy2000/math/commit/2b523770f3283e33bb179f603546b911b6a3b04f) verifies the first rung at v=2. The new argument replaces the finite enumeration by universal difference-algebra rigidity and works at arbitrarily high Bott rank.
 
 These are exact uniform-bank statements; no absolute shtuka or open Erdős conjecture is proved.
+
+## 3. Exact finite lift counts
+
+The two-class rigidity also proves direct counts. In one fixed binary representative, every lift at surviving precision s is conjugate by an element of GL_n(R) reducing to I: any conjugating matrix reduces to a binary automorphism of the named bank, and that centralizer is F₂^×={I}. This principal congruence group has 2^((s−1)n²) elements and its scalar stabilizer has 2^(s−1). Therefore the number of actual lifted ordered tuples is 2^((s−1)(n²−1)). If the first two finite slope matrices are held in their fixed integral Hurwitz form, the conjugator must lie in the principal congruence subgroup of GL_(n/4)(H^op/2^sH^op), whose order is 2^((s−1)n²/4) by matrix-entry count. Dividing by scalar units yields 2^((s−1)(n²/4−1)), exactly eight at n=4,s=2. These agree with the concurrent peer lift counts, obtained here from the elementary difference algebra and scalar quadratic factorization rather than lifting central PBW idempotents.
