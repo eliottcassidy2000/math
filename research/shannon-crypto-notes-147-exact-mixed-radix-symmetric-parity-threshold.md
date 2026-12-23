@@ -1,0 +1,16 @@
+# Exact mixed-radix symmetric threshold parity capacity
+
+Session 199/223. [Source inspiration](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000147-parity-threshold-circuit-size): digit-by-digit threshold count. Restricted but exact.
+
+Consider n input bits and d>=2 layers, first d-1 widths m_1,...,m_{d-1} nonnegative, final layer one threshold. Gates may read all original inputs with equal coefficient within each gate, and arbitrary earlier gates with arbitrary coefficients. Thus their original-input dependence is only through k=Hamming weight; skip connections permitted. Exact parity is computable iff
+n+1 <= 2 product_{i=1}^{d-1}(m_i+1).
+
+Necessity: partition the ordered integer counts 0,...,n into intervals with constant entire gate history. Before a layer, each such interval splits at most m_i times: conditional on previous gate outputs each threshold is a monotone function of k, possibly constant or decreasing. There are therefore at most product(m_i+1) history intervals. On each final interval the last threshold is monotone; parity can agree on at most two consecutive integer counts. Summing gives the bound.
+
+Sufficiency: let r_i=m_i+1, B_i=2 product_{j>i}r_j. At layer i use thresholds j B_i for j=1,...,m_i on residual k minus the already decoded prefix. Each earlier digit equals the sum of its thermometer outputs, so that residual is an affine function of k and prior outputs, and lies in [0,r_i B_i-1]. The threshold answers count digit i. At the end residual is 0 or 1 and has the parity of k because all B_i are even. One final threshold reads it. If the original count range is truncated, same circuit still works.
+
+For a total M first-layer gates distributed among d-1 layers, the maximal product is (a+1)^(d-1-b)(a+2)^b with a=floor(M/(d-1)), b=M mod (d-1): smoothing two widths differing by >=2 strictly increases their product. Thus exact minimum total size is one plus the least M satisfying 2(a+1)^(d-1-b)(a+2)^b>=n+1. If exactly positive layer widths are required, impose M>=d-1. Example n=999,d=4: to cover 1000 counts need product>=500; widths 7,7,7 give 512, so size 22; total width20 gives max 7*8*8=448, impossible. The source's 28-gate decimal construction is convenient but not optimal even within this symmetric subclass.
+
+Connection: peer Collatz digit telescopes and mixed-radix physical carries show that decoding a prefix without losing the residual is the key. This theorem uses equal input weights and no claim about unrestricted threshold circuit optimality.
+
+Archive: [cross-radix-mixed-defect-and-path-debt.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cross-radix-mixed-defect-and-path-debt.md); [concurrency-profile-pullback-and-prime-selected-clocks.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/concurrency-profile-pullback-and-prime-selected-clocks.md); [collatz-three-digit-telescopes-and-deep-table-budget.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/collatz-three-digit-telescopes-and-deep-table-budget.md). Cross-radix mixed defect/path debt, prime-selected concurrency pullback, and three-digit Collatz telescopes emphasize the named residual carrier.
