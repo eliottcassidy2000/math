@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 156 / 223. Next cursor: 000096 (position 97). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 157 / 223. Next cursor: 000097 (position 98). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -160,3 +160,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |154|94|000093|Technology methods excluded; independent [Moore raw adaptive star-matching code bounds](https://github.com/eliottcassidy2000/math/commit/cf68a7d9f455edeee8e1819fc1e0bbb48d45ae6e).|
 |155|95|000094|Technology methods excluded; independent [Moore induced matching saturation generalized quadrangle residual](https://github.com/eliottcassidy2000/math/commit/73d8db8caed23dff0cf3acffe20569e5d9c00c11).|
 |156|96|000095|Technology methods excluded; independent [Moore57 signed local residual and distance3 geometry](https://github.com/eliottcassidy2000/math/commit/a733aab8841843e6f94b21c6d44405bf295e0457).|
+|157|97|000096|Technology methods excluded; independent [Moore57 exterior binary rank and 3-adic factor](https://github.com/eliottcassidy2000/math/commit/af21d9af72041ea06c96edfaef59d0a3b0e1cc3d).|
