@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 70 / 223. Next cursor: 000010 (position 11). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 71 / 223. Next cursor: 000011 (position 12). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -74,3 +74,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |68|8|000007|Implementation excluded; independent [eight-site one-bit cohomology obstruction](https://github.com/eliottcassidy2000/math/commit/17a80fe3ebba264f92b5c6086314fa678a466598).|
 |69|9|000008|Security methods excluded; independent [five-set cyclic overlap optimum at all densities](https://github.com/eliottcassidy2000/math/commit/503393f0f53c5882ad79926eee2a3a1b98df1bd3).|
 |70|10|000009|Protocol methods excluded; independent [all-prime balanced trace cell sidecar](https://github.com/eliottcassidy2000/math/commit/8620c2aa94829328732816b8bd93a02031e65bc5).|
+|71|11|000010|Security framework excluded; independent [coprime tensor all-prime Latin erasure sidecar](https://github.com/eliottcassidy2000/math/commit/f125bc81fa60d1eb4f4aec6542255e8f1e8a93d5).|
