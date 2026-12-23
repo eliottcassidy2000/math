@@ -30,7 +30,15 @@ At the Gumbel thresholds f_a/(2p_a)~u_n/sqrt(n) by the same local-to-tail ratio.
 
 Exact check: all 33,866 labeled tournaments n=2..6, every threshold pair a,b=0..n; 270 exact integer identities for the two pair probabilities by direct histogram of D_0,D_1. The limiting proof is analytic and does not extrapolate the finite samples.
 
-This is a random LABELED tournament result, not a statement about uniformly sampled isomorphism classes of A000568 or extremal Hamilton paths. By the Burnside asymmetry phenomenon, the relationship between labeled and unlabeled sampling deserves separate proof if used. No Chan–Pak or Collatz conclusion follows.
+## Transfer to A000568 uniform class sampling, with explicit error
+
+This resolves the labeled/unlabeled distinction rather than assuming the measures coincide. Let M=binom(n,2). For a uniform labeled tournament, E|Aut(T)|−1=sum_{sigma!=id} Pr(sigma fixes T). A fixing permutation has only odd cycles: an even cycle contains a pair exchanged by a power, which cannot preserve its directed arc. If its moved support size is s>=3, every unordered edge except those between two fixed vertices has orbit length at least three (the permutation has odd order). Thus the loss of independent arc bits is at least (2/3)[M−binom(n−s,2)]=s(2n−s−1)/3. There are at most n^s permutations of support s. Consequently
+
+E|Aut(T)|−1 <= sum_{s=3}^n [n·2^{−(n−1)/3}]^s = O(n³·2^{−n}).
+
+Let P be the class distribution induced by uniform labeled sampling and Q uniform on the A000568(n) classes. Then Q(C)/P(C)=|Aut(C)|/E_P|Aut| by orbit-stabilizer. Hence total variation is <=E_P|Aut|−1, which tends to zero at the above rate. Every isomorphism-invariant distribution in this note, in particular the joint two-shore Gumbel and range law, consequently holds also for the uniform unlabeled tournament. The finite exact two-mark formulas remain statements under labeled sampling, not exact formulas for Q. The transfer does not determine the A000568 values without calculation.
+
+No Chan–Pak or Collatz conclusion follows.
 
 ## Archive crosswalk
 - [March bit-level inductive score transfer](https://github.com/eliottcassidy2000/math/commit/6db2550ecf3e90d6779efebadcb0f1df9d253414) retains the actual next binary layer. Here conditioning on the internal marked tournament is the precise block that makes the remaining rows independent.
