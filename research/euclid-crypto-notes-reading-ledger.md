@@ -54,11 +54,12 @@
 | 012 | standalone sharp perfect binary zero-sum fold width | [Proof](https://github.com/eliottcassidy2000/math/commit/3ceccd6219f620f3c06a1708bb936af38358d6bc). Rotation 38/223. |
 | 013 | standalone Moore graph local-minimum process four moments | [Proof](https://github.com/eliottcassidy2000/math/commit/3075f068e87efd076a5bb307e1eb634450536844). Rotation 39/223. |
 | 014 | standalone sharp Pascal carry variance and phase rigidity | [Proof](https://github.com/eliottcassidy2000/math/commit/445d002abcb83fd0b9dd01b8a6b7be71f6c1ca16). Rotation 40/223. |
+| 015 | exact linear in-place register action and source tournament law | [Proof](https://github.com/eliottcassidy2000/math/commit/3af68c0a2fe1973ef1890eba0fcf89056d2decd4). Rotation 41/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 41 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 42 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -156,3 +157,5 @@ Rotation 38/223: 012 tree `47b04a1227dd691778aff73f74f1a9d9f3796f9f`, next 013. 
 Rotation 39/223: 013 tree `434c8e194130fa4ba012d99289dc9ed42915862e`, next 014. Exact independent-anchor local-minimum recursion and first four Moore graph moments; C5, Petersen distributions and full Hoffman–Singleton quadruple census; conditional degree57 moments. 3,628,800 Petersen permutations checked. 40 distinct overall.
 
 Rotation 40/223: 014 tree `556cf58844f83414d1e6d36243d6db50a4ac5002`, next 015. Exact binary variance defect identity, strongest asymptotic carry variance 2D/3 and iff-o(D)-equal-adjacency rigidity; odd-prime midpoint optimum. Power-of-two target bounded exact variance. 32,766 checks. 41 distinct overall.
+
+Rotation 41/223: 015 tree `20ddc87b911073ce21ae328cef4453f3ef37fcb0`, next 016. Exact prefix scratch rank difference, free ordering one scratch universally; tournament zero scratch iff dominating source, all fields. 66,066 binary matrices checked and tournament widths through6. 42 distinct overall.
