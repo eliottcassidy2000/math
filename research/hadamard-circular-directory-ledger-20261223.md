@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 79 / 223. Next cursor: 000019 (position 20). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 80 / 223. Next cursor: 000020 (position 21). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -83,3 +83,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |77|17|000016|Technology methods excluded; independent [doubly regular spectral core barrier](https://github.com/eliottcassidy2000/math/commit/cc25bba052ebf4d8dd61aa0efd2254e184fea854).|
 |78|18|000017|Technology methods excluded; independent [alternate path variance and triangle defect](https://github.com/eliottcassidy2000/math/commit/0130dd79513e01ff8e596f598fd3480c9a8e0778).|
 |79|19|000018|Technology methods excluded; independent [quartic near-DRT criterion and cyclic census](https://github.com/eliottcassidy2000/math/commit/13433b9ba58d46ee476c69fd03fbd6bd297bec05).|
+|80|20|000019|Technology methods excluded; independent [field 125 and Gaussian prime-power exclusions](https://github.com/eliottcassidy2000/math/commit/0f25a28c0d01eaf09bebf76141ae63ba62754dfa).|
