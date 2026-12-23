@@ -74,3 +74,37 @@ This follows by appending the bits of `0x`. Two different $x$ change the reversa
 | $B+2$ | 442536632581 | |
 
 The two numerical companions are $7A,7P$. This example illustrates simultaneous primality of five entries, independent of the asymptotic sieve. For $U=313043104$ seven of the twelve entries are prime. Run `python3 -B 04-computation/experiments/chan_pak_twelve_counts.py` for [the exact checks](../04-computation/experiments/chan_pak_twelve_counts.py).
+
+## 5. Fifteen simultaneous counts with a common deletion parent
+
+**PROVED.** The [two-vertex replacement construction](chan-pak-binary-collapse-of-triangle-blocks.md) can share the very same word with all twelve counts. It adds three more ordinary readings. One is the common labelled parent $G$, the other two differ by two upon replacing a pair of vertices. This gives **two distinct ways of making successors on one address**, since $B,B+2$ still differ by a single arc. The two successor pairs need not have the same absolute heights.
+
+For **each** lower class $2,5,8\bmod9$ and all sufficiently large free lengths $l$, one can use $\gg\phi^l/l^{15}$ words for which all fifteen counts have no prime divisor $\le 2^{c'l}$ for an absolute $c'>0$. Every word retains the two exact septuples and the eight tree bits. Only the free field has no adjacent ones. With longer padding, the same lower bound counts distinct values of **each individual reading**, including $G$ and each member of both successor pairs. All heights are then $\asymp 4^l$.
+
+Use the following choices of the matching prefixes $3r,5r$ and guard $J$ from that construction. Concatenate the bit strings $U=\text{top}\,0\,x\,00\,\text{end}$ with $x$ any legal field of length $l$.
+
+| $(r,J)$ | top | end | $c_0$ | lower mod 9 |
+|---|---|---|---:|---:|
+| $(3,0)$ | 100101011 | 101100000 | 425 | 2 |
+| $(6,0)$ | 1001001011 | 0011010000 | 833 | 5 |
+| $(6,1)$ | 1001001010 | 1011010000 | 827 | 8 |
+
+The three new forms are
+$$G=1+F(U),\qquad L=c_0+9F(U),\qquad L+2.$$
+Indeed the two triangle insertions have equal prefix contribution because $5(3r)=3(5r)$. Equation (1) of the replacement construction gives $c_0=23+135r-3(r\bmod 2)-6J$.
+
+Write $W$ for the word before the fixed end $y$, $s$ for the end length and $\rho=2^s-1-R_s(y)$. Appending that end gives
+$$U=2^s W+y,\qquad F(U)=F(W)+\rho W+F(y).$$
+There is no rounding correction since $4\mid W$. Thus at every odd modulus the address change is bijective and at fixed address the cost change is translation. The condition $4\mid F(U)$ asks for $F(W)\equiv-F(y)\bmod4$, an even target. Equation (1) of section 1 applies equally to either even target by specifying the other parity of $u$ if necessary.
+
+Add 13 to the frozen primes, taking $(0,2)$ there and the previous choices elsewhere for the first two rows. For the last row replace the choices at $7,11,13$ by $(2,1),(0,4),(0,7)$ respectively. Direct substitution gives fifteen units. Pad to fifteen forbidden values at every remaining prime, which is at least 17. The argument of section 2 now has dimension fifteen. This proves the asserted number of words, with no relation required between the two kinds of successor.
+
+For individual injectivity replace the zero after the top by $l+22$ zeros, allowed inside the free middle of the two-triangle construction. Write $D$ for that enlarged prefix, $V=2^lD+x$ and $W=4V$. Since $D$ is even,
+$$F(U)=F(D)+D(2^l-1-R_l(x))+F(x)+(3+4\rho)V+(V\bmod2)+F(y).$$
+In any form $h+aU+bF(U)$ divide the variation by $b>0$. The term $-D R_l(x)$ changes by at least $D$ for different inputs, while all other changes together are less than $2^{17}2^l$ since $a/b<11$ and $s\le10$. This proves simultaneous separate injectivity. The extra zeros change only the fixed initial state in the sieve.
+
+**FINITE-EXACT.** The first row with $x=$ `001000010010101000010100` and the original single separator gives $U=20551574790496$. Trial division verifies the four primes
+$$
+ G=20028176559737,\quad L=180253589038049,\quad L+2=180253589038051,\quad A=1084522879819501 .
+$$
+Here $L=9G+416$ and $7A=7591660158736507$ is an ordinary count on the auxiliary board. The [same checker](../04-computation/experiments/chan_pak_twelve_counts.py) evaluates the labelled triangle constructions by the block splitting formula. This is one joint prime example. The dimension-fifteen theorem controls the number of prime factors without forcing primality.

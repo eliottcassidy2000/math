@@ -54,5 +54,40 @@ def main():
         print(u, [values[i] for i in indices], "septuples", 7*a, 7*p)
 
 
+def extensions():
+    from chan_pak_binary_collapse_of_triangle_blocks import rc, split
+    for r, j, c in [(3, 0, 425), (6, 0, 833), (6, 1, 827)]:
+        p, q = bin(3*r)[2:], bin(5*r)[2:]
+        top = p+'0101'+str(1-j)
+        end = str(j+(r&1))+rc(q+'1001')
+        rho = (1 << len(end))-1-int(end[::-1], 2)
+        assert top[0] == '1' and end.endswith('00')
+        points = [(3, 1, 1), (5, 0, 1), (7, 0, 2), (11, 0, 2),
+                  (13, 0, 2), (23, 0, 0), (101, 1, 0)]
+        if j:
+            points[2:5] = [(7, 2, 1), (11, 0, 4), (13, 0, 7)]
+        for prime, a, f in points:
+            values = heights(a, f)+[1+f, c+9*f, c+2+9*f]
+            assert all(v % prime for v in values)
+        for x in ['','10','01001','1010101','001000010010101000010100']:
+            mid = str(1-j)+'0'+x+'00'+str(j+(r&1))
+            bits = p+'0101'+mid+rc(q+'1001')
+            assert bits == top+'0'+x+'00'+end
+            u = int(bits, 2)
+            w = int(top+'0'+x+'00', 2)
+            f = cost(u)
+            assert f == cost(w)+rho*w+cost(int(end, 2))
+            left = list(p)+['01','01']+list(mid+rc(q+'1001'))
+            right = list(q)+['10','01']+list(rc(p+'0101'+mid))
+            assert split(left) == c+9*f and split(right) == c+9*f+2
+            if r == 3 and len(x) == 24:
+                assert (u, f) == (20551574790496, 20028176559736)
+                a = heights(u, f)[8]
+                primes = [1+f, c+9*f, c+2+9*f, a]
+                assert all(trial(h) == h for h in primes)
+                print("Common parent, replacement twins, paired prime", primes, "septuple", 7*a)
+
+
 if __name__ == "__main__":
     main()
+    extensions()
