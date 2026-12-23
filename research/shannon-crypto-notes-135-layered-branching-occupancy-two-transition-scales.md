@@ -1,0 +1,17 @@
+# Layered branching occupancy: two transition scales
+
+Session 187/223, directory 000135. [Source inspiration](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000135-ggm-depth-necessary): branching depth. The model below is independent of the source's application.
+
+Fix integer b>=2. Each fresh layer has N named sites. Start with X_0=1, and independently draw b uniform children for each reached site, with replacement, then deduplicate. Conditional transition is (N)_y S(bx,y)/N^(bx), where S denotes Stirling numbers of the second kind. This law follows by selecting y distinct labels and partitioning the bx named draws into y nonempty fibers.
+
+**Theorem 1: birthday scale.** Probability of no collision through r is product over j=1..r of (N)_{b^j}/N^{b^j}. If b^r/sqrt(N) tends to u>0 it tends to exp(-u² b²/[2(b²-1)]). Indeed the log product is -sum_j b^j(b^j-1)/(2N)+O(sum_j b^{3j}/N²), and the error tends to zero at this scale. Thus first collision takes place near half the logarithmic depth, not the macroscopic saturation depth.
+
+**Theorem 2: macroscopic scale.** For b^r/N tending to c>0 with N,r tending to infinity, X_r/N converges in L1 to psi(c)=lim_{L→infty} F^L(c b^{-L}), F(x)=1-exp(-bx).
+
+The approximants decrease in L by monotonicity and F(x)<=bx. Telescoping using bx-F(x)<=b²x²/2 with Lipschitz constant b bounds c-F^L(c/b^L) by C_b c² uniformly in L. Therefore psi(c)=c+O_b(c²) near zero, psi(bc)=F(psi(c)), and psi is monotone, positive for every c>0. Since it is bounded by 1, its limit as c tends to infinity is a fixed point of F, necessarily the unique positive one by strict concavity.
+
+For convergence, put D_j=b^j-X_j. Conditional expected number of collisions is bounded by the expected number of equal pairs, so E D_{j+1} <= b E D_j + b^{2(j+1)}/(2N). Summing yields E D_s <= C_b b^{2s}/N. Fix L and take s=r-L. Conditional expected normalized occupancy at the next step is F_N(x)=1-(1-1/N)^{bNx}, uniformly approaching F on x in [0,1]. The occupation indicators have nonpositive covariance since (1-2/N)^m <= (1-1/N)^{2m}, so conditional variance of the count is at most N. Over the last L steps, the Lipschitz bound and L1 triangle inequality give limsup E|X_r/N-F^L(c/b^L)| <= C_b c² b^{-L}. Let L tend to infinity.
+
+**Meaning.** Early loss of a named branch is not macroscopic collapse; at the birthday scale the fraction of lost branches tends to zero. The dependent offspring observed in the peer Rule-30 model cannot be replaced by this independent law without proof. The useful comparison is the exact separate scales, not a claim about the actual prime or Collatz system.
+
+Archive routes: [depth-one-witt-minor-avoidance-reserve.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/depth-one-witt-minor-avoidance-reserve.md); [absolute-value-common-branch-superposition.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/absolute-value-common-branch-superposition.md); [complete-simple-terminals-no-ternary-multiplier-depth-two.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/complete-simple-terminals-no-ternary-multiplier-depth-two.md). The Witt minor reserve prices first bad choices, common-branch superposition separates overlap from actual failure, and complete-simple terminal depth separates first transition from final stabilization.
