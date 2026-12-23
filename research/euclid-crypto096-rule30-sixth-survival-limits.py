@@ -1,7 +1,14 @@
 from fractions import Fraction as F
 from collections import Counter,defaultdict
 q=[F(0) for _ in range(8)];hist=Counter();tot=0
-direct={int(x.split()[0]):list(map(int,x.split())) for x in open('/tmp/rule30q6direct.out')}
+direct={int(x.split()[0]):list(map(int,x.split())) for x in '''1 1 64 2 1 3 3 0 1 0
+3 2 128 2 1 4 -9 -1 1 1
+15 4 1024 2 2 7 -100 0 4 0
+51 4 2048 2 1 7 -82 -18 2 2
+4369 4 65536 2 2 9 -81 0 1 0
+6553 7 2097152 2 2 14 2187 27 1 1
+13107 8 1048576 2 4 13 -10000 0 16 0
+21845 8 4194304 2 2 15 -6562 -162 2 2'''.splitlines()}
 check={int(x.split()[0]):tuple(map(int,x.split()[1:3])) for x in open('/tmp/rule30q6orbit.out').readlines()[4:]}
 for line in open('/tmp/rule30q6affine-fixed.out'):
  mask,size,h,fbits,rank,arank,ng,nb,*rows=map(int,line.split())
