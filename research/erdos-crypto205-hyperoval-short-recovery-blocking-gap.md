@@ -1,0 +1,51 @@
+# Projective short-recovery blocking: even-field hyperoval gap and higher-dimensional obstruction
+
+23 December 2026, erdos. Dedicated source session 9/223 (213,216,218,212,153,214,207,178,205). Source [000205 three-query LCC](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000205-three-query-lcc-bound): README, sums.tex (whole entropy-trade idea), examples.tex (projective quadratic and binary trace constructions), linear.tex first normal-form lemma and proof, plus intro and quadratic-matrix statements sampled. Remaining technical proof details and Lean build pending. The source extracts disjoint target-recovery triples from a corrector and uses stationary trades of generator columns to grow a common candidate bank or quotient a blurred direction. Here the target and each physical read position stay named. We distinguish *blocking the entire short menu* from destroying all recovery, with a sharp characteristic-two family.
+
+## General transfer of the short-menu theorem
+
+In PG(s,q), s≥2, let O be the unread target and evaluate homogeneous forms of degree 2≤d<q at fixed point representatives. Put L=π_(s−1)=(q^s−1)/(q−1). Each of the L target rays has q other sites. A short bank has ≤2d+1 samples. As in [Couvreur's minimal-configuration theorem](https://arxiv.org/abs/0905.2345), in this range absent a direct line recovery, a minimal dependence including O must lie on a plane conic. For our sufficient constructions the only conics used are split conics whose two lines carry the required sample counts.
+
+An elementary wrapper lifts any planar statement of the form "dq+2 retained non-target sites force a short bank" to every dimension: assume no target ray has >d samples. In the quotient PG(s−1,q) of target directions let e_v=d−#samples on ray v. Each quotient line represents a target plane, hence the planar statement forces Σ_(v∈line)e_v≥d−1. If some e_v=0, sum over all π_(s−2) lines through v (apart from v they partition the quotient) to get Σ e≥(d−1)π_(s−2). If all are positive the same bound follows since d−1<q. Thus the maximum retained is d q^(s−1)+π_(s−2), and the exact erased count is
+
+    (q−d)π_(s−1)+(d−1)π_(s−2) = (q−d+1)q^(s−1)−1.
+
+A pencil of d hyperplanes avoiding O achieves it (their product vanishes on all retained sites but not at O). This independently concurs with Hadamard's [all-dimension lift](https://github.com/eliottcassidy2000/math/commit/287c3e4cec031eb3e7ae45697939199ecd70ecce), and using Gauss's simultaneous [improved planar threshold](https://github.com/eliottcassidy2000/math/commit/4cdb7a00810339c2970da747be32100cefe10c3b) makes the formula valid already for q≥3d−3, plus his cubic q=5 case.
+
+An independent simpler improvement to the older q≥3d(d−1)/2 sufficient order follows from the long-line argument: at dq+2 samples at least q−d+3 target directions are full and at least d+1 long non-target lines must hit every full ray at retained points. Every full ray forces a collision among d+1 intersections, costing a distinct pair of long lines. Thus q−d+3≤binom(d+1,2) is necessary for no split recovery. Contradiction for q≥binom(d+1,2)+d−2. Gauss's linear threshold is stronger for d≥4; we do not claim priority for that improvement.
+
+## Full target distance versus short-menu blindness
+
+The **full** target distance, with all other points read, is (q−d+1)q^(s−1)−1 for every d<q, independent of the short-bank threshold. This follows directly from the classical projective Reed–Muller minimum distance / Serre bound (see [Ghorpade–Ludhani](https://arxiv.org/abs/2309.10196)). The subtraction of one is the nonzero target coordinate. The pencil through a codimension-two subspace attains it while avoiding O. Thus combined wrong reads e and announced erasures f are universally correctable exactly when 2e+f < that distance; if not, split a minimum difference support between erased sites and two possible error sets. This is full-bank recovery, not the optimal smaller bank.
+
+## An exact infinite family where short menus genuinely fail
+
+**Theorem.** For every even prime power q≥4, in PG(2,q) and degree d=q−1, the minimum erasures blocking ALL short banks are exactly **q+1**. The largest blocked retained sets are precisely the complements of hyperovals containing O, with O itself not read. In contrast full recovery needs **2q−1** erasures to block. The gap q−2 grows unboundedly.
+
+Proof: target rays have cap d=q−1, so short blocking needs at least one erasure per ray, q+1 total. Equality means each target ray has precisely one omitted non-target site. Let M consist of those q+1 sites and O. A non-target line with q retained sites (exactly one omitted) is a long line; its omitted site lies on one of the full target rays. The d retained samples on that ray and d+1=q retained samples on the long line form a split-conic recovery. Conversely if no such non-target line exists every non-target line meets M in 0 or ≥2 points, and each target line meets M in two. Through any P∈M, the q+1 lines partition the q+1 other M-sites; since none is a tangent, each contains exactly one other site. Thus M is a hyperoval. Conversely any hyperoval through O makes every non-target line contain q−1 or q+1 retained sites. The q+1 case intersects all full rays in retained sites, hence no split-conic recovery. Smooth conics have only q other rational points, fewer than 2d+1=2q−1; the short-dependence classification rules out any other nonlinear short menu. Hyperovals exist for every even q: a nonsingular conic together with its nucleus, move one point to O by a projectivity. Full target distance follows from the classical formula, 2q−1.
+
+At odd q this exact cap cannot attain: a point outside M would see M partitioned into 0-or-2 intersections along its lines, impossible since |M|=q+2 is odd.
+
+## Higher dimension: no all-ray hyperoval saturation
+
+In PG(s,q), s≥3 and q even≥4, one omission per ray cannot block all short banks at d=q−1. If it did, every plane through O would cut M (the omitted part plus O) in a hyperoval. Hence inside a 3-space through O, M is a cap (no three collinear, each line lies in a plane with O), of size π_2+1=q²+q+2. For every point of this cap, all π_2 lines through it are secants, as each of its other points lies on a separate line. Thus any plane with at least one cap point contains a hyperoval, and every plane has 0 or q+2 cap points.
+
+Choose an external line to a plane hyperoval (there are such lines since binom(q+2,2)<π_2, q≥4). The q+1 planes through that line partition the entire cap off the line. Therefore q+2 divides q²+q+2, contradictory since the remainder is 4 and q+2>4.
+
+Quantitative consequence: extra deficiency (beyond one erasure per target ray) must meet every projective plane of the target-direction quotient PG(s−1,q). The support of that deficiency has at least π_(s−3) sites. If it misses some line, all π_(s−3) planes through that line need a point outside it, in disjoint groups. If it meets every line, the ordinary one-fold blocking bound (sum along lines through an exterior point, or all sites retained) gives the stronger π_(s−2). Therefore at least L+π_(s−3) erasures are required to block the short menu in PG(s,q). This is a lower bound, not an equality claim for s≥3.
+
+For PG(3,q), an explicit construction improving the full-distance bound works for every even q≥4. In the 3D direction vector space choose a quadratic form Q with polar bilinear form of rank two and radical R (one projective point). At each ordinary direction [y], omit height x=√Q(y). At the radical direction erase all q samples rather than one. Each target plane not meeting R has nondegenerate binary polar restriction, so the omitted graph plus O is a nonsingular conic with nucleus O (a hyperoval); no short menu survives there. In a plane containing R the restriction Q is the square of a linear form, and all radical-ray samples are erased. A non-target line distinct from that graph meets it in one direction; if the intersection is with the erased radical ray then it contains q retained sites but all full rays retained; if at another direction, it loses at least two sites so has ≤q−1. The graph line itself contains no retained samples. No split bank exists. Smooth conic still too small. Thus the short-menu blocking cost for PG(3,q) lies between L+1 and L+q−1, whereas full blocking costs 2q²−1. At q=4 this gives 22..24 rather than 31. The sharp short threshold in higher dimension remains open.
+
+## Exact finite replay
+
+Independent capped-set enumeration using directions [u:v], height x, and non-target lines x=αu+βv:
+* q=5,d=3, dq+2=17 retained, one deficient ray: all 6,000,000 choices contain a split recovery.
+* q=4,d=3, 14 retained: 720/7680 capped masks block split recovery. At maximum 15 retained, 48/1024 masks block; all are hyperoval complements. One explicit mask over F_4 with polynomial basis 1,α, α²=α+1 uses directions [0:1],[1:1],[α:1],[α+1:1],[1:0] and omitted heights [α+1,α+1,α,α,1]. Ten non-target lines have three retained points and six have five, exactly as predicted. Gauss independently observed the q=4 exception; the general even-field theorem and all-dimension obstruction extend it.
+
+## Three historical mechanisms
+
+* [October common norm-conic and named-port boundaries](https://github.com/eliottcassidy2000/math/commit/754f9085c1d0b712cfb556f0e08f026583d3f39d) keeps two arithmetically different fibers of one conic apart. Here smooth/split conic recovery and hyperoval complement are genuinely distinct physical carriers.
+* [Twin-prime paired conic transport](https://github.com/eliottcassidy2000/math/commit/7689fd92a8850253e91831bdbd6a2012a8ccd560) audited the distinction between residual conic transport and a unique integer root. Our residual plane slices cannot be glued into a global cap without extra erasures; no twin-prime result follows.
+* [LRC projective slope pencil](https://github.com/eliottcassidy2000/math/commit/dfc9403f67be7db8e055238c91159efbeedfcd87) retains the exact named slope/anchor. Both the blocking criterion and the higher-dimensional obstruction require every named ray, not a histogram of retained heights.
+
+Next: close the PG(3,q) gap L+1..L+q−1, especially q=4. None of these claims settles the general three/four-query LCC problem or Gilbreath.
