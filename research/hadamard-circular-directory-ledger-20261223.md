@@ -193,3 +193,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |188|128|000127|Technology methods excluded; independent [two-shore coarse plane completion](https://github.com/eliottcassidy2000/math/commit/a73f377cbf053e6b79c3a0895fcd8bb4e9fbf62a).|
 |189|129|000128|Technology methods excluded; independent [affine plane small holes](https://github.com/eliottcassidy2000/math/commit/50848ed648e638f53e2923bf385ef529a4a72c58).|
 |190|130|000129|Technology methods excluded; independent [singleton peeling linear threshold](https://github.com/eliottcassidy2000/math/commit/7574394e8e3cedbce2e2a94034b691b38fc511c1).|
+|191|131|000130|Technology methods excluded; independent [triangular residual six exception](https://github.com/eliottcassidy2000/math/commit/2855b7e4c601e8161fd56459f0de3c376314d6ba).|
