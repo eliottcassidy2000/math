@@ -12,7 +12,7 @@ Then the range has exactly
     d p^(e−1) + r Sq_e
 values. In particular the missing third checksum count is p^e minus this expression. The limiting occupied fraction as e increases is
     (p−h)/(6p) − r/(2(p+1)).
-It is sensitive to the critical-point bit r even though the ordinary single-root cubic image has size (2p+h)p^(e−1)/3 (compare [the existing wheel theorem](https://github.com/eliottcassidy2000/math/blob/main/research/gilbreath-cubic-wheel-exact-prime-power-collision-count.md)). For p=7, A=1 has r=0, hence 7 values mod 49; A=3 has r=2, hence 2 values mod 49. Both have 35 ordinary image values.
+It is sensitive to the critical-point bit r even though the ordinary single-root cubic image has size (2p+h)p^(e−1)/3 (compare [the existing wheel theorem](https://github.com/eliottcassidy2000/math/blob/main/research/gilbreath-cubic-wheel-exact-prime-power-collision-count.md)). For p=7, A=3 has r=0, hence 7 values mod 49; A=1 has r=2, hence 2 values mod 49. Both have 35 ordinary image values.
 
 ## Proof
 
