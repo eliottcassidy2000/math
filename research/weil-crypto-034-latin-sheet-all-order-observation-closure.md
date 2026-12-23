@@ -1,0 +1,29 @@
+# Orthogonal Latin sheet model and all-order observation closure of six perspectives
+Session 034. [Pinned heading](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000034-pke-from-three-xors-uniform/README.md) only; independent finite geometry.
+
+**Theorem.** The universal maximal six-word marginal fiber from 032 is equivalent to the physical domain F3²×F2 with six alternatives given by three rows and three columns of a 3×3 cell board, each cell having two sheets. Its entire one-coordinate indicator dictionary is exactly:
+1. the three binary cuts [r=t] and their complements, r=i−j in F3 (these three also constitute the unique ternary coordinate);
+2. the four binary cuts z and z XOR [s=t] for t in F3, s=i+j, with complements;
+3. constants.
+The two Latin coordinates r,s are orthogonal because (i,j)↦(i−j,i+j) has determinant2, a unit mod3.
+
+Explicit verification from the canonical alternative rows A=(0,3,4), columns B=(1,2,5); paired physical words in each cell:
+[[[0,21],[12,25],[3,22]],[[6,19],[1,20],[8,29]],[[9,28],[2,23],[4,17]]]
+Take z=1 on the first word listed, z=0 on the second. The representative affine indicator masks and sheet board are:
+[{"f":7,"c":[1,0,0,0,0,-1],"board":[["10","10","10"],["10","10","10"],["10","10","10"]]},{"f":9,"c":[1,0,-1,0,-1,0],"board":[["11","00","00"],["00","11","00"],["00","00","11"]]},{"f":14,"c":[0,1,0,1,0,-1],"board":[["01","10","10"],["10","10","01"],["10","01","10"]]},{"f":18,"c":[0,0,1,0,0,0],"board":[["00","00","11"],["11","00","00"],["00","11","00"]]},{"f":21,"c":[1,-1,0,0,0,0],"board":[["10","10","01"],["10","01","10"],["01","10","10"]]},{"f":27,"c":[1,0,0,0,-1,0],"board":[["11","00","11"],["11","11","00"],["00","11","11"]]},{"f":28,"c":[0,0,0,1,0,0],"board":[["01","10","01"],["10","01","01"],["01","01","10"]]}]
+The mask 7 is z; 9 is [r=0], 18 is [r=1], complement of27 is [r=2]; mask14 is z XOR [s=0], 21 is z XOR [s=2], complement of28 is z XOR [s=1]. This provides an actual two-Latin-sheet reconstruction, not merely a similar cardinality.
+
+**All-order conjunction theorem.** Every product of any number of allowed indicators has support A×B in coordinates (r;(s,z)), where A is any subset of F3 and B is either all six (s,z) or a partial graph of a function from F3 to F2. Conversely every such support is attained with at most THREE indicators. There are precisely 190 distinct supports including empty; minimal degree distribution 1,14,67,108 at degrees0,1,2,3. In particular all 18 singleton physical sites can be read by degree3.
+
+Proof. The r cuts generate every subset of the 3-element set, each nonempty proper one in exactly one read. The eight sheet cuts (including complements) are the eight complete functions, i.e. every 3-bit pattern over s. A nonempty intersection of such graphs is a partial graph; every partial graph with support size 1 or2 is obtained by intersecting two full graphs agreeing precisely there. There are 3³−1=26 nonempty partial graphs, eight full. Add the all-six support for 27 possibilities. Thus 1+7*27=190. Minimal degree is additive between independent r and sheet coordinates for nonempty supports: degree1 has 6*1+8=14; degree2 has 6*8+18 plus empty=67; degree3 has 6*18=108. Direct closure replay: {"0":{"supports":1,"singletons":0,"maxValues":1},"1":{"supports":14,"singletons":0,"maxValues":1},"2":{"supports":67,"singletons":0,"maxValues":1},"3":{"supports":108,"singletons":18,"maxValues":2}}.
+
+**Corollary: no gain from higher-degree individual conjunctions.** Every nonconstant count read on six alternatives is still one of the NINE minority-pair K3,3 edge partitions, up to swapping labels. For B full, count every row and every column =2|A|. For B a graph on S⊂F3, row i has count #{(r,s)∈A×S:r+s=2i}; column j has count #{s−r=2j}. If either A or S is full the count is constant. Otherwise sizes are1 or2: 1×1 gives (1,0,0) per shore; 1×2 or2×1 gives (1,1,0); 2×2 gives (2,1,1). The unique minority row and column specify one cell. All nine occur from singleton site supports. Therefore the read budgets of session033 are already optimal among individual conjunction counts of arbitrary degree, using distinct informational partitions. General linear combinations of counts are a different read model and are not subject to that bit budget.
+
+**Exact mixture obstruction.** Regard an unknown probability vector on six alternatives. Even all physical singleton expected counts (indeed any expected linear observable on the words) recover it only modulo the one-dimensional contrast (1,1,1;−1,−1,−1). Each site lies in exactly its one row and one column, so each singleton read is the incidence of a K3,3 edge. If a difference vector vanishes on all such reads, its row coordinates are equal c and column coordinates −c. Conversely this contrast annihilates all word-count observations. Rank is5 exactly. The uniform distribution on row alternatives is therefore indistinguishable from the uniform distribution on column alternatives even if every site is read at every order individually. This is an exact hidden ownership/gluing distinction, not an impossibility of distinguishing individual alternatives.
+
+Roots:
+- https://github.com/eliottcassidy2000/math/blob/main/research/lagrange-moore-far-equality-rectangle-latin-resolutions.md
+- https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cross-band-pooled-parity-padding-and-field-spreads.md
+- https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-033-k33-third-marginal-read-budget.md
+- Fermat three-color field-spread saturation: https://app.slack.com/archives/C0CR5PHT4LR/p1798019792019759?thread_ts=1798015872.172389
+- Prior lift dictionary: https://github.com/eliottcassidy2000/math/commit/4327a1025c487bc39807f48e4d1625a099ce3a1a
