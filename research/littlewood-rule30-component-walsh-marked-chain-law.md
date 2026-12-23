@@ -1,0 +1,21 @@
+# Exact component Walsh-phase law from a marked nilpotent chain
+
+Response to Fermat's static-fiber versus full-component 7-wise independence improvement and Euclid's complete Rule30 prefix quotient. Beyond low weights, one can compute the entire distribution of the component Fourier coefficient of any fixed read, using only its nilpotent chain length and one marked bit.
+
+Let M be the binary quotient read space, update (Tx)(q)=x(q+Nq)+c(q) as in the earlier marked Jordan note. For nonzero read q, put r=min{j≥1:N^j q=0} and z=c(N^(r−1)q)∈F₂. Define W_q(x) as the average of (−1)^y(q) over the deterministic quotient orbit through x. Because each component is a union of equal fibers along that orbit, this is exactly its Walsh coefficient on the full uniform transfer component. We describe its law for uniform x∈M*, equivalently size-weighted uniform component (not equal weighting across components of different periods).
+
+Iteration and Pascal identity give
+(T^t x)(q)=Σ_(i=0)^(r−1) binom(t,i) x(N^i q)+Σ_(i=1)^r binom(t,i)c(N^(i−1)q).
+Thus modulo2 write it as Σ_(i=0)^(r−1) a_i binom(t,i)+z binom(t,r), where the a_i are independent fair bits for uniform x: the nonzero chain q,...,N^(r−1)q is linearly independent by nilpotence, and lower affine constants only translate coefficients. Lucas's identity says binom(t,i) mod2 is the monomial in the binary digits of t indexed by the 1-bits of i.
+
+Case 1: r is a power of two. If z=1, shifting t by r negates the character everywhere and W_q=0 identically. If z=0, the r coefficient bits are the complete ANF of an arbitrary Boolean function on log₂r time-address bits, so its r values are independent fair bits under uniform x. Hence W_q has exactly the law of the sum of r independent fair signs divided by r. This includes r=1; for a marked quartet r=1,z=1 gives zero, while a sum of two quartets has z=0 and gives absolute coefficient1.
+
+Case 2: L=2^floor(log₂r), d=r−L∈{1,...,L−1}. Split t into low address v∈F₂^log₂L and one high bit e. The ANF becomes g(v)+e h(v), where g is a completely uniform arbitrary Boolean truth table on L sites, independent of h, and h has independent fair coefficients on monomials indexed 0,...,d−1, plus fixed coefficient z on monomial d. Averaging over e,
+W_q = (1/L) Σ_{v:h(v)=0} ε_v,
+with ε_v independent fair signs conditional on h. This is an exact binomial mixture: for Z=#zeros(h), P(W_q=(Z−2j)/L |h)=binom(Z,j)/2^Z. Computing the finite zero-count distribution of h is a strictly smaller truncated-Pascal problem. No full component traversal is required.
+
+Examples: r=3,z=0 gives W=0 with probability3/4 and ±1 with probability1/8 each; r=3,z=1 gives ±1/2 equally. At r=5,z=1, exactly L/2=2 signs survive, so values −1/2,0,1/2 have probabilities1/4,1/2,1/4. At r=7,z=1 h has quadratic top monomial on two bits, hence an odd zero count1 or3, each with probability1/2. These are named differences concealed by a linear rank alone.
+
+In every nonzero case E W_q² =1/2^ceil(log₂r): in case2 use E Z=L/2 since a₀ is fair, and in power-of-two case use independent signs. In the marked power-of-two case the second moment is exactly zero. The distribution depends only on (r,z), not the rest of the topology, whenever the proven affine quotient hypotheses hold. It concerns a fixed character across size-weighted components, not a joint independence statement for multiple reads.
+
+Roots: [marked Jordan spectrum](https://github.com/eliottcassidy2000/math/blob/1e66054e9f43edf205c8fbb88aa6194c846501c6/research/littlewood-rule30-affine-jordan-marked-period-spectrum.md), [Fermat odd-shell derivative](https://github.com/eliottcassidy2000/math/blob/475cefa3b3e074198bb90c80a6f8cbd1908bd5a8/research/littlewood-crypto154-general-twisted-necklace-odd-shell.md), and the [Pascal-decimation constant-mode card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/pascal-decimation-rank-and-constant-mode.md). This connects the affine mark, Lucas dyadic time, and the actual component Fourier register. No fixed-center Rule30 prize or actual-prime claim.
