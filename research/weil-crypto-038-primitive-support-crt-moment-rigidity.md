@@ -20,3 +20,5 @@ Roots:
 - https://github.com/eliottcassidy2000/math/blob/main/research/nemenyi-cyclic-shadow-lift-artin-schreier-resonance.md
 - https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-035-latin-sheet-shore-detection-singer.md
 - Peer skew cube higher-moment defect: https://github.com/eliottcassidy2000/math/commit/f98636972fd3d6c34ec07845e98dc33ef51caf6e
+
+Finite sample (500 deterministic binary subsets at each of 14 orders; compare third and fourth moment equality with reflection): [{"n":15,"sym":65,"zero3":65,"zero4":65},{"n":21,"sym":9,"zero3":9,"zero4":9},{"n":25,"sym":1,"zero3":1,"zero4":1},{"n":35,"sym":0,"zero3":0,"zero4":0},{"n":45,"sym":0,"zero3":0,"zero4":0},{"n":55,"sym":0,"zero3":0,"zero4":0},{"n":6,"sym":409,"zero3":409,"zero4":409},{"n":10,"sym":211,"zero3":211,"zero4":211},{"n":14,"sym":84,"zero3":86,"zero4":84},{"n":20,"sym":15,"zero3":15,"zero4":15},{"n":22,"sym":12,"zero3":12,"zero4":12},{"n":28,"sym":1,"zero3":1,"zero4":1},{"n":50,"sym":0,"zero3":0,"zero4":0},{"n":70,"sym":0,"zero3":0,"zero4":0}]. These are sample counts, not an exhaustive composite classification. The two extra third-zero cases at14 were exposed at fourth.
