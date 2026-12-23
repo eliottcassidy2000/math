@@ -106,3 +106,27 @@ for(let b=3;b<=15;b++){let {g}=seq(b,120);
 ```
 
 Prior archive mechanisms: [June three-distance antipodal closure-gap geometry](https://github.com/eliottcassidy2000/math/commit/a68ca8da61af9f7c7d7cc34a228137b1f2120c7e), [Russell-cylinder rank-one stable debt](https://github.com/eliottcassidy2000/math/commit/0a1ca660afc66214f16e1cdccd5698d7bcde11ff), [near-AP single-defect wall-transfer certificate](https://github.com/eliottcassidy2000/math/commit/cf428d0b97dd85fe255eb92a7b1f08c0e2edb051). The exact alternation contraction handles the rank-one cubic penalty, just as the old wall transfer retained the actual slack. The result concerns the first-excess antipodal fiber, not a pi approximation.
+
+## Rational check of the three small radices
+
+The following was run after the integer gap replay; it uses only rational cross-products and the indicated root brackets.
+
+```js
+const f=(n,d=1n)=>[BigInt(n),BigInt(d)],a=(x,y)=>[x[0]*y[1]+x[1]*y[0],x[1]*y[1]],s=(x,y)=>a(x,[-y[0],y[1]]),m=(x,y)=>[x[0]*y[0],x[1]*y[1]],d=(x,y)=>[x[0]*y[1],x[1]*y[0]],gt=(x,y)=>x[0]*y[1]>y[0]*x[1],pw=(x,n)=>[x[0]**BigInt(n),x[1]**BigInt(n)];
+for(let b=3;b<=5;b++){
+ let {g,C,L,K}=seq(b,5),lo=b===3?f(1099,100):f(C),hi=f(C+1n);
+ let hl=i=>d(f(g[i]),pw(hi,i)),hu=i=>d(f(g[i]),pw(lo,i));
+ let poly=x=>s(a(s(pw(x,3),m(f(C),pw(x,2))),f(C*L-K)),m(f(C+L),x));
+ if(!gt(f(0),poly(lo))||!gt(poly(hi),f(0)))throw Error("root");
+ if(!gt(s(hl(1),hu(3)),m(f(16),s(hu(3),hl(5)))))throw Error("decay");
+ let ell=hl(b===3?4:2),h1=hu(1),h3=hu(3),h5=hu(5);
+ if(!gt(ell,a(a(d(m(h1,h3),lo),d(h5,f(16))),d(h1,f(256)))))throw Error("odd exchange");
+ if(b>=4){if(!gt(ell,d(m(h1,h1),lo)))throw Error("mixed positive")}
+ else{
+  let neg2=d(f(-g[2]),pw(lo,2)),h0=f(-g[0]);
+  if(!gt(ell,d(m(h3,a(h1,neg2)),lo)))throw Error("negative two");
+  if(!gt(s(a(m(f(2),m(hl(1),ell)),m(h0,ell)),m(neg2,neg2)),d(pw(h1,3),lo)))throw Error("zero-two");
+  if(!gt(m(f(2),m(h0,ell)),d(pw(h1,3),lo)))throw Error("two zeros");
+ }
+}
+```
