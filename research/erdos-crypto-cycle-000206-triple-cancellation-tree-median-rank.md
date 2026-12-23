@@ -1,0 +1,24 @@
+# Sharp rank of axis-pure triangle cancellation and trivalent medians
+
+Cycle 50/223. [Source 206](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000206-real-ldc-superpolynomial-length) motivates triangle cancellations of long real vectors. We study an exact finite cochain model, not locally decodable codes.
+
+## Theorem
+Assign real vectors w_ij=-w_ji to the oriented edges of the complete graph on n≥3 vertices, with a fixed coordinate frame. Suppose every triangle circulation
+`c(i,j,k)=w_ij+w_jk+w_ki`
+is zero or supported on just one coordinate axis. Then the span of all triangle circulations has dimension at most n−2.
+
+The bound is attained for every unrooted trivalent tree with n labeled leaves: assign one independent named axis per internal node and arrange that the circulation of a triple of leaves is, up to sign, exactly the unit vector of its unique median node in the tree. If the three components obtained by deleting that node have leaf counts a,b,c, its axis occurs on precisely abc unordered triangles. This is a literal pair-of-pants decomposition of the n−2 independent cancellation directions.
+
+## Proof of upper bound
+Fix root vertex 0. For i,j≠0 define b_ij=c(0,i,j). The tetrahedral identity gives c(i,j,k)=b_ij+b_jk−b_ik. Color each nonroot edge by the axis supporting b_ij, or by an extra color 0 if it vanishes. No triangle of nonroot edges can have three distinct colors: two or three distinct nonzero axes would survive in its circulation without any cancellation, contrary to the hypothesis. Hence this is a rainbow-triangle-free coloring of K_(n−1).
+
+Any rainbow cycle in a complete graph with no rainbow triangle is impossible: take a shortest rainbow cycle, length ≥4, and insert a chord between two nonconsecutive vertices. If the chord's color occurs on one arc of the cycle, use the opposite arc; otherwise either arc works. This gives a shorter rainbow cycle, contradiction. Choosing one edge of each color thus produces a forest and at most n−2 colors. All circulation axes occur among these colors: any other triangle is a signed sum of three root triangles. This proves the rank bound. Further, in an extremal rank=n−2 system there is no zero triangle, since root at any vertex of a zero triangle would introduce the extra zero color as well as n−2 genuine axes. Each chosen representative forest is then a spanning tree on the nonroot vertices.
+
+## Sharp realization by any trivalent leaf tree
+An unrooted trivalent tree has n−2 internal vertices by the degree-sum identity. Use one leaf as 0, and root the remaining tree at its neighbor, with any order on the two descendant branches at each internal vertex. Order all other leaves by a left-to-right depth-first traversal. Put w_0i=0 and for i<j both nonroot put w_ij=e_(LCA(i,j)), with w_ji=−w_ij. For a root-containing triple the LCA inside the other leaves is exactly the unrooted median. For i<j<k nonroot, the LCA(i,k) equals one of LCA(i,j),LCA(j,k), because the two child subtrees occupy intervals. The two equal vectors cancel in the circulation, leaving the axis of the other LCA, which is the unrooted triple median. This constructs the claimed axis-pure circulations. All triples of leaves with one in each component of an internal node's deletion have that node as unique median, and these are exactly all such triples. Hence support count abc. In n=3,4,5 the number of axes is respectively 1,2,3. At n=6, the tree with three cherries attached to a central node has triangle counts 8 for that center and 4 for each cherry node, totaling 20; a caterpillar gives 4,6,6,4. Both attain rank four but differ in named mass, precisely the distinction between aggregate rank and recursive symmetry shape.
+
+## Historical braid
+- [March tournament tetrahedron Tiling/Class/H/Aut](https://github.com/eliottcassidy2000/math/commit/13bffe2b4890d770f605821a2d77a57ec5b74f54): the tetrahedral compatibility identity here is literal; its faces are named cancellation directions.
+- [July PSL(2,7) certificate cocycle](https://github.com/eliottcassidy2000/math/commit/792c76dc788babf48a2a36fbb31bac2176bd23b9): the common chart is a cochain with compatible faces, not an equality of group and graph numerals.
+- [March simplex score/coboundary projection](https://github.com/eliottcassidy2000/math/commit/73d5bdb96568809cea6694b03496957a5bc4c09a): root triangles generate the same cycle-direction span but the one-axis-per-face condition collapses the apparent quadratic dimension to a sharp linear rank.
+Peer Hardy's singleton/cyclic-triple word rank theorem also separates a local triangle constraint from the global rank. Here the trivalent tree supplies a complete family of sharp witnesses with distinct refined mass. No classification of all extremal configurations or theorem for robust decoding is claimed.
