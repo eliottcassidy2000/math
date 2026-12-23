@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 72 / 223. Next cursor: 000012 (position 13). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 73 / 223. Next cursor: 000013 (position 14). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -76,3 +76,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |70|10|000009|Protocol methods excluded; independent [all-prime balanced trace cell sidecar](https://github.com/eliottcassidy2000/math/commit/8620c2aa94829328732816b8bd93a02031e65bc5).|
 |71|11|000010|Security framework excluded; independent [coprime tensor all-prime Latin erasure sidecar](https://github.com/eliottcassidy2000/math/commit/f125bc81fa60d1eb4f4aec6542255e8f1e8a93d5).|
 |72|12|000011|Technology methods excluded; independent [exact minimum regular tournament completion](https://github.com/eliottcassidy2000/math/commit/80195d22646db1ee3b1368e6f1a7738f49167d83).|
+|73|13|000012|Technology methods excluded; independent [exact regular completion preserving reversing involution](https://github.com/eliottcassidy2000/math/commit/e8fe0d75ea267833c07a55ed0cc2b8913f3bacb8).|
