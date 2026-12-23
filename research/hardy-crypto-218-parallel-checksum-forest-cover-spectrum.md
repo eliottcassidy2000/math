@@ -1,0 +1,30 @@
+# Essential pair-forest covers with t parallel checksum planes: exact size spectrum
+
+Cyclic 30/223 · 000218. Revisited [essential cube cover source](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000218-cube-essential-cover-size/tex/intro.tex), crowded-set growth and factor-of-two cancellation. New family, distinct from earlier cactus and one-checksum sessions. Generalizes Kaczynski's one-checksum and complements Shannon's two arbitrary checksum classification.
+
+On the sign cube {−1,1}^n consider covers consisting of pair planes x_u=x_v and exactly t distinct proper parallel planes w·x=b_j. Let essential mean every plane has a private vertex and every variable occurs.
+
+**Theorem.** For n≥2 and 1≤t≤2^n, the minimum total number of planes in this structured family is
+```
+max(t, ceil((n+t−1)/2)+1).
+```
+For n=1 only t=2 is possible (two singleton planes); no cover exists for t>2^n. In particular t=1 matches the source minimum, t=2 also attains it at odd n, and every additional parallel checksum costs a precisely quantified amount.
+
+Proof: the pair graph is necessarily a forest. If it has an odd cycle, the pair planes alone cover every cube vertex, rendering checksums redundant. If it has an even cycle, deleting one pair plane leaves that plane redundant since proper coloring along the remaining odd-length path forces opposite signs at its endpoints. For a forest with c components, choose bipartition signs σ_v, so pair-avoiding vertices have x_v=σ_v z_i, one independent sign per component. The checksum takes values Σ_i A_i z_i with A_i=Σ_(v∈i)w_vσ_v. Let k be the number of nonzero A_i. Essentiality of the t parallel planes says their offsets must be exactly the set of these values: coverage requires inclusion, and an offset not attained on the pair-avoiding cube has no private vertex.
+
+The set of sign sums of k positive magnitudes has at least k+1 elements, by adding one nonzero weight at a time. Equality iff all k weights have the same magnitude (finite set S and translation by c have |S∪(S+c)|≥|S|+1; equality requires a single c-step chain, then induct). Thus k≤t−1. Inactive components cannot be isolated because their variable would have zero checksum weight and no pair equation. Active components have ≥1 vertex and inactive ≥2; n≥2c−k implies c≤floor((n+t−1)/2). The total n−c+t is therefore at least the stated maximum (and at least t trivially).
+
+**Achievability when t≤n+1.** Use k=t−1 active isolates with weight1 and partition the remaining vertices into inactive pairs of weights (1,1) with a pair equality plane. If an odd leftover exists and k>0, put the extra site into one active pair of weights (2,1), whose signed sum is1. If k=0 and n odd≥3, use one inactive three-path with weights (1,2,1) instead. Then c=floor((n+k)/2), and the offsets are −k,−k+2,...,k. Every checksum has a private vertex from the pair-avoiding signs. Each inactive pair/path edge can be hit alone by flipping one subtree, producing a nonzero signed component contribution; choose other components at an extreme to lie outside all offsets. The active pair similarly changes the magnitude 1 to3. This gives the stated count and every variable appears.
+
+**Achievability when t≥n+1.** Use no pair planes. Choose n positive integer weights with all subset sums 0,...,t−1. Such a sequence exists for every n≤t−1≤2^n−1: inductively, for desired sum S at n choose predecessor S' in [n−1,2^(n−1)−1]∩[ceil((S−1)/2),S−1], a nonempty interval; append S−S'∈[1,S'+1], so the two intervals of subset sums meet or abut. For n=1 start with1. The t distinct sign totals are separate parallel planes, all essential; hence t is attained. No more than 2^n essential parallel planes can exist since each requires a distinct private vertex.
+
+## Saturated checksum-register refinement
+If t=k+1, normalize the common nonzero component magnitude to 1. Checksum at level −k+2j has exactly 2^(c−k) binom(k,j) private vertices. For a pair edge e in component i, removing the equality constraint and making this pair equal while avoiding all other pair planes flips one of the two subtrees, replacing its signed coefficient A_i by A'_i=A_i−2 A_subtree. It has a private vertex iff A'_i≠0 if inactive, or |A'_i|≠1 if active. Indeed when the original component is inactive, the unmodified active sums already include both extreme offsets, so any nonzero shift escapes. When active, other k−1 components produce all sums −(k−1),−(k−1)+2,...,k−1; the displaced sums for both signs of A'_i stay inside the offset register exactly for A'_i=±1. Full private count is a binomial tail on the other active signs, multiplied by the free inactive sign choices. This extends one-checksum signed-cut conditions without claiming a classification of nonparallel checksums.
+
+Finite audit: 89 optimal constructed covers for n=1..12, 1≤t≤n+1 where possible; 98,302 direct cube vertex tests including coverage and every private-witness count nonzero. All analytic claims above; no Lean build.
+
+Archive roots:
+- [Witt systematic downset matching](https://github.com/eliottcassidy2000/math/blob/e12be22ca4b5e22536ea287f51478ccb2c0e7666/research/heraclitus_witt_systematic_noisy_downset_matching_readout_20261215.md): active components are named registers, not a weight histogram.
+- [Petersen cut-cycle parity lattice](https://github.com/eliottcassidy2000/math/blob/4c24352ecc106d27e9f1027d1e816f364c701397/research/fermat-cubic-parity-petersen-metagraph-cut-cycle.md): each deleted equality edge produces its literal signed subtree mass.
+- [Bott high-bit gluing free Helly](https://github.com/eliottcassidy2000/math/blob/18cc54b5ddd45b2a3504697de3e13826555adcd8/research/bott-high-bit-gluing-free-helly-and-rank-two-trap.md): aggregate compatibility can lose an active physical component, exactly the forbidden inactive isolate here.
+Kaczynski's forest characterization is recovered at t=1, while Shannon's two-plane example with opposite equality planes shows why parallelism is a meaningful restriction. This is not the classification of arbitrary optimal covers.
