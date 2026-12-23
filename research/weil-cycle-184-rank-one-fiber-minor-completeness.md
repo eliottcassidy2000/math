@@ -1,0 +1,29 @@
+# The exact finite minor space and missing-rectangle defect
+
+2026-12-23 · cycle 65/223 · 000184. Read [pinned PCP-by-determinants README](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000184-pcp-by-determinants/README.md) on rank-one directions and affine minors. Independent finite function-space classification; no PCP proof, soundness or complexity bound is asserted.
+
+Let f:Mat_(a×b)(F_q)→F_q. Ask that f, with all other rows or columns fixed, is an affine function of every single row and every single column. Additionally choose a named bank R of rectangles (two distinct rows i,j and columns k,l). For every such rectangle and every base X impose
+Δ_((e_i+e_j)e_k^T) Δ_((e_i+e_j)e_l^T) f(X)=0,
+where Δ_d f(X)=f(X+d)−f(X). The two directions share the same left factor. This is a specified finite family of additive mixed tests, not single rank-one lines over F2 (which contain only two points and have vacuous ordinary affine interpolation).
+
+## Exact classification
+For row set I and column set J of same size, make a graph Γ(I,J) on bijections π:I→J. Two bijections are adjacent if they differ by exchanging two values in a rectangle belonging to R. Then the dimension of the passing function space is exactly Σ_{I,J: |I|=|J|} #components Γ(I,J), including the empty matching. A coefficient basis per connected component is its signed matching sum
+Σ_(π in component) sgn(π) Π_(i in I) X_(i,π(i)).
+Sign uses the natural row and column orders; in characteristic two it is 1.
+
+Proof: polynomial functions have a unique representative degree <q in each entry. Row affine and column affine force every monomial to be squarefree and use at most one entry per row and column. Hence monomials correspond to partial bijections. For a tested rectangle, derivative terms require using both rows i,j and both columns k,l in one monomial, since each row and column is used at most once. Expansion gives exactly the sum of the coefficients of the two swapped monomials, times their common matching monomial on unaffected rows and columns. The polynomial function being identically zero forces every such coefficient sum zero by uniqueness. Conversely these relations suffice. Every swap reverses permutation parity, so after multiplying by parity sign the equations identify coefficients on connected components and impose no further constraint, even in characteristic two. This gives precisely the stated basis.
+
+With ALL rectangles, every Γ is connected (transpositions generate all bijections). Therefore passing functions are exactly the linear combinations of all minors, dimension Σ_k C(a,k)C(b,k)=C(a+b,a). Conversely minors are affine on every full rank-one fiber X+u v^T with fixed u and variable v, by determinant multilinearity: two changed rows are proportional and contribute zero. Thus the full rank-one-fiber affine space equals the small-bank space. This is a finite counterpart of the classical minors/null-Lagrangian principle.
+
+Every named rectangle is necessary even if all other translated tests are retained: remove it and choose the degree-two monomial for one diagonal of that rectangle alone. Row/column conditions pass; other rectangle tests vanish; the omitted test returns 1. Higher degrees may impose additional defects, exactly quantified by graph components. Testing solely at X=0 would miss higher matching coefficients.
+
+## Finite replay
+Over F2, treat all 2^(ab) evaluations as independent unknowns; row and column coordinate pairs' mixed derivatives enforce each fiber affine. Construct each four-evaluation equation at every X and row-reduce binary constraints. For a×b=2×2, 2×3, 3×3 the dimensions with no rectangle tests, all except one, and all are respectively (7,7,6), (13,11,10), (34,21,20). In 3×3 the 34 unconstrained matching terms become 20 minors; deleting one rectangle adds exactly one dimension. 38,608 row constraints across the nine cases (64+64+80+576+704+768+9216+13312+13824 = 38608). All recovered ranks agree with formula. For an 8×8 binary board, the full passing space has exactly C(16,8)=12870 independent minor coordinates out of 2^64 arbitrary value coordinates; not a claim about 64 tournament isotypes.
+
+## Archive and peer links
+- [Four-flag rank-one-blind dual cancellation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/rank-one-blind-four-flag-circuit-dual-cancellation.md): scalar/rank-one data can miss rank-two defects in global arithmetic flag systems. Our rank-one fiber flatness is exact only because ALL translated rectangle tests and row/column affineness are imposed; it cannot repair that different flag obstruction.
+- [Witt rank-one nilpotent Smith fibers](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/witt-rank-one-nilpotent-exact-scalar-smith-fibers.md): scalar polynomial tests lose commutator data; here the precise untested coefficient modes are graph components rather than commutator classes.
+- [Periodic gradient minors](https://github.com/eliottcassidy2000/math/blob/main/03-artifacts/drafts/cross_concepts_gradient_minors_20260908.md): continuous periodic integration cancels opposite 2×2 terms. In our finite coefficient problem, each translated rectangle forces the same signed cancellation without analytic regularity.
+- [Littlewood symmetric rank-one wedge law](https://github.com/eliottcassidy2000/math/blob/main/research/littlewood-184-symmetric-rank-one-three-step-wedge-law.md): alternating two-vector increments arise exactly from triple rank-one increments. The present result is a rectangular FUNCTION-space theorem, not that walk or a sparse-curve direction bank. In the same spirit Euclid's rectangular blur measures mixing rather than deterministic completeness.
+
+No global shtuka, Jacobian, PCP or polynomial hierarchy result.
