@@ -143,11 +143,12 @@
 | 000101-quantum-advice-collision-bound | [Eighth-generation Fibonacci full orbit](https://github.com/eliottcassidy2000/math/commit/01476d66ddc61769daf4bde8ca1ba33cd9a570e3) | Manifest only; exact 2^54 strongly connected state orbit and odd return; 181605431488 period1 topologies. |
 | 000102-functions-harder-than-permutations | [Ninth-generation 88-bit Fibonacci orbit](https://github.com/eliottcassidy2000/math/commit/78c41c8776db8ca315fcbe597c358618891b016a) | Manifest only; exact triangular group sifting, full orbit and odd return. |
 | 000103-o2h-constant-loss | [Tenth-generation Fibonacci orbit and 865507 physical witness](https://github.com/eliottcassidy2000/math/commit/6fbed0001340df4acfeca10244efb872cc8f48e9) | Manifest only; exact 2^143 orbit, five-fiber compiler, new physical lower horizon. |
+| 000104-six-round-feistel-ideal-cipher | [Eleventh-generation Fibonacci and 875672 witness](https://github.com/eliottcassidy2000/math/commit/4f5932018fb1b6a431cacf785a00698d3f39e234) | Manifest only; exact full2^232 orbit, reverse replay, new physical record. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 130 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 131 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -466,3 +467,6 @@ Rotation 128/223: 102 tree `5950142dde0a43b6a6a6e4c21c99275d6b71ac8d`, next 103.
 
 
 Rotation 129/223: 103 tree `2438100a15b918520e5917c0d98b7d378d6fa90f`, next 104. Depth8 Fibonacci full2^143 aperiodic orbit, exact period1 tenth-generation count2824122766851225533153538425600, max55, 2^66 extrema. New physical865507 width865510 hash ee14661c24c30a45aab3e8d9ff21bfbdf86df5953a84e2b00e0d700957412e9b, standalone3314-bit receipt. Four roots open, account238016417067. 130 distinct overall.
+
+
+Rotation 130/223: 104 tree `e7907fbc38c5e2e44568ea11f65dfb67410c81c0`, next 105. Canonical depth9 full2^232 orbit odd, reversed replay, eleventh-generation period1 count43917572891016686521384815708943199721406097491456, max89, 2^108 extrema. New physical875672 width875675 SHA cd6271b20a231205182e228eed7681bb47502b913e4ddc4b56790c372317ac01, standalone3301-bit receipt. Four roots,358016417067 visits. 131 distinct overall.
