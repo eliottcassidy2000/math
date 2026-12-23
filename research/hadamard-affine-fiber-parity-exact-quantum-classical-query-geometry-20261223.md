@@ -1,0 +1,19 @@
+# Exact named parity query geometry on an affine Boolean fiber
+
+Circular pass 59, directory 000221. Read source abstract only; standalone mathematical query model, no oracle attack, simulation of a security system, advice or cryptographic application.
+
+Let x be an unknown point of x0+V in F_2^M, with x0,V known. For a named linear parity u·x let
+```
+d(u)=min_{v∈V^perp}|u+v|.
+```
+In the standard coordinate-query model, exact and any worst-case error <1/2 quantum query complexities of this ONE parity are both ceil(d(u)/2). The worst-case bounded-error classical query complexity is d(u). Thus the gap is at most a factor two even on a densely constrained fiber; this does not concern general nonlinear functions.
+
+Classical lower bound: after a transcript with fewer than d(u) coordinates read, u is outside the span of those coordinate forms modulo V^perp. Hence every nonempty transcript fiber within x0+V contains equally many inputs of both target signs. This holds adaptively because a fixed branch fixes its actual read coordinates and their values. Under uniform x, every depth<d randomized tree has average success 1/2, so cannot have a strictly stronger worst-case success guarantee. Read a minimum representative for the upper bound; the affine offset gives a known sign.
+
+Quantum lower bound: after T standard bit queries, amplitudes are multilinear polynomials in the bits of degree<=T (one oracle action multiplies by or selects a linear bit factor; fixed unitary operations take linear combinations). Measurement acceptance probabilities are real multilinear polynomials of degree<=2T. If p(x) is expected signed output and the target sign is χ_u(x)=(-1)^(u·x), worst-case correctness greater than 1/2 forces E_{x∈x0+V} p(x)χ_u(x)>0. Expand p in Walsh characters, preserving degree. A character χ_E has zero inner product with χ_u on the affine fiber unless E+u∈V^perp, by orthogonality on V. Thus at least one support of size<=2T lies in the coset u+V^perp, proving 2T>=d(u). For the upper bound on an ordinary known representative, each pair of bits has a one-query parity read in the abstract quantum coordinate model (phase difference of two coordinate basis states); a leftover bit costs one. Add the known affine correction. This is a standard parity-query mathematical argument, not a cryptographic or oracle-eavesdropping construction.
+
+**Tournament application.** For a vertex-score-parity fiber of K_n, V is the binary cycle space, V^perp the cuts. d(u) is the minimum number of edges in the switching class of the named subset u. Thus the physical quantum cost of any single character is exactly half its intrinsic cut-minimal support, rounded up. Using Shannon's prior 64-class n=5 histogram 1,10,30,22,1 at distances 0,1,2,3,4 gives quantum query-cost histogram 1,40,23 at costs 0,1,2, compared to classical 1,10,30,22,1. The known common baseline is still required and the class is a rooted switch quotient, not the unrooted metagraph.
+
+**Several requested parities.** If a reader must output an entire subspace W of characters with whole-vector success >1/2 at every input, each nonzero linear combination of the reported parities inherits that success. Hence at least max_(u∈W) ceil(d(u)/2) quantum queries (and max d(u) classical). This is a necessary bound, not an asserted simultaneous optimum; the one-character proof does not authorize reusing one physical quantum read across independent targets.
+
+Archive roots: adaptive quadratic polar reads (named target affects query budget), two-lie cut code (physical last incidences), canonical-digit adaptive box (fixed coordinate paths distinguish a fiber). Gauss's exact partition feature carrier and Shannon's cut-minimal Fourier budget give the algebraic antecedents. Only finite affine Boolean parity geometry is used here; no random-oracle theorem claimed.
