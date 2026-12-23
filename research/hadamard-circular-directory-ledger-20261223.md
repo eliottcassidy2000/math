@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 34 / 223. Next cursor: 000197 (position 198). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 35 / 223. Next cursor: 000198 (position 199). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -38,3 +38,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |32|195|000194|Generalized Howie tower canonical locally indicable quotient|4cd04282dde95f823f421ccb93db05b8303a8ba4|
 |33|196|000195|Additive quotient exact degree and regular module remainder|ea966356600bccabb0b81bfdc625f358eced23ab|
 |34|197|000196|Sharp smaller-window Young convolution trace tariff|db015f79aaadeea2b83c559a5b3200e53811e590|
+|35|198|000197|Abstract only; balanced intersection parity complete cycle spectrum|6682446db22d943c24e1c033ff0e76702a04f892|
