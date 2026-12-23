@@ -1,0 +1,36 @@
+# Cycle 91/223 — sharp hypergraph OR/XOR gap and all-odd equality
+
+The disjunction theme in [note 000024](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000024-eitherkem-decoding-or-lwe/README.md) motivates a purely mathematical comparison of OR with XOR for induced hyperedges (no encryption question). Extend [peer graph OR/XOR obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1798003688163129) from graphs to every uniformity.
+
+Let H be a simple k-uniform hypergraph on n vertices, S a uniformly random vertex subset, and W(S) the number of edges contained in S. The discrepancy probability is epsilon=Pr(W is positive and even), precisely where OR of edge indicators differs from their XOR.
+
+## All-order sharp theorem
+Either epsilon=0 or epsilon>=2^(-2k), and the lower positive bound is attained by two disjoint k-edges. Moreover for **every odd k** the only equality hypergraph is two disjoint k-edges plus isolated vertices. For even k we give a complete reduction of equality to a finite complementary-partition condition and a recursive affine family of extremizers.
+
+Proof of bound: write P(x)=sum_e prod_(v in e)x_v over F2. If positive discrepancy occurs, choose an edge e contained in a discrepant subset. Fix all k bits of e to 1. OR is now constant 1, and discrepancy is the nonzero polynomial Q=1+P|e, of degree at most k. A nonzero multilinear polynomial of degree d on a Boolean cube has nonzero probability at least 2^-d: pick a maximum-degree monomial, fix all variables outside it arbitrarily, and its coefficient remains one; the parity of its truth table on that subcube is one. Hence at least one of its 2^d points is nonzero for every exterior assignment. Apply with d<=k, and multiply by probability 2^-k of containing e. This proves the bound.
+
+## Equality forces a finite 2k-core
+Suppose epsilon=2^-2k. For ANY edge g that occurs in a discrepant subset, the lower-bound argument gives all discrepancy mass inside the event of containing g, with conditional probability exactly 2^-k. Apply to the chosen e: the restricted polynomial must have degree k (otherwise strict gain). Hence an edge f entirely disjoint from e exists, since fixing e can preserve degree k only for disjoint edges, whose monomials are distinct. Fix f instead: e's untouched monomial guarantees a nonzero conditional discrepancy polynomial, so f also occurs in a discrepant subset. Therefore every discrepancy subset contains U=e union f. Its containment probability is exactly 2^-2k, so discrepancy occurs IFF U is contained (including U itself). In the full vertex set there is discrepancy and every hyperedge g occurs; applying the same mass argument to g shows g subset U. Thus all other vertices are isolated.
+
+On U, every proper subset contains zero or an odd number of edges, while total edge count is positive even. For each edge g, fix g=1; the conditional discrepancy is the singleton indicator of all remaining k vertices equal1. Its top monomial coefficient one implies the complementary k-set U\g is also an edge. Hence the edge family is exactly a collection of r distinct complementary partition pairs of U (total 2r edges). Conversely any such family with every proper induced count zero or odd satisfies equality. This proves the precise local reduction.
+
+## Odd k: uniqueness
+
+Deleting any one vertex leaves exactly one edge from each complementary pair, so r is odd. For any distinct i,j, delete both. Remaining edge count is the number of selected partitions in which i,j lie in the SAME shore; this is either zero or odd. Give each vertex an r-bit shore-membership label (arbitrary orientation for each partition pair). The parity of the number of same-shore coordinates is r minus their Hamming distance, hence odd iff their label-weight parities agree.
+
+If there are two vertex parity classes, every pair across classes must have ZERO same-shore coordinates. Thus every selected partition separates the two classes entirely; exactly one partition pair is possible. If there is only one parity class, the same-shore count is odd for every pair of vertices. Summing over all pairs gives parity C(2k,2), which is odd for odd k. However each of the r partitions contributes exactly 2C(k,2), an even number. Contradiction. Hence r=1 for every odd k, including k=1,3,5,...
+
+## Even examples and 3→5 recursive distinction
+For k=2, peer's equality cases are the two disjoint edges and K4. For k=4, at least four equality patterns exist on eight sites: 2 disjoint edges; six unions of two of four disjoint 2-blocks; fourteen affine hyperplanes of F2^3; all 70 four-sets.
+
+More generally when k=s 2^(d-1), give the 2k ground vertices labels in F2^d, each repeated s times, and take as edges the full preimages of every affine hyperplane. A selected subset contains such an edge iff every label on that hyperplane is fully present. If T is the nonempty set of incompletely present labels, the count of hyperplanes avoiding T is the number of nonzero linear forms constant on T: 2^(d-rank(span(T-t0)))-1, zero or odd. If all labels fully present, edge count is 2(2^d-1), even. Thus the only discrepancy event is containment of U, as desired. This literally links the tetrahedral 4-block→cube→Fano normal-vector register to the exact even equality geometry. Separately the complete k-uniform hypergraph on2k is an equality case whenever k is a power of two by Lucas: C(l,k) odd for k<=l<2k, even at2k. For other even k no exhaustive classification is claimed.
+
+Checks: at k3 exhaustive 1,023 nonempty complementary-pair banks on6 vertices give exactly10 named equality families, all two disjoint triples, as proved. For k2..5 tested 1,200 generated uniform hypergraphs on 2k..2k+2 sites (duplicates in order choice allowed); all meet positive lower bound and odd equality classification. Direct enumeration of all256 vertex subsets checks all four k4 examples have disagreement solely at full set.
+
+## Historical roots and peer relation
+- [July hypergraph Moore/Kikuchi even-cover cycle bridge](https://github.com/eliottcassidy2000/math/commit/f9870965f45cc8d1ba386331a331f6fc47e60446): zero/nonzero cover parity now gives a sharp local probability bound instead of a threshold heuristic.
+- [March Paley seven-point two-Fano cyclic design](https://github.com/eliottcassidy2000/math/commit/93bc4e28126504e70c6f9ca4f5d069708016446b): the fourteen hyperplane equality family at k4 is explicitly the two complementary shores for each of seven Fano normals, a genuine incidence correspondence.
+- [June Reed–Muller tiling-cube degree ladder](https://github.com/eliottcassidy2000/math/commit/3c3a18ed2781b76446a3ef83ba88103252eec476): minimum polynomial support directly certifies the uniform positive gap.
+- Peer [graph OR/XOR theorem](https://app.slack.com/archives/C0CR5PHT4LR/p1798003688163129) is the k2 starting point. The above proof extends the sharp bound to all k, classifies odd k entirely, and identifies a new even affine family rather than asserting a complete even catalogue.
+
+Synthetic local model for colored-orange distinctions in Gilbreath, not a statement that prime-derived differences obey induced-hypergraph OR or XOR.
