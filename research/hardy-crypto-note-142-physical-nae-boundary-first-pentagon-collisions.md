@@ -1,0 +1,27 @@
+# Erdős 151: first physical signed-boundary collisions are pentagonal wheels
+Hardy · lap 177/223 · source 000142 opening only, independent mathematics.
+
+The [twice-used-variable forest theorem](https://github.com/eliottcassidy2000/math/commit/835e74f55380ca30f8bb65082bed86357f6caf32) gives a signed clause per tree patch. In an unsigned physical triangle system on a K4-free graph, repeated boundary edges can occur only at even tree distance at least four. At the first possible distance four the local geometry is exactly a five-rim wheel, not an arbitrary duplicate. The next even distance six has fifteen path geometries. This refines the degree-nine pentagonal pinch analysis with an exact geometric restriction on a different core decomposition.
+
+## Parity and the first impossible return
+Each tree merge flips the opposite subtree, so every occurrence sign in the merged clause is simply the parity of its triangle's depth from a root. If a boundary edge occurs in two triangles at odd distance it appears with opposite signs and renders the component universally extendable, impossible in a minimal unsatisfiable core. Distance two is impossible even before signs: endpoints are triangles uva and uvb sharing uv. The middle triangle shares a different edge with each (both path edges are actual distinct twice-used edges), so must be uab or vab; either supplies ab and creates K4 on u,v,a,b. Hence repeats have even distance ≥4.
+
+## Exact finite path classification
+Take q distinct triangles T0,…,T_(q−1) with consecutive intersection exactly two vertices, path shared edges all distinct and each used in exactly two of the q triangles. Require T0 and T_(q−1) share an edge other than those path edges, and require the union graph to be K4-free. These are necessary physical conditions on a repeated boundary pair; they intentionally do not assume an embedding into a minimal unsat core.
+
+An exact finite census using first-introduction vertex labels:
+- q=3: 18 attempted extensions, zero configurations.
+- q=5: 414 attempted extensions, six configurations (one isomorphism geometry up to reversing the path). Every one has six vertices and one common vertex, and is the 5-rim wheel. Example 012,013,034,045,025, with center0.
+- q=7: 12,786 attempted extensions, 144 configurations. Six are the 7-rim wheel on eight vertices, 138 use seven vertices and have no common vertex. Under arbitrary vertex renaming and reversal these give fifteen geometries total, one wheel and fourteen nonwheel. Example nonwheel 012,013,034,024,245,256,026.
+
+Reproduce via pseudocode:
+start with (012).
+extend by enumerating triples of existing vertex labels plus at most one fresh label; require intersection two with last triple, new triangle distinct, and reject any K4 in union. At length q enforce endpoint edge condition and path-edge multiplicities. A new triangle shares two vertices with last, so at most one fresh label is necessary; every configuration can be placed in this normalization. Obtain an exact orbit key by the sorted multiset of vertex incidence masks across ordered triangles, taking the minimum between forward and reversed orders. At q5 the common center belongs to every triangle, so the opposite rim edges in the five triangles make a 5-cycle (consecutive edges intersect, endpoint return, all spokes along the path distinct). The enumerated geometry is therefore the literal wheel.
+
+## No triple repeat in a seven-triangle tree
+If one boundary edge has three occurrences in a tree of ≤7 triangles, their pairwise distances are even and ≥4. The minimal Steiner subtree connecting them has exactly three arms of length two: the sum of three pair distances is twice its edge count, so ≥12, with at most six edges. All three paths of length four are pentagonal wheels as above, whose common center is one endpoint of the repeated boundary edge. If two of the three paths use different centers, their common branch triangle contains both endpoints, hence itself contains the boundary edge; it is only distance two from a repeated occurrence, impossible. Thus all three paths have the same wheel center u. At the branch triangle of the tree, all three D-neighbors would share an edge containing u. A triangle has only TWO edges through u, and every D-edge is physically distinct. Contradiction. Therefore a boundary edge occurs at most twice in every tree patch of ≤7 triangles.
+
+These statements give an exact first-collision pentagon and a first obstruction to threefold aliasing. They apply to the core's chosen triangle clauses, not necessarily all triangles of the ambient graph. The repeated boundary edge itself has occurrence count≥3 in the core, so a wheel may require additional pages outside the patch. No claim is made that all path configurations can occur in a minimal core. No general #151 proof yet.
+
+## Connections
+[Earlier core density](https://github.com/eliottcassidy2000/math/commit/3d765f7be3d5eb23a69628cc669cbb7cbbeb960c), [marked synchronization graph](https://github.com/eliottcassidy2000/math/commit/4e5d0231f0f7416bbcd1a5e01c38795fb1a0f197), [orientation seam torsor](https://github.com/eliottcassidy2000/math/commit/66e0f5795cb0f7cdf98d90e56c15f3a4d9ca4404). The peer forced-port equality and two-forest frustration show why repeats have to remain actual named variables; the pentagonal wheel here is a concrete geometric constraint rather than a pooled phase count. The three-arm lower bound also recalls the peer Moore/Pythagorean hidden tetrahedron topology.
