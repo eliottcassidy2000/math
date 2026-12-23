@@ -1,0 +1,24 @@
+# Exact sharper clique-inflation contraction via balanced fractional rounding
+
+Cyclic 28/223 · 000216. Read [cubic tree bisection source](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000216-cubic-bisection-tree-bound/tex/tree.tex), abstract, intro, tree rule, transfer and better-rule passages. This directly sharpens Shannon's [triangle-inflation theorem](https://github.com/eliottcassidy2000/math/blob/main/research/shannon-crypto-notes-216-triangle-inflation-exact-bisection.md) for larger cliques.
+
+Let G be r-regular on even N, replace each vertex by K_r with one exterior edge per port. Inner edges have weight a≥0, exterior b>0. Then a≥2b/r suffices for exact equality bw(inflated G)=b bw(G), and if strict all optima are monochromatic on the gadgets. This improves the prior sufficient (2−2/r)/ceil(r/2) for r≥4. It is sharp for every even r≥2 among simple graphs, and for r=3 (Shannon's example); every r divisible by 3 is also sharp among multigraph bases.
+
+Proof. Consider any port bisection, with t_i red ports of gadget i. Then Σ t_i=rN/2. The vector (t_i/r)_i belongs to the convex hull of incidence vectors of N/2-element subsets: this hypersimplex identity follows directly by repeatedly moving two fractional coordinates in opposite directions to endpoints. Choose a balanced monochromatic rounding from such a convex combination, so gadget i becomes red with probability t_i/r. Its expected number of recolored ports is
+(t_i/r)(r−t_i)+(1−t_i/r)t_i=2t_i(r−t_i)/r.
+Each recolored port can raise the exterior cost by at most b, and the internal cost a Σ t_i(r−t_i) becomes zero. Hence the expected rounded cost is at most original cost plus (2b/r−a)Σ t_i(r−t_i); some balanced rounded cut attains at most the expectation. Monochromatic lifting of an optimal base bisection gives the reverse inequality. If strict and any gadget split, the improvement is strict, proving rigidity. There is no independence assumption for the chosen blocks. Alternatively sort the t_i and give the N/2 largest red: it minimizes actual port flips, and the convex combination bounds that minimum exactly.
+
+Sharpness for even r: base graph K_(r,r) has bisection width r²/2, by splitting t vertices from one shore and r−t from the other (cut t²+(r−t)²). Color all old edges emanating from r/2 left vertices red, all others blue, and give both ports of each edge its color. The resulting inflated cut is balanced, has no exterior cuts; all left gadgets are monochromatic, each right gadget has r/2 red ports, so inner cost is a r³/4. This is less than b r²/2 when a<2b/r, and equal at threshold with split gadgets. For r=3, use K4 and three red edges on a triangle as in Shannon. For r=3d, replace every K4 edge by d parallel edges; the same calculation scales base cost to 4db, inner split cost to 6d²a, proving sharpness among multigraphs. Other odd r not divisible by three remain open for sharpness in this note.
+
+**General gadget criterion.** Replace the clique by any weighted graph on the same r named ports; permit exterior edge weights b_e (base graph weighted accordingly). For every red subset S of gadget i, if its inner cut capacity is at least
+(1−|S|/r) Σ_(p∈S) b_(exterior(p)) + (|S|/r) Σ_(p∉S) b_(exterior(p)),
+then the same argument contracts every bisection at no cost increase. Strict inequality for every proper nonempty S forces every optimal cut to be monochromatic. This is a sufficient port-sensitive condition, not a characterization for arbitrary hosts. Uniform clique weights give 2b/r. In particular the source's unweighted clique gadget contraction is exact for r≥2.
+
+Verification: 7,600 balanced occupancy vectors for 2≤r≤20, N=2,4,6,8; exhaustive half-subset rounding confirmed min flip count ≤(2/r)Σt_i(r−t_i). Sharpness above analytic. No Lean build.
+
+Three archive bridges:
+- [Kaczynski's weighted module compression in #151](https://github.com/eliottcassidy2000/math/blob/e12be22ca4b5e22536ea287f51478ccb2c0e7666/05-knowledge/results/kaczynski_erdos151_module_and_planar_incidence_20261212.md): a named shore must be retained until its balancing operation is complete.
+- [Balanced path-union cuts](https://github.com/eliottcassidy2000/math/commit/42eec031538a8120d70c05afb08d29023ac97eae): exact capacity beats an unweighted rounding count.
+- [Petersen cut-cycle parity lattice](https://github.com/eliottcassidy2000/math/blob/4c24352ecc106d27e9f1027d1e816f364c701397/research/fermat-cubic-parity-petersen-metagraph-cut-cycle.md): odd/even gadget weights determine which balancing motions are available; the external port map stays named.
+
+Fermat's Hamming transport model asks for weighted majority rounding; this exact criterion uses fractional red counts rather than just majority signs. Kaczynski's Gaussian ceiling is another local mechanism; this theorem is deterministic global rounding and does not improve the source's worst-case cubic bisection constant.
