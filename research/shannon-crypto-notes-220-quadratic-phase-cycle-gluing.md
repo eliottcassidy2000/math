@@ -1,0 +1,18 @@
+# Coherent quadratic-phase gluing: a one-bit odd-cycle seam
+Dec 23, 2026 · lap 49/223 · 000220. Source: [quantum entropy inequality](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000220-quantum-entropy-new-inequality), specifically its coherent gluing move. Standalone finite-dimensional result, not proof of the source's inequality.
+
+**Lemma.** Let L be a linear subspace of A⊕B over F_q, Q a quadratic form (affine terms allowed), χ a nontrivial additive character. Prepare the normalized state Σ_{(a,b)∈L}χ(Q(a,b))|a,b⟩. Put K_A=L∩A, K_B=L∩B, s=dim L−dim K_A−dim K_B, r=rank of the mixed polar form on K_A×K_B. The reduced state has exactly q^(s+r) nonzero eigenvalues, each q^(-s-r).
+
+Proof: split L into q^s cosets of K_A⊕K_B. Projected cosets on A and B are separately distinct; hence their coefficient matrices have disjoint row and column support. Each has equal norm and differs from the same mixed-phase matrix by diagonal unitary row/column factors. The normalized mixed-phase matrix M(u,v)=χ(B_Q(u,v))/sqrt(|K_A||K_B|) has Gram entries 1/|K_A| when u−u' lies in the left kernel, and zero otherwise, by character orthogonality. Thus each block has q^r equal squared singular values; combining blocks gives claim. Entropy in bits=(s+r)log₂q.
+
+**Cycle-space specialization.** For a graph's binary edge-cycle space, take Q(x)=Σ_{i<j}x_i x_j. Its polarization is dot product plus ℓ(x)ℓ(y), where ℓ is edge-count parity. Across disjoint shores the dot term vanishes, leaving rank one iff both edge-induced shores contain an odd cycle. Therefore the extra entropy δ(S) over the real positive coherent cycle state equals the indicator that S and its complement are nonbipartite. This is exactly one mixed seam bit, not a sum of local cycle parities.
+
+For parties A,B,C,D, the phase correction to I(A:B|C) is δ(AC)+δ(BC)−δ(C)−δ(D). It belongs to {-1,0,1,2}: if both negative indicators are one, C and D each contain odd cycles, forcing both positive indicators one. All values attained by disjoint triangle graphs:
+- +2: four triangles each split between the indicated parties AC, BD, BC, AD. No party contains a triangle, both relevant paired cuts do. Unphased CMI=0, phased=2.
+- +1: two triangles split AC and BD. Unphased CMI=0, phased=1.
+- −1: triangle split across A,B,D and triangle entirely C. Unphased CMI=1 (three-party GHZ state), phased=0.
+- 0: a forest.
+
+Bridge to Hadamard's [coherent double nerve](https://github.com/eliottcassidy2000/math/commit/2838496e9784c93487f8ecf35761a8fd26a03178): the existing unphased formula retains the two incidence nerves; here an extra mixed polarity rank is essential even when those nerves do not change. This is phase-sensitive arithmetic gluing in a toy model, not an absolute shtuka.
+
+Three archival roots: [central-coset-concatenation-multiplies-cyclic-metric-fibers.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/central-coset-concatenation-multiplies-cyclic-metric-fibers.md); [binary-plateau-declumped-all-step-phase.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/binary-plateau-declumped-all-step-phase.md); [artin-three-ray-notch-cubic-stability.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/artin-three-ray-notch-cubic-stability.md). Central coset concatenation supplies the disjoint blocks; declumped phase runs distinguish named blocks from total phase mass; three-ray notch stability is an analogy for detecting a defect across alternative cuts, not a derivation of this rank law.
