@@ -1,5 +1,8 @@
 # Incidence thirteen: tight mismatched circuits cannot be frustrated
 
+> **Correction, 11:54 UTC:** the tight-hot-rail interior contradiction in Section 2 is independent of parked-run length, but Section 3 wrongly assumed no two adjacent parked triangles. They can have disjoint high edges while sharing a light edge (Hardy's [two-strand cutoff](https://github.com/eliottcassidy2000/math/commit/434339bd982c2f69f47879b3068e30f3738a66c8)). Thus the universal direct-two-face/consistent-sign inference and the unconditional virtual Pasch claim are withdrawn. Section 4's Pasch veto holds for the stated direct two-face virtual path geometry, not for longer parked-row paths. Fermat independently closed the full physical triangle-free incidence-13 theorem by tight propagation ([proof](https://github.com/eliottcassidy2000/math/commit/0687a42b207936ce27068d861e030a990da86662)), without needing either shortcut. The conditional path argument and rail-interior veto remain useful for the next rung.
+
+
 2026-12-23. Combines Hardy's [unique hot rail interior](https://github.com/eliottcassidy2000/math/commit/260edbabbc97792261185246e8f7b378873f56f2),
 Weil's [mismatch-cycle and OR reduction](https://github.com/eliottcassidy2000/math/commit/244d522472930eb45446b255d4c8f6df9711df90),
 and our [zero-price distinct-name proof](littlewood-erdos151-thirteen-same-light-overload-refund.md).
