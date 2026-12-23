@@ -1,0 +1,10 @@
+# Pass177 — odd prime-power phase depth cannot repair a conference
+Roots: comparison-graph-gcd-holonomy-and-vertical-torsion, cyclotomic-child-balance-and-coverage-packets, cyclotomic-clock-first-digit-and-leading-unit. Independent pure mathematics.
+
+Theorem. For n>2 there is no Hermitian conference matrix W (zero diagonal, unit modulus offdiagonal, W²=(n-1)I) whose entries are roots of unity of odd prime-power order p^a. This holds at arbitrarily large depth a, not merely at the prime alphabet.
+
+Proof. Write offdiagonal phases as ζ^t for ζ primitive p^a. Each pair of rows has n-2 phase ratios whose sum vanishes. For a polynomial of degree <p^a with nonnegative integer coefficients, divisibility by Φ_(p^a)=1+X^(p^(a-1))+...+X^((p-1)p^(a-1)) is equivalent to constant coefficients on every p-element fiber modulo p^(a-1). Therefore the sum of exponents is divisible by p: each fiber contributes p b+p^a(p-1)/2, with multiplicity, for b a low representative. Consequently the product of ratios belongs to the subgroup μ_(p^(a-1)).
+
+The product over a triangle of row-pair relations equals the square of its triangle holonomy. Since p is odd, triangle holonomy itself belongs to μ_(p^(a-1)). Pick any root vertex and conjugate W by a diagonal phases matrix to set its entire offdiagonal row/column to 1. Every other entry is now a triangle phase, hence is in μ_(p^(a-1)). This operation preserves Hermiticity and the conference square. Iterate until all phases are 1, where W=J-I has W²=(n-2)J+I, impossible for n>2.
+
+For the partial-zero-row situation of pass176, the same proof at one layer forces all triangle holonomies of the zero subset into the preceding subgroup, without forcing external columns into it. This explains exactly which gluing data a partial model would need for an inductive descent. It parallels Shannon's layered unique-neighbor saturation: a full triangular certificate reduces the alphabet intrinsically rather than assuming a local root is global. The obstruction does not cover mixed prime alphabets or general complex phases.
