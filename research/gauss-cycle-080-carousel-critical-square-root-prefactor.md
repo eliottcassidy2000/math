@@ -1,0 +1,21 @@
+# Cycle 080 — critical square-root defect scale: exact carousel Gaussian prefactor
+
+Manifest 000080 title only; independent tournament combinatorics. Roots: [diffusive theta deadline crossover](https://github.com/eliottcassidy2000/math/commit/db9762e7da6649e86e0395eca7a3911713f23b4b), [Gaussian plateau lattice correction](https://github.com/eliottcassidy2000/math/commit/d7db99e86f2fd220c42ad71307e324aa730c8162), [marked coupon collector clock](https://github.com/eliottcassidy2000/math/commit/04bbde21c37d6e10c38125c4feef5eeee085b0c5). Extends 079's j=o(sqrt(m/log m)) range to the actual square-root critical scale.
+
+THEOREM. Suppose j/sqrt(m)->sigma>=0 finite. Then
+    c_(m,m+1-j) / [m! m^j (j+1)^m / j!] -> exp(-5 sigma²/2).
+For sigma=0 this improves the uniform growing range to j=o(sqrt m). For positive sigma it gives the actual finite-size correction beyond 079.
+
+Proof. Use 078's bijection between partial Ferrers matchings and partitions of [m+1] into j+1 blocks. Put q=m-j, R=S(m+1,j+1), and order omitted A labels a_1<...<a_j and omitted B labels b_1<...<b_j. If max a < min b then **exact** number of macro words with a GIVEN matching, over all pair orders, equals
+    q! * product_{k=1}^j (q+1-(a_k-k)) * product_{k=1}^j (b_k-k+1).
+Reason: a canonical extracted edge is the first A->B transition of its gap; earlier extra sites must all be A. After that matched B, no omitted A can occur, because the gap must finish B and all omitted A<-all omitted B, so no omitted A->omitted B edge exists. Prefix must consist entirely of omitted B and suffix entirely of omitted A for the same reason. Thus each omitted A can independently attach before a larger matched A or to suffix; each omitted B independently attaches after a smaller matched B or to prefix. Multiple extras in a slot are sorted in unique order so no collision penalty. The displayed factors are exactly these permitted slot counts. This is the key improvement over counting DISTINCT slots only.
+
+Almost every matching is separated: a uniform partition into C=j+1 blocks is a uniform surjective C-coloring modulo relabeling. Each block meets both first and last L=ceil(3C log m) positions with probability 1-o(1), in fact separation failure itself <=2C exp(-floor(m/2)/C)/Pr(surjective). Thus max a < min b overwhelmingly under j=O(sqrt m). For bad matchings the uniform EGF upper 079 remains q! q^(2j) exp(O(j²/q+j/q)), bounded relative factor here; negligible when averaged.
+
+Let M_C be sum of all block minima. In infinite independent uniform C-color sampling, coupon first-arrival waiting times W_l are independent geometric variables of success p_l=(C-l+1)/C. Therefore M_C=sum_l (C-l+1)W_l has expectation C² and variance C²(C-1)/2, from the geometric formulas. Conditioning on every coupon appearing by m+1 changes probability statements by o(1). Consequently M_C/m -> sigma² in probability; reversed-word first-arrival sum (max-distance from end) obeys the same, no independence assumed.
+
+For A labels the summed loss Σ(a_k-k)=M_C-C-j(j+1)/2, since block minimum1 is excluded and a=minimum-1. Thus divided by m the sum tends sigma²/2. For B in reverse order use c_k=m+1-b_(j+1-k); their allowed factors equal q+1-(c_k-k). Their sum of losses has same limit sigma²/2. With overwhelming probability every individual loss is O(C log m)=o(m). Taylor expand log of the product of all 2j factors divided by q^(2j): leading -(sum losses)/q -> -sigma², positive 2j/q term o(1), remainder bounded by max loss ×sum(loss+1)/q²=o(1) in probability. The normalized product is bounded above by (1+1/q)^(2j)=1+o(1), hence its average over partitions converges to exp(-sigma²). Therefore
+    c = (1+o(1)) q! R q^(2j) exp(-sigma²).
+Now R~(j+1)^m/j! by surjection union bound; q! m^j/m! -> exp(sigma²/2) and (q/m)^(2j)->exp(-2sigma²) by log expansion. Product gives exp(-5sigma²/2).
+
+Finite verification of the separated-component exact formula by direct set partitions for m2..7: at m7,j1 its contribution 3,281,760 vs full3,367,440, separated fraction of partitions .94488; j2 contribution44,995,920 vs78,692,760, separated fraction .45963. The asymptotic proof uses coupon concentration, not these small finite ratios. The remaining actual theta-scale multi-coordinate profile follows by combining adjacent defects with j≈sigma sqrt(m); not claimed in this document. No Chan-Pak proof.
