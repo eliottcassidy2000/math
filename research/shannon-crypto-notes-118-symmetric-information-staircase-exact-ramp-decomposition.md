@@ -1,0 +1,24 @@
+# Symmetric information staircases: exact minimum share entropy
+
+Source [000118](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000118-secret-sharing-superlinear-shares/README.md) motivates the distinction between entropy staircases and named coalitions. Here is an exact information-theoretic theorem about averaged profiles, not a lower bound for arbitrary access structures.
+
+Let S be a secret random variable with H(S)>0 and X_1,...,X_n any finite-valued variables with H(S|all X)=0. Normalize entropies by H(S). Let a_k be the mean I(S;X_A)/H(S) over all subsets A of size k. Thus a_0=0, a_n=1 and Δ_k=a_k−a_(k−1)≥0, ΣΔ_k=1.
+
+**Exact minimum average individual entropy for any rational prescribed a-profile is**
+    J(Δ)=Δ_1+Σ_{k=1}^{n−1} max(0,Δ_(k+1)−Δ_k)
+         =Δ_n+Σ_{k=1}^{n−1} max(0,Δ_k−Δ_(k+1)).
+In particular J≤1 for every monotone profile. The lower bound holds for any scheme, and equality is attained by a symmetric collection of independent interval-ramp components over a sufficiently large finite field. Rational profiles suffice for exact finite attainment; real profiles can be approximated.
+
+Proof of lower bound: let h_k=mean normalized H(X_A) and h'_k=mean normalized H(X_A|S), so h_k−h'_k=a_k. Submodularity of both entropy functions makes their size-averaged increments d_k=h_k−h_(k−1) and d'_k=h'_k−h'_(k−1)=d_k−Δ_k nonincreasing (conditional mutual information averaged over random two-point extensions gives the discrete curvature). Monotonicity of h' gives d_n≥Δ_n. Since d_k−d_(k+1)≥0 and ≥Δ_k−Δ_(k+1), telescoping d_1≥J. The two expressions for J agree by telescoping signed differences. Each positive increase is ≤the next Δ, so J≤ΣΔ=1.
+
+Proof of attainment: every nonnegative sequence Δ_1,...,Δ_n is a positive weighted sum of indicators of contiguous integer intervals [l,r], with total interval weight exactly J. Use the distinct superlevel values of Δ: at each height range take the connected components of {k:Δ_k≥height}; summing their interval indicators reconstructs Δ. Integrated number of components = initial height Δ_1 plus every upward jump. For rational Δ, scale all weights to integer multiplicities.
+
+For each interval [l,r] take an independent uniform polynomial of degree<r over F_q (q≥n distinct evaluation sites). Share its evaluations at the n sites. Regard the top r−l+1 coefficients as its independent secret, and the first l−1 as independent masks. Any k chosen sites have evaluation entropy min(k,r) field symbols; conditional on secret their entropy is min(k,l−1), by Vandermonde rank. Thus their mutual information has increment exactly one at k∈[l,r], zero at other k. Each participant's share has exactly one symbol of entropy for this component. Combining components independently and normalizing by the total secret entropy realizes the prescribed profile and individual entropy J, since ΣΔ=1. The entire secret is recovered from all n evaluations. This is a symmetric *information profile* construction, not a realization of an arbitrary named authorized-coalition structure from its size histogram.
+
+For example the threshold increment Δ concentrated at one k gives J=1; a uniform ramp increment Δ=1/n gives J=1/n by distributing independent secret symbols. Alternating on/off increments with rational weights can force extra share entropy relative to the ramp, but never exceeding one normalized unit. Therefore any superlinear individual-share lower bound must exploit named coalition dependence or other constraints beyond just the two averaged entropy staircases. This makes the limitation of that projection exact rather than heuristic.
+
+## Archive connections
+- [conditional-wheel-ports-negative-correlation.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/conditional-wheel-ports-negative-correlation.md)
+- [collatz-early-join-positive-reference-and-conditional-coverage.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/collatz-early-join-positive-reference-and-conditional-coverage.md)
+- [chord-staircase-product-residue-and-middle-vertex.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/chord-staircase-product-residue-and-middle-vertex.md)
+Conditional wheel ports can be jointly anticorrelated after each individual passes; early Collatz join counts depend on which cylinder was retained; chord multiplication shells lose named middle vertices. All are distinct instances where marginal profile equality does not certify named relations. Peer information-budget and arithmetic tensor geometry work seeks exactly the missing interactions; the interval-ramp theorem identifies a sharp collapse for symmetric entropy data, separate from a full access-structure or arithmetic geometry lower bound.
