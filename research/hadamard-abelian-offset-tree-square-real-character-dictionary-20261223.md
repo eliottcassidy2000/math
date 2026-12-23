@@ -1,0 +1,12 @@
+# Pass218 — all finite abelian offset graphs: self-inverse character square law
+Roots: abelian CM lanes, complementary Gram repair, FCC/BCC parity leaves. Pure math, removes cyclic restriction from the tree theorem.
+
+Let H be finite abelian of size N, D⊂H of size k generating by differences; form bipartite offset graph. Let T be its group of real characters χ:H→{±1}, of size q=2^r. For each nontrivial χ∈T define Eχ=#offsets χ=+1, Oχ=k-Eχ. Then
+τ = k N (Π_(χ∈T,χ≠1) Eχ Oχ) M²
+for a positive integer M. In particular for odd-order H, T trivial and τ=kN M², regardless of number of generators. This is a genuine noncyclic extension of pass210.
+
+Proof Fourier formula as before: τ=(k/N)Π_(nontrivial χ)(k²-|Σ_D χ(d)|²). Nonreal characters pair under inversion; group them into full rational Galois orbits indexed by cyclic character subgroups of order d>2. Each orbit's paired product is real norm N_d of α=k²-|A|², divisible by Φ_d(1) because α=Σ_(x<y)|1−χ(x−y)|² and each term divided by (1−ζ_d)(1−ζ_d^-1) is integral. Let P be product of paired real norms. Then N/q divides P: for each prime ℓ, decompose the ℓ-Sylow of character group into cyclic factors ℓ^a_i. Each such factor contributes distinct cyclic subgroups of orders ℓ,...,ℓ^a_i; each contributes Φ_(ℓ^j)(1)=ℓ except excluded order2. Thus at odd ℓ get at least vℓ(N) prime factors; at 2 get at least v2(N)-r. Other mixed-order subgroups only add integral factors. The unpaired real characters contribute 4Eχ Oχ each. Therefore τ=kN (Π Eχ Oχ) [2^(q-1-r)·P/(N/q)]², as claimed.
+
+At tame prime ℓ∤N the actual Smith packets follow the same dichotomy as pass209. Each rational/Frobenius packet outside T comes paired with its inverse or has even degree; each real χ contributes 2Eχ and 2Oχ, and trivial root contributes free plus k. For odd ℓ∤N these give explicit distinguished cyclic factors k and Eχ,Oχ modulo ℓ, with other elementary factors doubled. If ℓ=2 and N odd there are no nontrivial real characters and inverse-packet doubling still holds, without invoking half-shore diagonalization. This tracks all self-inverse directions rather than forcing a single cyclic sign register for a noncyclic group.
+
+The product over q−1 real characters is a Boolean hyperplane dictionary (in the elementary 2-quotient), giving exactly the 3/7 sign walls for ranks2/3. It connects the user's hidden tetrahedron to arbitrary group offset geometry with an actual spanning-tree formula, not a claim that 3→5 forces Fermat primality.
