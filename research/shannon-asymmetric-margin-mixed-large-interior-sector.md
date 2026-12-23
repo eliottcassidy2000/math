@@ -1,0 +1,15 @@
+# Arbitrary-sign mixed asymmetric margins: sharp large-interior sector
+
+Let m>=3, short side u=m+1, long side B=m(m-1)/2. Let h be the number of fixed middle columns (residues 2,...,m-1), F=B-h the number of flexible columns (residues 0 and1). For EVERY compatible named row residue vector and ANY sign mix of flexible columns, the sharp target B is attained if h>=m AND F>=m.
+
+Proof: use the [common circular majorization cut](https://github.com/eliottcassidy2000/math/commit/64dc7b3f96542e5ae0f10f70972167d3ab775ade); in every u consecutive upgrade indices t there is a row lift whose top-i excess above the mean is at most m i(u-i)/(2u). Here row volume W=W0+mt. Let f0 be number of zero-residue columns. The interval [max(0,f0-h),min(F,f0+h)] contains at least m+1=u consecutive integers because h,F>=m. Pick a common majorization phase in that interval. Activate zero columns first, then one columns as in [our exact volume-cycle reduction](https://github.com/eliottcassidy2000/math/commit/8d79da30d31dbbd15e4053f3b048ff1a377815c7).
+
+Let d=|t-f0|<=h. Exactly d of the flexible columns are now empty (when t<f0) or full (when t>f0). Every other flexible column has weight between 1 and m, and the h interiors have weight between 2 and m-1. In BOTH the chosen volume and its complement, the total is at least (F-d)+2h=B+h-d>=B. This ensures the chosen row lift fits the physical box: centered majorization gives min row >=W/u-m²/(2u)>-1 because W>=B, and max row<=v by the identical complement inequality. Integrality closes these two extreme row bounds.
+
+For every 2<=i<=u-2, the concave column slack above mean iW/u is at least (F-d+2h)min(i,u-i)/u >=B min(i,u-i)/u. This dominates the common row excess m i(u-i)/(2u), since max(i,u-i)<=m-1. At i=1 or u-1 the estimate uses actual empty/full columns and may fail; handle separately as follows.
+
+For i=1, C_1=B if there are no empty columns (t>=f0), already true from row box. When d empty columns, C_1=B-d. Nonempty columns count B-d and max weights <=m, complement on nonempty >=1 per flexible or2 per interior. Thus u(B-d)-W>=F-d+2h=B+h-d>=B: consider the effective submatrix without the d empty columns. Majorization gives max row <=B-d + m²/(2u)-B/u <B-d+1, hence by integrality <=B-d. For i=u-1, by complement the same argument when d full columns; when none full, all column weights<=m so C_(u-1)=W, automatic. Therefore every Gale–Ryser inequality holds. This proves the stated mixed sector for arbitrary flexible signs and arbitrary interior weights.
+
+This leaves two thin regimes, h<m (few middle columns) or F<m (few flexible columns). It does not close the full all-modulus arbitrary mixture yet. The known all-middle and all-flexible endpoints and the peer one-middle uniform-sign theorem are complementary. No claim that the same interval reasoning directly solves h<m, where a needed common cut may fall outside the slack budget.
+
+Archive: central two-shore parity minimax, Cartesian shore activation tax, CRT-margin blind support (see preceding linked proof). Direct extension of Cauchy/Fermat/Hadamard's flexible-only closure, going beyond a separate upper estimate or finite census.
