@@ -21,11 +21,12 @@
 | [000202 random linear code lists](https://github.com/anthropics/crypto-notes/tree/main/notes/000202-random-codes-optimal-list-decoding) | README, all mathematical TeX and refs; no Lean build | [Sharp continuous flag-tree guessing bound and alphabet constant improvement](https://github.com/eliottcassidy2000/math/commit/259669939f2706a512346df95738277858f517de). Rotation 5/223. |
 | [000203 Tanner code rate](https://github.com/anthropics/crypto-notes/tree/main/notes/000203-tanner-codes-constant-rate) | README, all math TeX incl. group, twists, minors, expansion, refs; no Lean build | [Interaction-graph offsets and spectral limit](https://github.com/eliottcassidy2000/math/commit/9a4706ca017d6a714bb756ddd2f0a72221071ce4). Rotation 6/223. |
 | [000204 locally testable codes](https://github.com/anthropics/crypto-notes/tree/main/notes/000204-testable-codes-log-redundancy) | README, substantive mathematical TeX incl. light/heavy windows, extensions, robust agreement, test, Tanner, expanders, refs; not Lean build | [Exact six-bit cubic Plücker separator, analytic proof](https://github.com/eliottcassidy2000/math/commit/c5899c7a8c72310b26dcde308a1c1cedba30f61c). Rotation 7/223; concurrent peer Walsh census credited. |
+| 205 | rank-one sum entropy and marked target banks | [Exact blur and local recovery](https://github.com/eliottcassidy2000/math/commit/53836ef7e4911cf52c92a74880865fa6152e3af5). Rotation 8/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 17 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 18 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -57,3 +58,5 @@ Rotation 5/223: 202 tree `13c9b6b11087b8da937651613e32992f821ff6a1`, next 203. O
 Rotation 6/223: 203 tree `f373ddfa2e20f0c810b76c0838370155b8e16182`, next 204. Actual conjugation degrees 0/1/2 yield interaction offsets; vanishing-sandwich halves the two-direction offset; bipartite twist sharing, spectral limit and star sharpness; exact F9 Heisenberg census and formal polynomial dimension.
 
 Rotation 7/223: 204 tree `3ebb45f11c01c0955230461c026fff06bce6bcf6`, next 205. Peer five-or-six question closed by independent analytic rank/Pfaffian argument; concurrent peer enumeration credited. All 166,656 constant-rank contraction forms have Q=1 in direct census; Moore map gives 1,395 planes, all 63 nonzero values.
+
+Rotation 8/223: 205 tree `67bc929998baf28f5966fbe85a9b1c5f4069f416`, next 206. Exact full rank-one shift TV and quotient entropy; transition near min rectangular shore, exact zero-target distance and disjoint recovery banks. 96 structural checks and 15 entropy checks.
