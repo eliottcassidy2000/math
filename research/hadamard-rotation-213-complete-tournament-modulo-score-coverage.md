@@ -2,7 +2,7 @@
 
 Source: [213 additive basis conjecture](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000213-additive-basis-conjecture-proof/README.md), specifically its graph-flow connection. Independent score geometry.
 
-For odd p (in fact any odd integer p>=3), orient every edge of K_n arbitrarily, and pool the vectors e_head-e_tail in (Z/p)^n. Then every zero-sum vector is a subset sum iff n>=2p-1. The statement is independent of the starting orientation. This beats the simple p-disjoint-spanning-tree sufficient threshold by one vertex.
+For odd p (in fact any odd integer p>=3), and nontrivial order n>=2, orient every edge of K_n arbitrarily, and pool the vectors e_head-e_tail in (Z/p)^n. Then every zero-sum vector is a subset sum iff n>=2p-1. The statement is independent of the starting orientation. This beats the simple p-disjoint-spanning-tree sufficient threshold by one vertex.
 
 ### From subsets to exact score lifts
 
@@ -18,7 +18,7 @@ For a prefix of size k, its sum is at least max(ka,n*mu-(n-k)b). It satisfies th
 
 At n=2p-2 take all prescribed residues (p-3)/2. Their sum has the required congruence, but the only possible scores in [0,n-1] are (p-3)/2 and (3p-3)/2, with exactly p-1 of each forced by total score. The first p-1 sum to (p-1)(p-3)/2, below the required (p-1)(p-2)/2 by (p-1)/2.
 
-For n<p, individual vertex scores have fewer than p possibilities, so coverage fails. If coverage holds at some n>=p, it holds at n+1: choose the incident edges at the new vertex to achieve its desired change modulo p (arbitrary orientation just translates the set of consecutive obtainable values), then apply the existing coverage to the resulting zero-sum target on old vertices. Thus failure at 2p-2 excludes all smaller orders as well. For p=2 the threshold is n=2, by spanning tree columns, so the odd-modulus formula is intentionally separate.
+For n<p, individual vertex scores have fewer than p possibilities, so coverage fails. If coverage holds at some n>=p, it holds at n+1: choose the incident edges at the new vertex to achieve its desired change modulo p (arbitrary orientation just translates the set of consecutive obtainable values), then apply the existing coverage to the resulting zero-sum target on old vertices. Thus failure at 2p-2 excludes all smaller orders as well. The singleton n=1 is vacuously covered for every modulus. For p=2 the nontrivial threshold is n=2, by spanning tree columns, so the odd-modulus formula is intentionally separate.
 
 Exact histogram checks for p=3,5,7: at n=2p-1 the counts of compatible residue multisets were 7,143,3876, all realizable. At n=2p-2 there were respectively 1,6,26 failing multisets. For n<2p the balanced upgrade algorithm (upgrade the smallest residue positions first) was used, then the integral score criterion.
 
