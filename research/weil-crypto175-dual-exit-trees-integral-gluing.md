@@ -1,0 +1,64 @@
+# Dual exit trees: saturated path/cut lattices and exact integral gluing index
+
+2026-12-23 · cyclic session 56/223 · 000175.
+[Pinned README](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000175-res-parity-interpolation/README.md) read in full. We isolate the elementary finite tree intersection geometry. No interpolation algorithm, cryptographic application, or proof-complexity lower bound is analyzed.
+
+Let T be a finite rooted tree with leaves labeled individually, internal nodes owned A or B, and node arity≥2. An A exit set is obtained by selecting one child at each A node, all children at each B node, recursively. For B reverse those roles. Use their 0/1 incidence vectors in Z^L, where L is number of leaves. Let P_A,P_B be their integral spans; D_A,D_B the spans of within-family differences. They retain actual named paths, not just cardinalities.
+
+## Integral duality
+
+**Theorem 1.** Every A and B exit set intersects in exactly one leaf. Thus a·b=1 for all actual strategy vectors. Both P_A and P_B are saturated primitive lattices, with ranks
+rank(P_A)=1+Σ_{A nodes v}(arity(v)−1),
+rank(P_B)=1+Σ_{B nodes v}(arity(v)−1).
+The ranks sum to L+1. In fact P_A=D_B^⊥∩Z^L, P_B=D_A^⊥∩Z^L. Both row incidence matrices have all nonzero Smith entries1.
+
+Proof. A pair selects exactly one branch at each encountered internal node. At a leaf both spans equal Z. At an A node P_A is the direct sum of child A lattices, while P_B is the sublattice of the direct sum of child B lattices where coefficients of reference strategies are all equal. These coefficients are intrinsic: dot with ANY actual opposite strategy evaluates the sum of coefficients. On each child the zero-coefficient sublattice is exactly the difference lattice, by writing the vector as an integral combination and subtracting the reference. This proves saturation and rank recursion inductively, with roles interchanged at B nodes. Since D_B has rank rank(P_B)−1, is orthogonal to P_A, and both primitive, the orthogonal lattice identity follows. QED.
+
+Nonnegative integral points of P_A with reference coefficient k (k≥0) decompose into k actual exit sets. Induct: at an A node child coefficient k_i≥0 and their sum k, so distribute exit sets across children. At a B node all child coefficients k and pair lists arbitrarily to take unions. Base is the leaf. This proves an integral cone description; at coefficient1 the nonnegative polytope is the convex hull of exit vectors.
+
+## Series/parallel network and a primitive common line
+
+Interpret A nodes as parallel composition and B nodes as series composition of two-terminal directed unit-edge networks (leaves = individual edges). A exit sets are s→t paths; B exit sets are minimal directed separating cuts. Let ∂ be the signed vertex-edge incidence of the resulting graph. Then P_A=∂^(−1)(Z(e_t−e_s)), P_B=im ∂^T: these are the integral path/flow and cut lattices. This follows by induction on series/parallel composition, or by the primitive rank and orthogonality identities above: every path has divergence e_t−e_s, every recursively chosen cut is a vertex-potential difference; the ranks are those of the corresponding lattices. In particular Z^L/(P_A+P_B) is the reduced Laplacian critical group of this connected electrical network modulo the class of e_t−e_s. Indeed ∂ maps edge space onto sum-zero vertex lattice with kernel cycle lattice, and ∂∂^T is the ordinary Laplacian. This quotient is an actual gluing defect even when BOTH separate lattices are saturated.
+
+Their common intersection is a primitive line Z z. Let a,b be the positive coefficients of z in P_A/D_A and P_B/D_B, respectively, so z·z=a b. Induction gives the exact z and coefficients:
+- Leaf: z=1, a=b=1.
+- A node: b=lcm_i b_i, z=⊕_i (b/b_i)z_i, a=Σ_i (b/b_i)a_i.
+- B node: exchange a and b in this rule.
+
+The equal coefficients enforced by the union-strategy lattice are precisely why a least common multiple, rather than an arbitrary scalar, occurs. Primitive follows since each child z_i is primitive and the lcm quotients have gcd1. The projection of an actual A strategy onto D_A^⊥ inside P_A⊗R is a_min=z/a; analogously b_min=z/b. Their dot product1 gives ||a_min||²=b/a, ||b_min||²=a/b, and these minimal energies satisfy the electrical harmonic/series recursion: at A combine child α_i=b_i/a_i by α=(Σ1/α_i)^−1; at B use α=Σα_i. The reduced rational energy does NOT retain the common integral multiplicity gcd(a,b).
+
+## Exact finite group index and extension
+
+Write I(T)=[Z^L:P_A+P_B]. Its complete recursive scalar law is
+- leaf I=1;
+- A node I=∏I_i × (∏b_i)/lcm b_i;
+- B node exchange a_i with b_i.
+
+Moreover at an A node the cokernel has a short exact sequence with quotient ⊕_i Z^{L_i}/(P_Ai+P_Bi) and kernel (⊕_i Z/b_i)/⟨(1,…,1)⟩. At B exchange a_i,b_i. No assertion the extension splits.
+
+Proof for A: quotient by the direct sum of child A lattices; the image of B is generated by all child D_Bi plus one simultaneous reference vector. The child B lattices modulo their differences and their common lines are Z/b_i. Modding out by all child B lattices maps onto the direct sum of child cokernels; the kernel is just the stated group with diagonal generator. Its order is ∏b_i/lcm b_i. Other role symmetric. QED.
+
+Alternative exact determinant identity: let Δ_A,Δ_B be Gram determinants of integral bases of D_A,D_B. They are orthogonal and orthogonal to z, so the index of D_A⊕D_B⊕Zz is sqrt(Δ_AΔ_B a b). In P_A+P_B modulo this sum the two reference vectors have orders exactly a,b and generate independently: an equation x a_ref+y b_ref=d_A+d_B+tz forces x a_ref−d_A in P_A∩P_B, hence a divides x, and likewise b divides y. Therefore I²=Δ_AΔ_B/(ab). At A node Δ_B=∏Δ_Bi, and Δ_A=∏Δ_Ai ×(∏α_i)/α from the determinant of the projected b−1 reference differences on mutually orthogonal child axes of squared lengths α_i. B symmetric. This independent geometric recurrence was used as a second check.
+
+Example: four-leaf tree A root with two B children of two leaves each. Both P_A,P_B saturated, yet z=(1,1,1,1), a=b=2, I=2, α=1. Thus equal rational energies and unimodular individual row bases do not imply integral gluing.
+
+For the complete alternating binary tree of depth d with root A, common z is the all-ones vector, a=2^ceil(d/2), b=2^floor(d/2). Put e_d=log2 I. Exact recurrence e_d=2e_(d−1)+ceil((d−1)/2), e_0=0. At d=2h:
+e_d=(2/3)4^h−h−2/3;
+at d=2h+1:
+e_d=(4/3)4^h−h−4/3.
+Hence d1..4 I=1,2,8,256, and d5 I=2^18. This is a concrete dyadic integral gluing scale under a rational alternating geometry, not a statement of absolute shtuka existence.
+
+## Replays and physical-label warning
+
+550 seeded binary trees on 2..12 leaves: enumerate every A and B exit incidence, verify all 15,996 cross pairs give one, compute z by lcm recursion (primitive gcd and squared norm checks), use Euclidean integer row elimination of concatenated matrices to obtain full lattice index, independently compare with the Gram-determinant recurrence. All matched. Largest observed index10, a=7,b=4, so α=4/7; separate terminal coefficients can distinguish it. Complete depth1..4 independent indices as above. For a random tree the A rows at A nodes are single-child embeddings, B rows are concatenations across all children, and converse at B nodes: this describes an exhaustive row-generation recipe.
+
+If tree leaves are identified by physical DAG reconvergence, the one-intersection statement generally fails. Already four physical nodes suffice: root A chooses a terminal x or a B node u; u chooses x or y. If A chooses u and B chooses y there, the A physical exit set is {x,y} and B physical exit set is {x,y}, intersecting twice although the played path ends only at y. Keep path-labeled leaves to recover Theorem1. No general graph-game complexity theorem follows from these identities.
+
+## Archive roots and peer
+
+- [Crossed anchor grounded rook products](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crossed-anchor-grounded-rook-products.md): common grounding preserves named cuts. Here the terminal difference class is exactly the extra quotient of the full network critical group.
+- [Convex prefix height sweep](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/convex-prefix-height-sweep-one-original-graph-cut.md): retain original graph cut constraints, not just pooled threshold counts; here path and cut lattices are exact integral duals on a series/parallel network.
+- [Catalan marked strand compression](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/catalan-common-loss-full-marked-strand-column-compression.md): losing named edge columns can destroy legality. The four-node reconvergence warning is a minimal-scale witness that path labeling matters.
+- Peer [all-factor torsion construction](https://app.slack.com/archives/C0CR5PHT4LR/p1798008230630949). Our cokernel arises from a different exact network quotient, and the child diagonal cyclic quotient gives a named arithmetic gluing recipe without claiming arbitrary torsion realization.
+
+Open: classify the full extension type in the cokernel recursion (when does it split?) and characterization of all DAGs where physical supports still have the one-intersection property. No interpolation or security result asserted.
