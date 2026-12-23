@@ -29,6 +29,7 @@
 | 210 | factor-two shrink sharpness and Catalan clock | [Exterior Pascal proof](https://github.com/eliottcassidy2000/math/commit/ce21acb00ec6abcedaad5d56c492b1aa050b032b). Rotation 13/223. |
 | 211 (rotation revisit) | exact active square-zero jet reduction | [Proof and quartic census](https://github.com/eliottcassidy2000/math/commit/8af536dbcdadff9431a25769057a7713b3f7f8f9). Rotation 14/223. |
 | 212 | Tutte Hilbert evaluation and exact projective balance | [Proof](https://github.com/eliottcassidy2000/math/commit/c7aa2162130bc9b8be88b238de2b74b4df397372). Rotation 15/223. |
+| 213 (rotation revisit) | four/five erasure Sidon packets, cubic repair | [Proof](https://github.com/eliottcassidy2000/math/commit/02d4e40a4f505406ecab8809e547baea818b3cc3). Rotation 16/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -81,3 +82,5 @@ Rotation 13/223: 210 tree `8f43ab1c8c21d43043b0754bde531a6520f48c38`, next 211. 
 Rotation 14/223: 211 tree `59500ac2c0a6482db75cc4eaada83b50dc644752`, next 212. Exact all-depth conditional reduction on isotropic singleton rank using ring automorphism; depth 4,5 closed; six-site no-singleton quartic Fourier types ranks6,10,14. 1,052,672 pair assignments and 32,768 rank masks. 22 distinct source directories overall (211 was previously read).
 
 Rotation 15/223: 212 tree `e5cfe640b35b0b3807623a6a26930b5d187da983`, next 213. Pair-gate square-zero quotient Hilbert series is exact Tutte evaluation; two-equation coefficientwise optimum all q even, balanced projective counts; first unavoidable finite-field defect degree r-ceil(r/(q+1))+2. 3,500 composition checks and 75 direct rank computations; 23 distinct overall.
+
+Rotation 16/223: 213 tree `5efc61553f2436b2ec8f0312d30c40c26c5b806e`, next 214. Exact small four/five erasure packet bounds, cubic graph off-point repair counts via split cubic trace; 64-site graph incurs 13/9 disjoint conflicts for 21/42 marks, 128 graph 21 for 127 marks. 23 distinct overall (213 previously read).
