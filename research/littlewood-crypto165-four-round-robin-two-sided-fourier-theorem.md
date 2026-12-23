@@ -1,0 +1,14 @@
+# Four consecutive two-sided charts are necessary and sufficient: Fourier proof
+
+Ordered session 206/223 · directory 000165-ram-nondeterministic-linear-time (manifest-only scope). Resolves the finite conjecture in 164 analytically.
+
+Let m=2k−1≥5, k≥3. Normalize an alternating tournament difference by switching so the ∞-row/column vanishes. On the finite shore V=F₂^m, a two-sided round-robin chart at a reads precisely the restriction to the reflection-fixed space W_a (reflection x↦2a−x): its basis is e_a and the vectors e_{a+d}+e_{a−d}. The original ∞-pair contributes e_a in the gauge. Extend scalars to an algebraic closure of F₂, choose a primitive m-th root ζ (available since m odd), and Fourier basis v_j with j∈Z_m. Reflection swaps v_j,v_{−j} with factors ζ^{±2aj}; thus W_a has basis v_0 and w_j(a)=ζ^{aj}v_j+ζ^{−aj}v_{−j}, picking one j from each nonzero ±pair (up to equivalent sign convention).
+
+A form X invisible at shifts 0,1,2,3 has:
+- X(v_0,w_j(a))=0. The two evaluations a=0,1 are independent because ζ^j≠ζ^{−j}; hence both coefficients vanish.
+- X(w_j(a),w_l(a))=0 for distinct ±pairs. This gives four equations at a=0,1,2,3 in the four entries X(v_{±j},v_{±l}), with Vandermonde nodes ζ^{j+l},ζ^{j−l},ζ^{−j+l},ζ^{−j−l}. All nodes are distinct: equality would imply 2j=0, 2l=0, or 2(j±l)=0 modulo odd m, impossible for the chosen distinct pairs. Therefore all four cross-pair entries vanish.
+- Within one ±pair there is only the one vector w_j(a) in W_a, and its self-pairing vanishes automatically. The entries X(v_j,v_{−j}) remain free.
+
+Thus four consecutive charts leave exactly k−1 normalized dimensions, the circular-distance kernel of 164. Rank is unchanged by scalar extension, so this proves the all-k finite-field claim. Any three charts, consecutive or not, leave a nonzero extra dimension: for some two distinct ±pairs there are four cross-block coefficients and at most three independent linear tests. They are independent of all other Fourier blocks and give a larger kernel over the extension field, hence over F₂. This establishes exactly four charts as optimum for k≥3; at k=2 there is one ±pair and exactly two charts suffice.
+
+The 4 and 64 echo is unusually literal here: four evaluations are needed to read a two-by-two matrix of Fourier cross entries, not a scalar correlation or a diagonal. The surviving single-pair spectral entries are precisely circular-distance (translation invariant) modes. Roots: matrix multiplication and the double triangular tournament tiling; cyclic spectral harmonic analysis and Odd Moore shells; earlier marked-versus-unmarked Frobenius gluing. This is an exact spectral classification of the chart family, not proof of Chan–Pak or absolute shtuka.
