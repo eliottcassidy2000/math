@@ -2,7 +2,7 @@
 
 2026-12-23. The equality case in the Goodman conference-graph palette dictionary has stronger quantitative separation than the one-class erasure threshold. Consider two conference graphs G,G' on the same n=4k+1 named vertices with parameters (4k+1,2k,k−1,k), k≥3. Let H(G) be the set of all monochromatic triples in its red-edge/blue-nonedge coloring. Identify G and its complement, since they have the same H.
 
-Define m0 as the smallest integer m≥3 satisfying
+Define m0 as the smallest integer m≥3 satisfying both m(m−1)≥2n and
 
     n ≤ 1 + 2 floor((m−1)/2) (m−2).
 
@@ -30,7 +30,7 @@ Let r=|supp x|. All nonzero entries of x are ±1 and sum zero, so r is even. The
     n r ≤ r(r−1)^2 + (m−r)r²,
     n ≤ r(m−2)+1 ≤ 2 floor((m−1)/2)(m−2)+1.
 
-Hence m≥m0. This also implies every changed column has at least (n−1)/(m−2) nonzero entries, so the flip graph incurs an additional local degree charge, not merely a bound on its support size.
+In addition, SD=-DS+2D² makes im D invariant under S. On the image, S²=nI, so S_M has rank(D) eigenvalues of magnitude sqrt(n). Consequently m(m−1)=tr(S_M²)≥n rank(D)≥2n (a nonzero symmetric zero-trace matrix cannot have rank one). Hence m≥m0. This also implies every changed column has at least (n−1)/(m−2) nonzero entries, so the flip graph incurs an additional local degree charge, not merely a bound on its support size.
 
 ## From mixed vertices to global triangle distance
 
@@ -41,6 +41,16 @@ The old red-neighbor graph on the 2k red neighbors is (k−1)-regular; the analo
 Each crossing edge of the red neighborhood is exactly an old red mono triangle with one flipped root spoke and one unflipped root spoke. Such a triangle no longer is monochromatic. Across all mixed vertices each old mono triangle that ceases to be mono is counted exactly twice, because its three pair flip bits are nonconstant and the triangle has exactly two differing adjacent pairs. The same holds for blue. Thus the number of lost monochrome triples is at least m times the relevant cut bound (two colors and division by two). The two supports have equal size, so symmetric difference is twice this loss.
 
 This proves the theorem. It exploits regularity of BOTH candidate colorings; merely coloring an incomplete mono support without requiring conference parameters need not achieve comparable distance.
+
+## Rank-two arithmetic carrier
+
+If rank(D)=2, a particularly rigid structure follows. A real symmetric rank-two matrix with zero diagonal has one positive and one negative eigenvalue (trace zero). Express D as a difference of two rank-one outer products; the zero diagonal forces equality of the absolute two coordinates at every site. Hence its nonzero rows split into two disjoint isotropic types U,V. Within either type entries vanish and between them the entries factor; since all nonzero entries are ±1, the cross rectangle is u_i v_j for sign vectors u,v. Every entry across U,V is nonzero, and D1=0 forces both signs to be balanced. Write U,V also for their even cardinalities a,b. The mixed set is exactly their union under the normalization above.
+
+On changed cross pairs S=-1 or +1 equals D (with the convention D=A'−A, red additions were originally nonedges and hence S=+1). Thus S restricted to the span of the two sign vectors (which is im D) in their normalized bases has offdiagonal entries +sqrt(ab). The diagonal entries x,y are integral eigenvalues of the two on-support signed row restrictions: they are signed sums of a−1 and b−1 terms respectively, so each is odd and |x|≤a−1, |y|≤b−1. Since this two-dimensional restriction squares to nI and has nonzero offdiagonal, x+y=0 and
+
+    n = x² + ab,    a,b positive even,    |x|≤min(a,b)−1,    m=a+b.
+
+This is a necessary rank-two trade certificate, not sufficient. For example n=13 forces m≥8 for rank two; n=17 also m≥8; n=29 forces m≥16 (the only admissible factor pair of n−x² is 2,14 up to swapping). The rank-two carrier is literally an odd square plus an even rectangular product, a refinement of the mixed-vertex spectral scale. If no such small rectangle exists, any trade at the relevant support bound must have rank≥3; the trace inequality then increases accordingly.
 
 ## Consequences
 
