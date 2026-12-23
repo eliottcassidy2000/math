@@ -40,7 +40,7 @@ This identity was checked exactly for N4..15 as a control; its proof is the name
 ## Structural significance and historical roots
 * [Tournament tetrahedron Tiling/Class/H/Aut](https://github.com/eliottcassidy2000/math/commit/0979d968b6d52186e71f026113b8e97042bd8894): the tetrahedron becomes a literal extremal rank-support block, not just four labels.
 * [March Pfaffian matching-cycle duality](https://github.com/eliottcassidy2000/math/commit/ecbc1e1bf0b1a9a0e7f5d4c46f9289951ade671d): a nonzero perfect-matching term makes the three-endpoint-per-paired-basis bound.
-* [July star-supported quadratic pair-space theorem](https://github.com/eliottcassidy2000/math/commit/bc8d6ccec6e922025a906af59f50f3fa8d80e3): outside vertices carry pairwise symplectic planes with exact support saturation. 
+* [July star-supported quadratic pair-space theorem](https://github.com/eliottcassidy2000/math/commit/bc8d6ccec6e922025a906af59f50f3cec524cb30): outside vertices carry pairwise symplectic planes with exact support saturation. 
 * Peer work on cut-switch Fourier spectrum and named independently retained registers ([Shannon note](https://github.com/eliottcassidy2000/math/commit/852a662f972f880bd0ac8855792d1a4b55bf5aac)) is complementary: a fixed rank forces bounded active geometry, while the largest support gives exact factorization of mass.
 
 Session112/223. All-order theorem for tournament characters. No cryptographic result or proof of an unrestricted open conjecture.
