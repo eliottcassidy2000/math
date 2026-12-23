@@ -1,0 +1,18 @@
+# One monogenic divided trace reads every prime and every transient
+
+Extend [Gauss's 563 repaired trace](https://github.com/eliottcassidy2000/math/commit/5fbc8eb0bc93198f9908b18e1f3b1b137506dd19) and the [ternary split](https://github.com/eliottcassidy2000/math/commit/d7ed2d6fd1bd9ef60c3e521d27e257b79e520a24).
+
+## Universal coefficient pairing
+For ANY monic f in Z[x] of degree d, including inseparable reductions, put A=Z[x]/f, C=x mod f. Let lambda(z) be the coefficient of C^(d-1) in the unique degree<d representative. The matrix of lambda(ab) in the power basis is Hankel with zeros before the anti-diagonal, ones on it. Its determinant is (-1)^binom(d,2). Consequently the d consecutive scalar marks lambda(C^j z), 0<=j<d, reconstruct every element integrally and modulo every modulus; d marks are necessary for arbitrary z over any nontrivial finite residue ring by cardinality. No separability is needed for this pairing. If f is separable over Q, Lagrange interpolation at its roots gives lambda(z)=Tr(z/f'(C)) over Q. This identity, unlike the ordinary trace, extends integrally even when a prime ramifies.
+
+For d4, f=C^4+2C^3-6C²-27C-27. In Gauss's notation:
+ lambda(z)=(-191 tr(z)-52 tr(Cz)-10 tr(C²z)+820 L(z))/81
+          =Tr((-10773-5496C+110C²+820C³)z)/45603.
+Indeed multiplying the displayed integer coefficient vector by the original trace Gram gives (0,0,0,45603); hence the functional is exactly top coefficient. Its sequence lambda(C^r) starts 0,0,0,1,-2,10,-5. The 4x4 shift pairing has determinant 1.
+
+## Full eventual clock and precision cost
+For any modulus, lambda(C^r) has exactly the same eventual preperiod and period as the actual powers C^r: if the scalar sequence is periodic from B with period P then the d successive marks of C^(B+P)-C^B vanish, forcing equality by unimodularity; converse by multiplication. Thus at 563 the marked clock has period 562*563^e; at3 the marked preperiod is exactly e, period 3^(e-1), with none of the ordinary trace's early 1- or 2-step contraction. In the Hensel split C=(mu,3gamma), mu is the unit of order 3^(e-1), gamma is invertible and 1-(3gamma)^P is a unit for every P>0, so C^(B+P)=C^B iff B>=e and the unit period divides P.
+
+The denominator 45603=563*81 is unavoidable for any *one* normalized rational trace functional whose multiplication pairing is integrally perfect. In general separable monogenic A, write A^vee={a in A_Q:Tr(aA) subset Z}. The coefficient pairing proves A^vee=(1/f'(C)) A. A perfect functional Tr(a times -) has aA=A^vee, so a differs from 1/f'(C) by a unit of A. Its least positive clearing denominator D with Da in A is therefore the least D with D A^vee subset A, namely the largest Smith factor of the ordinary trace pairing. Here factors 1,3,3,45603 prove the exact 3-adic four-digit and 563-adic one-digit costs for all perfect single-function traces. This does not distinguish all more general multi-bank budgets and is not an absolute shtuka construction.
+
+Archive roots: [adjacent companion directional marks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/adjacent-companion-traces-recover-directional-shift-stabilizers.md), [ramified BSD jet clocks](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/bsd-ordinary-block-ramified-jet-clocks.md), [whole-configuration trace-norm sufficiency](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/determinantal-trace-norm-full-root-sufficiency-partial-budget.md). The shared mechanism is preserving the entire register by the correct dual, rather than reconstructing from an accidentally degenerate averaged trace.
