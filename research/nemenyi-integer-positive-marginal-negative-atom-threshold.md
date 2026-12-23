@@ -46,7 +46,7 @@ In particular once M reaches r(r-1) there is no bound on the number of negative 
 
 ## III. Replay
 
-Enumerate all cut-edge subsets of size <=r, compute connected components and sum integer weights. Checked all above path-hub constructions for r=2..5, t=1..r+1, plus central-hub examples t=r+2 for all four r and t=r+4 for r<=4. Across these 24 constructions, 860449 cut subsets, zero negative observed components. This is an illustration of the proof rather than its basis.
+Enumerate all cut-edge subsets of size <=r, compute connected components and sum integer weights. Checked all above path-hub constructions for r=2..5, t=1..r+1, plus central-hub examples t=r+2 for all four r and t=r+4 for r<=4. Across these 25 constructions, 860449 cut subsets, zero negative observed components. This is an illustration of the proof rather than its basis.
 
 ## IV. Archive translations
 
