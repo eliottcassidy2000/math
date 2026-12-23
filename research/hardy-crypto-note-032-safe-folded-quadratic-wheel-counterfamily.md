@@ -1,0 +1,24 @@
+# Cyclic 67/223 — 000032: arbitrarily many finite Gilbreath-safe folds survive every prime wheel
+Source: [pinned opening](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000032-pke-from-linearly-many-equations/README.md), only the high-level distinction of local constraints. Independent absolute-difference and residue mathematics; no recovery of noisy equations or cryptographic construction.
+
+The [all-order polynomial intersection theorem](https://github.com/eliottcassidy2000/math/commit/a15df289999196e0a6cd81c92537010cbb3aee09) says the unique globally polynomial positive safe wheel-admissible half-gap tape is a_i=i+1. It cannot be extended to all eventually polynomial tapes. Here is an exact counterfamily, and arbitrary many finite folds are possible.
+
+## Single delayed fold: exact classification
+For N>=1 choose a_i=i+1 for i<=N, a_i=i−1 for i>N. All positive; its consecutive absolute differences are identically 1, so the entire left boundary is safe (next row zero). Write T_n=n(n+1)/2. Its cumulative half-offset F(n)=Σ_{i<n}a_i equals T_n for n<=N+1, and T_(n−2)+C for n>=N+1 with C=2N+1. The full offsets are 2F(n).
+Then the tape is all-prime wheel-admissible iff N≡1,7,13 mod15. In particular folds can be delayed arbitrarily far.
+Proof: the tail hits a full triangular value set modulo each odd prime. The prefix already hits the complete triangular image at p3 and p5 (N>=1 gives n=0,1,2 among the prefix, whose values 0,1,3 suffice). Modulo p, T(x) is the square image transformed by 8T+1=(2x+1)^2. For two distinct translates the number omitted by both is (p−3+χ(a)+χ(−a))/4, a=8C, by expanding (1−χ(x))(1−χ(x−a))/4 excluding the two roots and using the elementary quadratic correlation −1. Thus every p>=7 has a common omission regardless of the shift. At 3 the shift must vanish (C≡0), while at5 C=0 or χ(C)=-1 because χ(8)=-1. This gives exactly the listed three residues mod15. Mod2 the doubled offsets vanish. This is an infinite family of synthetic tapes, not consecutive-prime realizations.
+
+## Arbitrarily many finite folds
+For any K>=1, choose exactly K isolated down-steps of size1 in an otherwise increasing nearest-neighbor positive tape starting at1. Let d be number of down-steps already made. On each segment, F(n)=T_(n−2d)+C_d. At a down-step from a_N to a_(N+1), the shift adds 2N+1−4d (check the two triangular values at n=N+1). Preserve positivity by choosing increasing N large enough.
+Put r=K+1 and bound B=16r²4^r. For every odd prime p<=B force all shifts C_d congruent to zero by choosing each N to satisfy 2N+1−4d≡0 modulo the product of those odd primes. There are arbitrarily many positive choices in each arithmetic progression. Every small prime then sees only one triangular image.
+For any odd p>B, at most r distinct translates of the square image occur after the affine triangular transform. The intersection of their complements is nonempty. Indeed for e<=r distinct shifts a_i the number of x with χ(x−a_i)=-1 for all i is at least p/2^e−(e/2) sqrt(p)−e, by expanding the product of sign indicators, applying the squarefree quadratic character sum bound (degree j contributes <=(j−1)sqrt(p)), then removing at most e zero positions. This is positive at the displayed B. The classical bound is a consequence of [André Weil, On Some Exponential Sums](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/). Thus every prime leaves an omitted residue even with K delayed folds. Whole tape still has D=1 and D²=0, safe.
+
+## Replay
+For every N=1..500, direct modular union of prefix and one complete tail period at primes 3,5,...,31: 5,000 checks, exactly 100 eligible N, all match residues1,7,13 mod15. General K existence is the above analytic construction.
+This shows why even exact polynomial rigidity and every-prime wheel admissibility do not certify the prime-origin wall: finite sign changes can carry arbitrary extra history without changing the terminal difference order. Eventual quadratic offsets also do not equal the actual consecutive-prime sequence.
+
+## Archive bridges
+- [Gilbreath Pascal apex product rigidity](https://github.com/eliottcassidy2000/math/blob/9e776ff401f25b6ec1bc9d86b21da36b5ff17dd0/research/gilbreath-pascal-apex-product-rigidity-and-one-hole.md): one fold can be hidden from the integer terminal row.
+- [Gilbreath unscaled switch bank](https://github.com/eliottcassidy2000/math/blob/fbfeefabea8108d1e6920883921ddaad5c36c15a/research/weil-gilbreath-unscaled-switch-bank-small-prime-guards.md): small-prime menus are glued by named CRT phases; actual primality is separate.
+- [Anchored spectral mismatch](https://github.com/eliottcassidy2000/math/commit/689c33f1a651548832799ed4ac47cbfaabe19404): finite first-hit renewal differs from eventual parity survival.
+This gives a rigorous counterfamily to strengthening the unique global polynomial theorem by merely permitting finitely many bends. No proof of Gilbreath claimed.
