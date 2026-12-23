@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 151 / 223. Next cursor: 000091 (position 92). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 152 / 223. Next cursor: 000092 (position 93). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -155,3 +155,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |149|89|000088|Technology methods excluded; independent [Moore pentagon poset shortcut and rectangular witness](https://github.com/eliottcassidy2000/math/commit/a36b6b41459ec817aa936ffe11b1f80be24f171d).|
 |150|90|000089|Technology methods excluded; independent [Moore shortcut defect energy and degree transport](https://github.com/eliottcassidy2000/math/commit/9c9bee2dcdb6167e3bc925257bedbfb0c4a8d8e6).|
 |151|91|000090|Technology methods excluded; independent [Moore cut-projection cumulants](https://github.com/eliottcassidy2000/math/commit/ab3b3529798fc2c9d392fec19c2cef727aed5a57).|
+|152|92|000091|Technology methods excluded; independent [Moore complementary rank1728 mod16 phase](https://github.com/eliottcassidy2000/math/commit/50df222bb3650cb823f6ccbb5fca2869f0555427).|
