@@ -1,6 +1,6 @@
 # Ternary affine trees: exact binary leaf-distance staircase
 
-Source motivation: [000089](https://github.com/eliottcassidy2000/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000089-unconditional-pke-constant-depth). Independent finite combinatorial theorem, not a cryptographic implementation.
+Source motivation: [000089](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000089-unconditional-pke-constant-depth). Independent finite combinatorial theorem, not a cryptographic implementation.
 
 Let a rooted full ternary tree have depth h. At each internal node its value is P(0) for an affine polynomial over a field of size at least four; its three children have values P(t_i) for distinct nonzero t_i. A fixed bank of leaves is read. Its distance D is the minimum Hamming difference on those leaves between assignments with distinct roots. For a leaf D is one if read, zero otherwise. If child distances are a≤b≤c, then D=a+b. Indeed a difference assignment with nonzero parent can have at most one zero child; it can make any prescribed child zero and both others nonzero. Scaling makes the optimal descendant difference attainable at every prescribed nonzero child value.
 
