@@ -191,7 +191,8 @@ void supplement(int h,int t,int e,int c,int x,I y,int z,I w,int n,int target){
     menu.push_back(row); second.push_back(hi);
 }
 int main(int argc,char**argv){
-    if(argc==2)requested=stoi(argv[1]);
+    const bool dump=(argc==2 && string(argv[1])=="--profiles");
+    if(argc==2 && !dump)requested=stoi(argv[1]);
     string w;
     while(cin>>w){
         int r=3;while(r<=8 && r*(r-1)/2<int(w.size()))r++;
@@ -232,6 +233,18 @@ int main(int argc,char**argv){
     supplement(219,5062,0,2749,220,8598454316,180,4164,30882,161265007);
     supplement(159,188,0,285,507,17196646426,509,34360524808,535682,164188615);
     supplement(297,297,0,497,509,17238589506,509,562036802,379386,183288701);
+    if(dump){
+        // All positive-prefix rows, before the height cutoff and bit table.
+        check(menu.size()==22734);
+        for(size_t i=0;i<menu.size();i++){
+            auto& r=menu[i];
+            Core b=second[i];
+            cout<<"row "<<r.h<<" "<<r.t<<" "<<r.e<<" "<<r.k
+                <<" "<<r.core.r<<" "<<r.core.mask<<" "<<r.core.bits
+                <<" "<<b.mask<<" "<<b.bits<<"\n";
+        }
+        return 0;
+    }
     constexpr int N=250000000;
     vector<int> p(N/9+10);
     for(int n=1;n<int(p.size());n++)p[n]=p[n/2]+(n&1)*(n/2+(n/2&1));

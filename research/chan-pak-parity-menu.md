@@ -155,3 +155,10 @@ argument prints a witness for a specified odd lower height in the range.
 
     c++ -std=c++17 -O3 04-computation/experiments/chan_pak_parity_menu.cpp -o /tmp/cp-menu
     for r in 3 4 5 6 7 8; do gentourng -q "$r"; done | /tmp/cp-menu 161265007
+
+For individual targets outside this range, the [exact inverse and
+incidence tests](chan-pak-address-incidences.md) use the same executable
+with the option `--profiles`. This writes the positive-prefix rows
+before the bounded enumeration. For intervals at infinitely many
+scales, the [fixed-slope construction](chan-pak-fixed-slope-runs.md)
+uses only power-of-two prefixes and changes the matching condition.
