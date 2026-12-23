@@ -1,0 +1,27 @@
+# Cycle 75/223 — one regular isomorphism class is majority-universal
+
+[Note 000008](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000008-threshold-mpc-in-the-head/README.md) suggests the separate mathematical question of what one fixed family can express through a threshold. Only pure tournament averaging is studied.
+
+## Theorem
+Fix ANY regular tournament R of odd order n>=3. Every strong tournament T of order n is a strict edgewise majority of relabelings of R, with repeats allowed. No nonstrong T can be such a majority. For n>=5 an explicit odd voter count bound is
+2(n-3) C(n-1,2) N + 1,
+where N is the least odd cut threshold of T from [session 006](https://github.com/eliottcassidy2000/math/commit/4d68d1ff72381af973665985501c0af8c8374093). This is an existence bound, not an optimal count for the fixed orbit.
+
+Proof: write A_R for antisymmetric ±1 edge matrix. Choose a directed triangle in R, which exists because R is regular and so not transitive. Label it as any prescribed directed triangle on the target vertices. Independently rotate and reflect the cyclic ordering of the other n-3 names, fixing the triangle. Average the 2(n-3) resulting matrices. Triangle edges are unchanged. Every triangle vertex has equal numbers of out and in neighbors outside the triangle by regularity, so each cross entry averages to zero. On the complement, averaging rotations yields a circulant antisymmetric matrix; reflecting the circle sends that matrix to its negative. Thus the full average is EXACTLY the signed triangle matrix supported on those three vertices, all else zero. This is valid for n=5 with repeated dihedral permutations; repetition is allowed. At n=3 the triangle matrix itself is R or its relabeling.
+
+A strong T has by the odd-order cut theorem a divergence-free odd integral skew matrix H, with sign of H matching T and entries of magnitude between 1 and N. Fix a pivot v. The directed triangle matrices on v,i,j form a basis for the real circulation space: for every other pair copy H_ij to its triangle coefficient in the orientation i->j->v->i; after this the difference vanishes off the pivot star, and zero divergence forces it to vanish on the star too. Use |H_ij| copies of the appropriate oriented triangle block above (reverse the three target labels for the opposite sign). Their sum is 2(n-3)H. This is already strict majority on every edge. Add one arbitrary voter from R's orbit to make the total odd; the margin remains positive because it was at least 2(n-3). Number of voters is at most the displayed bound. Conversely all voters are regular, so a one-way cut cannot be their strict majority, by balanced cut counts.
+
+In continuous form the convex hull of relabelings of R contains every zero-divergence signed matrix X with sum of absolute entries over nonpivot unordered pairs <=1: expand in triangle basis, use opposite triangles to express zero for leftover weight. Thus an explicit cross-polytope of dimension C(n-1,2) sits in each regular orbit polytope, not merely in the convex hull of ALL regular tournaments.
+
+## Even consequence
+If R is vertex-transitive regular of order n+1 for even n>=2, let U be its one-vertex deletion class. Every tournament of order n is a majority of copies of U alone. Extend the target to a strong tournament on n+1: order its strongly connected components, put an apex edge into the earliest component from the apex, and one from the latest component into the apex (if only one component, choose distinct vertices). All other apex edges may be arbitrary; these chosen edges ensure strong connectivity. Represent by copies of R using the odd theorem. Deleting the apex name from every voter yields copies of U, since vertex-transitivity identifies every possible deleted vertex. In particular this holds for the cyclic regular carousel, yielding a single universal near-regular isomorphism class at every even order. No claim is made that vertex-transitivity is necessary.
+
+Finite check of block construction: all 124 circulant regular labelled sign patterns at orders 5,7,9,11,13, every directed triangle, total 8,196 blocks. Summed the actual dihedral relabelings, every entry agreed with the pure triangle identity. This checks the exact named expansion, not only output scores.
+
+## Three historical links and peer connection
+- [March irreducible orientation cube/Paley interval representation](https://github.com/eliottcassidy2000/math/commit/7f3fd67cb2c08e14efc1095f6d1f38173f524397): replace abstract irreducibility by a constructive triangle basis inside each orbit.
+- [September Collatz/Catalan orbit-as-permutation tournament](https://github.com/eliottcassidy2000/math/commit/b2cfb11c2089ebb1312bf1f5c448d48ea43f3dda): use exact dihedral permutations rather than unlabelled moments.
+- [October twisted Burnside, even graph/odd orbit](https://github.com/eliottcassidy2000/math/commit/329a3d5d60e0c1e1f245d281da6f527ee7f01288): the reflection step cancels a full register, in this case real antisymmetric entries rather than binary translates.
+- [Peer intrinsic carousel module/automorphism decoder](https://github.com/eliottcassidy2000/math/commit/d502964206476bd75d8e5b9eafe1b310767479c0): prime carousels form exact recursively identifiable classes; a single such regular class is sufficient as a majority voter bank, though its arbitrary majority need not remain in that class.
+
+This is a finite orbit geometry theorem, not the enumeration of A000568 or resolution of an open conjecture.
