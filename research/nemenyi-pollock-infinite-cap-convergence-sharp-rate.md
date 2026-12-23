@@ -20,7 +20,7 @@ Specifically truncate at Y/20, integrate the displayed characteristic-function d
 ## The kink calculation
 Put k=−log c and g(x)=min(1,x). By E exp(V)=1,
  A_Y−A=E K_V(W_Y),
-where for v>0 the function K_v(w)=exp(w−k+v)−1 on k−v<w<k and zero elsewhere, and for v<0 K_v(w)=1−exp(w−k+v) on k<w<k−v and zero elsewhere. This follows by subtracting the linear tangent of (x−1)_+ and using independence. Each kernel is nonnegative, with total variation ≤2(exp(|v|)−1), and its area on the real line is exp(v)−1−v. The CDF bound permits replacement of W_Y by W in the integrated kernel with error O(Y^−1 E[exp(|V|)−1])=O(σ/Y)=o(σ²).
+where for v>0 the function K_v(w)=exp(w−k+v)−1 on k−v<w≤k and zero elsewhere, and for v<0 K_v(w)=1−exp(w−k+v) on k<w<k−v and zero elsewhere. This follows by subtracting the linear tangent of (x−1)_+ and using independence. Each kernel is nonnegative, with total variation ≤2(exp(|v|)−1), and its area on the real line is exp(v)−1−v. The CDF bound permits replacement of W_Y by W in the integrated kernel with error O(Y^−1 E[exp(|V|)−1])=O(σ/Y)=o(σ²).
 
 By continuity of f at k, the average integral against f equals f(k)E(exp(V)−1−V)+o(σ²). Explicitly, for |V|≤δ use the modulus of continuity of f on [k−δ,k+δ]; for |V|>δ, the kernel area is O(V² exp(|V|)), and its expectation restricted there is O_δ(σ⁴) by Cauchy–Schwarz, eighth moment and exponential-moment bounds. Now E(exp(V)−1−V)=−EV~σ²/2, yielding the formula.
 
