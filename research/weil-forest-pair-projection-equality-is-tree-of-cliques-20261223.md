@@ -32,3 +32,15 @@ Under sharp forest capacity the join reconstruction is not only set equality: th
 
 Compare the earlier [named projection gluing matroid atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/ebe586b1673e91fb3d21768a7233b3e89dfc3), [Berggren local/global orientation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/berggren-tetrahedron-local-but-not-global-child-orientation.md), and [Rule90 odd ancestry path-word bijection](https://github.com/eliottcassidy2000/math/commit/77f6dff43fa1ca0f4401768236e3bbf56cf33226). The first reads graphic injectivity, the second has a genuine failure of local orientation gluing, and the third shows a named path can carry the whole binary prefix even when its endpoint is not a causal influence. Here the sharp forest criterion is an exact sufficient gluing mechanism. A possible prime-gap application must demonstrate actual consecutive-prime window pair forests AND saturation; neither is automatic. For example independent fair Rule90 parity paths of depth≥2 have full two-bit projections K2,2, so that model is excluded rather than falsely declared reconstructible by this theorem. No claim proving Gilbreath or an actual-prime uniform run bound.
 
+
+## Hamilton census on arbitrary alphabets
+
+The concurrent peer's colored clique-tree census agrees with the structural equivalence above. There is a direct count of pairs (sharp forest family, undirected spanning Hamilton path in its intrinsic graph) on fixed named alphabets. Let r_i=q_i−1 and N=1+Σr_i, N≥2. It is exactly
+
+(1/2) multinomial(N−1;r_1,…,r_d) Π q_i!.
+
+For an oriented Hamilton path every coordinate changes exactly r_i times by sharpness. Each change introduces a symbol never seen earlier on that path: to visit all q_i symbols with exactly q_i−1 changes, no revisit is possible. Conversely choose any word of edge colors with those multiplicities, and independently a permutation of each coordinate alphabet to specify its successive symbols. Start at the first symbol in each permutation, follow the color word, and advance the corresponding symbol. The resulting N tuples are distinct and Hamming adjacent; every two-coordinate projection, after suppressing consecutive identical pairs, adds one new endpoint per change and so is a tree. This construction is bijective with oriented Hamilton-path pairs; reversing gives the factor 1/2.
+
+In binary it is also the unweighted number of Hamiltonian sharp families (each equality family is an ordinary tree, so has at most one undirected Hamilton path). For d≥1 it is 2^(d−1)d!, and its fraction of all binary equality families is d!/[2(d+1)^(d−2)] using the peer Cayley count. This is a precise graceful-tree/square-sum style census of the special path carriers without asserting Hamiltonian-path coverage for arbitrary tournaments.
+
+The component deficit formula above also clarifies the peer's full pair-tree but disconnected defect-one witness (2,3,3): connected Hamming components already saturate their *own* active alphabets; overlap of those alphabets determines the remaining global loss, not the individual local tree rank.
