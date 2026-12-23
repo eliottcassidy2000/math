@@ -36,3 +36,17 @@ The six-site mod-three cube requires no spectator: the three-pair interleavings 
 Suppose a rigid-mark construction embeds an induced cube of data tournaments in the ordinary unlabelled tournament metagraph, with all auxiliary arcs fixed and all data arcs free except a fixed ascending spine. The isomorphism-invariant transitive k-subset count on the whole gadget, restricted to this cube, still has degree at least D_p(n,k): the exhibited data monomial names k data sites, so no k-subset using an auxiliary site can contribute to that monomial. This applies to the peer's duplicated-address tag construction whenever its data spine is fixed and n≥k≥4; it does not assert the same exact upper bound if auxiliary k-subsets supply other monomials. Data labels need not be externally visible to the target invariant.
 
 This is a finite algebraic degree law, not a claim that transitive-subset counts determine the tournament or that Chan–Pak or the inverse theorem follows.
+
+## Prime-power marked extension
+
+Using the same signed integer coefficient identity (not just reduction mod p), put m=floor(k/2) and a≥1. Then on the Hamilton-spine cube the degree modulo p^a is exactly
+ C(k,2)−k+min(n−k+1, min(m,s_p(m)+(a−1)(p−1))+(k mod2)).
+Here degree means the largest support whose unique integer multilinear coefficient is nonzero mod p^a; evaluation on the Boolean cube gives uniqueness over Z/p^a via Möbius inversion.
+
+For a nonzero coefficient its signed shuffle factor must have p-adic valuation <a. Legendre's formula for the multinomial of the half-component sizes m_i gives
+ v_p = (Σ_i s_p(m_i)−s_p(m))/(p−1).
+Each positive size contributes at least one digit unit; at most one size zero can arise, from a singleton odd component. Thus the number of constrained components is at most min(m,s_p(m)+(a−1)(p−1))+(k mod2), and the pinned runs give the other cap. Any component signed imbalance only adds p-adic valuation (or vanishes); it cannot improve this bound.
+
+For equality, start with the base-p digit powers summing to m. Repeatedly split one part p^j into p equal parts p^{j−1}. Each split increases part count by p−1 and the valuation of their multinomial by one, so min(m,s_p(m)+(a−1)(p−1)) parts are attained with valuation ≤a−1. Double all parts and add one singleton when k odd. Merge groups arbitrarily to get exactly the target number of runs: merging two half-sizes can only reduce the multinomial valuation, since the old multinomial divided by the new one is a binomial integer. Realize those runs with one spectator between each, all pinned ascending chains. This reaches the upper bound by a signed shuffle coefficient with the requisite valuation. Full support ensures no cancellation across k-subsets as above.
+
+The exact spectator budget is now min(floor(k/2),s_p(floor(k/2))+(a−1)(p−1))+(k mod2)−1, until the characteristic-zero paired degree saturates. This combines the source group’s prime-power unpinned result with the independently derived marking cutoff, without requiring a new count of leading supports.
