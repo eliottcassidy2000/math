@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 47 / 223. Next cursor: 000210 (position 211). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 48 / 223. Next cursor: 000211 (position 212). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -51,3 +51,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |45|208|000207|[Symmetric dyadic mod-odd effective degree and leading constant](https://github.com/eliottcassidy2000/math/commit/2ee8c9920445a2e4dba70fa7d215bead7ca445be).|
 |46|209|000208|[Exact quadratic phase first and second Fourier masses](https://github.com/eliottcassidy2000/math/commit/7869e70b68106828b5088e5ad010a90ccb64728a).|
 |47|210|000209|[Cut-cycle membership exact deterministic degrees and probabilistic separation](https://github.com/eliottcassidy2000/math/commit/211458ac80b2d6eed9e1f1179f3af32a41347a13).|
+|48|211|000210|[Exact score-fiber cubic Gowers norm and even-cycle radical](https://github.com/eliottcassidy2000/math/commit/92221e8b2221dba50be9947e93538af71a50d187).|
