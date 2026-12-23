@@ -80,11 +80,12 @@
 | 038 | [Kneser seam exact periodic sequence](euclid-crypto038-kn-duad-periodic-exact-sequence.md) | All-order rank theorem, size-five exactness; no cipher construction |
 | 039 | [Rule90/150 two-torus spectrum](euclid-crypto039-rule90-150-two-torus-orbit-spectrum.md) | Exact spectral orbit counts and genus-two recurrence; no cipher analysis |
 | 040 | [Pollock two octahedral local counts](euclid-crypto040-pollock-two-octahedral-local-counts.md) | Exact congruence coverage and critical quadratic lifts; no cryptographic analysis |
+| 041 | [Joint CA absorbing-core orbits](euclid-crypto041-joint-ca-absorbing-core-orbits.md) | All-order two-operation orbit size and CRT clocks; no cipher analysis |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 67 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 68 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -234,3 +235,5 @@ Rotation 64/223: 038 tree `1d4d64152eb11c8f161061364060a4c2177d237c`, next 039. 
 Rotation 65/223: 039 tree `172f5e19eead56aaefc6a7c1ba779d0905a626fc`, next 040. Φ5 exact inverse sector for Rules90/150 at dyadic thickness, all-order S3 Möbius torus spectrum, genus1/2 recurrences, all four generic orbit types from even field degree8. Field enumeration through14. 66 distinct overall.
 
 Rotation 66/223: 040 tree `cc9c320edb90c1382d6d4ce456849a1db9cee0f7`, next 041. Two octahedral summands cover every residue all moduli, both roots nonsingular p>3. Full two-dimensional critical counts split/nonsplit quadratics, elliptic first digit. 7496 checks. 67 distinct overall.
+
+Rotation 67/223: 041 tree `fdaf9d2e7656b8d0fed43b6303c0b8a21dc9293c`, next 042. General joint Rule90/150 orbit formula two absorbing sheets and core, C_b² two-primary group all factors. Full15*2^s seed orbit 68*4^s for s≥1; 33377 checks. 68 distinct overall.
