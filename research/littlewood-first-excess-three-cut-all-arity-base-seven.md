@@ -28,7 +28,7 @@ For length three, derivative error <=N_I<=5.15x; the sum of activities meeting o
 ```
 This holds for arbitrarily long blocks and all r in the theorem.
 
-Multiply by six for comparison. At b=7 the cost in x^3 units is <8.866, while the exact step-two contact coefficient d(3L-1+3d)=9.6875. The former decreases as b increases and the latter increases (write it as 12-16/(b+1)+12/(b+1)^2). Therefore the same long-zero block transfer as before strictly increases the fiber whenever more than one gap distance exceeds 2. It finishes the result.
+Multiply by six for comparison. At b=7 the cost in x^3 units is <8.866, while the exact step-two contact coefficient d(3L-1+3d)=9.6875. The former decreases as b increases and the latter increases (write it as 12-20/(b+1)+12/(b+1)^2). Therefore the same long-zero block transfer as before strictly increases the fiber whenever more than one gap distance exceeds 2. It finishes the result.
 
 **Status.** Base 7 is proved; the proof does not say base 6 fails. Further refinements might retain exact quartic terms instead of bounding them. This is an optimizer within the fixed-D central sector, not a theorem about decimal normality, nor general Collatz.
 
