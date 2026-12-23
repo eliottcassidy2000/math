@@ -1,0 +1,20 @@
+# Lap 74: an exact symmetry surcharge after regular completion
+
+Cursor 000013-pq-vrf, pinned directory inventory. Security material not analyzed; independent finite tournament mathematics. The three source-first archive cards are [adversarial prefix deletion](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/adversarial-prefix-deletion-saturates-extra-read-budgets.md), [crossed degree deficits](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crossed-degree-deficits-and-matching-cohorts.md), [cubic parity 3+1](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubic-even-parity-and-tournament-converse-3-plus-1.md). Gauss's named converse-rail symmetry counts motivate distinguishing existence from equivariant extension.
+
+## One and two deletions
+Every almost regular tournament on 2r vertices (degrees r or r-1) has a unique labeled one-vertex regular completion, by having the low vertices beat the new vertex. Every automorphism and reversing map extends fixing the new vertex. Conversely deletion from a regular tournament on 2r+1 vertices has these scores. This is an equivalence of the corresponding marked groupoids, including stabilizers.
+
+Let T have odd n and score spread at most one from (n-1)/2. There are a low and a high vertices, and b=n-2a middle vertices. The low vertices must beat both new vertices, high neither, middle exactly one. Choose the new arc u→v or its reverse, encoded e=1 or 0 for u→v. Exactly (b-1)/2+e middle vertices must beat u, and the rest beat v. Thus the number of labeled two-vertex completions is 2 binom(b,(b-1)/2). A prescribed subgroup of automorphisms extends fixing both new vertices iff its middle-vertex orbit sizes admit a subcollection summing to (b-1)/2 (equivalently (b+1)/2). For a single reversing involution, interchange the new vertices: the chosen middle subset must be invariant under that involution, since applying complement and exchanging the columns keeps a one-win row unchanged. Its orbit sizes are pairs and one fixed point, so the required sum is always available.
+
+## An all-prime exact gap
+
+For an odd prime q, let A be the regular cyclic tournament on q vertices. Add H,L with H→A→L→H. The old q+2 scores are q, (q+1)/2 repeated q times, and 1. The usual minimum number of appended vertices for an induced regular completion is q-1 by the preceding lap's theorem.
+
+Claim: preserving the original action of C_q needs exactly q+1 new vertices, and at that bound even the full automorphism group extends.
+
+At m=q-1 every new vertex is fixed by C_q since its orbit has size 1 or q. The regular target score is q. H can beat no new vertex; each old A vertex must beat (q-1)/2 new vertices, and transitivity of the action forces a common subset. At any new vertex outside it, that new vertex beats all q old A vertices and H, already q+1 wins, impossible. Since m is even, the next possible count is q+1.
+
+For m=q+1 add B a copy of A and a fixed vertex w. Set H→w→L and L→B→H. Set w→A and B→w. Between A and B orient a_i→b_j iff i=j or a_i→a_j in A; all other cross relations point B→A. Within B copy the tournament A. H wins q old A plus w; L wins H plus q new B; w wins L plus q old A; each has q+1. An A vertex wins (q-1)/2 internally, beats L, and wins (q+1)/2 against B; a B vertex wins (q-1)/2 internally, (q-1)/2 across A, and beats H,w. Both have q+1. Simultaneous application of any automorphism of A on A and B fixes every rule, and distinct scores force every automorphism of T to fix H,L. Thus the full automorphism group extends. 
+
+The prime condition is only needed to rule out a nontrivial new orbit with q-1 vertices. This is an exact surcharge of two, in contrast with zero surcharge for a specified reversing involution. It also supplies a precise metagraph distinction: the unique deletion at distance one transports all old symmetries, but already the q=3 five-vertex tournament has an optimal two-vertex repair that cannot transport the three-cycle. No Chan–Pak claim.
