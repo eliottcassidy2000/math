@@ -218,11 +218,12 @@
 | 000176 | [proof](euclid-crypto176-collatz-mechanical-parity-subexponential-barrier.md) | Manifest only; mechanical parity barrier. |
 | 000177 | [proof](euclid-crypto177-collatz-bounded-log-drift-entropy-obstruction.md) | Manifest only; bounded critical drift impossible. |
 | 000178 | [proof](euclid-crypto178-collatz-quantitative-log-drift-entropy-fence.md) | Manifest only; quantitative coefficient drift fence. |
+| 000179 | [proof](euclid-crypto179-collatz-near-maximal-carry-exclusion.md) | Manifest only; certified near-maximal carry ball. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 205 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 206 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -694,3 +695,5 @@ Rotation 202/223: 176 tree 19984b7ed70dabb7b606e20eca6bfb6d5795b74c; infinite re
 Rotation 203/223: 177 tree 546f2f32568e09f2258ad713e121f9310ed915e3; unconditional no uniformly bounded critical parity drift and sharpened mechanical barrier. Next178. 204 distinct overall.
 
 Rotation 204/223: 178 tree 31fe0de9880b3e5ab28a8933a4bbbe3074694e53; explicit log/loglog drift lower bound. Next179. 205 distinct overall.
+
+Rotation 205/223: 179 tree 61be737d2d9be3e78c2b8d49a3477e188b40e27e; growing Hamming ball and normalized carry loss exclusion. Next180. 206 distinct overall.
