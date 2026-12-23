@@ -1,0 +1,22 @@
+# Sharp projective rank budget for alternating pencils (rotation 211)
+
+Source: [211, partition rank versus analytic rank](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000211-partition-rank-vs-analytic-rank/README.md), specifically its determinant root counting. Here we prove an exact independent projective rank lemma for alternating graph matrices, not the general tensor theorem.
+
+Let A,B be alternating n-by-n matrices over F_q (diagonal zero also in characteristic two). Let the rank over F_q(t) of A+tB be 2r. At each of the q+1 projective points v=[x:y], put d_v=r-rank(xA+yB)/2. Then
+
+    sum_(v in P^1(F_q)) d_v <= r.
+    max_v rank(xA+yB) >= 2[r-floor(r/(q+1))].
+
+Proof. A generic alternating matrix of rank 2r has some nonsingular principal 2r submatrix: alternating elimination selects a nonzero off-diagonal pair, removes its Schur complement, and inducts. Its Pfaffian is a nonzero homogeneous degree-r binary form. At a point with local rank <=2r-2d, change basis of this submatrix over F_q so its specialized bottom 2d rows and columns vanish. In a local parameter each such row/column entry has valuation >=1. Every perfect matching monomial of the Pfaffian therefore uses at least d vanishing entries (an entry covers at most two of the 2d sites). No coefficient cancellation can decrease this valuation. Thus the linear factor defining v occurs with multiplicity at least d_v. Sum over distinct roots. This proof is valid also over F2; no division by 2.
+
+Sharpness: use r two-by-two alternating blocks L_i(x,y)J, J=[0 1;-1 0], and distribute their linear zeros among the q+1 projective points as evenly as possible. Add zero rows if desired. The generic rank is 2r and the maximum specialized rank achieves the bound. Thus q=2,r=3 is the smallest alternating pencil whose generic rank exceeds every visible rank: six vertices, generic rank6, all three visible ranks4. For q=3 the first such size is eight, all four visible ranks6. This is a geometric three-arm versus four-arm cut, not a claim about tournament-isomorphism counts.
+
+## Equality classification in a regular marked pencil
+
+Assume n=2r and the sum of deficits is r. For each v let K_v=ker(xA+yB), dim=2d_v. Over an extension choose a nonsingular specialization M and a second independent combination N. The K_v extend to distinct eigenspaces of M^-1 N (choose coordinates so M is the reference nonsingular point), hence are independent. The sum of dimensions is exactly n, so the K_v already give a direct sum over F_q. For u in K_v,w in K_w with v != w, the two independent linear relations on u^T A w and u^T B w force both zero. Thus both forms split orthogonally across the same physical K_v. On each K_v they are a common alternating form times the linear form vanishing at v. That common form must be nonsingular, or M would have a radical. Choose its symplectic basis. This gives a necessary and sufficient equality normal form: exactly d_v copies of L_v J at each named point.
+
+For F2, n=6 and all three ranks4, all such *ordered pairs* of matrices with generic rank6 are a single GL6 congruence orbit. The stabilizer fixes the three named two-dimensional kernels and restricts on each to Sp2(F2), of order6. Hence there are |GL6(F2)|/6^3 = 93,327,360 ordered pairs, or 15,554,560 distinct two-dimensional pencil subspaces (divide by the six ordered bases). The canonical board diag(xJ,yJ,(x+y)J) is one. This is a direct count from gluing, without enumerating 2^30 pairs.
+
+Small computational control: 526,919 unordered pairs of alternating binary boards through size5; all possible sorted three observed rank profiles directly enumerated. At n=5 the profile (4,4,4) occurs317688 times, but the generic rank cannot exceed4, so no hidden rank. At n=6 the canonical construction above gives the first strict gap. The full equality count follows the proof, not exhaustive computation.
+
+Archive roots: [principal Pfaffians as star-affine forms](https://github.com/eliottcassidy2000/math/commit/a1e660836836ad37859d39f0d1a57542dcfa883a), [named complement torsion](https://github.com/eliottcassidy2000/math/commit/81a1a3ffbb2fce912fc8ad4d9a623f5d111545e6), [marked rank-completion Smith spectrum](https://github.com/eliottcassidy2000/math/commit/5add1822dcaabd5bc8840769f77a6298a0bc04cb). Fermat's ten-vertex integral stall is a different phenomenon: a flat-face closure can fail even without any linear rank deficit. Here we classify the exact finite-field rank budget and its equality decompositions.
