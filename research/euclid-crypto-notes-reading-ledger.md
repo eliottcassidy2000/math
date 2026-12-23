@@ -34,6 +34,7 @@
 | 215 (rotation revisit) | sharp prime two-terminal modular orientation threshold | [Proof and composite obstructions](https://github.com/eliottcassidy2000/math/commit/78f763b1cc6fee8be33e4796db539600164ffd98). Rotation 18/223. |
 | 216 (rotation revisit) | exact multicolor regular-block coupling and Moore rigidity | [Proof](https://github.com/eliottcassidy2000/math/commit/c421de47a945420da72c67d415b6edf5c2ef2674). Rotation 19/223. |
 | 217 (rotation revisit) | signed-orthant Gray-walk slice certificate | [Proof](https://github.com/eliottcassidy2000/math/commit/88a8ea56eba5b7d68ee1ce4f5eaa8807cc2d6710). Rotation 20/223. |
+| 218 (rotation revisit) | sharp essential covers with support ≤3 | [Cactus rigidity proof](https://github.com/eliottcassidy2000/math/commit/626e48be39eb6a2081d2970d90b09b4704da313a). Rotation 21/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
@@ -96,3 +97,5 @@ Rotation 18/223: 215 tree `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`, next 216. 
 Rotation 19/223: 216 tree `ca87638ba3db23cafdcaffa07f8e6aa32adfb14e`, next 217. Exact common coupling cost on regular edge-connected blocks with omitted-color marginals; named singleton-only cut optimal polytope; strict minimum cuts for Moore D≥3 versus C5. Exact enumeration through six sites. 23 distinct overall (216 previously read).
 
 Rotation 20/223: 217 tree `7c6ef50410387e89ff57a8a0092c9e7b7ce15d4a`, next 218. Weighted Gray-walk optimal slicing certificate for few normal sign classes; two classes need n; third full eight patterns n<=m+min m_i; hexagon six-type case still n. Exact certificate optimality via projected-sign transitions; Gray checks through 12 groups. 23 distinct overall (217 previously read).
+
+Rotation 21/223: 218 tree `ea371bf413adeb2f20a1194114c5498ca3278363`, next 219. Every degree-two-variable essential cover row graph is cancellative cactus; full equality classified by centered doubled-tree diagonals. Exact max dimension for all rows support≤3 floor((3m−2)/2), including odd obstruction, chain construction verified m≤10. 23 distinct overall (218 previously read).
