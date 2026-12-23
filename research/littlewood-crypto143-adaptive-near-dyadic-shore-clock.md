@@ -1,0 +1,13 @@
+# Exact adaptive Mersenne clock on two near-dyadic shores
+
+Ordered session 184/223 · directory 000143 (manifest-only scope). Independent combinatorial extension of 142; not a claim about circuit gate bounds.
+
+Suppose m=ℓ^x q^y with distinct odd primes ℓ,q, 0≤x≤2^a and 0≤y≤2^b, a,b≥1. A named primitive prime of order ℓ^i q^j tests the rectangular upper corner x≥i AND y≥j by its presence in 2^m−1. All such nontrivial orders exist by Zsigmondy (neither exponent 1 nor 6 occurs in a nontrivial query). Queries distinguish m, not a cryptographic secret. For b≥2, the optimal worst-case number of binary adaptive marks is exactly a+b+1, saving one relative to separate shore searches.
+
+Proof: there are (2^a+1)(2^b+1) possible states, strictly more than 2^(a+b), and at most 2^(a+b+1) since (1+2^−a)(1+2^−b)≤15/8. Pigeonhole gives at least a+b+1 bits. First test x≥1 AND y≥1. If yes, the two coordinates occupy intervals of lengths 2^a and 2^b: use ordinary binary search in a+b further bits. If no, at least one coordinate is zero. Test y≥1. A yes pins x=0 and leaves y in 1..2^b, requiring b further bits. A no pins y=0 and leaves x in 0..2^a, requiring a+1 further bits. Both branches fit a+b+1 total as b≥2 and a≥1. Swap the shores if necessary. At a=b=1, there are 9 states, and 4 queries are both necessary and sufficient.
+
+For a=1,b=2, the 3×5 exponent rectangle uses precisely four bits. The first test removes its 2×4 interior; the complement is a seven-point L, which is resolved in at most three further reads. This is a new exact connection of the old 3→5 transition with staircase Young borders, antidiagonal tournament matrix/curried AND readouts, and Zsigmondy's divisor-clock bank. The fixed bank at 142 has six necessary thresholds here; adaptive peeling reduces that to four (not five), but only in this bounded two-prime model.
+
+A check on three 3-point shores: exhaustive minimax over the 27 possible states and every rectangular upper-corner query gives 6, rather than the information lower bound 5. Reproducible recursion F(S,d): true if |S|≤1, false if |S|>2^d; otherwise test all nonconstant corners C, returning true iff F(S∩C,d−1) and F(S\C,d−1) for one C. The two-shore proof is analytic; the three-shore check is finite and not a general dimension theorem. The distinction sharpens which apparent entropy savings can be realized by physical prime marks.
+
+Primary input: Zsigmondy (1892), https://zenodo.org/records/2131326.
