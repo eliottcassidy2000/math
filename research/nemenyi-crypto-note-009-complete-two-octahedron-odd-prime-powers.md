@@ -23,3 +23,7 @@ Indeed z=X+d√15≥√10, with conjugate 10/z. Multiplication by u^{-1}=4−√
 Reconstructing s,d gives the three index pairs and values asserted. No large-index exception survives, and the computation is unnecessary for the proof.
 
 Archive mechanisms: [centered reserve digit cost spikes](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-reserve-digits-nonperiodic-cost-spikes.md), [cyclotomic norm versus prime-field switch](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cyclotomic-norm-versus-prime-field-switch.md), and [Fibonacci matrix Smith law](https://github.com/eliottcassidy2000/math/commit/4fcef9ccdee7d9acb179152e5f033cd2c959b695): each preserves integer growth with a separately marked local return. Here a single Pell orbit carries both prime families, and valuations grow logarithmically while real magnitudes grow exponentially. This contrasts the universal local pair coverage with exact global positive height and completes this restricted Pollock subproblem.
+
+## Even prime powers (complete)
+
+If O(x)+O(y)=2^k, k≥1, s=x+y and d are even. The factorization gives 6·2^k=s(s²+3d²+2). The parenthesis is 2 mod 4, so v_2(s)=k. Since s divides 6·2^k, this forces s=2^k or 3·2^k. But O(x)≥x, with equality only x=1 (by (2x³+x)/3−x=2x(x²−1)/3), so 2^k≥s and equality requires x=y=1. Thus 2 is the only even prime power. The complete prime-power set, without parity restriction, is {2,7,25,2401}.
