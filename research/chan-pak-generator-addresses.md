@@ -14,12 +14,19 @@ third-slot increase of 240. The number of such addresses is
 $$
                               \Theta(\log X).
 $$
-Section 5 gives the three leading constants. This holds both with and without requiring the four terminals to
-be strong. The lower bound already uses just two pairs for each $s$.
+Section 5 gives the three leading constants. This holds both with and
+without requiring the four terminals to be strong. The lower bound already uses just two pairs for each $s$.
 All resulting hosts are strong. Thus actual attainment is infinite
 in every class, yet has density zero even in the full order-nine
 library. We do not assert that all multiples of a generator occur
 at any one address or that larger terminals have the same obstruction.
+
+Compare the [legal chain construction](chan-pak-legal-swap.md)
+for the same three exact steps at other addresses. In the
+[determinant construction](chan-pak-recursive-interval.md#8-an-integer-obstruction-from-the-determinant)
+the steps occur at almost every address in the **apex height**, which
+acquires a factor $A_i$ upon attachment. The present count concerns
+the **attached** integer itself within the specified terminal library.
 
 ## 1. An exact drift from repeating one word
 

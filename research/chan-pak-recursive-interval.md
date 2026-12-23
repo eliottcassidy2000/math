@@ -586,6 +586,20 @@ candidate tuples $(K,f,S,Q)$ for an exact hit at such $x$.
 It does not bound the number of words for a candidate or certify
 that the required $E$ occurs.
 
+The checker implements this inverse list as
+`inverse_candidates(x, target, terminal)`, taking the slot triple
+and yielding $(K,f,S,Q,h)$. With $n=\log_2 f-4K$ tiles, the 18
+individual profiles satisfy $1\le D_i/g_i\le71/40$ by finite
+calculation. Each join in the normalized identity contributes a
+correction between $-2$ and zero. Thus it suffices to use
+$$
+        2-n\le (h-xQ/f)/g\le 71n/40 .
+$$
+The possible last tiles also require
+$x\equiv (g/g_i)P_i\bmod f_i$ and $S=(g/g_i)S_i$.
+The checker uses these tests and solves the resulting linear
+congruence, including when $5\mid x$.
+
 **Fix both readings instead.** At given $P,Q,f,g$, tournament parity
 and (6) force the differences of $h$ to be divisible by
 $$
@@ -723,5 +737,7 @@ switches, the determinant digit on every word of one to three tiles
 (6,174 words), and the legal family through eight blocks. The 240
 seeded reverse tests insert successes among random fallback digits
 to exercise the exact decoder. These are functional tests, with no
-statistical estimate of the exceptional set. The unbounded statements
+statistical estimate of the exceptional set. The inverse list kept
+the true readings in all 5,488 active-first words of at most three
+tiles at the lower unscaled nine. The unbounded statements
 use the proofs above.

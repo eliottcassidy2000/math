@@ -2,6 +2,7 @@
 from collections import defaultdict
 from functools import reduce
 from itertools import product
+from math import gcd
 from operator import xor
 from random import Random
 
@@ -257,6 +258,62 @@ def geometry():
     return blocks
 
 
+def inverse_candidates(x, target, terminal):
+    """Necessary (K,f,S,Q,h) for an active first tile. No word is asserted."""
+    if x <= 0:
+        raise ValueError("The gap multiplier must be positive")
+    alpha, beta, gamma = terminal
+    A, C0 = alpha+beta, -2*alpha+beta+2*gamma
+    for width in range(x.bit_length(), x.bit_length()+3):
+        f = 1 << width
+        if 5*f > 32*x:
+            break
+        for k in range(width//5+1):
+            g, tiles = 5**k, width-4*k
+            if x > f-g:
+                continue
+            ends = set()
+            if width > 5*k:
+                ends.add(g*(x % 2))
+            if k:
+                ends.update(g//5*w[4] for w in C if (x-g//5*w[2]) % 32 == 0)
+            modulus = 5**max(0, k-2)
+            divisor = gcd(x, modulus)
+            step = modulus//divisor
+            for S in sorted(ends):
+                h, rem = divmod(target-beta*(g+S)-C0*x, A)
+                if rem or h < 1 or h > g+x-S or h % 2 == 0 or h*f % divisor:
+                    continue
+                # 2-n <= (h-PQ/f)/g <= 71n/40, n = tiles.
+                lo = max(0, -((71*tiles*g-40*h)*f//(40*x)))
+                hi = min(f-g, (h+(tiles-2)*g)*f//x)
+                res = h*f//divisor * pow(x//divisor, -1, step) % step
+                for q in range(lo+(res-lo) % step, hi+1, step):
+                    yield k, f, S, q, h
+
+
+def inverse_tests():
+    for a in list(ONE)+C:
+        g, f, p, q = a[:4]
+        det = height(a)*f-p*q
+        assert g*f <= det and 40*det <= 71*g*f
+    terminal = (809, 17560, 177435)
+    alpha, beta, gamma = terminal
+    tests = 0
+    for n in range(1, 4):
+        for w in product(list(ONE)+C, repeat=n):
+            if not w[0][2]:
+                continue
+            a = concat(w)
+            g, f, x, q, s = a[:5]
+            k = sum(tile[0] == 5 for tile in w)
+            h = height(a)
+            target = (alpha+beta)*h+beta*(g+s)+(-2*alpha+beta+2*gamma)*x
+            assert (k, f, s, q, h) in inverse_candidates(x, target, terminal)
+            tests += 1
+    print("Inverse list inclusion tests", tests)
+
+
 def legal():
     core = [profile([6, 12, 24, 17, 3], m) for m in (9, 6)]
     assert core == [(15, 120, 42, 63, 6, 9, e) for e in (8, 10)]
@@ -324,3 +381,4 @@ if __name__ == "__main__":
     progression()
     decoder(geometry())
     legal()
+    inverse_tests()
