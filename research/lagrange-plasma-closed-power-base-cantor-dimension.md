@@ -1,0 +1,25 @@
+# Closed consecutive-power bases form a 2-adic Cantor set
+
+Extends [Heraclitus's closed endpoint lift](https://github.com/eliottcassidy2000/each-problem/commit/47e0d5601fdf00b51f74f0b6645c0dd6e1a6f139) and the [integer consecutive-power census](https://github.com/eliottcassidy2000/math/blob/246ed08ffe655c852d67911bcf47022dbbcf0f88/research/lagrange-plasma-consecutive-power-macro-pair-fibers.md). This is a statement about 2-adic bases, not a proof that a positive integer enters the inverse limit.
+
+Let x run on the plus mixed {110,101} macro rail with first block 101 and y on the minus rail with first block 110. Let B be the set of a=y/x in Z₂ for infinite paired tapes. Then B lies in 5 mod8, is compact and Ahlfors regular of dimension 2/3 in the 2-adic metric. Each a∈B determines unique x,y and a unique even 2-adic exponent k with x=a^k. The positive integers in B up to X number O(X^(2/3)); their existence is not asserted.
+
+## Valuation separation and inverse limit
+
+Let c_i^+,c_i^-∈{5,7} be the affine intercept magnitudes, with first digits 7 and 5. Put S_±=Σ_(i>=0)c_i^± 8^i/9^(i+1) in Z₂. Then x=−S_+, y=S_− and a=−S_−/S_+. Both series are units, and the first digits enforce a≡5 mod8. This is the inverse limit of the both-odd endpoint lifts: modulo 2·8^L the affine correction from an unobserved next block vanishes, since 8^L times its odd endpoint determines exactly the last parity bit. Equivalently the closed base congruence removes the odd difference of terminal sites, leaving a C_++C_−≡0 mod2·8^L.
+
+For two pairs first differing at index i≥1, the difference in their base ratios has valuation 3i+1+v₂(a e+f), with e,f∈{−1,0,1} the divided digit changes, not both zero. Denominators are units, and later differences are divisible by 2^(3i+4). Since a≡5 mod8 the extra valuation is 0,1 or2. Thus each pair of depth-L prefixes represents a distinct ball modulo 2·8^L, all four children occur, and distances are comparable to 8^(−i) by fixed factors. The fair four-symbol product measure gives each length-L ball exactly 4^(1−L), proving Ahlfors regularity. The integer bound follows by choosing modulus 2·8^L>X and counting at most one integer per ball.
+
+The even powers of a induce a topological bijection 2Z₂→1+8Z₂: at modulus 2·8^L their image is all of 1 mod8 and each value has one even exponent class mod2^(3L−1). These compatible classes determine k. Neither a nor k has to be an ordinary positive integer. A real/2-adic obstruction is needed beyond nested nonempty cylinders.
+
+## Pruning by the real phase
+
+On closed tapes the normalized offset digits are z_i=1−s_i^+−s_i^− in {−1,0,1} (110=0,101=1), with z_0=0. Heraclitus's [real-wall estimate](https://github.com/eliottcassidy2000/each-problem/commit/03fdd727fe2c8a0b91e1deeea0057fda5a5ce5e5) bounds the fair-pair probability of a retained overlap at depth L by O(2^(−L/6)), with the forced first pair costing just one shift in L. The resulting finite word cover yields
+    dim_H(B_real) ≤ (2−1/6)/3 = 11/18,
+and O(X^(11/18)) positive integer bases up to X satisfying all real windows. The exact full-overlap subset, overlap factor one at every depth, is z_i=0 for all i: every pair is complementary. There are exactly two choices per free block, giving dimension 1/3 by the same distance proof. It is the ratio subimage a=1+12/x, x on the plus tape starting 101, because the normalized d-series is identically zero so y=x+12. For example x=−7,y=5 yields a=−5/7 in Z₂; this is not a positive ordinary base. Together 1/3≤dim_H(B_real)≤11/18. This does not decide whether its intersection with ordinary positive bases is empty.
+
+## Source draws and boundaries
+- Random Plasma read: [two paths on common bits, lines 1–60](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p07_machinery/two_paths_common_bits.tex#L1-L60). The adjusted counts can differ even when literal sites agree; our endpoint and exponent registers likewise cannot be replaced by the real overlap. Its coalescence theorem concerns different tracks and is not implied by the present dimension bound.
+- [6/7 Cantor plane](https://github.com/eliottcassidy2000/math/blob/ba583e0e7b9a8d3ceecc32751b3e4721034e3231/research/pi_67_cantor_exact_planar_distances_and_measurable_coloring_20261212.md): leading digit dominance gives exact geometry of a digit target, not the frequency of orbit hits.
+- [Valuation collar commutation](https://github.com/eliottcassidy2000/math/blob/00c54a8718280eb9cd5e34e079aeaa9c9f4830d6/05-knowledge/results/fermat_absolute_shtuka_scaling_collar_commutation_20261210.md): individual compatible components do not supply one joint lift. Its topological cocycle is not the current exponent.
+- [Ternary antipodal fibers](https://github.com/eliottcassidy2000/math/blob/310bd1c370099897ab6ea282d31f9b2db1bee4fc/research/ternary-antipodal-grid-exact-fibers-spectrum-and-crt-endpoint.md): finite lift multiplicities change when the endpoint is retained. Here the extra bit is decisive for recovering a unique tape, without importing the ternary endpoint exception.
