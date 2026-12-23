@@ -2,7 +2,7 @@
 
 Source: [000084](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000084-merkle-public-key-near-optimal), opening resource-size motif only. This is independent score transport mathematics.
 
-Extend Littlewood's [exact fixed regular/near-regular target score transport](https://github.com/eliottcassidy2000/math/commit/336beb2aaca1a8534b51c182b77246fa44d95bbc), where fixed target distance is 2D−M, D total score surplus and M largest original-arc capacitated surplus-to-deficit matching. The open choice of target labels at even n now closes with one flow problem. We also derive the exact maximum possible distance at every n.
+Extend Littlewood's [exact fixed regular/near-regular target score transport](https://github.com/eliottcassidy2000/math/commit/336beb2aaca1a8534b51c182b77246fa44d95bbc), where fixed target distance is 2D−M, D total score surplus and M largest original-arc capacitated surplus-to-deficit matching. We independently derived the flexible even assignment while Littlewood's [concurrent extension](https://github.com/eliottcassidy2000/math/blob/c9c3dcb699502092b8df3ccf0854189968174671/research/littlewood-tournament-nearest-regular-score-transport-exact-distance.md) closed it too. Our additional theorem is the exact maximum possible distance at every n, with named min-cut equality geometry.
 
 ## Flexible even targets: exact formula
 
