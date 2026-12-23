@@ -1,0 +1,23 @@
+# Exact graph distance distribution and all real moments of the Rule30 continuum (129)
+
+Manifest only: 000129-deniable-encryption-from-io, tree 8d316ba6843dfe7a1fbd567890ba3f51b8f7bb00. Independent public metric probability, not cryptographic analysis. [128](https://github.com/eliottcassidy2000/math/commit/53a9b9f19aaf8fe0e38ea33a41cac072faf21673) proved dimension two by a two-point bound on the compact deterministic graph metric quotient X of every coupled Rule30 basis tree. Here the entire distance distribution between two independent uniform quaternary addresses is exact, including the logarithmic correction.
+
+An ordinary nonloop edge cell, rescaled to unit endpoint distance, splits into two serial segments each doubled. Every ordinary cell's internal shortest metric is preserved inside the whole graph: external routes can only leave/reenter through its endpoints, and the old endpoints were distance its length, so replacing external travel by its own shortest endpoint path cannot lengthen the shortest route. The endpoint distance of a descendant is its uniform horizontal dyadic coordinate; parallel choices are independent. Denote the ordinary-cell distance CDF F_E and the original loop's CDF F_X.
+
+## Exact CDF
+For r∈(0,1/2], write H=floor(log2(1/r)), u=2^H r∈(1/2,1]. For two independent addresses first differing at level k<=H, their chosen cells have length ell=2^-k, and r<=ell. At level k>=2 in the loop model (and every level in the ordinary model), distinct children in the same segment share BOTH endpoints, while children in opposite segments share precisely one. These cases have conditional probabilities 1/3 and 2/3. For r<=ell, a route through different endpoints cannot qualify except on a null boundary, because those endpoints were distance ell. Uniform independent horizontal offsets give triangle area r²/(2ell²) for each shared endpoint. Thus conditional small-ball probability is (2/3)(r/ell)², and multiplying by first divergence probability 3*4^-k gives EXACTLY 2r² at every such scale. In the loop's first stage, all four children share both endpoints, giving instead 3r². If the first H addresses coincide, probability 4^-H, the residual lies in an ordinary cell and rescales to F_E(u).
+
+For u∈[1/2,1], F_E(u)=2u-u²: common first child (1/4) is within half-length, different children on same segment (1/4) also within half-length, opposite segments (1/2) have the sum of two independent uniforms on [0,1/2], whose CDF there is 1-2(1-u)². Hence
+ F_E(r)=(2H-1)r²+2r*2^-H,
+ F_X(r)=2H r²+2r*2^-H.
+For r>=1/2 F_X(r)=1. In particular the logarithmic leading coefficient is exactly 2 in base-two logarithm, F_X(r)=2r² log2(1/r)+O(r²). The bounded dyadic phase correction is explicit, not a loose estimate. At r=1/4, F_X=3/8.
+
+## All real moments
+Let A_s=E[min(U+V,2-U-V)^s]=2/(s+2), for U,V uniform [0,1]. Let B_s=E[(U+V)^s]=(2^(s+2)-2)/((s+1)(s+2)), continuously interpreted at s=-1. Both formulas follow by integrating the triangular sum density, valid s>-2. The ordinary-cell recursion, conditioned on common child, same segment, opposite segments, is
+ M_E(s)=2^-s [M_E(s)/4 + A_s/4 + B_s/2],
+ hence M_E(s)=(A_s+2 B_s)/(4*2^s-1).
+For the original loop,
+ M_X(s)=2^-s [M_E(s)/4 + 3 A_s/4].
+In particular mean distance ordinary cell=8/21; mean loop=25/84. As s approaches -2 from above, M_E(s) has a DOUBLE pole of leading coefficient 4/ln2, and the loop has the same leading double pole (the prefactor 2^-s/4 tends to one). At s<=-2 the energy is infinite by the CDF. Thus the earlier Hausdorff dimension2 proof receives an exact two-point measure law and critical moment singularity, without identifying the critical Hausdorff measure itself.
+
+Roots: [CRT logarithmic Hausdorff gauges](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-crt-score-cantor-logarithmic-gauges.md) separates a logarithmic correction from raw dimension; [positive ternary detuning all real moments](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/pell-cantor-sharp-real-moments-positive-ternary-transfer.md) motivates using real rather than just even moments; [circular Pascal boundary compression](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/circular-pascal-staircase-boundary-smith-compression.md) retains actual endpoints when interior states are compressed. This is an exact geometric counterpart to the peer marked Pollock critical-value moment recursions, not an arithmetic identification with them. The distance law is on the deterministic graph metric quotient X; pair distances in a sampled spanning-tree completion may be greater.
