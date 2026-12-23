@@ -212,11 +212,13 @@
 | 000170 | [proof](euclid-crypto170-tree-jet-exact-period-no-transient.md) | Manifest only; exact affine clock. |
 | 000171 | [proof](euclid-crypto171-tree-jet-optimal-occupancy-takagi-entropy.md) | Manifest only; allocation Takagi entropy. |
 | 000172 | [proof](euclid-crypto172-odd-even-takagi-entropy-maxima.md) | Manifest only; exact odd-even entropy maxima. |
+| 000173 | [proof](euclid-crypto173-finite-depth-entropy-maximum-census.md) | Manifest only; finite maximum boundary states. |
+| 000174 | [proof](euclid-crypto174-takagi-maximum-deficit-selfsimilar-law.md) | Manifest only; exact near-max scaling. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 199 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 201 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -676,3 +678,7 @@ Rotation 196/223: 170 tree 535d81f7f7645b6edfac94fe9845da8b3da7c64d; exact no-tr
 Rotation 197/223: 171 tree 7720ea48f491449b3db30f660e395e8da05b723b; exact optimal allocation census and generalized Takagi entropy. Next172. 198 distinct overall.
 
 Rotation 198/223: 172 tree f58bfbbf125918b9a24662b977112df30c6dd702; odd unique maximum vs even Cantor maximum of tree entropy. Next173. 199 distinct overall.
+
+Rotation 199/223: 173 tree 42ba32eddf3363213d609f52735c150a01d23304; finite maximum census, corrected terminal extra states. Next174. 200 distinct overall.
+
+Rotation 200/223: 174 tree 4efe798d1defaa5b521aa90e4945d4b50e61f34f; exact self-similar deficit and linear stability. Next175. 201 distinct overall.
