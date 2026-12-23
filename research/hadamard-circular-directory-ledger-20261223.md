@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 100 / 223. Next cursor: 000040 (position 41). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 101 / 223. Next cursor: 000041 (position 42). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -104,3 +104,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |98|38|000037|Technology methods excluded; independent [shortest dyadic reset words through18](https://github.com/eliottcassidy2000/math/commit/e0bb2135b11b8b3c49fe9ac20260678ee93b5d8d).|
 |99|39|000038|Technology methods excluded; independent [linear Hamilton reset via exact orthogonal transfer](https://github.com/eliottcassidy2000/math/commit/5f8071d29c2529243ba2ed80d58aef4c8f1cb2d6).|
 |100|40|000039|Technology methods excluded; independent [arbitrary-prefix full Hamilton mixed register](https://github.com/eliottcassidy2000/math/commit/69bdd8c7bba1672850f3d01e80b2caba99724cad).|
+|101|41|000040|Technology methods excluded; independent [polynomial safety finite tail decision](https://github.com/eliottcassidy2000/math/commit/7f006deb16310d9be410683e0549125006015334).|
