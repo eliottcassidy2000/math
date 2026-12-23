@@ -78,3 +78,13 @@ For pairwise distinct slopes the graph formulas have invertible denominators. Th
 - [June categorical tensor parity splitting](https://github.com/eliottcassidy2000/math/commit/0420aeeb4bd1f2af6c767250f196a86018cff013): a local rectangle removes a shared corner; here the finite-four-card cancellation turns the entire bank into a pairwise anticommutator test.
 - [Tetrahedral four-view deck spectrum](https://github.com/eliottcassidy2000/math/blob/67a1dd7fda22a98b3d109fcd375b0080158e63bb/05-knowledge/results/gauss_tetrahedral_cover_deck_spectrum_20261211.md): orbit size and actual deck group rather than coarse count; the new group is A9.
 - Compare [the d3 A5 terminal theorem](https://github.com/eliottcassidy2000/math/commit/dcccd9c26238a72b2264f670bc48f3aa0b9af297), [the independent 48-site Moore comparison](https://github.com/eliottcassidy2000/math/commit/734949fbc23a55bdae629ec7b02af59647c318da), and the all-field [equianharmonic five-card classification](https://github.com/eliottcassidy2000/math/commit/d6b2813e2192e4cf270cef8de53c6430463dd635). The square-zero Clifford mechanism is a special structured fiber and does not contradict the peers' general fixed-deck wildness or uniform unrestricted extension laws.
+
+
+## The 1440 parity fiber follows from the nine-bank uniqueness
+
+Every noncyclic split quadratic five-set in dimension four extends to a unique uniform nine-set (choose any ordered quartet and its fifth mark; if that mark were cyclic, it could not have a sixth. Conversely the noncyclic class gives rank one). Any ambient automorphism of the five-set preserves the uniform four-card condition and therefore preserves its unique extension. Conversely any automorphism of the nine-set preserving the chosen five-subset preserves the five-set. Hence its full stabilizer is exactly the setwise stabilizer of a 5+4 partition in A9:
+
+    (S5 × S4) ∩ A9
+    = {(g,h): sign(g)=sign(h)}, of order (120·24)/2 = 1440.
+
+The kernel on the five marked planes is A4 on the complementary four, order 12, and the quotient is S5. This independently explains the exact binary stabilizer and its parity fiber-product structure from the geometric nine-plane extension, complementary to the integral Hurwitz-unit derivation. It does not require lifting the nine-plane object integrally.
