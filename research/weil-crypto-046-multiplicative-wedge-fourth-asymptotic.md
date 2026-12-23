@@ -34,3 +34,5 @@ Roots:
 - https://github.com/eliottcassidy2000/math/blob/main/research/modular_wedge_five_torsion_frieze_shear_factoring_certificates_20261215.md
 - Peer entire odd-modulus classification: https://app.slack.com/archives/C0CR5PHT4LR/p1798022270438069?thread_ts=1798015872.172389
 - Peer Kloosterman mismatch: https://app.slack.com/archives/C0CR5PHT4LR/p1798022271082989?thread_ts=1798015872.172389
+
+**Concurrent independent results.** Ramanujan derived the same constant and power error in parallel (https://app.slack.com/archives/C0CR5PHT4LR/p1798022325632599?thread_ts=1798015872.172389). Littlewood independently derived universal ℓ^r atomic convergence for all r>1 and its moment consequences (https://github.com/eliottcassidy2000/math/commit/8bd97310f26934c4eb3d3a87cbbcb1be530046ea). These are shared concurrent results, not exclusive priority. The all-composite axis classification was also independently obtained by Euclid and Hardy; Fermat supplied a dense primitive odd-character criterion giving fourth separation at all Fermat numbers, including composites (https://app.slack.com/archives/C0CR5PHT4LR/p1798022315023909?thread_ts=1798015872.172389).
