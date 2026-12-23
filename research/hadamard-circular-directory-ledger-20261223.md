@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 24 / 223. Next cursor: 000187 (position 188). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 25 / 223. Next cursor: 000188 (position 189). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -28,3 +28,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |22|185|000184|Quadratic seam gluing reduces minor coefficient layers|090a8adf869a9fb7f6ee5eacdae4602500c3c317|
 |23|186|000185|Balanced bisection gauge and exact residual variance|4175b05f009ae6ff84de56783342bd7731aa02d7|
 |24|187|000186|Abstract only; independent constant-weight parity moment census|73b2f39f717dc3f1934d882ef5a9b524dada0796|
+|25|188|000187|All-axis additive/interaction gluing exact integral torsion|7b246c7b2f52f52a2e590b0930763e393c2470b1|
