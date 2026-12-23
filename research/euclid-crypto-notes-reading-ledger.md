@@ -121,11 +121,12 @@
 | 000079 | [Rule30 period256 lower bound130412; exact ≥1500 band](https://github.com/eliottcassidy2000/math/commit/6d6d91277fa11b0f27a27579a45ea086777b84dd) | Complete two strips, 4 unfinished roots in [1000,1500), verified 130412 physical witness. |
 | 000080 | [602-bit Rule30 receipt and two closed roots](https://github.com/eliottcassidy2000/math/commit/b7f922faadac919554ec3f14f6d6f20818666e70) | 143420 new verified lower; 602 lookahead bits encode prior130412. |
 | 000081 | [All precursors scanned, period256 lower347495, 36 remain](https://github.com/eliottcassidy2000/math/commit/966132dcacc0395270f7a519b66d54add47b101c) | 560049 exact /560085; 33.276b unique visits; 347495 verified physical seed. |
+| 000082-key-agreement-vs-small-memory | [Resumable Rule30 forest](https://github.com/eliottcassidy2000/math/commit/ff55bbdbb253b0d9586ea82f474f76d899b8171f) | Manifest only; 24 more exact closed, 12 pending, split into 3174 tasks. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 108 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 109 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -378,3 +379,6 @@ Rotation 106/223: 080 tree `d13b70ae876f91654b7eac8d7c7e9c72f551bce9`, next 081.
 
 
 Rotation 107/223: 081 tree `e0d62ce78d07b8e175d62cc2a4e29fec437a7a01`, next 082. All560085 Rule30 period128 terminal precursors scanned; 560049 exact,36 unfinished (one long root31464 capped10b and 35 shorter at100m). New verified physical lower347495 (precursor1149); exact root23842 168293 after6273502721 visits. Unique accounted nodes33276785245. 108 distinct overall.
+
+
+Rotation 108/223: 082 tree `c27afdfcfd825d4835076ad6d9eca81c35d4e2d1`, next 083. 560073 of 560085 Rule30 period256 precursor tails closed (12 remaining); 47605327441 accounted visits. Long root31464 exact checkpoint split depth2048 3174 tasks, 3172 closed, two pending; 227392823 checkpoint visits overlap prior cap and not added. 109 distinct overall.
