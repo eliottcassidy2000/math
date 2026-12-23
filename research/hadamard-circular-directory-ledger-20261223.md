@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 102 / 223. Next cursor: 000042 (position 43). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 103 / 223. Next cursor: 000043 (position 44). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -106,3 +106,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |100|40|000039|Technology methods excluded; independent [arbitrary-prefix full Hamilton mixed register](https://github.com/eliottcassidy2000/math/commit/69bdd8c7bba1672850f3d01e80b2caba99724cad).|
 |101|41|000040|Technology methods excluded; independent [polynomial safety finite tail decision](https://github.com/eliottcassidy2000/math/commit/7f006deb16310d9be410683e0549125006015334).|
 |102|42|000041|Technology methods excluded; independent [all-order polynomial top rigidity](https://github.com/eliottcassidy2000/math/commit/2fd30ed9fa8644c28fa0e8621cd1f2f6002a0d4d).|
+|103|43|000042|Technology methods excluded; independent [dyadic parity renewal signature and prime replay](https://github.com/eliottcassidy2000/math/commit/689c33f1a651548832799ed4ac47cbfaabe19404).|
