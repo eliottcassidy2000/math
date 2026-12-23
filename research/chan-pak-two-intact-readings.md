@@ -142,4 +142,3 @@ $$
       p=21166166905825185409680679098653,\qquad 7p .
 $$
 The second right port has common factor seven. Here multiplicity is in the intact left blocks, not in distinct right coordinates. The [ordinal transfer](chan-pak-exact-multiplicity.md) gives primitive pairs in both lanes by a different mechanism. The same checker computes both ports, the eight identical profiles and a Lucas primality certificate by exact integer arithmetic. This gives eight nonisomorphic joined tournaments **for each** of these two prescribed integers. It does not show that arbitrary $p,7p$ admit an initial exact hit, nor that the repeated profiles are always primitive. Already $\gcd(H_2,K_2)=5$.
-
