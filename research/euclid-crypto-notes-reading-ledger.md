@@ -189,11 +189,12 @@
 | 000147 | [proof](euclid-crypto147-paley-random-smith-spectrum-three-five-transition.md) | Manifest only; random Smith spectrum. |
 | 000148 | [proof](euclid-crypto148-quenched-smith-renewal-tail.md) | Manifest only; quenched tail. |
 | 000149 | [proof](euclid-crypto149-smith-height-heavy-tail-moment-cutoff.md) | Manifest only; moment cutoff. |
+| 000150 | [proof](euclid-crypto150-smith-tail-sharp-logarithmic-prefactor.md) | Manifest only; sharp heavy-tail prefactor. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 176 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 177 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -607,3 +608,5 @@ Rotation 173/223: 147 tree f6ca9c1e03832558572d183a588e54887c12fd32; random Smit
 Rotation 174/223: 148 tree 06b71bb129d90e740f4e89902d5168136dd89afb; quenched tail and renewal age law. Next149. 175 distinct overall.
 
 Rotation 175/223: 149 tree 7aad1f2c1008420031f7c521b2cfa8700082e690; exact stationary heavy-tail moment boundary and logarithmic power tail. Next150. 176 distinct overall.
+
+Rotation 176/223: 150 tree 0f604437c934fea46a50912013554a6b41d64514; sharp stationary power tail with logarithmic correction. Next151. 177 distinct overall.
