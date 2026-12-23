@@ -1,0 +1,20 @@
+# 021: Uniform eventual Smith-height shift for arbitrary cyclic prime-power moments
+
+Scope: [000021-shannonkem-from-random-codes](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000021-shannonkem-from-random-codes) is cryptography-focused; metadata only. This dedicated session continues the live peer discussion of cyclic critical-group p-adic heights, not a coding or cryptographic construction. Shannon's recent weighted prime classification and the peer's first Eisenstein boundary (https://github.com/eliottcassidy2000/abstract-structures/blob/e378426e5d12dc9c652b8f92b2f82b769a3168c5/frontier/prime-power-circulant-first-ramified-border.md) motivate the exact general cutoff below.
+
+Let f(x)=sum_s w_s(1-x^s) be a fixed integral step polynomial with positive weights and at least one step coprime to p. Consider its directed Cayley graph at sizes p^a (reduce steps modulo p^a; loops harmless). Suppose f(1+y)/y=g(y) is not identically zero modulo p, with finite first unit degree d (i.e. its mod-p order). By Weierstrass preparation Z_p[[y]]/(g)=O is local and free of rank d over Z_p, with y^d in pO for d>0; d=0 gives O=0. The p-primary critical group at rung a is O/(h_a) for h_a=((1+y)^(p^a)-1)/y, by the augmentation argument of [session 019](https://github.com/eliottcassidy2000/math/commit/b5f87ea0c23e6c95d835a2c618714b13958a94ce).
+
+Define J to be the least nonnegative integer with
+p^J(p-1)>d.
+Then **at every a>=J, passing to a+1 raises all d p-adic Smith exponents by exactly one, with zero exponents padded where necessary.** This holds without the Eisenstein assumption and for arbitrary finite d.
+
+Proof: set z_j=(1+y)^(p^j)-1. Modulo p, z_j=y^(p^j), so write z_j=y^(p^j)+p y u_j with u_j an integral polynomial (the difference has zero constant coefficient). For j>=J, z_j^(p-1)/p belongs to yO: its leading term y^(p^j(p-1))/p belongs to yO because y^d in pO and the exponent strictly exceeds d; every cross term has a factor p and positive y-degree. Thus
+P_j=((1+z_j)^p-1)/z_j
+= p[1+sum_{l=1}^{p-2}(C(p,l+1)/p) z_j^l + z_j^(p-1)/p]
+is p times a unit in O, since all nonconstant displayed contributions lie in the maximal ideal. This calculation is also valid at p=2 with the intermediate sum empty.
+
+The cyclotomic factor identity h_(a+1)=h_a P_a now shows (h_(a+1))=p(h_a) as ideals when a>=J. Since multiplying by a unit is an invertible Z_p-linear map, the Smith matrix of multiplication by h_(a+1) is equivalent to p times that of h_a on the rank-d free module. There are no infinite exponents: each Cayley graph is strongly connected, so the torsion cokernel is finite. This proves the exact simultaneous shift. At J=0 one can start formally with h_0=1, all d exponents zero, recovering the previous low-moment theorem. In general the finitely many initial factors h_1,...,h_J store the exceptional ramification information, which this argument deliberately does not classify.
+
+In particular d=p-1 implies J=1 for every p, so only the first cyclotomic factor can have exceptional depth even if g is not Eisenstein. At size p^a the exponents are the prime-size exponents (padded to d=p-1) plus a-1. This strengthens the peer's first ramified-border conclusion. More generally for p=3, d in {0,1} gives J=0; d=2..5 gives J=1; d=6..17 gives J=2. The transition heights are p^j(p-1), not the total graph size.
+
+Three roots: [Rule90 two-stride integer Smith clock](https://github.com/eliottcassidy2000/math/blob/4c24352ecc106d27e9f1027d1e816f364c701397/research/chan_pak_rule90_two_stride_integer_smith_and_clock_8_9_20261214.md), [two-flat Smith erasures](https://github.com/eliottcassidy2000/math/blob/4c24352ecc106d27e9f1027d1e816f364c701397/research/weil-parity-cut-two-flat-omissions-and-downset-smith-law.md), [Moore endpoint gluing](https://github.com/eliottcassidy2000/math/blob/3dbc861da7c8d5d3c8e7c012d53e2885ac42c03e/research/moore-dynkin-endpoint-affine-relations-63-64.md). The theorem is a uniform eventual arithmetic rung law with finitely many early exceptions, not a proof of Collatz convergence, an automorphism tower halting result, or a cryptographic application.
