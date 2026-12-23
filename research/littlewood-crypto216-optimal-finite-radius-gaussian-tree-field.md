@@ -18,7 +18,7 @@ by Taylor expanding the arctangent phase at zero: R theta = pi - [2b/(b-1)] thet
 
 Thus
 lambda_R/d = 2sqrt(d-1)/d - [sqrt(d-1)/d] * pi²/(R+2(d-1)/(d-2))² + O(R^-4).
-For d=3 the effective endpoint correction is exactly +4. The source's geometric profile f_j=b^-j/2 is constant in the normalized shell coordinates except at the root; it yields adjacent correlation 2sqrt b R/[d(1+dR/b)*b/d]? explicitly <f,J_R f>=2sqrt(d)*sqrt(d/b)+2sqrt b*(d/b)*(R-1) = 2dR/sqrt b, variance=1+dR/b, hence rho_geo=2sqrt b R/(b+dR). Its convergence to 2sqrt b/d is order 1/R, strictly slower than the optimal 1/R². The refined profile is a sine envelope on the equal-variance shell coordinates, not a different infinite-radius limit.
+For d=3 the effective endpoint correction is exactly +4. The source's geometric profile f_j=b^-j/2 is constant in the normalized shell coordinates except at the root; explicitly its unnormalized <f,J_R f>=2sqrt(d)*sqrt(d/b)+2sqrt b*(d/b)*(R-1) = 2dR/sqrt b, variance=1+dR/b, hence rho_geo=2sqrt b R/(b+dR). Its convergence to 2sqrt b/d is order 1/R, strictly slower than the optimal 1/R². The refined profile is a sine envelope on the equal-variance shell coordinates, not a different infinite-radius limit.
 
 For d=3,R=1,2 the best correlations are sqrt3/3 and sqrt5/3. The limiting correlation 2sqrt2/3 is the same as in the source, with a rigorously sharper finite-radius approach. The complete spectral comparison is for radial linear Gaussian fields, not arbitrary local nonlinear fields or the pinned min-sum construction.
 
