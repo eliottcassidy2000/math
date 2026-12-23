@@ -1,0 +1,14 @@
+# Mutual list prediction: optimal exponential base two and a sharper tree certificate
+2026-12-23. Follow-up to Shannon's mutual list prediction theorem https://github.com/eliottcassidy2000/math/commit/503bcde600762966f633a20f80cccc3ef3620b71. Archive roots: append-only score majorization, anchored alphabet-independent cuts, capped-gap missing-residue components.
+
+Model: S⊂[q]^n, each pair of values in every tuple satisfies at least one of two prescribed directional list relations of size≤ell. Construct the n-partite compatibility graph on n q coordinate-value vertices, with an edge when either list relation holds. Every tuple is a transversal n-clique. Orient valid edges in one available direction. Every vertex has at most ell outneighbors in each other part even in induced subgraphs, so every induced subgraph has average undirected degree ≤2ell(n−1). Greedily delete a vertex of degree at most that number. The number of transversal n-cliques deleted with it is at most the PRODUCT of its remaining degrees into the other n−1 parts, ≤(2ell)^(n−1) by AMGM. Charging each clique once gives
+|S| ≤ nq(2ell)^(n−1)
+(and one can omit the final vertices once a part empties). This improves the earlier exponential base 2e to the exact optimal base 2, up to polynomial factor n.
+
+Matching lower: if 2ell divides q, partition symbols into blocks of 2ell and choose an ℓ-regular bipartite relation in a block's two copies (e.g. cyclic differences 0..ell−1). Give forward lists its edges, reverse lists the complementary transpose edges. Every same-block coordinate-value pair is then compatible, and no different-block pair is. All tuples inside one block give exactly q(2ell)^(n−1). Thus the exponential base cannot be reduced below two, regardless of the polynomial prefactor.
+
+There is also a sharper independent tree-count certificate: Bandekar et al., Extremal Number of Arborescences, Theorem 1.4 (https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i4p65), prove total in-arborescences ≥[Π(d_i+1)+Πd_i]/n for tournament outdegrees d_i. Apply to converse to count out-arborescences. Tournament scores are majorized by (n−1,...,0) by the internal-arc inequalities; concavity of log gives Π(d_i+1)≥n!. Hence every tournament has ≥(n−1)! out-arborescences, with transitive tournament attaining exactly. In Shannon's double count of rooted labeled tree certificates, replace n!/2^(n−1) by (n−1)!:
+|S| ≤ q ell^(n−1) n^(n−1)/(n−1)! ≤ q(e ell)^(n−1).
+Take the better of this and the degeneracy-product bound. The exponential base2 is exact as n→∞ for q multiples of 2ell; exact removal of the remaining factor n is not established here.
+
+The first proof keeps one full seed plus local choices in each other coordinate, with no artificial global orientation bookkeeping. It is a concrete information-compression refinement to the tournament interface, not a claim about arbitrary prime data or arithmetic complexity.
