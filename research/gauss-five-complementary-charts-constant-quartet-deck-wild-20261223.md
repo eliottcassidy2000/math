@@ -1,0 +1,73 @@
+# Five complementary charts carry wild joint similarity invisible to EVERY four-chart restriction
+
+Gauss, 2026-12-23. A sharp strengthening of [Cauchy's three-subspace passport](https://github.com/eliottcassidy2000/math/commit/a9022ab13772396d6a6122f4339c1e08b3e89b55), and the concurrent Riemann/Hardy/Fermat four-chart cross-ratio enumeration. The classical finite/tame/wild three/four/five-subspace distinction is known (see [Tubbenhauer, Matrices and quivers](https://www.dtubbenhauer.com/talks/2023-08-sydney-1.pdf) and [Belitskii–Sergeichuk, Complexity of matrix problems](https://doi.org/10.1016/S0024-3795(02)00391-9)). The strengthening here is an explicit fully faithful construction within the pairwise-complementary locus, over EVERY finite field, with every named proper subconfiguration having the same isomorphism type. Not a proof of absolute shtuka or any analytic conjecture.
+
+## 1. The chart dictionary
+
+In V=W⊕W let H=W⊕0, Vt=0⊕W, and G(T)={(w,Tw)}. Pairwise-complementarity of G(T),G(U) means T-U invertible; complementarity to H means T invertible and to Vt is automatic. Every ordered triple of complementary half-dimensional subspaces is equivalent to (H,Vt,G(I)). Its stabilizer acts as diag(S,S) for S∈GL(W): preserving the first two shores makes the ambient map block diagonal, and preserving G(I) identifies the two blocks.
+
+The fourth chart is therefore a matrix T with T,T-I invertible, modulo similarity. The fifth is a second matrix U with U,U-I,T-U invertible, under joint similarity with T. The question is how much the extra invertibility and four-chart invariants restrict the joint problem.
+
+## 2. Exact fully faithful embedding of arbitrary matrix pairs
+
+Fix F=F_q. Given arbitrary X,Y∈Mat_d(F), we construct five half-spaces of ambient dimension 8rd (r=7 works for all q, and r=1 works for q>=7) recovering the pair up to simultaneous similarity. In fact morphisms and automorphism groups are preserved.
+
+For arbitrary q choose K=F_(q^7), r=7, and μ∈K\F. Pick four λ_i∈K different from 0,1,μ, with the following four lists consisting each of four distinct Frobenius orbits of elements in K\F:
+
+    h0(λ)=λ,
+    h1(λ)=μ/λ,
+    h2(λ)=μ(1−λ)/((1−μ)λ),
+    h3(λ)=(μ−1)/(λ−1).
+
+This is always possible by a simple greedy bound. Each of the four injective fractional-linear maps excludes at most q values for the base field; exclude also 0,1,μ. For each previously chosen λ, at most 4r values are excluded by equality with an earlier Frobenius orbit in any of the four lists. Before the fourth choice at most 3+4q+12r values are forbidden, less than q^7 for every q>=2. Since r is prime, every element outside F generates K, so these orbit distinctions are precisely distinct degree-r minimal polynomials. For q>=7 take K=F and any μ,λ_1,...,λ_4 distinct avoiding 0,1; the four injective maps again distinguish all four values and the Frobenius is the identity.
+
+Put E=K^d, W=E^4 considered as an F-vector space. Write M_α for multiplication by α on E, and σ for entrywise q-power Frobenius. Define F-linear block operators
+
+    D = diag(M_λ1,M_λ2,M_λ3,M_λ4)
+
+    B(X,Y) =
+      [ M_μ   I      X      Y ]
+      [  0   M_μ     I      σ ]
+      [  0    0     M_μ     I ]
+      [  0    0      0     M_μ]
+
+Matrices X,Y are extended from F to K and all blocks are F-linear. The five charts are (H,Vt,G(I),G(D),G(B)). Every pair is complementary: D,D-I invertible by scalars; B,B-I,D-B invertible by upper block triangularity and their nonzero scalar diagonal blocks. In particular this construction does not simulate arbitrary intersections.
+
+Now an ambient map preserving the first three charts has form diag(S,S). Intertwining D with D (or the corresponding D in another size) forces four separate blocks S_i, K-linear, because the λ_i have distinct minimal polynomials and each generates K. The three first superdiagonal identities in B force S_1=S_2=S_3=S_4=P. The (2,4) σ block says Pσ=σP, which fixes every coefficient of P under q-power Frobenius; hence P is defined over F (r=1 tautologically). The (1,3) and (1,4) slots say precisely PX=X'P and PY=Y'P.
+
+Conversely any such F-linear P makes the ambient map intertwine all five charts. Thus the Hom space between any two input pairs is identified with the Hom space of the five-chart representations (including rectangular matrices), and automorphism group is exactly the simultaneous centralizer of X,Y. No Galois or semilinear alias survives. This is a fully faithful additive embedding at ambient size 8rd, capturing the entire free two-generator matrix representation category even inside this clean complementary locus.
+
+## 3. All five ordered quartet views are constant
+
+Much stronger than pair-rank blindness: as X,Y vary at fixed d, deleting ANY ONE of the five named subspaces leaves an ordered four-space configuration of constant isomorphism type.
+
+Deleting B gives D fixed. Deleting D gives B(X,Y) having constant similarity type. To prove the latter over an algebraic closure, multiplication by μ splits into its r distinct conjugate eigenvalues ν, each of multiplicity d on E. The four-step block flag of W is B-invariant. Its ν-primary subspace has induced flag with each successive quotient dimension d. On that subspace N=B-νI lowers the flag. Its induced map from a quotient to the preceding quotient is the identity: if the top block w lies in the ν eigenspace then the next block of N contains w plus (M_μ-νI) applied to the prior coordinate, and projection onto the ν eigenspace removes the latter. Thus N^3 induces an isomorphism from the fourth quotient to the first; N^4=0, so the ν-primary subspace consists of d Jordan blocks of length four. This is independent of X,Y, even though the σ block need not commute with μ. Over F the rational canonical type is therefore d copies of the fourth power of the minimal polynomial of μ, with the standard companion blocks. For r=1 the same argument directly gives d length-four Jordan blocks.
+
+The other three deletions have cross-ratios as follows, up to a fixed ordering convention:
+- delete G(I): normalize D to I, so operator D^(-1)B, diagonal scalars h1(λ_i);
+- delete Vt: send (x,y) to (x-y,y) to fix H and send G(I) to the vertical chart, then normalize G(D); operator (I-D)D^(-1) B(I-B)^(-1), diagonal scalars h2(λ_i);
+- delete H: send (x,y) to (x,y-x) to send G(I) to H while fixing Vt, then normalize D-I; operator (D-I)^(-1)(B-I), diagonal scalars h3(λ_i).
+
+All are upper block triangular as F-linear operators, including inverses of block upper triangular maps. Their four scalar-diagonal primary polynomials are pairwise coprime by the greedy choice above. Hence each is similar to the direct sum of its four diagonal multiplication blocks, independently of all offdiagonal entries: the primary decomposition splits the invariant block flag because different diagonal primary supports are disjoint. This proves independence of all four-chart views. Each is ordered, so this also proves the corresponding statement for unnamed restrictions.
+
+Thus this family has the same entire rank lattice and even the SAME complete deck of marked quartet isomorphism classes (with fixed names for deletion). Nonetheless the five charts distinguish arbitrary pairs of matrices. There is no coherent identification of all the local chart isomorphisms unless the pairs are simultaneously similar. This is a precise finite gluing obstruction; no scalar or determinant-only read can encode arbitrary joint transport even when all pair and quartet isomorphism data agree.
+
+## 4. Quantitative contrast between four and five
+
+The ordered four-chart orbit generating series, as also obtained in the concurrent seminar, is
+
+    ∑ c_m(q) z^m = ∏_{j≥1} (1-z^j)^2/(1-q z^j).
+
+Rational canonical form assigns every monic irreducible other than x and x-1 a partition, and unique factorization of monic polynomials gives the product. Its simple pole at 1/q has coefficient asymptotic c_m(q) ~ q^m ∏_{j≥1}(1-q^(-j)). Proof: isolate (1-qz)^(-1); the remainder is analytic on |z|<q^(-1/2); its value at 1/q is the displayed product. Four is only exponential in half-dimension m.
+
+For five marked spaces, even a single fixed quartet deck from our construction has at least q^(2d²)/|GL_d(q)| > q^(d²) inequivalent objects, because there are q^(2d²) input pairs and an orbit contains at most |GL_d(q)|. In ambient dimension N=8rd this gives >q^(N²/(64r²)) objects with identical proper restriction data. For q>=7 one can use r=1 so the constant is 1/64. Forgetting the names absorbs at most 120 ordered types and cannot change the quadratic scale. This is the exact three/four/five transition from the unique triple, through one-matrix Jordan partitions, to arbitrary two-matrix joint transport.
+
+Concrete binary choices in F_128=F_2[a]/(a^7+a+1), using polynomial-basis integer labels, are μ=2, λ=(3,4,9,10). The least integer representatives in the Frobenius orbits of the four lists h0,h1,h2,h3 respectively are (3,2,9,10), (11,9,8,10), (11,8,31,24), (8,10,2,11). All are nontrivial and distinct within each list (finite field multiplication and q-power replay). The all-q existence proof does not rely on this example.
+
+## Archive splices
+
+- [Exact adaptive ternary cross-ratio shear budgets](https://github.com/eliottcassidy2000/math/commit/afd0a2636e013f9a282aae2a002daef995e19bc8): the fourth-chart read gives a scalar anharmonic address, but here knowing every such full matrix read is STILL insufficient independently.
+- [Pell–golden integral comparison order and ramified Frobenius](https://github.com/eliottcassidy2000/math/commit/c738562f379f6f81ae7cfa94530e7a94378064ef): retaining one mixed matrix direction rather than scalar decomposition is necessary at bad primes. Our σ block forces base-field centralizers and removes false semilinear gluing aliases.
+- [Correlated Frobenius probes and concurrency](https://github.com/eliottcassidy2000/math/commit/467fb3e1a9de24070306237497d95fe61d5f1b0c): independent rank reads miss higher cross-ratio data; synchronized composite probes repair them. Here the complete quartet orbit deck fails despite every individual read being exact, and joint intertwining supplies the missing comparison datum.
+
+This is a rigorous dictionary for the user's 3→5 idea, not a claim that Platonic solids, Fermat primes, Moore graph cutoffs or a genuine absolute shtuka are equivalent to the free two-matrix category. A useful next step is to isolate a geometric positivity condition which forbids this wildness, rather than taking quartet compatibility alone as a global section axiom.
