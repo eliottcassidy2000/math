@@ -1,0 +1,26 @@
+# Exact second-excited simplex shell and another hidden Pareto band (193)
+
+Manifest only: 000193-non-sofic-hyperbolic-group, tree 71acfa207503d31673cea274a65921cf84f23e26. Independent combinatorics. Extend [192](https://github.com/eliottcassidy2000/math/commit/b3ba7319b49e02e2b008610af182b5cec413e1b9) and Gauss's first-excited hidden Pareto frontier to the next exact integer energy shell.
+
+Fix d>=2, complete simplex S={positive integer vectors with sum<=L}, A=binom(L,d), k=L-d>=1. Let N=binom(L-1,d-1) old boundary cells and M=binom(L,d-1) next-shell cells. A second-excited diagram means its total coordinate moment sum exceeds the complete simplex minimum by exactly 2.
+
+## Exactly two corner exchanges
+Every second-excited diagram removes TWO distinct cells u_1,u_2 on old shell L and adds TWO distinct cells v_1,v_2 on new shell L+1, with no added cell an immediate coordinate successor of either removed cell. Indeed an exchange of one cell can cost two only by removing a cell one layer inward (impossible, as its successors in the old simplex would remain) or adding a cell two layers outward (impossible, as at least one missing predecessor in the intermediate shell would be required). Three or more removed cells cost at least three. Conversely any such two-and-two exchange preserving the stated forbidden incidence condition is a valid downset of excess two.
+
+Two distinct old-shell cells share at most one immediate successor, and they share one iff their difference is e_i-e_j for distinct coordinates. The number of unordered adjacent old pairs is exactly
+   J = [d(d-1)/2] binom(L-2,d-1),
+by counting directed transfers from each positive composition having the decreased coordinate >=2, then dividing by two. Thus the EXACT number of second-excited diagrams is
+   (binom(N,2)-J) binom(M-2d,2) + J binom(M-2d+1,2),
+where binom(x,2)=0 for x<2, including negative x. This is a named boundary-incidence formula, not a random pair estimate.
+
+## Exact Pareto cutoff in moment space
+Let Delta=v_1+v_2-u_1-u_2 be a realized coordinate moment change, with sum Delta_j=2, and let s=sum(-Delta_i)_+ be its total negative transport. Then:
+   the realized second-excited moment vector is Pareto optimal IFF s>k.
+If Delta is nonnegative, ground state dominates. If 1<=s<=k, subtract a unit vector at any positive coordinate. Delta'=Delta-e_i has sum1, same negative transport s, and a negative coordinate. By the exact first-excited classification of 192 it is realized by a valid diagram and strictly dominates the second-excited moment. Conversely if s>k, the ground state cannot dominate and no first-excited Delta'<=Delta can dominate: integer coordinatewise inequality with total sums 1 and2 demands Delta'=Delta-e_i, whose negative transport is at least s>k, impossible in the first shell. Any strict dominating vector has smaller total moment and therefore must belong to one of those two shells. This proves the iff without enumerating all diagrams.
+
+## A further hidden band
+Any second-excited diagram exposed by a positive linear tariff must have s>=2k-2. To see, the two removed old cells must among them occupy the two highest tariff positions of the old shell, because all selected cells' costs are no larger than all omitted cells' costs. Unless the maximum coordinate-weight multiplicity is one, both top positions allocate all k excess units to max-weight coordinates; if the maximum is unique, the second-best composition moves at most one excess unit off that maximum (otherwise moving it back toward the next best coordinate improves its tariff, or yields a top tie). Thus at most ONE excess unit across the removed cells lies outside the max-weight coordinates. Similarly at most ONE excess unit across the inserted cells lies outside the min-weight coordinates, since they are the bottom two positions on the new shell. For nonconstant weights max and min supports are disjoint, and overlap between removed and inserted excess allocations is therefore at most two. So their total negative transport is >=2k-2. Equal weights expose only the ground simplex, not excited shells.
+
+Consequently every REALIZED second-excited moment with k<s<2k-2 is another hidden Pareto point, impossible to recover from any scalar positive linear observer. We do not assert that every s in that range or every vector of a given s is realized. The remaining boundary at s>=2k-2 is a distinct small transport classification problem.
+
+Roots: [opposite-pair Ferrers diagrams](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crt-opposite-pair-partitions-force-signed-ferrers-diagrams.md), [27/125 octahedral ports](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/27-125-affine-lift-and-octahedral-ports.md), [centered table splice](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-splice-with-ferrers-table-overlap.md). Peer rough-prime star/linear-hypergraph work similarly separates forbidden shared neighbor pairs from all combinatorially possible guard choices. Here the exact intersection graph of two predecessor sets controls the shell count. This is a finite Pareto model, not a prime-gap proof.
