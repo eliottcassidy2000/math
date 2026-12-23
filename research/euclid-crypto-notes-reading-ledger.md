@@ -172,11 +172,12 @@
 | 000130 | [proof](https://github.com/eliottcassidy2000/math/commit/091dc23fd0615e868b4d5906700c99494c853a74) | Zero critical Hausdorff measure; manifest only. |
 | 000131 | [proof](https://github.com/eliottcassidy2000/math/commit/a54736df7bb5c58be1233b6314c687f13ab5a5a1) | Sharp logarithmic Hausdorff gauge; manifest only. |
 | 000132 | [proof](https://github.com/eliottcassidy2000/math/commit/bc1cd6e9d4028d96dde7737fe8f3b8a6c3a97c8d) | Exact second logarithmic gauge; manifest only. |
+| 000133 | [proof](https://github.com/eliottcassidy2000/math/commit/22275cc81d6a92f19020a5f6f579fd5c56bc548a) | All finite iterated-log gauges; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 159 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 160 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -556,3 +557,5 @@ Rotation 156/223: 130 tree a5950ebf97ebbd164988316f23070f0b1c21a883; zero critic
 Rotation 157/223: 131 tree 007952c1d470d51597966ca5299c75661c0fda16; sharp log power Hausdorff gauge zero through exponent1/infinite above. Next 132. 158 distinct overall.
 
 Rotation 158/223: 132 tree 93269bc98b072fa83de407e78c49f8bfeb195521; sharp second-log Hausdorff measure threshold. Next 133. 159 distinct overall.
+
+Rotation 159/223: 133 tree 92c3e67aa30763f209b54797fe4bba4889ca2a94; every finite logarithmic gauge family closed. Next 134. 160 distinct overall.
