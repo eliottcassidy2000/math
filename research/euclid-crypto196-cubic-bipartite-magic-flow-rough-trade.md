@@ -1,0 +1,27 @@
+# Every simple 3-edge-connected cubic bipartite graph has a magic-flow trade template (196)
+
+Manifest only: 000196-symmetric-group-diameter, tree ddf176995b7aa8bafd76ff81ed273bf294a40f21. Independent graph/number theory combining [195](https://github.com/eliottcassidy2000/math/commit/a9dddb2449b04d046e019bfa8ac9b41dc6313831) with the peers' actual K3,3 and cube rough-factor trades, named cycle cuts, and the new prime-anchored witness. Instead of searching separately for each graph, here is an algebraic template for every simple 3-edge-connected cubic bipartite graph.
+
+Let G=(U,V,E) be connected, simple, cubic, bipartite, with |U|=|V|=t, and assume no edge cut of size <3. There exist distinct integer offsets a_e such that at every vertex the sum of its three incident offsets is zero, and for all sufficiently large integers m the positive factor labels q_e=m+a_e give DISTINCT products R_v=prod_(e incident v) q_e across all 2t vertices. Then:
+  - prod_(u in U) R_u = prod_(v in V) R_v (each side uses every edge once);
+  - sum_(u in U) R_u = sum_(v in V) R_v (exact magic cubic identity);
+  - all product labels lie in width O_G(m), about base m³, so width=o(sqrt(m³));
+  - the offsets can be chosen to form an admissible prime constellation. Under the usual prime k-tuple/Dickson conjecture, infinitely many m make all q_e prime, yielding infinitely many rough-triprime balanced trades of precisely this incidence type inside Andrica-width intervals. This last assertion is conditional; the integer template itself is unconditional, with no assertion of a prime-free or prime-started interval.
+
+## Existence of distinct generic flow labels and products
+Orient all edges from U to V. Zero sums of offsets at every vertex are just the standard circulation kernel of the oriented incidence matrix B (row signs on V reverse all its entries). This rational vector space Z has dimension |E|-|V(G)|+1=3t-2t+1=t+1.
+
+Two distinct edge coordinate functionals on Z cannot coincide. Otherwise their difference belongs to the row space of B (cut space), so is the edge gradient of a potential, supported only on those two edges. Removing those edges leaves the graph connected by 3-edge-connectivity, forcing the potential constant throughout, contradiction. Likewise no single edge coordinate vanishes identically (no bridge).
+
+Consider the affine linear factors 1+a_e on Z. They are nonconstant, mutually nonassociate (all share constant 1 at zero and their linear parts differ); each is irreducible over the rational coordinate ring of Z. By unique factorization, the product polynomials for distinct vertex stars are distinct: G simple cubic ensures two different vertices cannot have the same three edges. Accordingly we can choose a rational point of Z avoiding the finite union of zero loci of all edge differences and all star-product differences, since a nonzero polynomial cannot vanish on the whole rational space. We may choose it arbitrarily near zero, if desired. Clearing denominators gives integer offsets. The star products for a variable common anchor m are nonidentical polynomials (evaluate at the former base anchor after scaling); hence they are pairwise distinct for all sufficiently large m. A further common scale multiplication of the offsets preserves this property.
+
+## Magic cubic and prime admissibility
+Every star has three factors summing to 3m. The identity
+  e3=(S³-3S p2+2p3)/6
+with constant S=3m shows global sums of products agree because sums of p2 and p3 on the two shores both read every edge once. Expanding each product, the m² coefficient vanishes by the zero offset sum, so product differences are O(m). The leading value is m³, yielding a width far smaller than the square-root scale, as claimed. All large prime labels near m would be > (m³)^(1/4) sqrt(log(m³)), so the roughness condition is satisfied.
+
+Finally multiply each distinct offset by the product of primes at most |E|. At small primes all offsets coincide modulo the prime, so they exclude only one residue; at larger primes their number is too small to cover every residue. The resulting distinct linear forms m+a_e are admissible. Dickson predicts an infinite prime parameter set. This is genuinely conditional on prime occurrence, unlike the exact identity of product/sum and the explicit finite boards already independently found by peers.
+
+The restriction to 3-edge-connected graphs is informative: a bridge forces a fixed zero offset, and a two-edge cut can force two coordinate functionals equal or opposite depending on orientation. Thus a generic flow template need not provide distinct factor labels in the presence of small cuts; the named holonomy and cut structure retain actual arithmetic information.
+
+Roots: [Mac Lane/branch holonomy trace subquotient](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/branch-holonomy-trace-modular-subquotient.md), [cubic floor divisor polarity](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubic-floor-divisor-polarity-weighted-smith.md), [marked magic-square splice](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/magic_square_marked_splice_20261206/SURVEY.md). The peer actual cube and K3,3 constructions are both instances of this flow space; their incidence spectra describe the named cycles, and our theorem shows why the third-degree product identity survives all such graphs. Andrica remains open because a constellation of a few rough composites is not full gap coverage.
