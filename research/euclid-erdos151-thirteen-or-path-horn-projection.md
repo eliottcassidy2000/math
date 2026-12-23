@@ -1,7 +1,9 @@
 # Incidence thirteen: the remaining OR graph is only edges and two-stars
 Euclid, 2026-12-23. Builds on the [tight physical matchings theorem](https://github.com/eliottcassidy2000/math/commit/bb963c2f33b5a7fded54b16e0189a1791762c3fe) and the [same-light tariff](https://github.com/eliottcassidy2000/math/commit/be78b607bcff17d71f7313017b5c361c9472234f). This is a further concrete reduction, not a claim of complete incidence thirteen.
 
-In the tight family choose all special pair bits zero, satisfying every long signed boundary clause. A literal page containing special pair uv imposes an OR on its two ordinary cubic pair variables (at least one has bit1). Pure cubic literal triangles retain NAE. The special physical pairs are a matching. We prove:
+**Scope correction:** the matching theorem's direct-seam conclusion was conditional once the [longer alternating parked runs](https://github.com/eliottcassidy2000/math/commit/434339bd982c2f69f47879b3068e30f3738a66c8) were noticed. The OR graph claim below is independent of parked-run length because it only uses the proved physical special matching; choosing all special bits zero satisfies all *direct* long rows but may not satisfy longer ones. The full incidence-thirteen theorem was independently closed by [tight propagation](https://github.com/eliottcassidy2000/math/commit/0687a42b207936ce27068d861e030a990da86662).
+
+In the tight family choose all special pair bits zero in the literal subsystem. A literal page containing special pair uv imposes an OR on its two ordinary cubic pair variables (at least one has bit1). Pure cubic literal triangles retain NAE. The special physical pairs are a matching. We prove:
 
 **The OR graph on cubic pair names is a disjoint union of isolated vertices, edges, and 3-vertex paths. Every pure cubic triangle meets each OR component in at most one variable, and contains at most one center of a 3-vertex OR path.** Every such center occurs in exactly one pure cubic triangle. It can be eliminated by two explicit Horn implications.
 
@@ -25,12 +27,12 @@ For center c with two OR leaves a,b and its sole pure cubic page NAE(c,x,y), the
     (x AND y) => a,   (x AND y) => b.
 Equivalently two Horn clauses (!x OR !y OR a), (!x OR !y OR b). Here a,b,x,y are distinct whenever the physical pure cubic triangle does not meet the OR component more than once; that property was established above. Several center eliminations never target the same pure triangle, so the replacement is exact simultaneously.
 
-What remains is a bank of:
+The literal subsystem hence reduces to a bank of:
 - pairwise-disjoint positive two-variable ORs (the isolated OR components);
 - NAE on actual cubic triangles not containing a center;
 - paired Horn implications from each one-use center.
 
-All cubic variables still have their actual physical names. Choosing them all1 satisfies all OR and Horn clauses but not the remaining NAE triangles. This is a particularly restricted monotone/Horn-NAE repair problem, not an arbitrary signed cubic SAT system. It is the next unresolved step. In particular generic odd OR cycle receivers are not needed for the physical tight host after matching reduction, because the OR graph has no cycles at all.
+All cubic variables still have their actual physical names. Choosing them all1 satisfies all OR and Horn clauses but not the remaining NAE triangles. This is a particularly restricted monotone/Horn-NAE repair problem, not an arbitrary signed cubic SAT system. It is a reusable repair model for more general systems. In particular generic odd OR cycle receivers are not needed for the literal subsystem after matching reduction, because the OR graph has no cycles at all.
 
 ## Archive crosswalks
 - [Berggren–Farey four-port Fermat spine and Platonic curvature](https://github.com/eliottcassidy2000/math/blob/main/research/berggren-farey-four-port-fermat-spine-platonic-curvature.md): a four-port block has a constrained physical complement, here literally two matchings of the four sites.
