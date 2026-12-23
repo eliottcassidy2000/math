@@ -162,3 +162,25 @@ $$
 indices after rounding. Each remaining port is primitive. The strict power margin in the proof of (2) absorbs the factor $D$, so the same $N^{0.629}$ lower bound holds in these rescaled boxes. This gives a direct version of the local loss calculation on each individual line.
 
 **OPEN.** The same growth theorem produces many actual right ports inside the right rectangle. There are order $N$ possible ports there, so two sets of size $N^{0.629}$ can still avoid each other. Independence would predict many hits but has not been established. The sharp missing input for this construction is a single actual right port among the returned candidates. A sufficient condition is fewer than $N^{0.629}$ absent primitive right ports in this rectangle. The [symmetric matching bound](chan-pak-prime-port-matching.md#dimension-as-probability) gives a different sufficient condition with a constant allowed hole fraction.
+
+## The reversed edge as a question
+
+The concurrent [independent-question theorem](chan-pak-exterior-questions.md#independence-with-one-question-already-specified) gives a sharper interpretation of the prime and sevenfold split. The [intact block result](chan-pak-independent-questions.md) allows every compatible fixed modulus for a homogeneous block. Here the single reversed edge breaks homogeneity. Ask of a uniformly chosen Hamilton path whether it uses that edge. The two fibers have sizes $hb$ and $2uv$. Before realization the same question can be asked on the disjoint union of two formal sets of these sizes.
+
+For primitive ports the maximum entropy in nats of an independent question is exactly
+$$
+           \log\gcd(hb,2uv)=\log\gcd(h,v)+\log\gcd(b,u).
+$$
+Indeed independence requires answer probabilities whose denominators divide both fiber sizes. Uniformly splitting both fibers into their gcd many parts achieves the bound. The last equality holds prime by prime, since $h,b$ are odd and a prime cannot divide both coordinates of a port. Thus only a divisibility relation **across** the two ports can supply entropy after removing common divisors **within** each port.
+
+**Arithmetic proportions.** In any symmetric sector with $I>0$ from the [matching count](chan-pak-prime-port-matching.md#how-many-answers-survive-the-arithmetic-conditions), fix an odd prime $\ell$ and let $N$ tend to infinity through odd multiples of $\ell$. Among the $D$ directed primitive matches the limiting fractions are
+$$
+ \Pr(\ell\mid u)\longrightarrow\frac1{\ell+1},\qquad
+ \Pr(\ell\mid v)\longrightarrow\frac1{\ell+1},\qquad
+ \Pr(\ell\nmid uv)\longrightarrow\frac{\ell-1}{\ell+1}.
+$$
+To prove the first assertion, restrict the outer sum in equation (5) of the matching count to $u$ divisible by $\ell$. All absolute error bounds remain valid. In the totient mean the coefficient $4/\pi^2$ is multiplied by $1/(\ell+1)$, since summing $\frac12\sum_{d\mid u,\ d\ {\rm odd}}\mu(d)/d$ with that restriction replaces the local factor $1-1/\ell^2$ by $1/\ell-1/\ell^2$. Partial summation and the same Möbius inversion on the right preserve the factor. Now use symmetry and disjointness. If $\ell$ divides both $u,v$ it also divides $hb$, contradicting primitivity.
+
+At $N=7p$ with $p$ a large prime all coordinates here are less than $p$. The entropy is $\log7$ on the two cross classes combined, asymptotically one quarter of matches, and zero on the other three quarters. At $N=p$ it is zero everywhere. These are proportions of arithmetic matches, with no assumption about which ones are realized. In the [volume checker](../04-computation/experiments/chan_pak_port_volume.py) at $N=7000021$ and $(L,R,\lambda)=(0.46,0.8,0.6)$ the exact counts are $3508,3508,21372$, respectively.
+
+**All three alternatives survive construction at the left.** In the asymmetric corollary for $7p$ there are at least $N^{0.629}$ one-ended matches of each type separately. For the first require $(u,h)\equiv(0,1)\bmod7$, for the second $(1,0)$ and for the third $(1,1)$. Then every primitive completion lies in the desired class by (1) of the matching note. To see that these requests cost only a constant factor, (5) here also gives uniform residues of $u$ modulo $7$ and $7\ell$ for each unguarded odd prime $\ell\ne7$ up to $k$. The same cosine argument works for every nonzero frequency of a composite modulus coprime to all weights, with the run length bounded in terms of the full modulus. Thus after conditioning on $u$ modulo seven the expected reciprocal sum **excluding seven** still has the stated bound. Restrict $j$ to one class modulo seven for the requested $h$. Its step is now a unit at all other unguarded odd primes, and the number of trials still dominates $\omega(u)$. This proves the claim with the same strict exponent margin. The presence or absence of this independent question alone cannot decide whether the other endpoint occurs.

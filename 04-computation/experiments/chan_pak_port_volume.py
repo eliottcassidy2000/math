@@ -46,6 +46,29 @@ def check_shell():
     print("Nonprimitive endpoint iff composite for every odd N from 3 to", top)
 
 
+def bridge_groups(n):
+    """Directed primitive matches in the 46/80/6 sector, by cross divisibility."""
+    from collections import Counter
+    groups = Counter()
+    assert n % 7 == 0
+    for u in range(1, isqrt(80**2*n//10000)+1):
+        if 10000*u**2 < 46**2*n:
+            continue
+        for h in range(1, u+1, 2):
+            if 10*h < 6*u or gcd(h, u) != 1:
+                continue
+            b = (n * pow(h, -1, 2*u)) % (2*u)
+            v = (n-h*b)//(2*u)
+            if not (46**2*n <= 10000*v*v <= 80**2*n and
+                    6*v <= 10*b <= 10*v and gcd(b, v) == 1):
+                continue
+            assert gcd(h*b, 2*u*v) == gcd(h, v)*gcd(b, u)
+            assert u % 7 or v % 7
+            groups["u" if u % 7 == 0 else "v" if v % 7 == 0 else "neither"] += 1
+    assert groups["u"] == groups["v"]
+    print("Bridge classes", n, dict(groups))
+
+
 if __name__ == "__main__":
     check_shell()
     for l, r, a, bound in [(50, 100, 0, 32049), (46, 80, 6, 13523),
@@ -53,3 +76,4 @@ if __name__ == "__main__":
         rho = lower(l, r, a)
         assert rho > F(bound, 100000)
         print((l, r, a), "lower bound on I/B", rho, "approx.", float(rho))
+    bridge_groups(7*1000003)
