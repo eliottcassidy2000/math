@@ -1,5 +1,8 @@
 # Triangle-free incidence thirteen: same-light double overloads also close
 
+> **Correction, 11:54 UTC:** the local no-shared-light-port result is valid, but adjacent parked triangles may share a light pair while their high pairs are disjoint, e.g. uv|a and ab|u. The length-two/three bound in Section 3 is withdrawn. The same-light theorem is proved by Weil's stronger strictly subunit prices for every non-double-hot pair ([proof](https://github.com/eliottcassidy2000/math/commit/244d522472930eb45446b255d4c8f6df9711df90)), avoiding nonliteral tight rows in the same-light case. Hardy gives a valid two-strand parked-run cutoff of 16 pages ([proof](https://github.com/eliottcassidy2000/math/commit/434339bd982c2f69f47879b3068e30f3738a66c8)). Fermat subsequently closed the entire physical triangle-free incidence-13 theorem by independent tight propagation ([proof](https://github.com/eliottcassidy2000/math/commit/0687a42b207936ce27068d861e030a990da86662)). The census and positive-incidence idea remain valid; the path-length shortcut is not a proof.
+
+
 2026-12-23. Refines our [one-sided overload refund](littlewood-erdos151-thirteen-one-sided-overload-refund.md).
 **Theorem:** a minimal nonselector with triangle-free links of incidence
 at most 13 must have a codegree-four pair overloaded at BOTH endpoints,
