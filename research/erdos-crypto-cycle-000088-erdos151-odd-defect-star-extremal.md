@@ -1,0 +1,26 @@
+# Erdős #151: odd defect star and exact extremal recursion at n=4k+3
+
+Cycle 155/223, 000088 opening title only, independent graph combinatorics. Complement the [4k+1 even-degree result](https://github.com/eliottcassidy2000/math/commit/d31b586229d8f5f97f04e1a680480d822cf03c79) with the other odd-size parity.
+
+For n=4k+3, k>=1, set d=2k+1. The sharp mono bank size is binom(n,3)-(n d²-1)/2. Indeed mixed triangles = (n d²-sum_i(deg_i-d)^2)/2, and parity prohibits zero deficiency. Attainment given below. Normalize global color by requiring the unique exceptional red degree to be HIGH, d+1, others d. The maximum normalized fibre among sharp banks is **3*2^k**. Its isomorphism types correspond exactly to **ordinary unlabeled graphs on k vertices**, NOT graphs up to complement. This contrasts with [087](https://github.com/eliottcassidy2000/math/commit/d31b586229d8f5f97f04e1a680480d822cf03c79), where complement is identified and the maximum is 2^k.
+
+Proof: a neutral edge has opposite rows outside its endpoints. A red neutral edge requires endpoint degree sum n, a blue one sum n-2. In the high-degree representative only red neutral edges touching the unique exceptional vertex are possible. Thus the neutral-edge graph F at a maximum-flippability center is a star K_(1,a) (or empty). The full-fibre theorem [065–066](https://github.com/eliottcassidy2000/math/commit/f2cced26acd70292cd44cc1ece6ee00b4469d137) gives (a+1)2^b, where b intrinsic disjoint discordant blocks have no F incidence. The affine exception at n7 has five mono lines, NOT sharp (sharp four), so creates no exception here. The exceptional degree vertex cannot be in a discordant block even when F empty: opposite pairs in the red P4 have equal outside adjacency and equal internal degree.
+
+After removing b disjoint blocks, each residual vertex has lost 2b red contacts. The residual has r=4l+3, l=k-b, ordinary degree 2l+1, exceptional degree 2l+2. Hence a<=2l+2. The fibre size is <=(2l+3)2^(k-l), strictly less than 3*2^k for l>=1, so maximum requires b=k, a=2.
+
+Construct all equalities: take k intrinsic red P4 blocks and residual three-vertex red path (center exceptional high). Between pairs of blocks choose either checkerboard on opposite-pair partitions. Within each block, residual center chooses the red-diagonal pair in red; the two leaves choose the blue-diagonal pair in red. This yields all required degrees and both center-to-leaf edges individually neutral. It is forced: residual has degree profile (2,1,1), and each block's red-diagonal pair must choose just one residual red neighbor, which must be the center for both star edges to be neutral. Thus there are no other extremal forms. The star's partial matching graph is a three-vertex path, with exactly one maximum-flippability center in each cube component; there are 2^k such centers per bank.
+
+In the high-center chart, each block has distinguished red and blue opposite pairs. Relabeling centers acts only by permuting blocks and preserving pair types. Global complement takes a high representative to a low one; it cannot identify distinct high maximum-flippability centers via a relabel (degrees distinguish them). One can move along the neutral star and then complement, but the resulting states have lower flippability and are not centers. Any bank isomorphism must carry maximum-flippability centers to such centers; intra-block four-switches preserve the external checkerboard labels. Hence the $K_k$ checkerboard sign graph is taken modulo vertex permutation ONLY, without complement. Conversely every graph relabel lifts. This is the parity-dependent recursive metric promised in 087.
+
+Exact labeled extremal bank count:
+    C = n!/(24^k k! 3!) *12^k *2^binom(k,2)*3    (high centers),
+    banks=C/2^k.
+- n=7, normalized fibre 6, high centers 1260, labeled banks 630
+- n=11, normalized fibre 12, high centers 4989600, labeled banks 1247400
+- n=15, normalized fibre 24, high centers 108972864000, labeled banks 13621608000
+- n=19, normalized fibre 48, high centers 10137091700736000, labeled banks 633568231296000
+- n=23, normalized fibre 96, high centers 3446935565184663552000, labeled banks 107716736412020736000
+- n=27, normalized fibre 192, high centers 3871598026815414101606400000, labeled banks 60493719168990845337600000
+Direct exhaustive n7 independent replay of all 1,048,576 complement-normalized K7 edge colorings found exactly 5670 sharp selectors, 2520 sharp banks: 1890 singletons and 630 six-state fibers, agreeing with formula. In particular at n11 the maximum12, n15 maximum24, with 2 and 4 unlabelled extremal types respectively (ordinary graph counts at k2,k3, versus 1 and2 at n9,n13).
+
+Three archive roots: [quadratic saturation pure-star classification](https://github.com/eliottcassidy2000/math/commit/303b3585213ffa0d9ab0d1f59d227591b1001124), [THM-1555 exact regularity deficiency](https://github.com/eliottcassidy2000/math/commit/c42528531c5ec98c6487753488597bfec688e489), [cubic singleton-star matching deficiency](https://github.com/eliottcassidy2000/math/commit/6f08768cdcab281273a49e0e6a4bd5611f303b9f). Here the singleton parity defect produces one star, and the remaining four-blocks encode a smaller arbitrary graph. Sharp color-pair selector families only; #151 general remains open.
