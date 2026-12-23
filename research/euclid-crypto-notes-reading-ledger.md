@@ -203,11 +203,12 @@
 | 000161 | [proof](euclid-crypto161-interval-toeplitz-exact-nodal-inertia.md) | Manifest only; exact nodal inertia. |
 | 000162 | [proof](euclid-crypto162-multi-arc-toeplitz-multiplicity-transition.md) | Manifest only; multi-arc multiplicity. |
 | 000163 | [proof](euclid-crypto163-cyclic-arc-first-order-symmetry-splitting.md) | Manifest only; Dynkin endpoint splitting. |
+| 000164 | [proof](euclid-crypto164-single-endpoint-odd-jet-symmetry-splitting.md) | Manifest only; odd-jet splitting. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 190 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 191 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -649,3 +650,5 @@ Rotation 187/223: 161 tree 92f059aaafc6822f2d81ebec03273f1c430db6f3; complete To
 Rotation 188/223: 162 tree 3a3b3cc1b1a1c531d05963fc1afc6ef00627b862; sharp topology-component multiplicity and cyclic sector splitting. Next163. 189 distinct overall.
 
 Rotation 189/223: 163 tree 543122b0de5d40f08d75b0144829126bb96fd762; exact first-order Dynkin path splitting. Next164. 190 distinct overall.
+
+Rotation 190/223: 164 tree 916b66a9070ea7bbf9181503eaa7c8ac3c612803; one-endpoint all-orders odd-jet splitting and exact constants. Next165. 191 distinct overall.
