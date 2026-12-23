@@ -98,11 +98,12 @@
 | 056 | [Exact cap-two Ducci two-step max](euclid-crypto056-cap-two-ducci-two-step-exact-max.md) | All n run-count formulas and growth exponent2/3; public math |
 | 057 | [All-depth cap-two cyclic maximum](euclid-crypto057-all-depth-cap-two-ducci-maxima.md) | Exact growth t/(t+1), eventual perfect pattern and dyadic formula; no decoding analysis |
 | 058 | [Rank2 exact Ferrers tariff](euclid-crypto058-rank-two-ferrers-exact-tariff.md) | All-order weighted crown and exact maxima; public matrix geometry |
+| 059 | [Rank-three 64-cell Ferrers threshold](euclid-crypto059-rank-three-ferrers-64-square-threshold.md) | Exact rank≤3 max18, 2 transpose classes; public Fano geometry |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 85 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 86 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -288,3 +289,5 @@ Rotation 82/223: 056 tree `62675d5a54effd0660de3f3c86b1e9007594b5d7`, next 057. 
 Rotation 83/223: 057 tree `550caf259ef85c0d56ee19dfc5c333a52947fff7`, next 058. Sharp exponent t/(t+1) every fixed depth, eventual max at repetitions1 0^t for n multiple t+1; leading constant t+1 if dyadic else1. Exact dyadic binomial formula; finite nondyadic exceptions checked. 84 distinct overall.
 
 Rotation 84/223: 058 tree `dcaa2eaa849af02e585d48df35247323582df416`, next 059. Rank≤2 exact square Ferrers max k² even, k²+1 odd exception n9=18. Unique large optimizer multiplicities; n8 rank2 max16 vs global20. All weighted triples n≤36 and scalar bound through50. 85 distinct overall.
+
+Rotation 85/223: 059 tree `52d72dc0e4fdb0753af9e501d2309b3df41c31c7`, next 060. 8x8 Ferrers rank budget 0,0,16,18,20 for ranks≤0..4. Rank3 max18 and exactly2 row/col-permutation types transposes. 44 row GL3 orbits,132132 profile pairs,263431 orders, direct8! witness. 86 distinct overall.
