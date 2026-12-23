@@ -1,0 +1,14 @@
+# Lap 85: asymmetric dyadic spacing makes one Hamilton count an injective word register
+
+Cursor 000024-eitherkem-decoding-or-lwe; operational material excluded. Independent tournament combinatorics. Three roots: [balanced overlap deletion tail](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-clock-overlap-tail-deletion-guarantee.md), [valuation profile copy](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/consecutive-prime-cones-copy-monotone-valuation-profiles.md), [two overlap card inverse](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-table-overlap-two-card-inverse.md).
+
+For a binary word w of length ℓ≥1 on an ordered transitive shore, write H(w) for the one-apex Hamilton count of lap 84, A=Σ_i w_i 2^(ℓ−i) (forward marked digit), and B=Σ_i(1−w_i)2^(i−1) (reverse-complement marked digit). Let e=1−w_1+w_ℓ, the two exterior adjacency corrections. Pad w by p leading ones and r trailing zeros, p,r≥1. Then exactly
+  H(1^p w 0^r)=2^ℓ(2^p−1)(2^r−1)+B(2^p−1)+A(2^r−1)+H(w)+e.
+Proof: lap 84 is equivalently H=1+Σ_{i<j} x_i(1−x_j)2^(j−i−1)+# adjacent 10. Decompose the weighted inversions into prefix/suffix, prefix/local, local/suffix, local/local. The geometric sums are the three products displayed; the only extra adjacent 10 are at the two joints. This explains the shared product/carry mechanism of the older 998001 digit-trick tradition without identifying unrelated quantities.
+
+Take t=ℓ+3, p=t, r=2t, P=2^t. The single count is now the four-digit signed integer
+  H=2^ℓ P³+(A−2^ℓ)P²+(B−2^ℓ)P+C,
+  C=2^ℓ−A−B+H(w)+e.
+All coefficients below the leading term have magnitude strictly less than P/2; indeed 0≤A,B<2^ℓ, 0≤e≤2 and H(w)≤2^ℓ−1 by summing all possible weighted inversion terms and adjacent terms. Center the remainder of H modulo P to recover C, divide and center to get B−2^ℓ, divide and center to get A−2^ℓ. Its binary expansion (with leading zeros) reconstructs every label of w. The forward/reverse registers have been separated just by dyadic spacing, not extra physical observations. Therefore on exactly ℓ+3t+1=4ℓ+10 tournament vertices this family has at least 2^ℓ pairwise distinct Hamilton counts. Balanced p=r, by contrast, has identical values for w and reverse-complement w (A and B exchange, e,H(w) unchanged). The spacing is what removes that ambiguity.
+
+All values are odd from the cycle expansion and at most 2^(4ℓ+9)−1 by the same global bit-word bound. In particular this construction supplies at least a constant times X^(1/4) attainable values below X along its geometrically spaced scales (and hence for all large X by monotonicity). This resembles Gauss's residue-complete spine in spirit but is complementary: explicit bounded-magnitude injective code, not complete residue coverage or Chan–Pak. 
