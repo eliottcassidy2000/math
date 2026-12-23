@@ -1,0 +1,23 @@
+# 018: Exact first and second weight of the complete triangle XOR board
+
+Scope: [000018-pke-from-three-xors](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000018-pke-from-three-xors) is cryptographic construction material. Manifest only inspected. Our independent pure problem is the three-XOR triangle map on tournament edge bits, not any encryption construction, algorithm, or security argument.
+
+Let x be binary marks on the edges of K_n and form triangle marks y_{abc}=x_ab+x_ac+x_bc. The linear image C is the space of triangle vectors satisfying every tetrahedron's sum-zero condition. Indeed fixing a root v and setting x_vi=0, x_ij=y_vij reconstructs all other triangles by the tetrahedron equations. Thus dimension C=binom(n-1,2), kernel is the n-1 dimensional cut space (switch the vertex to kill its incident edges). This is the full labelled triangle bank, independent of the chosen orientation interpretation.
+
+## Exact first and second weights
+
+For n>=5 the two smallest distinct nonzero weights in C are n-2 and 2n-6. Every first-weight mark is the syndrome of one edge; every second-weight mark is the syndrome of two incident edges.
+
+First: given y_abc=1, each outside vertex d forces an odd number of y_abd,y_acd,y_bcd via the tetrahedron equation; hence at least 1+(n-3)=n-2 nonzero triangles. One edge flip attains it. If equality holds, each outside vertex supplies exactly one choice of the three pairs and all other triangles are zero. Any two outside vertices must choose the same pair, else the tetrahedron consisting of that pair and these two vertices has odd sum. Thus equality is exactly the syndrome star of the common edge.
+
+Second: for any nonzero syndrome of weight w<=2n-6, choose a root v incident to at most floor(3w/n) marked triangles, by averaging. The root gauge above gives a graph of r<=floor(3w/n)<=5 marked edges, with the same syndrome. For such a graph E, the exact syndrome weight is
+w = r(n-2)-2 sum_i C(deg_E(i),2)+4 triangles(E).
+This is inclusion-exclusion for parity of the 0,1,2,3 marked edges inside each triangle. Since each pair of distinct marked edges is incident at most once, sum_i C(deg,2)<=C(r,2), so
+w>=r(n-r-1).
+The r=1 case has weight n-2. The r=2 case gives w>=2n-6, with equality iff the two edges share a vertex. For n>=7 and 3<=r<=floor(6-18/n), one has r(n-r-1)>2n-6: r=3 requires n>=7, r=4 can occur only n>=9, r=5 only n>=18, and the inequalities then hold directly. Thus there are no other possibilities. At n=5 the average root count is <=2. At n=6 the remaining r=3 equality requires all three edges pairwise incident but no triangle, i.e. a three-edge star; switching its center changes it to the complementary two-edge star inside the five available neighbors, without changing its syndrome. This completes the classification including n=5,6.
+
+The number of first-weight words is C(n,2). For n>=6 the number of second-weight words is n*C(n-1,2), because two distinct incident-edge pairs have symmetric difference of at most four edges, not a nonempty cut (which has >=n-1 edges). At n=5 equal syndromes can arise from complementary pairs in a four-edge star, and only from those (the minimal cuts have size4). So the second multiplicity is 5*C(4,2)/2=15. At n=4 the first weight is2 and the next distinct weight is4: the all-one tetrahedron syndrome. The next-dimensional first/second transition is therefore exact rather than a raw number of tilings.
+
+The minimum distance n-2 gives the standard unique-decoding radius floor((n-3)/2) for the abstract triangle syndrome code; no algorithm or practical verification procedure is asserted. The more interesting named fact is that the first two layers are single-edge and adjacent-edge seam geometry, with n=5 retaining a complementary-pair identification.
+
+Three archive roots: [tournament tiling common commutator](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/tournament-common-commutator-and-projective-comparison-fiber.md), [Petersen missing torsion bit](https://github.com/eliottcassidy2000/math/blob/main/research/m05-petersen-tournament-seam-code-and-seven-point-torsion-repair.md), [binary comparison seam](https://github.com/eliottcassidy2000/math/commit/ffecbdc7f88ae19111e8cf8f399b0c11022ce207). Peer work on the marked four-dimensional kernel of tournament matrix multiplication (619f05bf746561494da2e8e65d662d3817c36c53) is a complementary ambiguity dictionary: the triangle bank has exactly a cut-space kernel, whereas their product bank has a different exterior kernel. No relation to the cryptographic construction is claimed.
