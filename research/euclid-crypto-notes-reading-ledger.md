@@ -161,11 +161,12 @@
 | 000119 | [proof](https://github.com/eliottcassidy2000/math/commit/9f6483a50b8fc7d4deae6db719063d674a6dde25) | Exact full-orbit distance and spectrum; manifest only. |
 | 000120 | [proof](https://github.com/eliottcassidy2000/math/commit/439a01c8f23875aab3897484951da73cb4432d28) | Simultaneous metric lift and optimal abstract dimension; manifest only. |
 | 000121 | [proof](https://github.com/eliottcassidy2000/math/commit/e26ca0e9099288204948302a68c462d06f123e90) | Period-four physical lift dimension; manifest only. |
+| 000122 | [proof](https://github.com/eliottcassidy2000/math/commit/93fa936aaf730e0adff47043d35ca690689aba37) | All-depth physical orbit dimension; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 148 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 149 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -523,3 +524,5 @@ Rotation 145/223: 119 tree 122840f7cd36f72f1fb95b787ac2a930531988c3; exact full-
 Rotation 146/223: 120 tree baa4e28e1a097c2a7d13f4f4d5dfe2dcf6fbdb9d; isometric simultaneous physical section and sharp abstract Hamming length. Next 121. 147 distinct overall.
 
 Rotation 147/223: 121 tree c5dd3e29a4240b74d92d27d67bf8210fe08733c1; exact period-four physical dimension and general time-XOR imbalance. Next 122. 148 distinct overall.
+
+Rotation 148/223: 122 tree 483bf20bf2efa4291e0e0db5a3685b8712ae7412; exact minimum physical active orbit coordinates equals quotient rank. Next 123. 149 distinct overall.
