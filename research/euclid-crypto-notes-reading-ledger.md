@@ -135,11 +135,12 @@
 | 000093-no-early-degree-falls | [Fifth-generation mod-four gauge](https://github.com/eliottcassidy2000/math/commit/52fc92642a4cadd034269577b42354451422b5fe) | Manifest only; exact mod4 survival fractions, simultaneous augmented GF2 cycle ranks. |
 | 000094-sponge-quantum-indifferentiable | [All-depth dyadic theorem and 799056 witness](https://github.com/eliottcassidy2000/math/commit/33c084d9a9e51681b6658d7aba081b8a0247db9c) | Manifest only; exact 2-group spectral theorem, 17² half-factorization, new physical witness. |
 | 000095-quantum-collisions-need-memory | [Sixth-layer orbit projection census](https://github.com/eliottcassidy2000/math/commit/e7f6811f99cff219274b7a95244ee69589cd07b4) | Manifest only; 65535 topologies, period4 exactly7^4, full marked orbit2^26. |
+| 000096-shamir-prime-field-leakage-resilient | [Sixth-generation affine kernel limits](https://github.com/eliottcassidy2000/math/commit/c080c0a5083d388cbccf009fff8b2c49b6abcc3b) | Manifest only; class-two cycle group exact all 65535 signed topologies and three mod4 fractions. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 122 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 123 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -434,3 +435,6 @@ Rotation 120/223: 094 tree `d9fb772824f4e39e567a24e98583d11003e9c4df`, next 095.
 
 
 Rotation 121/223: 095 tree `760cde4881d150a59f22ee5a1e27649c2bd206c8`, next 096. Exact additive-fiber cycle basis theorem and sixth-layer all65535 topology profiles. Periods1/2/4 counts8496/54638/2401; full orbit2^26. Eight direct checks. Four physical roots still running; accounted198016417067. 122 distinct overall.
+
+
+Rotation 122/223: 096 tree `0675dbd8556e75262a3670390d501b417f968adc`, next 097. Sixth ambient exact survival limits 6800230543711/35184372088832 (mod4=0), 415126993/2147483648 (=2), 13451/65536 odd. Class-two affine cycle kernel, 776160 viable masks, all2401 period4 topologies no odd gauge; eight direct sums match. 123 distinct overall.
