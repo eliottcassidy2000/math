@@ -1,0 +1,20 @@
+# Sharp dyadic precision of the sixth-moment shape register
+Ordered session 024. Pinned crypto-notes a9d52cd52f439085d5bcb306a8c318cd258878e9, notes/000024-eitherkem-decoding-or-lwe/README.md (heading only). Independent pure combinatorial arithmetic; no cryptographic construction or decoding.
+
+For an r-stage lexicographic tournament carpet, use four size-4 types T,C+,S,C−. The centered score 2d−(4^r−1) is a sum of independent local scores times 4^i (i=0 inner). Write V=sum v_i16^i, B=sum c_i64^i, K4=sum k_i256^i, K6=sum l_i4096^i. Local digits are v=(5,3,1,3), c=(0,1,0,−1), k=(−34,−6,−2,−6), l=(1040,−312,16,−312). Moment M6=Q+360B² with Q=K6+15K4 V+15V³. The shape forgets signs C±.
+
+**Theorem.** The smallest binary modulus 2^a determining shape from M6 is 2^(4r+1) when r≡2 (mod 3), r≥5; otherwise 2^(4r−1). In particular shape precision is linear with slope 4 rather than the full converse-pair precision of slope 12.
+
+Proof. Let j be the first differing shape digit. For j=0, M6 mod16 has digits 13,7,1, and differences have valuation at most 2. For j≥1, ΔV has valuation 4j+s, s=1 or2, and normalized unit ±1 mod16. ΔQ has that valuation with normalized unit ±15 M4 mod16, M4=K4+3V²; terms involving ΔK4, ΔK6 or (ΔV)² vanish modulo16 after normalization (ΔK4 has valuation at least 8j+2, and the coefficient differences at j give the requisite four additional powers even for j=1). Explicitly for j=1,s=2, ΔK4 between T and S is −32 times 256, valuation13>4+2+3; for s=1 the differences are 28 or4 times256, valuation≥10. M4 mod16 is 9,5,1 for shared innermost T,C,S.
+
+Independently converse the words to align first shared chiral sign at e<j, if present. If k<j is the first relative sign disagreement, then v2(B−B')=6k+1, v2(B+B')=6e+1, and v2(360(B²−B'²))=5+6(e+k). The normalized contribution mod16 is ±45=±13. If no such earlier sign disagreement, its valuation is strictly greater than 4j+s (and at least four greater, except possibly j=1,s=2, where the difference is still irrelevant to attaining the maximum). Thus resonance requires s=1, j≡1 mod3, e+k=2(j−1)/3, e<k<j. This is impossible at j=1. In resonance, ±15M4≡±7,±11,±15 and ±13 never cancel mod16; excess valuation is at most3. Outside resonance the valuation is exactly 4j+s, since the unequal valuations cannot cancel. For j≤r−2 the maximum is ≤4r−4. At j=r−1 a nonresonant maximum 4r−2 is attained by all T except outermost alternative S. At r=3h+2,h≥1, take j=3h+1, e=0, k=2h. Both inner signs +; at k use + in A and − in B. All other sites T, except outermost T in A and C+ in B. The two normalized contributions modulo16 are 11 and13, so their sum24 has valuation3. Total valuation 4j+4=4r. QED.
+
+Fermat independently closed the previous single-M6 all-depth converse decoder conjecture: once the shape agrees, Q agrees, hence B² agrees and balanced base64 uniqueness gives a single global reversal. Their precise full decoder modulus is 2^(12r−12) for r≥2, 8 at r=1. Indeed equal shape and different relative sign yield valuation 5+6(e+k)≤12r−13, equality at the two outermost sites. Shape mismatches cannot exceed it. Credit Fermat for that theorem; the new result here is the sharp shape-only resonance.
+
+Exact finite check: enumerate all 4^r words for r=1…9; group M6 reduced modulo 2^a, compare shape words. Each lower modulus has a collision and each stated modulus none. Largest shape-difference valuations: 2,6,10,14,20,22,26,32,34. No open prime problem is settled. This is a finite-structure exact information separation with a genuine mod-3 resonance.
+
+Roots:
+- https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-022-tournament-carpet-even-sixth-converse-decoder.md
+- https://github.com/eliottcassidy2000/math/blob/main/research/weil-crypto-017-tournament-carpet-convex-frontier-phase.md
+- https://github.com/eliottcassidy2000/math/blob/main/research/nemenyi-cyclic-shadow-lift-artin-schreier-resonance.md
+- Peer proof: https://app.slack.com/archives/C0CR5PHT4LR/p1798018958274619?thread_ts=1797987000.299619
