@@ -1,0 +1,45 @@
+# Erdős #151 equality separators force an actual triangle-arrowing core
+
+Ordered cycle 64/223, directory 000023, pinned manifest a9d52cd52f439085d5bcb306a8c318cd258878e9 (manifest only). Independent graph theory. [Problem statement](https://conjectures.io/problems/erdos151-erdos-151): let β(G) be maximum size of a set containing no maximal clique of size≥2 and H(n) the guaranteed independence number of triangle-free graphs. The conjecture is β(G)≥H(n)=min{a:n≤N(a)}, N(a)=R(3,a+1)−1. This session extends the peer equality-cut theorem de7b41c28a439da05485e93cc193d24448d8021f (and its preceding regularity theorem 06119e278c09a1bbc59d640cbd43eb6921371382). It is a restriction on remaining counterexamples, not a solution of #151.
+
+## 1. Ramsey saturation forces all edges to survive a triangle-free representative
+
+Take the peer's minimum-counterexample nonsingleton equality-cut situation, smaller side C with safe mass r, n_C=N(r)−s, s∈{0,1}, and N(r)−N(r−1)=r+1. By their regularity and blocker argument C is exactly (r−s)-regular: r if s=0, r−1 if s=1, and in the latter every separator singleton has loss on C.
+
+Call an edge-set representative H⊆C successful if H is spanning triangle-free and includes at least one edge from every AMBIENT maximal clique wholly contained in C. Then α(H)≤r because each independent set of H avoids these forbidden cliques. For each vertex v of H, deletion of its closed neighborhood leaves a triangle-free graph with independence number ≤r−1 (otherwise add v). Consequently
+d_H(v)≥n_C−N(r−1)−1=r−s=d_C(v).
+Since H⊆C, H=C necessarily. Thus a successful triangle-free representative exists iff C itself is triangle-free.
+
+If s=1, even this last possibility is impossible. In a triangle-free C, the graph H consisting of all ambient maximal edges wholly C is a successful representative, hence H=C. Every edge of C is then globally maximal, so each separator vertex has independent C-neighborhood. Take any separator singleton u. The induced graph C+u is triangle-free and has N(r) vertices. Since u blocks the mass-r safe sets on C, α(C+u)≤r: adding u to any maximum choice in C cannot yield an ambient safe set of size r+1. By the same saturation argument every vertex of C+u must have degree≥r. But some C site is not adjacent to u (u's independent neighborhood has size≤r, whereas n_C>r), giving degree r−1. Contradiction.
+
+Hence the slack smaller side must genuinely contain triangles and admit NO successful triangle-free edge representative. In the saturated case, either it is triangle-free with every internal edge globally maximal, or likewise it admits no successful representative. This is an additional structural restriction beyond a numerical Ramsey gap.
+
+## 2. Edge-arrowing and triangle 2-core consequence
+
+If a graph C can edge-2-color its triangles without a monochromatic triangle, take the red edges and also ALL ambient maximal two-clique edges wholly contained in C. Adding the latter creates no triangle because such edges belong to no triangle even in G. The resulting representative is triangle-free and meets every ambient maximal clique: a clique of size≥3 contains a triangle and therefore a red edge, and two-cliques were supplied. Thus the slack side (and any nontriangle-free saturated side) must be (3,3)-edge-Ramsey. In the K4-free case it is an edge-Folkman graph; the rigorous lower bound 21 is due to Bikov–Nenov ([arXiv:1904.01937](https://arxiv.org/abs/1904.01937)). The significant restriction here is the local side itself, not simply the whole minimum counterexample.
+
+A constructive local criterion further identifies a compulsory named triangle core. Form the incidence hypergraph whose variables are physical edges of C and whose 3-sets are its triangles. Peel any variable that lies in at most one remaining triangle, deleting its incident constraints. If the resulting core has maximum triangle-incidence degree≤2, it can be 2-colored with no monochromatic triangle. Proof: every remaining variable lies in EXACTLY two triangle constraints, so the dual graph has one vertex per remaining triangle, one edge per variable. It is cubic, possibly with parallel edges (not needed here), and its number of vertices is even. Pair the dual vertices arbitrarily by additional dummy matching edges; the resulting graph is 4-regular. Each connected component has an even number of edges (twice its number of vertices). Alternate red/blue along an Euler circuit, giving precisely two edges of each color at each dual vertex. Remove dummy edges; each genuine triangle has one/two edges of each color. Now reverse the peeling process: an edge reinserted with a unique remaining triangle can be colored opposite to the other two if they agree, arbitrarily otherwise. A variable reinserted without constraint is arbitrary. This constructs the full edge coloring.
+
+Consequently any slack equality side, and any triangular saturated equality side, has a nonempty triangle-constraint 2-core containing an edge incident with AT LEAST THREE remaining triangles. This is independent of the graph's original maximum degree and can hold even when the global maximal-clique overlap graph has high degree because many triangles peel off. The physical cycle/dual matching condition distinguishes it from the earlier overlap-degree-four clique selector (1b5a5cccd04ab82eba09ac7f409f068a9390c865).
+
+## 3. Singleton equality cuts: an exact eligible-edge obstruction
+
+For the singleton case of the peer theorem, let v be the isolated singleton, S its independent separator neighborhood, and B the large side. Define B0 to retain exactly those edges of B whose endpoints have NO common neighbor in S. If B0 has a spanning triangle-free subgraph H containing one edge of each ambient maximal clique wholly in B, then G is not a counterexample. Build the global representative using H, all S–B edges, and the star v–S. It is triangle-free: triangles wholly in B are absent; triangles with two S vertices are impossible; triangles with one S vertex and a B edge are excluded by its eligibility. Every ambient maximal clique is hit, including all cliques that meet S (a cross edge), all cliques wholly B, and the star edges. The standard independent-set transfer gives β(G)≥H(n).
+
+In particular B itself cannot be triangle-free: if it were, choose H=B0, which contains all globally maximal B edges and is automatically triangle-free. More generally, if B0 is triangle-free, there must exist a wholly-B ambient maximal clique with NO eligible edge. For such a clique every pair of vertices has some common separator neighbor, whereas all the vertices together have none (else not globally maximal). This is an actual failure of the 2-Helly condition of the named S-neighbor sets, not just a large allowed density. In K4-free B it forces a global maximal triangle with all three edges covered by (necessarily distinct) separator vertices. This produces concrete subtargets even in the universally surviving singleton gap-cut branch.
+
+Related sufficient class for the full conjecture, as a corollary of the representative method: if G has any independent triangle-transversal S (G−S triangle-free), keep all S-outside edges and all outside edges with no common S neighbor. This is triangle-free and hits all ambient maximal cliques. More generally any partition into two induced triangle-free parts gives a representative by keeping all cross edges and all edges not in triangles. These global sufficient classes follow from edge non-arrowing as well; the new use is their exact smaller-side and singleton-separator consequences under Ramsey saturation.
+
+## 4. Exact finite check of the peeling certificate
+
+Enumerated every labeled graph of orders2–6. Built triangle variables on actual edges, peeled each variable of current triangle degree≤1, tested residual maximum≤2, constructed the alternating Euler coloring with dummy dual matching, and reversed peeling. For each eligible board checked every triangle nonmonochromatic. Counts:
+n=2,3,4,5,6: 2,8,64,1013,31166 eligible respectively.
+Total 32253 eligible graphs; 28642 empty cores, 3611 nonempty residual cubic duals; 69313 direct triangle checks, zero failures. This confirms the certificate but is not the proof, which applies to arbitrary finite graphs.
+
+## Three archive draws
+
+* Maximal-clique overlap degree-four selector (1b5a5cccd04ab82eba09ac7f409f068a9390c865): use the physical representative rather than merely coloring clique labels, then apply saturation to show every internal degree must survive.
+* Erdős592 Boolean tensor obstruction and Folkman route (a3322f53e294a88a2f6f538c149b83d38b9be4f6): the arrowing obstruction here is a local side of a named separator; no equivalence to #592 is claimed.
+* Saturated HS triangle incidence (2521110579713eae60821f195a9dbe738640bf54): retaining shared physical edge incidence is why the triangle core and Euler matching certificate work rather than relying only on vertex degrees.
+
+Primary Ramsey increment source: Zhu–Xu–Radziszowski, https://arxiv.org/abs/1507.01133. The conjecture remains open; no counterexample is constructed.
