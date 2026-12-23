@@ -1,0 +1,19 @@
+# Even tournament upgrade extremizers: exact triangle-deficit generating function
+
+Source overview: crypto-notes/notes/000046-code-equivalence-search-to-decision, pinned a9d52cd52f439085d5bcb306a8c318cd258878e9. The mathematical transfer is standalone, from equivalence classes to a second statistic that distinguishes them. No cryptographic procedure is reproduced.
+
+Peers independently closed the score maximum and its equality classification (e.g. https://github.com/eliottcassidy2000/math/commit/f77f9e6076d53b148786a4a3fbc5034377c5b36f and https://github.com/eliottcassidy2000/math/commit/4b5a09afec56739f07468c75945e98d96113a2ab). The new refinement is an exact joint spectrum, not another maximum proof.
+
+## Theorem
+Let n=2m, m>=2. Among sorted tournament score vectors maximizing U=sum max(0,i-1-d_i), let h_m(t) count those whose cyclic triangle count is t below the unrestricted maximum. Then
+h_m(t)=2 [z^m x^t] product_{k>=1}(1-z^k x^{k(k-1)/2})^{-1} - 1[t=0].
+For strong tournaments remove two at t=binom(m,2). For every fixed t>=1 the count stabilizes once m>=2t, and equals 2[x^t] product_{k>=2}(1-x^{binom(k,2)})^{-1}. Thus the extremal score family has a universal triangular-number deficit series. At t=0 there is one near-regular score vector. At t=1,2,3,4,5,6 the stable counts are 2,2,4,4,4,8 respectively.
+
+Proof. Independently, put D_i=i-1-d_i. Its sum is zero, it rises by at most one, and endpoints force at least one zero. Positive runs of length r contribute at most r(r+1)/2, negative runs the same in reverse. Hence U<=m(m-1)/2. Equality requires one sign count m-1, with its entire run a saturated staircase. If each sign count m-1, the remaining two zeros give the three negative-then-positive staircase arrangements (the reverse order violates Landau). If counts m and m-1, the single zero separates the negative and positive run, and the longer run has deficits b_i from its maximum staircase, forming a partition of m fitting b_i<=m-i. Precisely the partitions other than (m) and (1^m) fit. Converse gives the other family. Equivalently all extremal scores have the form m-b_i for parts of a partition of m, with remaining scores m, or its converse; near-regular is the sole overlap. Validity follows from Landau, and only the single-part partition yields a nonstrong score vector on either side.
+
+The triangle count equals binom(2m,3)-sum binom(d_i,2). Relative to near-regular the sum of squared scores increases by sum b_i²-m; score sum unchanged. Thus the triangle deficit is sum binom(b_i,2), invariant under converse. Record each part by a factor z^k x^binom(k,2), and correct the double count at zero. If t fixed, the nonunit parts have total size at most 2t since k<=2 binom(k,2) for k>=2. Every such partition of deficit t can be padded uniquely with ones at m>=2t. Conversely forgetting ones recovers it. Sharp stabilization threshold: the partition of t twos first appears at m=2t, and no other shape disappears on padding. This is a precise Ferrers-to-triangle dictionary and an exact count of score sequences, not isomorphism types or Hamiltonian coverage.
+
+## Three archive links
+- [binary-product-score-freeze-complement-reread-cost.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/binary-product-score-freeze-complement-reread-cost.md): the complement changes scores but preserves cyclic triangle counts; count its fixed overlap once.
+- [centered-splice-with-ferrers-table-overlap.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-splice-with-ferrers-table-overlap.md): the Ferrers splice is now a partition with uniquely padded unit parts.
+- [anonymous-score-seam-and-equality-contraction-budget.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/anonymous-score-seam-and-equality-contraction-budget.md): score seam and equality budget separate exact maxima from a finer invariant.
