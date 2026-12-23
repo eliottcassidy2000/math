@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 65 / 223. Next cursor: 000005 (position 6). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 66 / 223. Next cursor: 000006 (position 7). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -69,3 +69,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |63|3|000002|Field implementation excluded; independent [Lucas prime-index Pisano split, 521 and 384](https://github.com/eliottcassidy2000/math/commit/5f4adff485867a22bf0d0322847fc86041752cce).|
 |64|4|000003|Implementation excluded; independent [tournament triangle product Boolean/integer rectangle gap](https://github.com/eliottcassidy2000/math/commit/a7b800c1b5fd1189d787a5d686017bb7db23a7f4).|
 |65|5|000004|Implementation excluded; independent [Pell-golden tensor trace and mixed Frobenius defect](https://github.com/eliottcassidy2000/math/commit/c738562f379f6f81ae7cfa94530e7a94378064ef).|
+|66|6|000005|Protocol methods excluded; independent [exact rank-profile and Mallows distribution](https://github.com/eliottcassidy2000/math/commit/3ebda4883bac03cfcd96705a85182c2ef17f2ebc).|
