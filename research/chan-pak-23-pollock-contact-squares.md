@@ -9,7 +9,8 @@ differing at one apex contact realize \(L,L+2\) with
 Both can be put on either requested side. More generally we may prescribe
 \(L\equiv z\bmod M\) for any odd \(z\) and fixed positive \(M\), at cost
 \(O(M^C X^{1/3})\) for an absolute constant \(C\). This is uniform for
-\(M\le X^\delta\) for some absolute \(\delta>0\). The order is \(O(\log X)\).
+\(M\le X^\delta\) for some absolute \(\delta>0\). The order is \(O(\log X)\). Section 7 also gives a cube-root window
+with an exact sevenfold companion and an additional condition for residues.
 
 **PROVED.** On a separate sequence of scales, one of the same two endings
 realizes a commuting square of **single** contact changes at every
@@ -267,7 +268,10 @@ It is the vanishing mixed difference that supplies the fourth corner.
 The row switch touches \(a\), the column switch touches \(b\).
 A pair of bits of the **same** apex has strictly negative mixed
 coefficient by the [weighted cut formula](../05-knowledge/results/chanpak_all_contact_cut_response_and_no_induced_plus_two_20261209.md).
-Thus the physical choice of the two directions matters.
+Thus the physical choice of the two directions matters. Compare the
+[three matchings on the four letters](chan-pak-contact-tetrahedron.md)
+for the stronger restrictions when the two bits at each growing site
+vary freely. Section 6 uses matchings on the four *outputs* instead.
 
 The first square already occurs at \(n=35,\ k=4\), even though the
 sufficient bound \(m\ge E\) is much larger. The rows are
@@ -391,6 +395,52 @@ The actual table is
 Both readings in each column use the same suffix. This identifies
 a matching of the four counts, without an implication for a Hamiltonian
 path of the square-sum graph on a full interval.
+
+## 7. A cube-root window with an exact sevenfold companion
+
+The independent [change of marked vertex](chan-pak-remarking-23-and-seven.md)
+recovers (2) for ending 0. It also gives two additional profiles that
+together admit the same approximation argument. Here the edit is internal
+to a marked core.
+
+**PROVED, using the finite A and B profiles in that note.** For every
+large \(X\), on either requested side we can realize **all three**
+\[
+                         p,\quad p+2,\quad 7p
+\]
+by strong tournaments, with \(p,p+2\) on that side of \(X\) and \(7p\)
+on that side of \(7X\), and \(|p-X|\ll X^{1/3}\). The first two boards
+differ by one arc. We may also prescribe \(p\equiv z\bmod M\) for odd
+\(z\), provided \(7\nmid M\) or \(z\equiv5\bmod7\), with the same
+\(O(M^C X^{1/3})\) convention as in section 3.
+
+Use (2) with \((h,t,r,K)=(29,91,29,49)\) and \((77,371,77,215)\).
+The ordinary profiles for the upper readings have only \(K\) increased
+by two, and those for the sevenfold boards have all parameters scaled
+by seven. The two scale intervals overlap and cover every phase by
+\[
+ \frac{91^2}{29}<\frac{371^2}{4\cdot77}<
+ \frac{120^2}{29}<2\frac{91^2}{29}<\frac{448^2}{4\cdot77}.
+\]
+The factor four is an allowed dyadic rescaling of the second interval.
+
+Apply sections 2 and 3. Only the exceptional conductors dividing \(h\)
+need checking. For the first profile, \(120\) is a unit modulo 29.
+For the second, \(448\) is a unit modulo 11 but vanishes modulo seven.
+Thus the nonconstant character tests reduce to a unit times
+\(1+2^{8+c+2j}\) modulo 29 or 11, including the conductor 77 after
+cancelling seven. The expression cannot vanish at two consecutive
+indices, since the power changes by a factor four. This gives exponential
+decay by taking the product over the independent bits. The remaining
+characters are constant modulo seven on the second profile, where
+\(p\equiv215\equiv5\bmod7\). Their phase agrees with the requested
+residue under the stated hypothesis. This proves the uniform version.
+The restriction on \(M,z\) is for this two-profile covering argument.
+The first profile alone has no such restriction on its own range.
+
+The checker recomputes the profiles from the marked adjacency masks,
+checks both dilation choices for each profile, and tests placement with
+\(p\equiv23\bmod 4\cdot11\cdot29\cdot61\) in all four cases.
 
 **OPEN.** The contact pairs give sub-square-root placement for the
 ordinary count and arbitrary finite residue control. They do not

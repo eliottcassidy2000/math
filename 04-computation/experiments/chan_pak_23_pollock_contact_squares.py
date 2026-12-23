@@ -6,6 +6,9 @@ from chan_pak_binary_contact_windows import address, b, beats, by_slots, by_subs
 CORES = (
     ('1030', '1130', 9, 41, 7, 23),
     ('013322', '013222', 23, 71, 23, 37),
+    # A and B have arbitrary marked cores. See check_seven().
+    (None, None, 29, 91, 29, 49),
+    (None, None, 77, 371, 77, 215),
 )
 
 
@@ -50,7 +53,7 @@ def check_profiles():
         for i in range(6):
             for j in range(i+1, 6):
                 check(beats(old, i-2, j-2) == beats(new, perm[i]-2, perm[j]-2), (i,j))
-    for i, (lo, hi, h, t, r, k) in enumerate(CORES):
+    for i, (lo, hi, h, t, r, k) in enumerate(CORES[:2]):
         for e, w in [(0, lo), (2, hi)]:
             check(profile(w) == (h, t, r, k+e), w)
             for n in range(257):
@@ -160,10 +163,11 @@ def check_inverse():
     print("exact inverse and both dyadic families passed")
 
 
-def baseline(X, residue=23):
+def baseline(X, residue=23, choices=(0,1)):
     """Construct a cube-root approximation. X must be sufficiently large."""
     options = []
-    for i, (_, _, h, t, _, _) in enumerate(CORES):
+    for i in choices:
+        _, _, h, t, _, _ = CORES[i]
         j = (X*h//(t*t)).bit_length()-1
         power = 1 << j
         margin = min(X*h-power*t*t, power*(t+h)**2-X*h)
@@ -197,9 +201,9 @@ def baseline(X, residue=23):
     return i,n,w,c,r
 
 
-def select(X, residue, M, digits):
+def select(X, residue, M, digits, choices=(0,1)):
     """Find a marked pair in the specified palindrome band, or return None."""
-    i,n,w,c,r = baseline(X, residue)
+    i,n,w,c,r = baseline(X, residue, choices)
     mask = (1 << w) | (1 << (w-c))
     if (H(n,i)-residue) % 4:
         n ^= mask
@@ -209,7 +213,7 @@ def select(X, residue, M, digits):
         a = n ^ (z << (w+4)) ^ (rev(z,digits) << (w-c-4-digits+1))
         value = H(a,i)
         if (value-residue) % (4*M) == 0:
-            for tag, suffix in enumerate(CORES[i][:2]):
+            for tag, suffix in enumerate(CORES[i][:2] if i < 2 else ()):
                 check(by_slots(word(a,suffix)) == value+2*tag, (i,a))
             return i,a,value-X
     return None
@@ -230,6 +234,36 @@ def check_matchings():
             x = 85824625 + a*65564 + 2*j
             check(by_slots(word(n-128*a, suffix)) == x, (a,j))
     check(2*85824625 + 65564 + 2 == 13104**2, 'diagonal')
+
+
+def check_seven():
+    from chan_pak_remarking_23_and_seven import A, B, A7, B7, data
+    for i, pair, tags, big, mask in ((2, A, 118, A7, 502), (3, B, 222, B7, 478)):
+        _, _, h, t, r, k = CORES[i]
+        for j, rows in enumerate(pair):
+            check(data(rows, tags) == (h,t,h-r,k+2*j), (i,j))
+        check(data(big,mask) == (7*h,7*t,7*(h-r),7*k), i)
+    check(91**2*308 < 371**2*29 < 120**2*308 < 2*91**2*308 < 448**2*29, 'seven')
+    seen = set()
+    for j in range(768):
+        X = (256+j) << 192
+        i,n,w,c,r = baseline(X, choices=(2,3))
+        seen.add((i,c))
+        check(abs(H(n,i)-X)**3 <= 1000**3*X, (i,j))
+        if i == 3:
+            check(H(n,i) % 7 == 5, n)
+    check(len(seen) == 4, seen)
+    seen = set()
+    for j in range(768):
+        X = (256+j) << 192
+        i,n,w,c,r = baseline(X, choices=(2,3))
+        if (i,c) not in seen:
+            seen.add((i,c))
+            hit = select(X, 23, 11*29*61, 21, (2,3))
+            check(hit is not None and hit[0] == i, (i,c,j))
+            print("seven", j, i, c, hit[1], hit[2])
+        if len(seen) == 4:
+            break
 
 
 def check_placement():
@@ -254,4 +288,5 @@ if __name__ == '__main__':
     check_squares()
     check_inverse()
     check_matchings()
+    check_seven()
     check_placement()
