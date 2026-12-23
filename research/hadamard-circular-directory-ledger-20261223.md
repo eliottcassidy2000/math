@@ -211,3 +211,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |206|146|000145|Technology methods excluded; independent [missing second-largest critical rank](https://github.com/eliottcassidy2000/math/commit/c13be2b9506a56f74f2e406aa2c1f3ae900408c0).|
 |207|147|000146|Technology methods excluded; independent [Weil missing third-largest rank](https://github.com/eliottcassidy2000/math/commit/488993633baaeb8457e72b216ecfebb40fcad424).|
 |208|148|000147|Technology methods excluded; independent [sixth-degree offset exception](https://github.com/eliottcassidy2000/math/commit/47f10dc52d6d280fed3f11739fbf6ab496c36cfe).|
+|209|149|000148|Technology methods excluded; independent [doubled Smith square law](https://github.com/eliottcassidy2000/math/commit/be57f897869e18e304487f830ade6d7fcb48aa3f).|
