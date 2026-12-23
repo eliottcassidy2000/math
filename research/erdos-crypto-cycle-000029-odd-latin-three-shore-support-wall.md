@@ -1,0 +1,26 @@
+# Cycle 96/223 — 000029: Odd Latin three-shore support wall
+
+Source inspiration: pinned 000029 title mentions three XOR. Only the independent pure combinatorial problem below is considered. It directly extends the previous conditional Moore binary Latin grid and relates to peer minimum support classifications.
+
+Let L be an arbitrary Latin square of odd order m=2k+1>=3. Given binary labels a_i,b_j,c_s on its three families of lines, form Y_ij=a_i+b_j+c_{L(i,j)} over F2. Regard the output as a binary subset of the m² cells. The set of all outputs has dimension 3m−2. Its smallest positive support size is at least k+1, and the bound is attained **if and only if** L contains a Latin subsquare of order k. More precisely the supports of size k+1 are in bijection with those subsquares. This is an exact obstruction geometry, independent of any probabilistic model.
+
+## Proof
+For output zero, summing every row (m odd) shows a_i is constant. Likewise b,c; the sum of the three constants must vanish. Thus the kernel has dimension 2 and the rank claim follows.
+
+Take a nonzero output of weight w<m. Each family contains at least one empty line and at least m−w empty lines. All empty rows have the same label by row parity; the same holds for columns and symbols. Subtract these respective three constant labels from a,b,c to make all empty-line labels zero, and write the unchanged output as Y=delta+a+b+c. Summing one empty line of each family gives delta+B+C=delta+A+C=delta+A+B=0 in F2, where A,B,C are the three label sums. Hence delta=0. In an empty row every column label equals the corresponding symbol label, so the numbers of marked columns and symbols are equal. Empty columns similarly show the three counts are equal, say r. Here r>0 since output nonzero. Each marked line has odd output parity (because delta=B+C=0 in the normalized chart), so r<=w and w≡r mod2.
+
+Fix a marked column. Every empty row in that column meets a marked symbol, and all these symbols are distinct. Thus r>=m−w. Combining gives w>=ceil(m/2)=k+1.
+
+If w=k+1, the inequalities leave r=k or k+1; parity forces r=k+1. Every marked line contains exactly one output cell, every unmarked line is empty. There are k unmarked lines in each family, and in the k×k unmarked row/column rectangle every symbol must be unmarked. This rectangle is a Latin subsquare of order k. Conversely for any such subsquare mark exactly its complementary rows, columns and symbols. In the mixed rectangles two labels are marked so output is zero. In the complementary (k+1)² square, each row has k unmarked symbols (since its k entries in the other column block are necessarily marked symbols); thus it has precisely one marked symbol, producing precisely one output cell. Same for columns and symbols. Weight k+1 follows. Its empty lines recover the original subsquare, establishing the bijection. QED.
+
+## Explicit sharp family every odd order
+Take label blocks A={0,...,k−1} and B={0,...,k}, regarded as disjoint alphabets. A×A uses addition mod k in A. The two rectangular mixed blocks use addition mod k+1 in B, with the A label treated as its numerical integer. In B×B put B(i+k mod k+1) on the diagonal; off-diagonal put A((j−i mod k+1)−1). Each row/column sees every symbol once: the B-side mixed block omits exactly the one diagonal symbol, and off-diagonal differences run through 1..k. This proves sharpness at every m, including order29 (wall 15).
+
+## Exact controls
+Enumerate all 2^(3m−2) outputs by fixing the first row and column label to zero, toggling each basis line mask with Gray code and counting popcount. For order m=3,5,7 respectively, cyclic addition table has minimum 2,5,7, with 9,15,21 minimizers; the explicit subsquare family has minimum 2,3,4 with 9,4,1 minimizers. Total across both families 1,065,216 outputs including zero. The obstruction is not a scalar dimension: same dimension at each order but different minimum positive support. If a conditional Moore57 max-overlap grid has a 15-cell syndrome of this form, its actual Latin square must contain an order14 subsquare. No assertion that the Moore grid exists or contains this subsquare.
+
+## Archive roots and peer connection
+- [Cubic anchored spectrum and Latin owner gate](https://github.com/eliottcassidy2000/math/commit/133bd12f3ff05224b6b06fa2f62a7855239be43a): named Latin outputs, not pooled labels.
+- [Tiling modular atoms](https://github.com/eliottcassidy2000/math/commit/39119a85d87b9b144bb8bc1d228a7baf2d921a2b): seam parity and geometric crowding now give a precise subsquare seam.
+- [June tournament parity sectors](https://github.com/eliottcassidy2000/math/commit/5bfd341176e3429a06def0e8a1ec632b5ac880f6): addition certifies multiplication; summing an odd number of cells isolates each physical line label.
+- [Our preceding minimum binary Moore triangle](https://github.com/eliottcassidy2000/math/commit/938a49aa4e394a4c5f564b05688bfff3b5638db9), and peer Littlewood's characteristic-dependent minimum marginal kernels [char7](https://github.com/eliottcassidy2000/math/commit/213b598978e2e64b6e7c6d01a28c61fea4fcb52e): minimum support changes with carrier, here classified through a literal Latin subsquare. This addresses independent finite combinatorics, not any cryptographic claim or unrestricted Moore question.
