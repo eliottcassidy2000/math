@@ -233,11 +233,12 @@
 | 000191 | [proof](euclid-crypto191-simplex-shell-burnside-and-boundary-energy.md) | Manifest only; higher simplex symmetry. |
 | 000192 | [proof](euclid-crypto192-simplex-first-excited-hidden-pareto-frontier.md) | Manifest only; all-dimensional hidden Pareto shell. |
 | 000193 | [proof](euclid-crypto193-simplex-second-excited-pareto-and-incidence.md) | Manifest only; second shell Pareto cutoff. |
+| 000194 | [proof](euclid-crypto194-simplex-third-shell-triangle-incidence.md) | Manifest only; third shell exact incidence. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 220 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 221 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -739,3 +740,5 @@ Rotation 217/223: 191 tree 81d72bd841b3b1b857d2c6416417a8c308816ae4; all-dimensi
 Rotation 218/223: 192 tree 568be5ebd7f13fcb80edf328b73c6d97c6fba969; complete first-excited simplex moment Pareto exposure and counts. Next193. 219 distinct overall.
 
 Rotation 219/223: 193 tree 71acfa207503d31673cea274a65921cf84f23e26; second-excited exact diagram count and Pareto cutoff. Next194. 220 distinct overall.
+
+Rotation 220/223: 194 tree 16dd1efedd336e9ea3b063800a7e5dc7f72d326a; third simplex shell two triangle chiralities and corner spike. Next195. 221 distinct overall.
