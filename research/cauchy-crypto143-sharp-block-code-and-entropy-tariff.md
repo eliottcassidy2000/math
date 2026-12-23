@@ -12,7 +12,7 @@ For a deterministic map from M inputs to outputs with positive fiber sizes n_z, 
 ## Exact arbitrary grouping
 Split a conjunction into r nonempty blocks, each with M_i=2^{b_i} symbols and one distinguished all-one symbol. Price each block independently plus the output. Put h for binary entropy and c for the probability of output 1. Let t_i be the success probability of block i, necessarily t_i≥c. By conditioning on success, its entropy is at most h(t_i)+(1-t_i)log_2(M_i-1), optimized at t_i=max(c,1/M_i). Thus the dual objective is bounded by
 ```
-F(c)=h(c)+sum_{i:cle1/M_i}log_2 M_i+
+F(c)=h(c)+sum_{i:c≤1/M_i}log_2 M_i+
 sum_{i:c>1/M_i}[h(c)+(1-c)log_2(M_i-1)].
 ```
 Above 1/2 all terms decrease, below min_i 1/M_i the function strictly increases. In the remaining interval each upper bound is simultaneously attained: choose nested success events [0,t_i] in a common uniform [0,1] space, whose intersection has probability c because min t_i=c, and choose the other symbols uniformly on failure. Hence the exact minimax price is max F, not just a bound.
