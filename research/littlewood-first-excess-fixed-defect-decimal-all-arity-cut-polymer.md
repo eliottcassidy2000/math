@@ -28,7 +28,7 @@ The derivative g_I=partial logZ/partial w_I is the probability no incompatible i
 |g_I - (1-N_I)| <= sum_(J~I) w_J N_J + N_I^2/2
                  <= (p^2+8p+12)x^2.
 ```
-The last inequality uses sum_(l>=1)(p+l+1)(l+2)z^(l-1) <= 3.272(p+1)+3.565 at z<=1/16 (indeed the exact second constant is 1.289+2*1.138 <3.565), and N_I <= (6/5)(p+2)x.
+The last inequality uses sum_(l>=1)(p+l+1)(l+2)z^(l-1) <= 3.272(p+1)+3.566 at z<=1/16 (the exact second constant is 3.565037...), and N_I <= (6/5)(p+2)x.
 
 At a singleton apply the second Bonferroni expansion:
 ```
