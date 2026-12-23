@@ -109,7 +109,39 @@ def rule90():
     print('invertible binary left boundaries through 11 bits')
 
 
+def normalized_errors():
+    # A finite control for the counting measure, with a sparse binary
+    # left library in place of the asymptotic box theorem.
+    for p in (10007,70049,100003,700021):
+        seen = {}
+        size = {}
+        for u in range(3,50,2):
+            h = height(binary(u))
+            if gcd(h,u)!=1:
+                continue
+            lo = (p+2*u+h-1)//(2*u+h)
+            for v in range(lo|1,p//(2*u)+1,2):
+                B = p-2*u*v
+                if B<=0 or B%h:
+                    continue
+                b0 = B//h
+                if gcd(b0,v)!=1:
+                    continue
+                b = height(binary(v))
+                e = (b-b0)//2
+                check(2*h*e==h*b+2*u*v-p,(p,h,u,b,v))
+                check((h*((b-1)//2)+u*v-(p-h)//2-h*e)%64==0,e)
+                if h<2*v:
+                    check(p*pow(b0,-1,2*v)%(2*v)==h,(p,h,u,v))
+                    check((e,v) not in seen,(p,e,v))
+                    seen[e,v] = (h,u)
+                    size[e] = size.get(e,0)+1
+        check(len(seen)==sum(size.values()) and size,p)
+        print('target, pairs, error bins, peak',p,len(seen),len(size),max(size.values()))
+
+
 def main():
+    normalized_errors()
     rule90()
     mixed()
     words = [w for n in range(1,4) for w in product((0,1),repeat=n)]

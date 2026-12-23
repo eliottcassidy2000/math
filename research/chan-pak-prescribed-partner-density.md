@@ -326,7 +326,95 @@ Keeping just the final apex retains at most $\log 2$ nats. This is an
 exact comparison of two observations on the same contact words.
 It supplies no estimate for the prime sequence in Gilbreath's conjecture.
 
-## 5. Exact zeros in finite examples
+## 5. Many witnesses per possible error, in every binary class
+
+**PROVED using the cited box construction.** Put $U=N^\alpha$,
+$Y_*=N/U$ and retain $D$ from Section 1. Use the finer error coordinate
+$
+                e=(b-b_0)/2=(H-N)/(2h).
+$
+On the original tests this is $Dj$. We now prescribe $e\bmod D$
+arbitrarily. Let $E$ be any real center with $|E|\le Y_*/100$.
+For every residue $a\bmod D$, there is an integer
+$
+              e\equiv a\bmod D,\qquad |e-E|\le Y_*/D
+$
+with $\gg U^{0.258}$ **distinct right coordinates** realizing that
+same error. Every pair has strong input tournaments with $G=1$,
+a primitive left port, and a primitive formal right port. As before
+the actual right port need not be primitive. The result at
+$\alpha=1/4$ gives $\gg N^{0.0645}$ distinct witnesses for one
+error in each of $2^{\lfloor(\log_2 N)/64\rfloor}$ classes.
+A common $e$ need not give common actual height, since $h$ can vary.
+
+Use the [content-one box result, fixed modulus one](chan-pak-realization-at-a-prescribed-answer.md#the-finite-tests-and-the-real-box)
+at scale $U$, with $u\in[U/2,U]$ and $h/u\in[0.8,0.9]$.
+The box construction is independent of the later choice of matching
+target. It supplies at least $U^{1.258}$ distinct left ports. This
+step is where having many heights at the same scale matters.
+
+For each left port take $Y=N/(2u+3h/4)$ as before, and now use the
+whole interval $Y\le v\le(1+1/200)Y$. It has $Y\asymp Y_*$,
+$Y_*/3<Y<0.81Y_*$ and
+$
+  0.72<\frac{N-2uv}{hv}\le0.75.
+$
+Discard a power-of-two boundary if necessary and use the longer piece.
+It contains $\gg D$ disjoint full dyadic intervals for $v-1$ of
+a common length between $Y/(2000D)$ and $Y/(1000D)$. On each interval
+the desired binary fraction
+$
+             \frac{N-2uv}{hv}+\frac{2E}{v}
+$
+lies between $0.6$ and $0.9$ and varies by less than $1/(100D)$
+by differentiation. Set the first $k+4$ contact bits to the cell
+containing its midpoint value. The slope estimate of Section 2 gives
+$|e-E|\le Y_*/D$ uniformly for large $N$.
+
+Use exactly the same progression modulo $7h$ as in Section 2.
+Replace the right side of (1) by $(N-h)/2+ha$, forcing $e=a\bmod D$.
+Only a bounded number of extra bits have been fixed, so Section 3
+applies uniformly. In each interval there are $\gg Y_*/(UD^3)$
+distinct $v$ with $G=1$. We apply the uniform lower bound to each
+left port and interval separately. There is no independence assumption
+across choices. Summing gives
+$
+  \#\{(h,u,v)\}\gg U^{1.258}D\,\frac{Y_*}{UD^3}
+                     =U^{0.258}\frac{Y_*}{D^2}.
+$
+There are $O(Y_*/D^2)$ possible integer errors in the specified class
+and interval. For a fixed $e$, the right coordinate $v$ determines its
+binary word and $b$, hence $b_0=b-2e$. Then
+$h=N b_0^{-1}\bmod 2v$ by formal primitivity and oddness.
+Since $h\le U<2v$, this recovers $h$ and hence $u$ uniquely.
+This proves the assertion about distinct right coordinates.
+
+Taking $E=a=0$ gives many witnesses at one multiple of $D$.
+The number of possible multiples still tends to infinity.
+In probabilistic language we have a lower bound on the **mean**
+number of witnesses per integer error, even in a window around
+zero and after specifying the binary class. A lower bound on the
+occupancy of the central integer would be stronger.
+
+### What the Rule 90 restriction keeps
+
+For comparison the [homogeneous Pascal tiling calculation](chan-pak-pascal-tiling-cuts.md#which-strong-one-apex-words-survive)
+leaves only $10^r$ and $1^r0$ among strong one-apex words of order
+at least six, allowing all Hamilton markings. In the indicated apex
+rooting the second gives $h=u=2^r+1$ and fails primitivity, whereas
+the first has $u=2^{r+1}-1$. Its primitive cases are exactly even $r$.
+The [content calculation](chan-pak-pascal-tiling-cuts.md#a-precise-collapse-of-the-content-distribution)
+gives $G=1$ for **all** those even $r$, strengthening the elementary
+power-of-two subfamily in Section 1. For each of these left inputs
+the right density theorem still works. But at any fixed dyadic scale
+there are only boundedly many such left ports. If both sides are
+restricted to homogeneous Pascal tilings there are only
+$O((\log X)^2)$ positive height candidates at most $X$, since
+$2uv\le X$. Keeping the entire invertible boundary of a binary word
+and imposing a homogeneous recurrence on every tile are fundamentally
+different operations.
+
+## 6. Exact zeros in finite examples
 
 **FINITE-EXACT.** The right and left words can be recovered just by
 complementing the low-first digits of $v-1$ and $u-1$, respectively.
