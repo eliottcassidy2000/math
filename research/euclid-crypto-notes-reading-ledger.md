@@ -37,11 +37,12 @@
 | 218 (rotation revisit) | sharp essential covers with support ≤3 | [Cactus rigidity proof](https://github.com/eliottcassidy2000/math/commit/626e48be39eb6a2081d2970d90b09b4704da313a). Rotation 21/223. |
 | 219 (rotation revisit) | sharpened variable-rank polyhedron halving constant | [Proof](https://github.com/eliottcassidy2000/math/commit/4c68e3eb5613f03b1f1de298da1b0ca4e3ffc6d0). Rotation 22/223. |
 | 220 | sharp total quantum copy-penalty graph | [Proof](https://github.com/eliottcassidy2000/math/commit/7e722f98d96d74791fb11280476fd47ce1c38ed5). Rotation 23/223. |
+| 221 | named modular score extreme laws | [Proof](https://github.com/eliottcassidy2000/math/commit/19ea825becf821d42265ed2120cc6c6a7d3af1e8). Rotation 24/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 24 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 25 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -105,3 +106,5 @@ Rotation 21/223: 218 tree `ea371bf413adeb2f20a1194114c5498ca3278363`, next 219. 
 Rotation 22/223: 219 tree `7f61622759304754240a5f09666c7bd1879b789f`, next 220. Optimize source recurrence with d_current=min(d,n_current), exact leading integral 10√6[(L−D)√D+(2/3)D^(3/2)], reduces n~d constant by one third. Optimal within recurrence, finite schedule DP through log n=5000. 23 distinct overall (219 previously read).
 
 Rotation 23/223: 220 tree `6f47d57bdcb17d90399eb002b1cba2d797429632`, next 221. Sharp total sparse quantum penalty ratios 3,5,7 for K3,3, Möbius ladder8, Petersen; exact weighted conditional transport and actual Bell witness. Separate from peer max-individual refinement. 24 distinct overall.
+
+Rotation 24/223: 221 tree `1d3eb0ca7ab9a49d7301133f91ee70a53d027d00`, next 222. Uniform joint high/low Gumbel/Poisson asymptotics inside all compatible named modular tournament score fibres up to m² log(nm)=o(n), exact parity-conditioned covariance. 30,672 finite comparisons. 25 distinct overall.
