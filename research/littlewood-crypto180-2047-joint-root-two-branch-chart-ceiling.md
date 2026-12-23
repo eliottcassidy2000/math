@@ -1,0 +1,13 @@
+# Exact 18-chart consecutive two-parabola ceiling at composite width 2047
+
+Ordered session 221/223 · directory 000180-mapping-class-conjugacy-gi-equivalent (manifest-only scope). Completes a specific mixed-root test left open in 179.
+
+For k=2047=23·89, consider the restricted family of chart banks with shifts (a,2a),(a,2a+s), a=0,...,L−1, 1≤L≤23, s in Z_2047. We ask that every triple recover across ALL nontrivial Fourier factors of t^2047−1, not just one primitive field chart. The exact maximum L in this family is 9, giving 18 charts. At L=9 precisely s=1,4,−4,−1 work. At L=10 no shift works (and larger L cannot work by nesting). This is an exact restricted-family ceiling, not the unrestricted width2047 optimum, which is between18 and46.
+
+Certificate: use the verified primitive α of F_(2^11) from 179. For each d=23,89,2047, use a primitive d-root ζ=α^(2047/d), and all unit exponents r modulo d up to doubling orbits (respectively 2,8,166 representatives). For any mixed triple normalize the singleton x-coordinate z. The two other coordinate ratios have exponents i,j from [−L+1,L−1], nonzero and distinct, with max(0,i,j)−min(0,i,j)≤L−1. These conditions are necessary and sufficient for actual positions a,b,c in the common interval. Compute u=ζ^(ri),v=ζ^(rj). The scalar of a mixed collinear triple must be C=uv+u+v. If C belongs to μ_d, find its exponent B with C=ζ^B; forbid s≡±r^−1B mod d. The two signs cover the two branch types. Also forbid s=0 mod d. Within-branch triples never coincide, and vertical/horizontal/origin lines have at most2 by injectivity for L≤23. Thus this is exact.
+
+For L=8,9,10, the ratio pair counts are 63,84,108, and the forbidden residue counts by d=23,89,2047 are respectively
+(1,23,2037), (1,29,2043), (1,35,2047).
+The simultaneous surviving shifts at L=8 are {1,4,443,472,1575,1604,2043,2046}; at L=9 {1,4,2043,2046}; none at10. Replay is a small exact field census: multiply/reduce using x¹¹=x²+1; obtain exponents from the table of all 2047 powers. The d=2047 primitive factors alone already forbid every shift at L10. The upper bound is therefore a real joint-root obstruction: looking only at the prime23 factor misleadingly suggests 46 charts might suffice in this restricted construction.
+
+The old width18/23 thresholds and 89/2047 trace codes now meet a literal finite chart ceiling; 18 bits here are chart symbols, not raw binary errors. Roots: 23/89 Golay trace clock, one-to-two parabolic cap gluing, and successive prime-wheel cutoff methodology from Gilbreath. No claim about unrestricted 2047 translation extrema or an open conjecture.
