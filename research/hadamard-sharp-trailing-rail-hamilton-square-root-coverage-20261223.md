@@ -1,0 +1,16 @@
+# Lap 86: sharp square-root Hamilton palette from a single trailing rail
+
+Cursor 000025-kem-from-constant-noise-lpn; operational content excluded. Independent proof on ordered tournament shores. Three archive roots: [spectral compression deletion](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-clock-spectral-compression-deletion-guarantee.md), [antiperiodic digit pairing](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/antiperiodic-digit-pairing-and-merged-wheel-holes.md), [Catalan radial physical loss](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/catalan-radial-physical-loss-and-two-bridge-involution.md).
+
+The preceding lap used two asymmetric spacings; one is enough, sharply. For ℓ-bit word w and r≥1, append exactly r zero bits and write F_r(A)=H(w0^r), where A is the ordinary binary value of w. Put R=2^r. Formula:
+   F_r(A)=(R−1)A+H(w)+w_ℓ.
+The minimal r for injectivity on all 2^ℓ words is exactly ℓ (r positive). More strongly, at r=ℓ the counts increase strictly in *natural numerical order*, and all consecutive gaps lie in [R/2,2R).
+
+Here is the carry proof. For increment A→A+1 let k be the number of trailing ones, and let U be the integer represented by the unchanged prefix preceding the rightmost zero, with last bit z (set z=0 if prefix empty). The changing block is 01^k→10^k. From lap 84's weighted inversion formula H=1+Σ x_i(1−x_j)2^(j−i−1)+#adjacent10, the exact increment after adjoining zeros is
+   k=0: R−U−z,
+   k≥1: (2^(k+1)−3)U + R + 2^k−2−z.
+Indeed the reverse-value of the changed block goes from 1 to 2^(k+1)−2 for k≥1, its forward value increases by one, and internal weighted inversions gain 2^k−1; boundary adjacent contributions net −z. For k=0 the forward value increases by one but the reverse value drops one, and the adjacent contribution changes by 1−z. The two formulas are even integers as required.
+
+For any r≥ℓ, the k=0 gap is at least R−2^(ℓ−1)>0; k≥1 is positive since R≥2. Conversely for 1≤r<ℓ, choose k=0, prefix U=R−1 and z=1, possible in ℓ−1 bits. Then consecutive words have identical F_r, proving sharpness. At r=ℓ, all gaps ≥R/2. For k≥1 use U≤2^(ℓ−k−1)−1 to get gap <2R (direct substitution); k=0 gap ≤R. Endpoints: F_ℓ(0)=1 and F_ℓ(R−1)=2+(R−1)²=R²−2R+3. This literal square-minus-one product is the binary counterpart of the old 998001 theme.
+
+Consequences: there are R distinct odd Hamilton counts on exactly 2ℓ+1 vertices (2ℓ shore plus apex), all ≤R². Choosing the largest R power of two with R²≤X proves Ω(sqrt(X)) distinct attainable values below every large X, doubling the exponent in lap 85. Moreover choose least R power of two with (R−1)²+2≥N, then F_ℓ's sorted list contains a value ≤N and just under it by <2R≤4(sqrt(N)+1). Hence all odd integers admit an actual Hamilton count within O(sqrt(N)) from below, with O(log N) vertices and a binary search on this explicit monotone rail. This is a constructive gap bound, not every integer exactly. Gauss's residue-density compiler now has a magnitude counterpart; simultaneous exact attainment needs a local fine-adjustment rail inside this square-root gap.
