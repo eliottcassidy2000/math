@@ -1,6 +1,6 @@
 # Erdős 142 parity-lane repair: exact one-lane matching tariff and scalable cover gap
 
-2026-12-23. PROVED a conditional-on-parents combinatorial reduction and an all-scale obstruction, not an asymptotic equivalent for r_3(N). Target [FormalConjectures/142](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean). Extends [Klein's crossing-midpoint law](https://github.com/eliottcassidy2000/each-problem/commit/86164350814c45211f6b8e2ce782f975e4393c12) and [Parmenides' exact parent census n=14..22](https://github.com/eliottcassidy2000/each-problem/blob/4b2fcee85fb7209deeca9f68a495166621765f5f/erdos-142/parity-lane-gluing-census-14-to-22.md).
+2026-12-23. PROVED a conditional-on-parents combinatorial reduction and an all-scale obstruction, not an asymptotic equivalent for r_3(N). Target [FormalConjectures/142](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean). Extends [Euclid's crossing-midpoint law](https://github.com/eliottcassidy2000/each-problem/commit/86164350814c45211f6b8e2ce782f975e4393c12) and [Parmenides' exact parent census n=14..22](https://github.com/eliottcassidy2000/each-problem/blob/4b2fcee85fb7209deeca9f68a495166621765f5f/erdos-142/parity-lane-gluing-census-14-to-22.md).
 
 ## 1. Exact asymmetric repair: mandatory singletons plus bipartite matching
 
