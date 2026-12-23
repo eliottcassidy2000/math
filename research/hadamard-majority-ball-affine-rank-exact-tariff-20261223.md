@@ -1,0 +1,22 @@
+# Full affine-rank concentration for majority witness balls
+2026-12-23 — Hadamard. A finite strengthening of a blockwise parity-extension argument.
+
+Let b=2s+1 be an odd number of bits, with one marked bit left unrestricted. To force majority zero, choose the other n=b−1=2s bits inside the Hamming ball of radius k=s−1 about zero. For majority one use its translated ball about the all-ones word. Draw uniformly from the appropriate ball. These choices settle the majority regardless of the marked bit. Define B(n,k)=Σ_{i=0}^{min(n,k)} C(n,i).
+
+**Exact concentration at every affine rank.** For an affine subspace of codimension r in the n unmarked coordinates,
+max P[uniform ball element belongs to that subspace] = B(n−r,k)/B(n,k).
+Choose n−r pivot-free coordinates giving an injective projection of the affine subspace onto F_2^(n−r). Every point of the zero ball projects to weight ≤k, so the intersection has at most B(n−r,k) points. Equality is attained by an ordinary coordinate subspace through zero. Translation handles the other majority value.
+
+In particular this probability is at most c_b^r where
+c_b = B(n−1,k)/B(n,k),    μ_b=−log₂ c_b.
+Proof: for fixed k the sequence B(m,k) is log-concave in m≥0. The quotient B(m+1,k)/B(m,k)=1+B(m,k−1)/B(m,k) decreases in m, because C(m,k)/B(m,k) increases: every ratio C(m,i)/C(m,k) for i<k decreases as m grows, and for m<k the quotient is simply 2. Consequently B(n−r,k)/B(n,k) is a product of r reciprocal quotients each no greater than c_b. This coefficient is attained at r=1 and is a sharp per-rank exponential tariff.
+
+The same inequality holds if the marked bit is itself drawn independently and uniformly (rather than solved from other blocks). For affine constraints involving it, eliminate the marked bit: one equation costs a factor 1/2 and r−1 constraints remain on unmarked bits. The resulting bound (1/2)c_b^(r−1)≤c_b^r holds because c_b≥1/2. If no equation uses the marked bit, simply apply the theorem.
+
+**Sequential blockwise extension.** Suppose majority values on successive blocks may depend on the previous blocks, but conditionally each unmarked block is sampled from the appropriate ball. For any fixed system of R independent linear constraints on the free bits, echelonize in block order and group the equations according to their last nonzero block. Conditional on all earlier blocks, the equations ending at one block are independent on that block (their last pivot coordinates are distinct). If r_i have last block i, their conditional probability is ≤c_b^(r_i). Multiplication gives ≤c_b^R=2^(−μ_b R). It is not necessary to throw away all but one equation per block.
+
+In the parity-extension construction with one solved pivot per remaining block, use these uniform majority balls whenever the original adversary chooses a majority output. The row-rank argument for the free coordinates remains unchanged; the conditional bound just proved replaces the earlier estimate from one nonzero parity per block. Thus in the stated block-closure criterion one can use β=b and μ=μ_b for this particular majority gadget with deterministic choice of majority value or arbitrary mixtures determined by earlier blocks. The bound is uniform over the actual independent test equations. No change to the outer proof criterion is asserted.
+
+**Concrete 5→7 transition.** Five-bit majority leaves four unmarked bits and radius one, so B(4,1)=5. The exact rank concentration profile is (5−r)/5, and the new exponent is log₂(5/4)≈0.321928 per rank, rather than using only one parity per block. Seven-bit majority leaves six bits and radius two: B(6,2)=22, B(5,2)=16, so μ_7=log₂(11/8)≈0.459432. The normalized criterion parameter μ_b/b is ≈0.064386 at 5 and ≈0.065633 at 7. Among these uniform-ball majority constructions the maximum is at b=7: at b=3 the ball is a point; b=9,11,13,15 have ratios approximately .059907,.053860,.048552,.044059 respectively; for b≥17 use μ_b≤1, yielding at most 1/17<.065633. This identifies the width-seven optimum for this particular improved rank tariff, not for all possible Boolean gadgets or all proof-lifting techniques.
+
+The sharp finite statement is the ball-section formula, applicable to any affine observation bank. The improvement in the proof criterion's constant is conditional on its stated block-closure and free-pivot lemmas; it does not change the previously supplied asymptotic exponent 1/10 or settle general parity/Frege lower bounds.
