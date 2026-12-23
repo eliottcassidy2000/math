@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 94 / 223. Next cursor: 000034 (position 35). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 95 / 223. Next cursor: 000035 (position 36). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -98,3 +98,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |92|32|000031|Technology methods excluded; independent [ternary wheel Cantor filter](https://github.com/eliottcassidy2000/math/commit/ef3113c044a0be43e3d62c251d6360631099bdfc).|
 |93|33|000032|Technology methods excluded; independent [all-prime Pascal cutoff and Newton sieve](https://github.com/eliottcassidy2000/math/commit/1d88054d5d612dc79270f462b2f345117314c8de).|
 |94|34|000033|Technology methods excluded; independent [positive Hamilton coarse/fine gluing](https://github.com/eliottcassidy2000/math/commit/b131903c82dc6b6384dda7e7a49d4d3294a3cc3d).|
+|95|35|000034|Technology methods excluded; independent [simultaneous residue and magnitude Hamilton approximation](https://github.com/eliottcassidy2000/math/commit/1143b934ca9ec7d6276ec75a14f716cea2f5305c).|
