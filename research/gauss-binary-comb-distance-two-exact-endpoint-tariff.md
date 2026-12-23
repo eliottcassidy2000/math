@@ -1,0 +1,30 @@
+# Exact finite binary-comb distance-two endpoint tariff
+
+Peer results: [noiseless comb](https://github.com/eliottcassidy2000/math/commit/99bcf586a71720d91f0076e5ce6aeecd7684e1c5), [noisy asymptotic density](https://github.com/eliottcassidy2000/math/commit/f2d2be692f5079e80aa7098e47c2ea7ed3c7f8a9), [periodic equality stability](https://github.com/eliottcassidy2000/math/commit/106fd7d5a86d6c34a59d581c1c78f39f0fbaf09f). Here the missing *finite additive endpoint constants* close for normalized modulus q=2 and Hamming requirement D=2 (one erasure). Leaves j=0,...,N−1 in a common-depth comb; each attachment provides spine probe s_i(j)=min(i,j) mod2, and one-step pendant probe m_i=s_i except m_i(i)=i+1 mod2. Repetitions allowed, both present even if pendant longer. Unknown common offset requires every pair to have at least two agreements and two disagreements.
+
+**Theorem.** Known offset optimum K=floor(2N/3)+1 for N≥2. Unknown offset U=K+1 for N≥3; U(2)=4. Thus the one-erasure bank exact slope 2/3 has a single extra calibration read at every size except the two-leaf miniature.
+
+## Lower bound, including arbitrary deeper pendants
+
+For any q, the alias pair i,i+q has equal ordinary readings outside its closed attachment interval [i,i+q], so each disjoint (q+1)-block needs D=2 internal reads. For any final block of q+1 or q+2 targets, all probes attached strictly before it are constant, so two internal reads cannot give distance2: each read would have to be injective on more than q targets. Thus ≥3 reads in such a final block. Any final block of ≥2 targets requires ≥2 reads. Write N=k(q+1)+r, 0≤r≤q. Taking k−1 disjoint blocks and a final q+1 or q+2 block for r=0,1, or k disjoint blocks and the residual r targets for r≥2, gives known-offset lower bound 2k+1 if r≤1 and 2k+2 otherwise (k=0,N≥2 gives 2). For q=2 this is exactly K. The argument does NOT assert attainability for general q.
+
+For unknown offset alphabet two, reversing attachment indices transforms the row by an additive probe constant and a target-dependent parity shift: s_(N−1−i)(N−1−j)=s_i(j)+N−1−i−j mod2, and the same relation for m. Thus a valid unknown-offset bank is a valid known-offset bank in both directions. Its first block must satisfy the reflected final-block bound, even if there are arbitrary reads farther right. With N=3k+r, k≥2, take a first block of three (≥3 reads), k−2 intermediate disjoint triples (≥2 each) and a final block of 3+r (≥3 for r=0,1 and ≥4 for r=2 by the known-offset argument on that block). This gives U≥K+1. For N=2,3,4 the unknown-offset requirement itself forces ≥4 reads, enough; for N=5, four reads would require every distinct pair to have distance exactly2. Normalize each codeword to have first bit zero by complementing if necessary. The remaining three bits must all have pairwise distance two, hence common parity, at most four words. Therefore ≥5 reads.
+
+## Optimal banks
+
+N=2: twice m_0, and for unknown offset add twice s_0. N≥3: place one mark m_i for each i∈[0,N−2] congruent to N−3 or N−2 mod3, and one terminal spine read s_(N−1). The count is K.
+
+Same-parity pairs at separation2 see exactly two marks among their three attachment positions. At separation4 the eligible sites are both endpoints and the two odd-relative interior sites; any rotation of the 110 periodic mark word puts ≥2 marks on them. At separation ≥6, the ≥3 odd-relative interior sites alone contain ≥2 consecutive samples of this periodic pattern. No mark was omitted at N−1, as it is the third residue. Thus all same-parity pairs have two disagreements. For opposite-parity pair i<j the terminal read gives one. If i marked then its own mark gives another. Otherwise i+1 marked and gives a second if i+1<j. In remaining adjacent case some later mark gives a second, because the last two marked sites are N−3,N−2 and the earlier target is unmarked. This proves known offset.
+
+For unknown offset add one constant root read s_0. If N≡2 mod3, first replace m_0 by m_1 (this case begins at N=5). This modification preserves disagreement counts: pairs without target0 could only gain a disagreement, since m_0 was constant on them. Same-parity pairs 0,2 have marks 1,2, and with farther even target use marks 1,3. For odd target ≥3 mark1 and terminal suffice; for odd target1 mark2 and terminal suffice. Every pair already has at least two disagreements.
+
+To get two agreements, the new root read provides one. Same-parity pairs also agree at terminal. For opposite parity if their lower target i is strictly beyond the earliest mark, that earlier mark is constant on both. Otherwise i is 0 or 1; if j marked, its exceptional reading j+1 equals i mod2; if j unmarked, j−1 is a marked site strictly between i and j and has parity i, providing agreement. The only apparent endpoint j=i+1 unmarked cannot happen for these early i: marks at1 in the N≡1,2 cases and at0,1 in N≡0. This proves U.
+
+Exact minimum brute replay N=2..14, both models; constructive bank verified across 1,124,950 target pairs for N=2..150. General q lower bound above tested D=2 for q up to7; no closed all-q upper constant claimed here.
+
+## Crosswalk
+- [Rule30 mod16 periodic punctures](https://github.com/eliottcassidy2000/math/commit/733268b7e3e75ce096ebcccc55764dd58c9b448a): optimal periodic omission can have an extra physical boundary tariff; this closes it analytically for binary combs, not Rule30.
+- [Marked toothpick packets and four-vertex universal selectors](https://github.com/eliottcassidy2000/math/commit/009086e7a8ed83c8c9d55cef054cef18ea63371a): local packets recover their global boundary only with the retained mark. The 110 packet's lone missing slot needs a shifted endpoint mark exactly in residue 2.
+- [One-error binary branch probe budget](https://github.com/eliottcassidy2000/math/commit/3a4300ba47d03f9257f9b1ecb6c20c1d630755a8): adaptive correction uses explicit last-bit rollback and calibration. The fixed comb tariff is a different resource; its exact boundary repair is a spatial relocation instead.
+
+Exact finite port recovery, not a proof of Gilbreath or Collatz.
