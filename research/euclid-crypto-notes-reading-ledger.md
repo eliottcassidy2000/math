@@ -70,11 +70,12 @@
 | 028 | standalone all odd-order permutation self-dual fixed-space census | [Proof](https://github.com/eliottcassidy2000/math/commit/dd0698cda214141efa52bf8ce8311c8061e497f7). Rotation 54/223. |
 | 029 | standalone six-edge hypergraph parity census and moments | [Proof](https://github.com/eliottcassidy2000/math/commit/ae8d10afd129be3d6be573a05c0cd23de0e293cc). Rotation 55/223. |
 | 030 | standalone cubic exterior/matching complex sector dictionary | [Proof](https://github.com/eliottcassidy2000/math/commit/2f2a6c07235b6e3dd0bdad095259a20562ea774d). Rotation 56/223. |
+| 031 | A000568 all-order defect hierarchy and self-converse maximum theorem | [Proof](https://github.com/eliottcassidy2000/math/commit/ddb016dac1d0f933b58a73b051b7a8a9a70417e3). Rotation 57/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 57 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 58 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -204,3 +205,5 @@ Rotation 54/223: 028 tree `f67ec64580b1f412977a85d394046b70c5c7605b`, next 029. 
 Rotation 55/223: 029 tree `831fa835fd8caa1a6912e4b4cb7717a59f98b2c3`, next 030. Exact sextet circuit support polynomial, triple-quartet clusters, sixth factorial moment/cumulant including p=1/2 cancellation. Complete census through9 and label replay through7. 56 distinct overall.
 
 Rotation 56/223: 030 tree `e50e2da31e70b07f0e0e8d5942b6407a0d5ec3c1`, next 031. Integral cubic exterior differential degree3 has graph matching complex direct summand, all binary sectors relative degree-capped matching complexes; K7 actual Z/3 Smith factor with84 units, K5/K3,3/Petersen comparison. 57 distinct overall.
+
+Rotation 57/223: 031 tree `bec799a8bd0cceee6b1f07e5453b3951f737362b`, next 032. Ordinary tournament normalized all-order orbit defect asymptotic, EXACT doubled-order self-converse weighted ordinary Burnside dictionary, proved unique maximum S/converse-pair ratio n5 among n≥4. Finite checks through30. 58 distinct overall.
