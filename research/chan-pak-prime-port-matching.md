@@ -4,6 +4,8 @@
 
 The closest mechanism is the [two-block law and its three root edits](../05-knowledge/results/chanpak_moving_root_and_module_interfaces_20261128/README.md#3-a-two-block-construction-and-a-finite-negative-test). The two-block test on the original singleton language missed all 27 of its designated targets. Even a locally full modular orbit can need inverses unavailable over the positive integers. Keep the usually discarded second coordinate of a root, allow independent tournament cores, and first construct the *entire matching for the requested answer*. This changes the construction. There is no requirement that a second board simultaneously read two higher.
 
+**Subsequent result.** [The 156-letter construction](chan-pak-primitive-port-growth.md) gives a growing library of distinct primitive ports in every fixed sector. It supplies at least $N^{0.629}$ disjoint exact matches with one realized end for each large prime or sevenfold target, and for all large odd targets with rescaled sectors.
+
 ## A port and a scale
 
 For a tournament with root $a$ let $h$ be the number of directed Hamilton paths, $e$ the number ending at $a$, and $g$ the count after deleting $a$. Let $u$ count ordered partitions into two directed paths covering the vertices with the first possibly empty and the second starting at $a$. Splitting at $a$ gives $h\le u$. Taking the second part to be $a$ alone gives $g\le u$. We call $(h,u)$ the port. Its first coordinate is odd by Rédei.
