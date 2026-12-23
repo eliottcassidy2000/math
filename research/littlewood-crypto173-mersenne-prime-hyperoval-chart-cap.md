@@ -1,0 +1,13 @@
+# Mersenne-prime widths are ruled by hyperovals, not the row bound
+
+Ordered session 214/223 · directory 000173-frege-depth-hierarchy (manifest-only scope). Independent extension of 171–172 connecting tournament charts to finite projective planes and Moore structures.
+
+Let p=2^f−1 be a Mersenne prime, f≥2, q=2^f, and k=p^e for e≥1. For three-row arbitrary translation banks with every triple recovering, the exact maximum is q+2=p+3. At a primitive p-th root, the torus of chart coordinates is all (F_q^*)². Every triple must be noncollinear, so the cap is an arc in PG(2,q). An arc of N points has N−1 distinct secants through any point and only q+1 lines through it, giving N≤q+2.
+
+In even characteristic the standard conic plus its nucleus is an explicit hyperoval of q+2 points:
+{[1:t:t²]:t∈F_q} ∪ {[0:0:1],[0:1:0]}.
+There are no three collinear: the determinant of three finite conic points is a Vandermonde; with one of the two extra points it reduces to t−s or t²−s²; with both extra points and a finite point it is nonzero. Every line meets this set in zero or two points, since every hyperoval point has q+1 distinct secants exhausting its lines. The number of external lines is q(q−1)/2 by subtracting binom(q+2,2) secants from all q²+q+1 lines. Through any external point there are q/2 external lines, because the q+2 points are partitioned into secant pairs. Hence we can select three external nonconcurrent lines: choose two, then a third not through their intersection (there are more external lines than q/2 for q≥4). Their triangle becomes the coordinate triangle under a projective change of coordinates. The hyperoval avoids all three coordinate lines, so lies entirely in the affine nonzero torus. Each coordinate is a power of a primitive p-th root, giving p+3 translation charts.
+
+Every higher primitive p^j Fourier factor is also safe. Determinant polynomials with exponents chosen in 0,...,p−1 have degree at most 2(p−1); they are nonzero since their primitive p-root evaluation is nonzero. But ord_(p^j)(2)=f p^(j−1) by LTE (2^f−1=p exactly), and f≥2 ensures this degree exceeds 2(p−1) for j≥2. Thus no higher factor can introduce a singular triple. The sharp cap works for all p-powers.
+
+Examples: p=3 gives6 as before; p=7 gives10, not14 from the naive 2p row bound; p=31 gives34; p=127 gives130. The 5-power width has ten charts too (172) via a different torus cap, not because 5 is Mersenne. This is a real 7/31/127 finite-projective-plane mechanism, connecting old Mersenne modular wedges, Moore graph/arc geometry and two-sided tournament Fourier gluing. It does not assert the existence of further Mersenne primes.
