@@ -110,3 +110,21 @@ Exact construction uses no search over candidate planes. The check is of actual 
 - [Gauss odd-clock shared-bit Arf rule](https://github.com/eliottcassidy2000/math/blob/67a1dd7fda22a98b3d109fcd375b0080158e63bb/research/gauss-odd-clock-shared-bit-unmarked-types-arf-rule.md): the marked radical creates one extra obstruction precisely when h≡3 mod4, rather than every odd leg.
 
 The peer [dyadic Hurwitz module rigidity](https://github.com/eliottcassidy2000/math/commit/5bf3d52903f8921340bfa2f967394a53e2845d91) brings its own prime-power lift gate. This theorem is over F2 only and does not imply that a uniform bank of the maximal size lifts to Z/4 or Z, or that any absolute shtuka exists. In particular all ordinary partial spreads can have many more legs than this special all-card restriction.
+
+
+## Complete named orbit count at every k and n
+
+The same calculation gives more than capacity. For fixed names, the even Clifford representation is unique up to conjugacy, and its residual group is GL_t(F2), on the multiplicity factor. Thus classify S, and for odd k the pair (S,Z), by that group. Put a=Arf(Q), t=n/2^h (if noninteger the count is zero).
+
+- k=2h, a=1: S idempotent, its rank 0..t is complete; exactly t+1 classes.
+- k=2h, a=0: S has irreducible quadratic minimal polynomial; one class for even t and none otherwise.
+- k=2h+1, h odd: exactly one class for even t, zero otherwise. If a=1, the involution Z swaps the equal 0 and 1 eigenspaces of S, and changing basis gives standard swap. If a=0, S equips the multiplicity space with F4 scalars and Z is a semilinear involution. The fixed vectors generate an F4-basis: for any vector v, both v+Zv and omega v + omega² Zv are fixed, and their F4-linear span contains v. Select an F4-basis among fixed vectors; then Z is coordinatewise Frobenius.
+- k=2h+1, h even, a=0: one S type for even t. Z is a semilinear square-zero operator on F4^(t/2); rank is a complete invariant by the five-card square-zero argument. Exactly floor(t/4)+1 classes.
+- k=2h+1, h even, a=1: write the idempotent S shores with dimensions b,t-b. Z exchanges shores by two maps with both compositions zero. Their two ranks r,s have r+s≤min(b,t-b). They are complete invariants: choose bases for their images inside the respective kernels and preimages in the other shore, obtaining r,s directed two-term blocks and remaining simple coordinates. Summing the possible ranks over b gives
+
+    sum_{b=0}^t binom(min(b,t-b)+2,2)
+       = 2 binom(u+2,3)+binom(u+2,2) for t=2u,
+       = 2 binom(u+3,3) for t=2u+1.
+
+All cases count named configurations with fixed ordered normalized quartet and ordered additional legs; there is no extra quotient by permutations of the names. In particular k=5,n=4 has h=2,a=1,t=1 and precisely two named classes, exchanged by odd permutations of the nine names, agreeing exactly with the preceding A9 orbit. This is the full tame uniform-card classification, not the general five-card wild classification.
+
