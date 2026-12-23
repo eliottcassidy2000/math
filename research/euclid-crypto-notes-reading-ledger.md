@@ -94,11 +94,12 @@
 | 052 | [First intrinsic ternary Householder split connector](euclid-crypto052-first-intrinsic-odd-denominator-split-connector.md) | Exact obstruction to dyadic H4 generation, first order16 |
 | 053 | [Every intrinsic denominator in split tournament connectors](euclid-crypto053-every-denominator-split-tournament-connectors.md) | All-order Householder–carousel construction; public math |
 | 054 | [Tournament equilibrium PUSO and switching Burnside](euclid-crypto054-tournament-equilibrium-switching-puso-burnside.md) | Exact odd-support group dictionary and even complement involution |
+| 055 | [Cyclic Ducci inverse-fiber extrema](euclid-crypto055-ducci-cyclic-inverse-fiber-extrema.md) | Exact even/low-cap maxima, asymptotic odd H≥4 transition |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 81 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 82 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -276,3 +277,5 @@ Rotation 78/223: 052 tree `8f96bac2af72d44163b537eb5937ccf48786d187`, next 053. 
 Rotation 79/223: 053 tree `f47e74875ba27a3877e905ce877fc7bcea1d4a73`, next 054. Every h≥2 intrinsic denominator h BOTH shore orientations at4h+4 sites; literal reverse entry1/h via regular carousel Schur elimination. No fixed finite prime denominator alphabet. Exact checks h2..20. 80 distinct overall.
 
 Rotation 80/223: 054 tree `38935bfccc939ed886842ca41a39da371985718c`, next 055. Tournament switching cube PUSO, support bijection odd subsets, class Burnside G action and even complement duality preserves Aut. n8 79 switching classes and support bins456,2984,2984,456; 201444 face checks. 81 distinct overall.
+
+Rotation 81/223: 055 tree `695fe4f6cd0d63d7137324ce2bd7d5a93e1a2194`, next 056. Cyclic Ducci inverse maximum unique all ones at even n; odd H2/3 single zero exact; H≥4 fixed sufficiently long odd single2 exact asymptotic, finite threshold not claimed. 3,557,935 rows replayed. 82 distinct overall.
