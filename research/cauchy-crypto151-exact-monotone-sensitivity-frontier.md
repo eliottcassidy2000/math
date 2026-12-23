@@ -29,7 +29,7 @@ A full threshold boundary saturates these inequalities, proving the formula. Wit
 
 More quantitatively the deficit from max T is exactly the sum of two nonnegative parts: the chain-boundary probabilities weighted by max T-T_k and the sum over vertices with s>0 of p_|x| s(x)[L(x)^(alpha-1)-s(x)^(alpha-1)], where L=n-|x| on false vertices, L=|x| on true vertices. This separates badly located boundaries from unsaturated local boundary degrees.
 
-## For fair bits, majority is uniquely optimal up to the middle-level tie for 1<=alpha<=3
+## For fair bits, majority is optimal for 1<=alpha<=3, uniquely among non-tied thresholds and among all cuts when alpha>1
 
 For uniform mu, T_k is n/2^n times binom(n-1,k) [(n-k)^beta+(k+1)^beta], beta=alpha-1. Its symmetry is k<->n-1-k. We show strict increase until the middle (allowing the symmetric central tie). Put a=n-k and b=k+1 with a>=b+1. Adjacent ratio is
 
