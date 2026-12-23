@@ -13,7 +13,7 @@ The same entrywise convex dominance criterion applies; the intermediate carries 
 - b=6: [9,32,45,68],
 - b=7: [3,10,45,52,59,94,101],
 - b=8: [3,4,11,60,67,68,75,124,131,132].
-For b=6 and 8 append the next digit: E=D+b²d. For b=7 PREPEND the previous digit: E=d+bD. In all cases permit every d∈[-1,2b], independent of exterior. There are 30, 52, and 78 distinct E respectively. Every one has an exact convex pair repair with weight denominator W=64b² and gain 1+1/W. Candidate X,Y are all sums of three primary digits shifted by an allowed endpoint carry difference.
+For b=6 and 8 append the next digit: E=D+b²d. For b=7 PREPEND the previous digit: E=d+bD. In all cases permit every d∈[-1,2b], independent of exterior. There are 30, 112, and 78 distinct E respectively. Every one has an exact convex pair repair with weight denominator W=64b² and gain 1+1/W. Candidate X,Y are all sums of three primary digits shifted by an allowed endpoint carry difference.
 
 The proof is the same exterior pairing as before: for each exterior context, a local replacement preserves the endpoints and changes only the target by the corresponding weighted sum; the wrap count and outside carries for the new full word are uniquely determined. Taking the convex mixture strictly improves a nonzero fiber. For b=7, appending instead of prepending leaves 18 failures in this particular arithmetic certificate. This is a genuine asymmetric choice of which side to retain, not a new assumption on target words.
 
