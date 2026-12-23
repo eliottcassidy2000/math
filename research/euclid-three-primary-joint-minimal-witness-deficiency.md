@@ -34,7 +34,7 @@ In the first case let A_i=(a_i,b_i,0), B=(−a,0,c). If no A_i+B works, all a_i=
 In the second case there are two A rows, B,C. If no mixed pair works, the two A rows coincide and both 2A+B and 2A+C work in odd characteristic. If B+C is the only mixed pair, the same A coincidence gives a further success. If A_1+B is the unique mixed pair, A_1+A_2+B has nonzero common coordinate a_1 and q-coordinate 2b, hence works. This completes the exclusion.
 
 ## Sharp witnesses and replay
-Modulo 30, (2,3,3,3) has unique full-order subset all four. More generally for primes 2,p,q choose a=(0,−1,1), b=(1,0,−1/2) so the three b's plus a may need adjustment if p=3; a uniformly valid construction is anchor s=(1,1,1), repeated d=(1,−1/2,0), three copies, provided p is odd: s+d,s+2d,s+3d fail at 2,p,2 respectively and d-only subsets fail at q. The anchor is the unique successful subset. For all odd primes use s=(1,1,1), two copies d=(−1,−1/2,0); again unique success is s. This proves sharpness for every fixed triple.
+Modulo 30, (2,3,3,3) has unique full-order subset all four. For every triple 2,p,q, a uniformly valid construction is anchor s=(1,1,1), repeated d=(1,−1/2,0), three copies, provided p is odd: s+d,s+2d,s+3d fail at 2,p,2 respectively and d-only subsets fail at q. The anchor is the unique successful subset. For all odd primes use s=(1,1,1), two copies d=(−1,−1/2,0); again unique success is s. This proves sharpness for every fixed triple.
 
 Exhaustive scalar unique-success search of four-row nonunit multisets at moduli 30,70,105 found witnesses of unique successful size 2,3,4 at 30 and 70, and none at 105. The all-odd theorem above is independent of modulus size.
 
