@@ -1,0 +1,21 @@
+{"Bpatterns": 2774, "bad": 0, "bankTuples": 0, "covered": 47536, "i": 0, "m": 15, "maxCross": 10, "nodes": 2774, "skips": 152}
+{"Bpatterns": 2251, "bad": 0, "bankTuples": 0, "covered": 16086, "i": 1, "m": 23, "maxCross": 10, "nodes": 3742, "skips": 117}
+{"Bpatterns": 5354, "bad": 0, "bankTuples": 0, "covered": 31313, "i": 2, "m": 71, "maxCross": 10, "nodes": 6794, "skips": 318}
+{"Bpatterns": 5019, "bad": 0, "bankTuples": 0, "covered": 17983, "i": 3, "m": 65543, "maxCross": 10, "nodes": 11077, "skips": 397}
+{"Bpatterns": 11348, "bad": 0, "bankTuples": 0, "covered": 34676, "i": 4, "m": 131079, "maxCross": 10, "nodes": 18494, "skips": 855}
+{"Bpatterns": 7681, "bad": 0, "bankTuples": 0, "covered": 21260, "i": 5, "m": 531, "maxCross": 11, "nodes": 15296, "skips": 556}
+{"Bpatterns": 1276, "bad": 0, "bankTuples": 0, "covered": 24912, "i": 6, "m": 1043, "maxCross": 8, "nodes": 1276, "skips": 27}
+{"Bpatterns": 3541, "bad": 0, "bankTuples": 0, "covered": 26056, "i": 7, "m": 2067, "maxCross": 9, "nodes": 4600, "skips": 168}
+{"Bpatterns": 11348, "bad": 0, "bankTuples": 0, "covered": 34556, "i": 8, "m": 32787, "maxCross": 10, "nodes": 18494, "skips": 856}
+{"Bpatterns": 3732, "bad": 0, "bankTuples": 0, "covered": 11933, "i": 9, "m": 163, "maxCross": 11, "nodes": 10124, "skips": 135}
+{"Bpatterns": 7681, "bad": 0, "bankTuples": 0, "covered": 21737, "i": 10, "m": 291, "maxCross": 11, "nodes": 15296, "skips": 451}
+{"Bpatterns": 9430, "bad": 0, "bankTuples": 0, "covered": 51772, "i": 11, "m": 4131, "maxCross": 9, "nodes": 9430, "skips": 560}
+{"Bpatterns": 5019, "bad": 0, "bankTuples": 0, "covered": 18329, "i": 12, "m": 8227, "maxCross": 10, "nodes": 11077, "skips": 328}
+{"Bpatterns": 11348, "bad": 0, "bankTuples": 0, "covered": 35022, "i": 13, "m": 16419, "maxCross": 10, "nodes": 18494, "skips": 786}
+{"Bpatterns": 11348, "bad": 0, "bankTuples": 0, "covered": 34880, "i": 14, "m": 32803, "maxCross": 10, "nodes": 18494, "skips": 792}
+{"Bpatterns": 15578, "bad": 0, "bankTuples": 0, "covered": 28106, "i": 15, "m": 524323, "maxCross": 11, "nodes": 42058, "skips": 1481}
+{"Bpatterns": 11348, "bad": 0, "bankTuples": 0, "covered": 34866, "i": 16, "m": 33283, "maxCross": 10, "nodes": 18494, "skips": 790}
+{"Bpatterns": 15578, "bad": 0, "bankTuples": 0, "covered": 27881, "i": 17, "m": 66051, "maxCross": 11, "nodes": 42058, "skips": 1522}
+{"Bpatterns": 15578, "bad": 0, "bankTuples": 0, "covered": 27956, "i": 18, "m": 262659, "maxCross": 11, "nodes": 42058, "skips": 1485}
+{"Bpatterns": 2617, "bad": 0, "bankTuples": 0, "covered": 2350, "i": 19, "m": 786435, "maxCross": 12, "nodes": 106385, "skips": 267, "symSkip": 98009}
+{"Bpatterns": 1556, "bad": 0, "bankTuples": 0, "covered": 1362, "i": 20, "m": 278657, "maxCross": 12, "nodes": 106385, "skips": 194, "symSkip": 101409}
