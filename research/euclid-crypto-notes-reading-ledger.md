@@ -151,11 +151,12 @@
 | 000109 | [proof](https://github.com/eliottcassidy2000/math/commit/dea303916a0b3773bdeba2574bb1ab5ac1ec389c) | Golden random motif threshold; manifest only. |
 | 000110 | [proof](https://github.com/eliottcassidy2000/math/commit/9f046c2567a40d96c7d803e76984d4de0bbc4ea4) | Random rank CLT; manifest only. |
 | 000111 | [proof](https://github.com/eliottcassidy2000/math/commit/d70e0d5b51cf08371aa27326eed47a4c2031e243) | Sparse rank log-periodic phase; manifest only. |
+| 000112 | [proof](https://github.com/eliottcassidy2000/math/commit/e5521d12fcbb54d5c66ad5db5d57fe883cfe578e) | Poisson-sparse exact trie law; manifest only. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 138 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 139 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -493,3 +494,5 @@ Rotation 135/223: 109 tree 1358576eb19c0de57fc223c66f26d0389072112a; exact rando
 Rotation 136/223: 110 tree 7a1458d4642c8bdc99bdd4acebb33661f2520248; rank CLT with exact mean and covariance series. Next 111. 137 distinct overall.
 
 Rotation 137/223: 111 tree d128c5fb6afa8d2e417f15f7d630e37b8ab787d2; nonconstant sparse rank coefficient with rigorous rational intervals. Next 112. 138 distinct overall.
+
+Rotation 138/223: 112 tree 7fdf0874c4c5dd1f70a2e441befee7807432debf; exact Poisson sparse rank distribution and deterministic leaf cap. Next 113. 139 distinct overall.
