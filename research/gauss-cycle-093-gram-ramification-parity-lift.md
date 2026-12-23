@@ -1,0 +1,17 @@
+# Cycle 093 — ramification parity inversion disappears after one lift
+
+Manifest 000093 title only, independent finite matrix probability. Roots: [lag-four probability determinant and Smith](https://github.com/eliottcassidy2000/math/commit/c4617a73d7eeef4efa2ac340d82f9f05bf60bf89), [recursive Rule30 Smith form](https://github.com/eliottcassidy2000/math/commit/2c2f9eefbb8c476353ed11f3760c62ce9bbd897b), [iterated Frobenius rank](https://github.com/eliottcassidy2000/math/commit/249c8c7dee835da628019d076758f52a793f9554). Extends 091-092 sign census to every height and exact finite rank.
+
+Let W uniform n×(n+c) over Z/p^h, c>=0. Put D_h=n-g(row W), number of zero Smith factors. The entire random process D_0=n, D_1,...,D_h is exactly a decreasing Markov chain: conditional on D_j=d, next is corank of uniform d×(d+c) field matrix. Proof: conditional on first reduced row/column rank r choose deterministic invertible lifts to expose a unit block; other blocks have zero reduction. Eliminate by Schur complement, then divide lower remaining block by p. Conditional on all other entries, its lower block is uniform (translation of independent uniform high digits). Thus Smith form separates r unit factors and p times a fresh uniform smaller matrix. Iterate.
+
+Exact transition T_dc(e)=p^(-e(e+c)) Q_d Q_(d+c)/(Q_e Q_(e+c) Q_(d-e)), 0<=e<=d, Q_j=prod_(i<=j)(1-p^-i). Hence all finite-height inertia counts in 092 follow by matrix powers of this Markov kernel. In n->infinity, first-step limit as in 091, then the same transitions; dominated convergence by q^-d² tails.
+
+**Exact parity crossover:** for every n>=1,c>=0,h>=1, P(D_h even)>1/2 except binary square height1. In that exception probability<1/2 for n>=2, equals1/2 for n=1. Proof for h1: ratios decrease with d; first ratio is
+  p(1-p^-n)/[(p-1)(p^(c+1)-1)].
+It is <1 except binary square, so alternating sum positive. In binary square n>=2, P1/P0>=3/2, P2/P1<=2/9 (count P2=0 if absent), hence B<=P0-P1+P2<=-P0/6<0. For all p>=3 or c>=1, already P(D1=0)=prod_(i=c+1)^(c+n)(1-p^-i)>1/2 (use product>=1-sum and strict positive corrections when needed). This absorption persists to higher depths. For binary square at h2,
+    P(D2=0)>=P0+P1/2=P0(2-2^-n)>1/2.
+For n1 explicit3/4; for n>=2, use P0>=Q_infty>= (1/2)(3/4)(7/8)(1-sum_(i>=4)2^-i)=147/512>2/7 and factor>=7/4. Thus one lift irrevocably removes the sign inversion.
+
+Moreover at any fixed initial finite n>=1, survival P(D_h>0)=C lambda^(h-1)(1+o(1)), lambda=p^(-(c+1)), C>0, and conditional survivor D_h=1 with probability->1. The transient chain on positive d is triangular with diagonal T_dc(d)=p^(-d(d+c)), all distinct and largest at d1. Spectral decomposition (or downward recursion) gives this rate; coefficient positive because every d>=1 has positive chance of jumping directly to1 and then holding. All d>=2 survive with strictly faster exponential rate. Thus high precision doesn't merely reduce total signed negative mass: the remaining zero-Smith defect overwhelmingly becomes a single named direction.
+
+Example n8,q2,c0 even-corank fractions h1..5: .417310,.636607,.813548,.906476,.953219. q2,c1: .615022,.891765,.972749,.993184,.998296. q3,c0: .579850,.852168,.950626,.983541,.994514. Computed by exact transition recurrence (display rounded). Full rank-generator sign counts follow 092 and parity of n selects sign for each fractional exponent slab; this is distinct from primal grain weights and does not claim a global prime-counting theorem.
