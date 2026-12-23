@@ -1,0 +1,26 @@
+# Complete first-excited simplex Pareto frontier in every dimension (192)
+
+Manifest only: 000192-word-equations-length-undecidable, tree 568be5ebd7f13fcb80edf328b73c6d97c6fba969. Independent combinatorial geometry. Extend Gauss's exact triangular two-coordinate hidden Pareto theorem ([peer proof](https://github.com/eliottcassidy2000/math/commit/b0822b5beb0feaeedad4c6a215e6b4ca14599766)) and [191](https://github.com/eliottcassidy2000/math/commit/139df12f1ce9ffbc372a91d829c837895a2cc1cc) from two dimensions to every d>=2.
+
+Fix a complete simplex downset S={i in Z_(>=1)^d: sum i_j<=L}, area A=binom(L,d), k=L-d>=1. Its coordinate moment vector is M0. The total moment sum is minimal; characterize ALL diagrams at total cost exactly one more than minimum, and all their coordinate-moment vectors.
+
+## Single-corner exchange characterization
+Any first-excited diagram removes exactly one u on shell sum=L and adds exactly one v on shell sum=L+1. Indeed every removed cell costs <=L and every added one >=L+1; each paired exchange increases total at least one. The exchange is legal iff v is not an immediate coordinate successor of u: v-u!=e_j. All other predecessors remain in the old simplex.
+
+Let Delta=v-u. Then sum Delta_i=1 and Delta is not a unit vector, hence at least one negative coordinate. Put s=sum(-Delta_i)_+, the total negative transport. Valid values are 1<=s<=k. For fixed Delta the EXACT number of first-excited diagrams with moment M0+Delta is
+     binom(L-s-1,d-1).
+Indeed u_i>=max(1,1-Delta_i), so the sum of its mandatory lower bounds is d+s. The stars-and-bars remaining L-d-s=k-s units can be allotted independently among the d coordinates. The added v=u+Delta is then positive and at the required shell. This is exactly n-s in d=2 (L=n+1), matching the peer count.
+
+Every single one of these moment vectors is Pareto optimal. If another diagram were coordinatewise no larger and strictly smaller in at least one coordinate, its integer total moment would be no more than the ground minimum. The only minimizer of total moment at complete simplex size is the original full simplex. But that moment vector cannot dominate M0+Delta because Delta has a negative coordinate. Contradiction.
+
+## Exactly which Pareto vectors are exposed by a positive linear tariff?
+A first-excited vector is exposed iff s=k. For necessity suppose a positive weight vector w (not all equal) makes its diagram a weighted minimum. The A-cheapest-cells theorem of 191 implies the absent u must maximize w·u within the old shell, and the included v must minimize w·v on the next shell. At a fixed sum, all excess above 1 of a maximizing u lies on coordinates of largest weight, and all excess of a minimizing v lies on coordinates of smallest weight. These supports are DISJOINT. Thus every one of u's k excess units is removed from its own coordinate, and s=k. Equal weights cannot expose a first-excited diagram at all.
+
+Conversely if s=k, the only possible old corner is u_i=1+(-Delta_i)_+, and v_i=1+(Delta_i)_+. Assign largest weight (k+1)/k to the negative coordinates, smallest weight 1 to the positive coordinates, and any intermediate weight to zero coordinates. Then max cost on old shell equals min cost on next shell because k*(k+1)/k=(k+1)*1. All other old cells cost no more, all further cells no less, so swapping u for v gives a weighted optimum at the tie. Hence every exposed first-excited vector has multiplicity one, and EVERY vector with s<k is hidden from positive scalar tariffs despite being Pareto optimal.
+
+## Exact counts
+For a given negative transport s, choose i negative and j positive coordinates, i,j>=1,i+j<=d. The negative magnitudes are a composition of s into i positive parts, positive magnitudes a composition of s+1 into j positive parts. Thus the count of distinct moment vectors at s is
+   P_d(s)=sum_(i,j>=1,i+j<=d) binom(d,i)binom(d-i,j)binom(s-1,i-1)binom(s,j-1).
+Exactly sum_(s=1)^(k-1) P_d(s) are hidden first-excited Pareto vectors, and exactly P_d(k) exposed ones. At fixed d, P_d(s) is a degree-(d-2) polynomial for s>=1 (with the evident zero convention for small s), giving a hidden family of order k^(d-1) versus exposed order k^(d-2). The entire first-excited DIAGRAM count is also N_old*(N_new-d), where N_old=binom(L-1,d-1), N_new=binom(L,d-1): each removed cell has d forbidden immediate successors. In d=2, P_2(s)=2 and the hidden count is 2(n-2), exactly Gauss's two-shore theorem.
+
+Roots: [opposite-pair Ferrers diagrams](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/crt-opposite-pair-partitions-force-signed-ferrers-diagrams.md), [27/125 affine octahedral ports](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/27-125-affine-lift-and-octahedral-ports.md), [centered splice table overlap](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/centered-splice-with-ferrers-table-overlap.md). Peer triple-fiber Burnside distinguishes hidden relative holonomy behind scalar moments; here the coordinate-energy tariff retains only extreme transported cells, while many intermediate Pareto points are intrinsically nonlinear. Not a claim about general Andrica prime tapes or arbitrary tournament isomorphism classes.
