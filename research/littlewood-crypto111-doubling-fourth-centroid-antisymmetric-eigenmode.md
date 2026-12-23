@@ -16,7 +16,7 @@ h=4, all distinct (o absent):
 - Top-cycle diamond: plus five times old divergence, minus zero.
 - Source over cycle: plus zero, minus reverse-diamond divergence (1 on cycle, -3 on source).
 - Strong four: plus +1 on the two score2 vertices, zero on score1; minus +1 on the loser of the arc between the score1 vertices, -3 on its winner, zero on score2.
-For reproducibility, enumerate each base type, orient the matrices for two copies via 107, scan unordered quadruples using all h base labels, and apply the above cyclic-triple/common-sink test. There are 2,8,16 choices of orientations/copy roles in the respective tiny patterns; the table counts all quadruples satisfying the label-set condition, including o if present.
+For reproducibility, enumerate each base type, orient the matrices for two copies via 107, scan unordered quadruples using all h base labels, and apply the above cyclic-triple/common-sink test. The table counts all quadruples satisfying the label-set condition, including o if present; at h=4 there are exactly 16 copy selections.
 
 ## Sum using regularity
 At v, every transitive triple role has count C(r,2), cyclic-through-v has count r(r+1)/2. Therefore the h=2,3 totals at plus and minus are respectively -r(r-1), +r(r-1). At o the contributions are (number of old pairs)+(transitive triples)-3(cyclic triples)=0, by the standard regular triangle count nr(r+1)/6 for cyclic triples.
