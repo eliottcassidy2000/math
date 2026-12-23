@@ -1,5 +1,7 @@
 # Exact sevenfold companions with two freely moving apices
 
+**CORRECTION of 51bb476ba7 and 434d4365a4.** The [corrected run expansion](chan-pak-spliced-independent-apices.md) adds the binary second row $V$ to $c_1$. The previously reported prime pairs and first collision are withdrawn. Both earlier lower counts become divisible by seven. Section 6 supplies new certified prime examples. Section 8 replaces the trailing-zero inverse. The leading degrees, nine-probe inverse and interval estimates are unchanged.
+
 **PROVED, using a finite terminal certificate.** The independent contacts do break the earlier one-apex shortage of input words. To do this, put both moving rows **outside** a fixed terminal tournament. Each word has an exact sevenfold companion of the same order. Moreover the number of successive factors seven may grow proportionally to the logarithm of the target. The integer at the bottom of the sequence can be located on a prescribed side of any large target, in a prescribed class modulo powers of 7, 23 and 61, with all its prime factors large.
 
 **OPEN.** The proof leaves an interval with many possible integer lifts. It neither proves every prescribed prime is hit nor proves that infinitely many bottom counts are prime.
