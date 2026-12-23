@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 37 / 223. Next cursor: 000200 (position 201). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 38 / 223. Next cursor: 000201 (position 202). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -41,3 +41,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |35|198|000197|Abstract only; balanced intersection parity complete cycle spectrum|6682446db22d943c24e1c033ff0e76702a04f892|
 |36|199|000198|Abstract only; fixed Grassmannian sharp Gram positivity threshold|8302a95fbd115d7327fd232500ef3ad1b14834e7|
 |37|200|000199|Converse-odd graded invariant graph basis and exact counts|b849e31e11e41e5f2491b4bdc5edbcaae148767c|
+|38|201|000200|Abstract only; five-site converse adaptive physical query cost|17c73843eb0602cfaa36ef2735d0dc81778702fe|
