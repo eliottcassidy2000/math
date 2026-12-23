@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 67 / 223. Next cursor: 000007 (position 8). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 68 / 223. Next cursor: 000008 (position 9). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -71,3 +71,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |65|5|000004|Implementation excluded; independent [Pell-golden tensor trace and mixed Frobenius defect](https://github.com/eliottcassidy2000/math/commit/c738562f379f6f81ae7cfa94530e7a94378064ef).|
 |66|6|000005|Protocol methods excluded; independent [exact rank-profile and Mallows distribution](https://github.com/eliottcassidy2000/math/commit/3ebda4883bac03cfcd96705a85182c2ef17f2ebc).|
 |67|7|000006|Protocol methods excluded; independent [unit-margin ranking extension and module gluing](https://github.com/eliottcassidy2000/math/commit/84bdbfd37ec0ae73793b5194a2f6c65398bf3d10).|
+|68|8|000007|Implementation excluded; independent [eight-site one-bit cohomology obstruction](https://github.com/eliottcassidy2000/math/commit/17a80fe3ebba264f92b5c6086314fa678a466598).|
