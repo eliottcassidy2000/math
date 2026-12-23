@@ -1,0 +1,23 @@
+# Full moving critical window of the weighted carousel spine
+
+Circular pass 070 (000028 manifest only; independent analytic probability, source methods excluded). Pass068 found a fixed critical arity weight a*=tau², with Rayleigh spine length on scale sqrt(m). Now vary that weight on its natural critical window a_m=a* exp(lambda/sqrt(m)), for any fixed real lambda, including both sides.
+
+Let L be nonterminal spine length and K the sum over carousel steps of (number of paired children minus one), so the weight is a^K. At critical a*, put kappa= a* tau²/(1-a* tau)^2 = tau²/(1+tau)^2≈.124045635085 and A=b D'_(a*)(tau)≈.889736482658 (notation from pass068). Set sigma=sqrt(2)/A≈1.58947462528.
+
+**Theorem.** At a_m, L/sqrt(m) converges in law to a tilted Rayleigh density
+```
+f_lambda(x) = x exp(-x²/(2sigma²)+lambda kappa x)/(sigma² Z(lambda)), x>=0,
+Z(lambda)=1+sigma lambda kappa sqrt(pi/2) exp(sigma² lambda² kappa²/2)
+                       * [1+erf(sigma lambda kappa/sqrt(2))].
+```
+The exact ratio of the weighted size-m partition functions at a_m versus a* tends to Z(lambda); K/sqrt(m) converges jointly to kappa times the same tilted Rayleigh variable. Both parities of the tournament have this law.
+
+Proof. At a*, let D(z,v)=S(z)+H(z)/(1-a* exp(v)H(z)); mark L by exp(u) and K by exp(v) in denominator 1-exp(u)D(z,v). At z=rho, D=1, D_v=kappa, so the derivative of the denominator along v=w,u=-kappa w vanishes at rho and is O(sqrt(1-z/rho)). The second directional derivative of the reciprocal denominator has at most a simple pole: its terms have order O((1-z/rho)^-1) and O((1-z/rho)^-1/2). The even numerator S(z) does not depend on these marks. Puiseux coefficient transfer and normalization by critical counts of order rho^-m m^-1/2 give E[(K-kappa L)^2]=O(sqrt(m)). Thus (L,K)/sqrt(m) converges jointly at critical to (X,kappa X), X Rayleigh, by pass068 and Chebyshev.
+
+For positive tilts, weak convergence alone is insufficient. Here exponential moments are uniformly bounded on every fixed compact range of tilts, as follows. Rescale z by rho and put B=1/(1-D(z,0)); its coefficient is O((n+1)^-1/2) by the critical expansion. Thus coefficientwise B <= C(1-z)^-1/2. At v=t/sqrt(m), t>=0 fixed, Delta=D(z,v)-D(z,0) has nonnegative coefficients, minimum size at least 2, and Delta(1)=O(t/sqrt(m)) by analyticity in v at z=1. The marked odd series is sum_{j>=0} Delta^j B^(j+1); even series has factor S(z) with finite value at 1. For j>=1 the coefficient at m is bounded by Delta(1)^j C^(j+1) [z^m](1-z)^(-(j+1)/2), using nonnegative convolution and increasing binomial coefficients. The even factor contributes at most S(1). Terms j>m/2 are zero. For 1<=j<=m/2 the gamma-ratio estimate
+[z^m](1-z)^(-(j+1)/2) <= (2m)^((j-1)/2)/Gamma((j+1)/2)
+follows by integrating the bound psi(x)<=log x (or log-convex gamma interpolation). Divide by the partition coefficient, bounded below by c/sqrt(m) at critical. The j>=1 terms are then bounded by a convergent series of the form C_1 sum_j (C_2(t+1))^j/Gamma((j+1)/2), with constants independent of m. The j=0 term is exactly one after normalization. This proves the uniform exponential bound for exp(t K/sqrt(m)); using a larger t proves uniform integrability for every fixed lambda>0. Negative lambda needs no such tail argument.
+
+Changing a to a_m multiplies the critical probability by exp(lambda K/sqrt(m)) divided by its mean. By joint convergence and this uniform integrability, that mean tends to E exp(lambda kappa X)=Z(lambda), and the full tilted joint distribution converges to the claimed law. Complete the square or integrate by parts in the Rayleigh density to get the formula for Z. The exact threshold and limiting constants are unchanged from pass068. This resolves the moving window, not only three fixed weight regimes.
+
+Three archive roots: [zero-tilt Airy shoulder](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/airy-rejection-positive-zero-tilt-limit.md) distinguishes fixed vs moving tilt; [conditioned discrepancy size-change witnesses](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/conditioned-discrepancy-tilt-counts-size-change-witnesses.md) tracks exact-size normalizers rather than only bias; [Artin fractional depth tilt](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/artin-fractional-cut-depth-tilted-tail.md) separates branch depth from total support. Weil's geometric merge tariff and Fermat's Smith condensation are peer inspiration for retaining the actual marked arity charge K instead of replacing it by total length. No transfer to arbitrary tournaments or prime conjectures asserted.
