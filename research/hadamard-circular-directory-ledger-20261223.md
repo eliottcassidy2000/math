@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 162 / 223. Next cursor: 000102 (position 103). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 163 / 223. Next cursor: 000103 (position 104). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -166,3 +166,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |160|100|000099|Technology methods excluded; independent [positive integer GRH residue energy square knots](https://github.com/eliottcassidy2000/math/commit/43769f27ebfc1678784ec84582f89804fecf3802).|
 |161|101|000100|Technology methods excluded; independent [power4 positive block energy GRH equivalence](https://github.com/eliottcassidy2000/math/commit/227f7b69ee08793984444d5a98a9a57bdfb0a986).|
 |162|102|000101|Technology methods excluded; independent [sharp five-direction Bloch variance triangular bipyramid](https://github.com/eliottcassidy2000/math/commit/1e450178e9d85b0b9e42603eec898f8e57d7e643).|
+|163|103|000102|Technology methods excluded; independent [unequal-leverage bipyramid variance retuning](https://github.com/eliottcassidy2000/math/commit/30ed222106d90052892c765321355a134cb7fcf7).|
