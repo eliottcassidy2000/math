@@ -68,11 +68,12 @@
 | 026 | standalone binary self-dual involution fixed counts | [Proof](https://github.com/eliottcassidy2000/math/commit/4cda0bdb2073d3ffd92bddca9b63771f0bd42abb). Rotation 52/223. |
 | 027 | standalone exact-length Collatz inverse affine states | [Proof](https://github.com/eliottcassidy2000/math/commit/ba13d975587cc32cbf8254cb3e3daf111a246393). Rotation 53/223. |
 | 028 | standalone all odd-order permutation self-dual fixed-space census | [Proof](https://github.com/eliottcassidy2000/math/commit/dd0698cda214141efa52bf8ce8311c8061e497f7). Rotation 54/223. |
+| 029 | standalone six-edge hypergraph parity census and moments | [Proof](https://github.com/eliottcassidy2000/math/commit/ae8d10afd129be3d6be573a05c0cd23de0e293cc). Rotation 55/223. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 55 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 56 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -198,3 +199,5 @@ Rotation 52/223: 026 tree `d21dc4339e9054357fe4ccb53ebe9c12003f1eae`, next 027. 
 Rotation 53/223: 027 tree `68c729aa5bf1e90fe5e12a2194162b23b236b320`, next 028. Odd q coprime6 affine inverse group, exact length saturation 2r+ord3−1 via EO/OE, minimum state count, actual positive finite segments CRT; 127 first full130. 54 distinct overall.
 
 Rotation 54/223: 028 tree `f67ec64580b1f412977a85d394046b70c5c7605b`, next 029. All odd-order permutations exact labeled self-dual binary fixed-space count by reciprocal/Hermitian factors; literal p3,p5,p7 transition. Exhaust n≤10 through2295 spaces. 55 distinct overall.
+
+Rotation 55/223: 029 tree `831fa835fd8caa1a6912e4b4cb7717a59f98b2c3`, next 030. Exact sextet circuit support polynomial, triple-quartet clusters, sixth factorial moment/cumulant including p=1/2 cancellation. Complete census through9 and label replay through7. 56 distinct overall.
