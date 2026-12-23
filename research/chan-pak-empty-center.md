@@ -10,13 +10,15 @@ these data except four internal arcs fixed, including the two contact
 rows, it realizes $p-2A,p+2A$ and their septuples. Here $A$ is the
 usual scaled coefficient of the lower nine. Both rows have no adjacent
 ones. Every candidate local reading except $E$ can agree on the two
-sides. The excluded value is the single hole in
-$\{20,22,24,28,30\}$ on the even lattice from 20 to 30.
+sides. The required value 26 is the single hole on the even lattice
+from 20 to 30, where only $\{20,22,24,28,30\}$ occur.
 
 This is an obstruction to this particular transfer. It leaves the
 general Chan–Pak question **OPEN**. In particular the second apex is
-still required to beat only the last ordinary site. We do not exclude
-a different transfer, two free contact rows, or other tournaments.
+required to beat only the last ordinary site in §§1–5. Section 6
+separately excludes two unrestricted rows on a suffix after a long
+one-row chain, with the original terminal restored. Other transfers,
+two rows free from the outset and general tournaments remain open.
 
 ## 1. The example and what may vary
 
@@ -140,8 +142,7 @@ $$
  x=W_0/\gamma,\quad h=2x-U_0/\alpha,\quad z=V_0/\beta-h-x .
 $$
 Require $h$ odd, $1\le h\le x+z$ and $1\le z\le2x$.
-**FINITE-EXACT.** Of all $4\cdot56\cdot32=7168$ divisor triples
-with the factors above counted by the checker as described below,
+**FINITE-EXACT.** Of the $4\cdot56\cdot32=7168$ divisor triples,
 only $(809,17560,177435)$ survives, giving $(x_0,h_0,60)$.
 
 ## 4. The last component forces the hole
@@ -226,7 +227,7 @@ would lose those outside comparisons. The triangle case above shows
 why even a change of component decomposition cannot supply the
 missing integer.
 
-## Reproduction and scope
+## Reproduction of the last-site exclusion
 
 Run `python3 -B 04-computation/experiments/chan_pak_empty_center.py`
 with PARI/GP available. The checker derives the prime from the fixed
@@ -237,3 +238,101 @@ sides. This is a counterexample to universal completion by this
 specific last-site transfer, including the freedom to replace $D$.
 The theorem does not claim $p$ or $7p$ is absent from the Hamilton
 spectrum of all tournaments.
+
+## 6. Allow both apices to move throughout an arbitrary suffix
+
+**PROVED with a finite certificate.** Keep the same prime $p$, now
+fixing the original terminal triple $(809b_1,17560b_2,177435b_3)$.
+Allow the ordinary part to be a chain followed by **any tournament**
+$R$. On the chain only the first apex has wins, prescribed by
+the bits of *any* $v\ge 2^{19}$ in big-endian order. On $R$ both
+apices have arbitrary contacts. Allow either arc between the apices.
+All ordinary sites beat the terminal and the terminal beats both
+apices. Then $p$ is still impossible. Thus even replacing the
+entire suffix of the example, including $\ell$, does not work.
+Here the chain has at least twenty sites from its first contact.
+This condition and the terminal restriction are specific to §6.
+
+### A quotient forced by the third coefficient
+
+Write $a,b,c$ for the three fixed terminal readings in this section
+and $c_1,c_2,c_3$ for the integer coefficients on them. The
+[corrected two-apex expansion](chan-pak-spliced-independent-apices.md#the-attachment-and-its-three-coordinates)
+uses three ordered path gaps on ordinary vertices, before, between
+and after the two apices. It applies to a nontransitive $R$ by
+counting all directed paths on each assigned subset in that block.
+The terminal still enters only at the ends of the three gaps.
+
+Write $J,I$ for the contacts of the first and second apices on $R$.
+Let $F$ count ordered three-slot path covers of $R$ where one
+designated slot starts in $I$. Let $M$ additionally require a
+second designated slot to start in $J$. Then
+$$
+                    c_3=2X',\qquad X'=Fv+M .                       \tag{2}
+$$
+Indeed with three nonempty terminal runs, the paths immediately
+following the apices must start at contacts. The path following
+the second named apex must start inside $R$. Of the other two
+slots, the one following the first named apex either starts in
+the chain, giving its $P=v$ ways on the chain and $F$ ways on $R$,
+or uses only $R$, giving $M$ ways and leaving the chain in one
+other slot. Swapping the apex order gives the same count.
+
+If $I$ is empty, $c_3=0$ and the common divisor of $b_1,b_2$
+excludes $p$. Otherwise $0\le M<F$ because the extra slot can be
+empty. By the nonnegative expansion on nonempty terminal runs,
+$$
+               2X'(c-3b+3a)\le p<2(x_0+1)(c-3b+3a).
+$$
+The strict upper bound is integer arithmetic with the fixed data
+of §1. In particular $X'\le x_0$, $v$ has at most 29 bits and
+$F\le\lfloor x_0/2^{19}\rfloor=574$. If $z\in I$, putting $z$
+alone in its slot leaves $K_2(R-z)$ possibilities for the other
+slots. This is at least $2^{|R|-1}$, so $|R|\le10$.
+
+In fact all three coefficients must agree with
+$$
+             (h_0-2x_0,\ h_0+60+x_0,\ 2x_0).
+$$
+There are at most $2\cdot3^{39}\cdot10!$ arrangements of the
+ordinary paths and apex order. For each, the coefficients from
+the run expansion have absolute values at most four by the
+[output formula](../04-computation/experiments/chan_pak_two_apex_23_61.py)
+for three gaps. Put $D_*=8\cdot3^{39}\cdot10!$. This also bounds
+the three target coefficients. Since $2D_*(a+b)<2c$ and $c_3$
+is even, its equality is compulsory. Then $2D_*a<b$ forces equality
+in the other two coordinates. In particular $v$ and $M$ are now
+the quotient and remainder of **the known** $x_0$ divided by $F$.
+
+### Exhaust the suffix without an order-ten tournament catalog
+
+Every strong component of $R-z$ has $K_2\le574$ by multiplicativity.
+A strong component of order $k\ge3$ has at least $k-2$ cyclic
+triangles. Delete one vertex leaving a strong tournament as in §4.
+The removed vertex has both wins and losses in the remainder, so
+a directed path there from a win to a loss gives a triangle through
+it. This proves the count by induction. The odd-cycle formula in
+§3, retaining only the empty collection and single triangles, gives
+$K_2\ge 2^k+(k-2)2^{k-1}=k2^{k-1}$. Hence $k\le7$.
+Enumerate these components by extending the complete list through
+six, and form all ordinal words at product at most 574. Reinsert
+$z$ with each possible neighborhood. Mark it as one of the second
+apex's wins, then enumerate both masks subject to (2).
+
+**FINITE-EXACT.** The numbers of retained cases with a distinguished
+$z$ at suffix orders 1 through 10 are
+$$
+           2,\ 8,\ 21,\ 43,\ 268,\ 731,\ 515,\ 194,\ 40,\ 2 .
+$$
+They can overcount isomorphic or multiply marked suffixes. Compute
+the two orders of traversal for each of the two orientations of
+the apex arc. The checker combines the initial chain states with
+the first and last vertices of each nonempty suffix path. None of
+the 3,648 oriented cases realizes the target. When the first two
+coefficient errors agree, the least absolute common error is two,
+and both signs occur.
+
+Run `python3 -B 04-computation/experiments/chan_pak_free_suffix.py`.
+This extension keeps the multiplier and the original nine-vertex
+terminal triple. It does not combine the free terminal of §§1–5 with two
+free apex rows.
