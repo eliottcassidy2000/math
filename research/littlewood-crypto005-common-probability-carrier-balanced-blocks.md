@@ -1,0 +1,18 @@
+# 005: Exact common probability-carrier support via balanced block decomposition
+
+Scope: [000005-pq-voprf](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000005-pq-voprf) is engineering/formalization; only top-level manifest examined. Directory 222's introductory correspondence identified 005 as a named-law program model. We use that safe abstract motivation for a pure finite coupling theorem, not an oblivious-function analysis or cryptographic construction.
+
+Let p=(p_1,...,p_m), q=(q_1,...,q_n) be strictly positive finite probability laws. A common carrier is a finite distribution whose two deterministic projections realize p and q. Grouping identical output pairs gives a nonnegative coupling matrix with row sums p and column sums q, and the number of its positive cells is the carrier size.
+
+Call a synchronized partition a partition of the m row labels and n column labels into k nonempty paired blocks (A_i,B_i) with sum_{a in A_i}p_a=sum_{b in B_i}q_b for each i. Let k_max be the largest possible k. Then the exact minimum common carrier size is
+m+n-k_max.
+
+Proof of lower bound: draw the positive cells of any coupling as a bipartite graph. Every vertex is used since margins positive. Its connected components give synchronized blocks by conservation of total mass. If there are k components, at least m+n-k edges are needed; k<=k_max.
+
+For upper bound choose an optimal synchronized partition. Within each paired block, use the elementary greedy transportation rule: choose any active row and column, assign the minimum of their remaining masses, and remove every exhausted label. At least one label is removed at each step, and at the last step both are removed, so positive cells are at most |A_i|+|B_i|-1. Sum over blocks. The lower bound already shows equality when the partition is optimal; in particular each block can be taken to have a tree as its positive support. If no nontrivial equal-mass subcollections exist, carrier size is exactly m+n-1, not a product count. If the masses are rational, this optimizer has rational weights.
+
+For example uniform m and n, a balanced component has row count a, column count b with a/m=b/n. Writing m=g m',n=g n', each component consumes at least m' rows and n' columns, so k_max=gcd(m,n), and is attained by g equal blocks. Thus exact smallest carrier support is m+n-gcd(m,n). At 3 and5 it is7; at 27 and125 it is151; at 24 and42 it is60. These integers come from a genuine common-frame count, not a numerical identification with unrelated conjectures.
+
+A different resource is the number of equally likely outcomes required for a common UNIFORM carrier. For rational p and q this is exactly the least common multiple of their reduced denominators, since divisibility is necessary and sufficient for two deterministic allocations. For uniform m,n that is lcm(m,n), e.g. 15 rather than7 at 3 and5 and 168 rather than60 at 24 and42. Thus plain support and uniform sampling price different structures. The previous fair-bit overhead session prices yet a third resource.
+
+Three archive roots: [common-frame interpolation](https://github.com/eliottcassidy2000/math/commit/b40da265b2e714c91daa8ae4565c5a17c48af30e), [six/twenty-two pants gluing](https://github.com/eliottcassidy2000/math/blob/345ed48dff4bb19af7fbb283ad417c75bc896694/05-knowledge/results/gauss_golay_integral_gluing_six_twenty_two_and_psl2_pants_obstruction_20261212.md), [balanced-clock marked cell masses](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/balanced-clock-exact-marked-cell-mass-dyadic-deletion.md). The result is a transportation-support theorem, not an implementation of a cryptographic probability monad or claim about security.
