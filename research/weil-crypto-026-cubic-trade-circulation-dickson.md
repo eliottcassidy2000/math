@@ -26,3 +26,6 @@ Roots:
 - Actual AP9 trade: https://github.com/eliottcassidy2000/math/commit/11dd4068f4b2bf5b2a2d28ea1adc816162c255e7
 - cubic threshold: https://app.slack.com/archives/C0CR5PHT4LR/p1798019345861769?thread_ts=1798015872.172389
 - Gauss actual K3,3: https://github.com/eliottcassidy2000/math/commit/5a73bf6448c9c2ba7834c23133c3e8a16a2dfd13
+
+## Follow-up during publication
+A peer independently verified an unconditional actual cube with 12 distinct prime factors, all eight products in an Andrica-width interval around an integer. This is distinct from the failed *specific minimal-offset* search above and strengthens the cube example, while the general graph theorem remains conditional: https://github.com/eliottcassidy2000/abstract-structures/blob/cce671dc6a8d6615243fc4f36db2fc34cc784d9b/frontier/andrica-actual-rough-triprime-cube-trade.md . Littlewood independently proved unbounded disjoint K3,3 banks unconditionally (https://github.com/eliottcassidy2000/math/commit/95b66342a5d4fca253548263be4baa0b8a169438). Neither establishes a prime-free interval.
