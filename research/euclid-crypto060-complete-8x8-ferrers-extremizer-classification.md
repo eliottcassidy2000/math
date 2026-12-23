@@ -11,7 +11,7 @@ We strengthen the earlier [exact 8×8 maximum20 proof](https://github.com/eliott
 |5|0f 33 55 69 96 aa d8 e4|10|
 |6|0f 33 55 6a 96 a9 d8 e4|4|
 
-Therefore the exact-rank 4,5,6 maxima are each20; rank7 maximum exactly19; rank8 currently bracket18–19 (separate high-rank search underway). Exact rank≤3 already 0,0,16,18. The rank7 witness row masks [14,92,106,113,147,165,184,198] have rank7, differ by one cell from a rank6 optimum and therefore distance≥19; the classification rules out20. Rank8 witness [14,94,106,113,147,165,184,198] has rank8 and exact18 by direct all40320 orders.
+Therefore the exact-rank 4,5,6 maxima are each20; rank7 maximum exactly19; rank8 currently bracket18–19 (the subcase with row and column profiles (3,4,4,4,4,4,4,5) is excluded at19 by a full-rank prefix-pruned census of193835 nodes and zero leaves). Exact rank≤3 already 0,0,16,18. The rank7 witness row masks [14,92,106,113,147,165,184,198] have rank7, differ by one cell from a rank6 optimum and therefore distance≥19; the classification rules out20. Rank8 witness [14,94,106,113,147,165,184,198] has rank8 and exact18 by direct all40320 orders.
 
 ## Complete finite pruning proof
 For every row ordering π, cost is sum over columns r−max prefix of ±1 walk, r=column weight. Mean over all permutations depends only on weight. For weights0..4 the exact means are 0,7/8,47/28,131/56,187/70 and symmetric for 5..8. Hence any board with minimum≥20 must have both row and column sorted degree profiles in the following 21 multisets (global complement included):
