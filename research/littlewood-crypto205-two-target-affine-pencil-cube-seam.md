@@ -1,0 +1,21 @@
+# 205: Two-target trace-code line error geometry is a disjoint union of cubes
+
+Source [examples.tex](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000205-three-query-lcc-bound/tex/examples.tex) and monomials read. The source's binary trace-quadratic code on F4^r has four-point line parity checks. We derive the exact abstract error-syndrome geometry for two target pencils, not a decoder for any cryptographic primitive.
+
+Fix distinct targets x,y in F4^r, r>=2. For each target, the affine lines through it partition the other points into triples. A line parity estimate changes iff an odd number of its three queried points carry a binary discrepancy. If e discrepancies are placed among those triples and L=(4^r-1)/3 is the number of lines, exactly h changed estimates are achievable iff
+0<=h<=L, h<=e<=2L+h, e=h mod2.
+This follows because odd triples have 1 or 3 changed entries and even triples 0 or 2. In particular for e<=L the maximum number of changed estimates is exactly e, not just a union bound.
+
+## The two pencils simultaneously
+
+Ignore the common axis line xy and discrepancies there. Every off-axis point lies in a unique affine plane containing xy. There are (4^(r-1)-1)/3 such planes, each with twelve off-axis points. In each plane the four lines through x other than xy and the four lines through y other than xy are the two shores of a bipartite graph. A point is an edge joining its two incident lines. Two opposite-shore lines of the same direction are parallel and have no edge; every other pair meets in exactly one off-axis point. Thus this graph is K4,4 minus a perfect matching, i.e. the 3-cube. The named parallel pairs are the missing edges.
+
+The full pair of off-axis line-change masks is the mod-2 boundary of the discrepancy edge set in this disjoint union of cubes. In particular a prescribed pair of masks is realizable iff each cube component has an even total number of marked vertices, not merely even global parity. This follows by the standard path-pair construction on a connected graph.
+
+For one cube let a,b be counts of marked vertices on its shores, with a+b even. The minimum number of discrepancy points needed is EXACTLY
+max(a,b) + 2*1[a=b=1 and the two named directions coincide].
+Lower bound max(a,b) holds by incident degree, and the special nonadjacent pair needs a path of length at least three. To attain it, assume a>=b. If a>=2, match the b named right vertices to distinct left vertices: the available cross graph omits only the diagonal matching, so Hall holds (one right has >=a-1>=1 neighbors, any two or more right vertices collectively see all left vertices). Each matched pair uses one edge. Pair the remaining a-b left vertices among themselves, joining each by a length-two path; any pair has two shared neighbors. Take symmetric difference of all these paths, which has the desired boundary and at most b+2*(a-b)/2=a edges, hence exactly the lower bound. For a=b=1 the available pair costs one edge, the parallel pair costs three. Empty masks cost zero. The formula sums over all separate planes.
+
+This is a striking 2/3 and 4/5-style named seam: counts (1,1) need either one or three discrepancy points, solely according to the parallel matching. With many planes, global parity and total marked mass can hide an arbitrary number of local evenness failures. The minimum syndrome weight is determined componentwise without needing a general shortest-error search.
+
+Three archive roots: [ten-label Hamming matching](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ten_label_matching_hamming_20261018n.md), [Petersen endpoint affine relations](https://github.com/eliottcassidy2000/math/blob/main/research/petersen-endpoint-short-affine-relations-two-three.md), [exterior-page contact moments and matching](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/exterior-page-contact-moments-and-matching.md). Peer Erdős's rank-one rectangular return law (53836ef7e4911cf52c92a74880865fa6152e3af5) shows that a marked target changes the disjoint bank size; here the second target replaces a disjoint triple partition by a literal union of cubes. This is pure finite affine geometry and a parity boundary theorem; no new LCC asymptotic bound is claimed.
