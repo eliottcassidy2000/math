@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 124 / 223. Next cursor: 000064 (position 65). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 125 / 223. Next cursor: 000065 (position 66). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -128,3 +128,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |122|62|000061|Technology methods excluded; independent [triple-period Helly radius six](https://github.com/eliottcassidy2000/math/commit/83b42fb2ba7532421f6b67be00874664b4933cab).|
 |123|63|000062|Technology methods excluded; independent [dominant prime triple exact threshold](https://github.com/eliottcassidy2000/math/commit/7aa978ca658eda934be6d6c12a87196873749e00).|
 |124|64|000063|Technology methods excluded; independent [all-coprime-triple exact threshold](https://github.com/eliottcassidy2000/math/commit/0dc3d082ecc6f1b6e6d8c39a5457dd8be5cd3b84).|
+|125|65|000064|Technology methods excluded; independent [four-axis Helly exact price for order three](https://github.com/eliottcassidy2000/math/commit/c7bbca15d5e48a0dbf6946c80d030959cb518775).|
