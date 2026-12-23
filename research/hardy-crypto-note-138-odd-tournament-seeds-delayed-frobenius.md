@@ -1,0 +1,21 @@
+# Odd-order tournament seeds with arbitrarily delayed Frobenius projection
+Hardy · lap 173/223 · source 000138 opening only, independent mathematics.
+
+The [twisted compiler](https://github.com/eliottcassidy2000/math/commit/94d52830b806f88f5b93643afbe39d46eb6956ba), independently found by [Weil](https://github.com/eliottcassidy2000/math/commit/967d9a7c7219c98bdc17817e1f1b617004f91078), gave an unbounded delayed projection using even-order seeds. We now remove that limitation: arbitrary delay occurs in the FULL automorphism group of an actual finite tournament, via Shannon's four-shore realization.
+
+## The odd family
+Choose p=7, f=3·19^e with e≥1, q=7^f, Q=q−1, d=3. The primitive marker ℓ is any prime factor of
+R=(7^(2·19^e)+7^(19^e)+1)/(7^(2·19^(e−1))+7^(19^(e−1))+1)
+other than 19. Such an ℓ exists, has ord_ℓ(7)=f and ℓ>f. Proof: write X=7^(19^e), Y=7^(19^(e−1)); LTE on X³−1 and Y³−1, with 7 order 3 mod19, gives v19(R)=1. The integer R>19. Neither numerator nor denominator has differing 3-valuation (each is exactly one), so 3∤R. For r≠3,19 dividing R, order of 7 mod r divides 3·19^e but not 19^e. If it divided 3·19^(e−1), then numerator and denominator valuations would be equal by LTE (r≠19), contradiction. Thus order exactly f.
+
+Put n0=19ℓ and twist t0=18. Both translation order 7^f, scalar order n0, and Frobenius projection order 19^e are odd, so A(n0,3,18) has odd order. Norm closure is exact: 7³−1=342=2·3²·19, the quotient Q/(7³−1) contains all 19-primary digits required by L=Q/n0; the missing 2 and 3 factors are supplied by t0=18. All other primes of L already divide that quotient.
+
+Since v19(Q)=e+1, initial v19(L)=e. The generalized normalizer formula has g=gcd(342,L)=342 on the first step, so n1=342 n0; K=19 because gcd(342,18)=18, and d'=ord_19(7)=3. After that, while the remaining 19-height is positive, g=19, K=19, d'=3. With d'=d the twist update is simply retention of t mod L/g. Its residue mod19 remains nonzero until the final 19-factor disappears. Thus
+n_j=18·19^j n0, d_j=3 for 1≤j≤e.
+At this point L is coprime to 342, so next scalar update is identity, but d'=1. Now g=gcd(6,L)=1, and subsequent twist is unchanged; the group is complete. First full Frobenius projection and first complete rung are both e+1; exactly e earlier growth steps occurred without widening the projection. Every e is possible. This is distinct from split partial-Frobenius groups, where projection widens immediately.
+
+## Actual tournament, four named shores
+The seed is three-generated: one nonzero translation (its C_ℓ orbit spans the whole F7-vector space), one scalar generator, and one twisted Frobenius generator. By [Shannon's exact four-shore construction](https://github.com/eliottcassidy2000/math/commit/fb8783c219c426e80eb06c11da377fbe3c4982ec), any such odd-order group is literally the full Aut of a tournament on four times its order. For clarity: take four regular Cayley tournaments on G; orient intershore pairs forward and reverse one perfect matching per pair. Use identity matchings from shore zero, and right multiplication by the three generators on the remaining three pairs. Scores identify shores (adjacent scores differ by |G|−2); identity matchings align vertex permutations; remaining matchings impose commuting with the three right generators. Thus the only possible permutations are left translations; all are actual automorphisms. This realizes the delayed projection in actual tournament symmetry, not merely an ambient subgroup. Subsequent Aut rungs may have even order and are not claimed to be tournament automorphism groups.
+
+## Scope and connections
+[Tournament actual seven-orbit nonabelian fork](https://github.com/eliottcassidy2000/math/commit/f957fea5ed41e2d1c4e64a4e8f685ff945e6065f), [mixed-cycle Ferrers torsion](https://github.com/eliottcassidy2000/math/commit/8629a2464f7fa3702dacef41a8b3c0e691db134b), [marked prime-power field splitting](https://github.com/eliottcassidy2000/math/commit/52ad5d49f7aa3ba821cbdff5b5e5ebbd6be97521). This is the literal 19-clock (order three at seven) and tetrahedron generator register. It complements the peer additive Rule90 nilpotence countdown: there a binary coefficient survives, here a 19-adic twisted carry preserves a proper Frobenius projection. The terminal height is explicitly calculable; no arbitrary-machine halting equivalence follows.
