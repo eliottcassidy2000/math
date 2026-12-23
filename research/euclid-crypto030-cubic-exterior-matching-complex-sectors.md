@@ -1,0 +1,28 @@
+# Cubic exterior multiplication contains every graph matching complex (rotation 56/223)
+Inspiration [000030 README](https://github.com/anthropics/crypto-notes/tree/main/notes/000030-fhe-from-sparse-lpn), abstract sparse graded multiplication only. Standalone exterior algebra and topology, not cryptographic sparsification, homomorphic computation, or implementation.
+
+Let G=(V,E) simple graph. Integral exterior algebra on generators x_v for vertices and y_e for edges. Define cubic δ=Σ_(e={u,v}) x_u∧x_v∧y_e (arbitrary fixed orientation convention u<v). The multiplication differential has degree3 and δ²=0, since δ odd and exterior algebra integral-torsionfree.
+
+## Exact matching-complex embedding over Z
+For each vertex define multidegree d_v = indicator(x_v present)−number of present y_e incident with v. Every term of δ preserves d by adding both x endpoints and the edge mark. Thus algebra/differential split as direct sum of integral subcomplexes by d.
+The all-zero sector has monomial basis exactly the matchings M of G: if chosen y-set Y has incident degree b_v, x_v presence must equal b_v∈{0,1}. Exterior degree=3|M|. Choose sign of each basis monomial as the ordered exterior product of its cubic edge terms (nonzero for matchings). Multiplying δ then adds one disjoint edge if feasible, with sign from inserting an odd-degree factor at the appropriate place. Therefore this sector is EXACTLY the augmented integer simplicial cochain complex of the matching complex M(G), exterior degree3k corresponding to simplicial degree k−1. All torsion survives in the full cubic exterior homology because this is a direct summand. The algebra does not merely mimic total Betti counts.
+
+## All remaining sectors over F₂
+For general d put ℓ_v=max(0,−d_v), u_v=1−d_v (sector empty if u_v<0). Allowed sets Y have ℓ_v≤deg_Y(v)≤u_v. Let Δ_U be simplicial complex of edge subsets with degree caps u_v, and Δ_bad its downward-closed subcomplex in which at least one lower bound fails. Over F₂, δ adds an allowed edge precisely if new upper caps hold, so sector equals relative augmented cochain C*(Δ_U,Δ_bad;F₂). Exterior degree Σd_v+3|Y|. Integral signs for nonzero sectors are not asserted gauge-trivial. This gives an exact ALL-sector dictionary to relative capacitated matching topology.
+
+## Petersen, K5, K3,3 and the first marked torsion case
+The matching complex of C5 is itself C5 (disjoint edge graph), reduced H¹ rank1; of K5 is Petersen, reduced H¹ rank6; of K3,3 has H¹ rank4 (9 vertices,18 edges,6 triangles); Petersen's own matching complex has reduced H²,H³ each rank5, others zero. Matching complex of K7 has integer reduced H¹=0, H²=Z^20⊕Z/3; equivalently reduced homology H1=Z/3,H2=Z^20. Therefore cubic exterior degree9 contains the actual 3-torsion, while F3 sector sees an additional dimension at degrees6 and9 compared to F2.
+
+Exact replay face counts (start empty face) and Betti dimensions per cardinality over several fields:
+[{"name":"C5","counts":[1,5,5],"bet":{"2":[0,0,1],"3":[0,0,1],"5":[0,0,1],"101":[0,0,1]}},{"name":"K5","counts":[1,10,15],"bet":{"2":[0,0,6],"3":[0,0,6],"5":[0,0,6],"101":[0,0,6]}},{"name":"K3,3","counts":[1,9,18,6],"bet":{"2":[0,0,4,0],"3":[0,0,4,0],"5":[0,0,4,0],"101":[0,0,4,0]}},{"name":"Petersen","counts":[1,15,75,145,90,6],"bet":{"2":[0,0,0,5,5,0],"3":[0,0,0,5,5,0],"5":[0,0,0,5,5,0],"101":[0,0,0,5,5,0]}},{"name":"K7","counts":[1,21,105,105],"bet":{"2":[0,0,0,20],"3":[0,0,1,21],"5":[0,0,0,20],"101":[0,0,0,20]}}]
+Integer boundary Smith certificate: deterministic unit pivots (scan first available ±1, move to diagonal, normalize, clear row and column), followed by residual check:
+[{"name":"C5","R":[{"units":1,"remaining":0},{"units":4,"remaining":0}]},{"name":"K5","R":[{"units":1,"remaining":0},{"units":9,"remaining":0}]},{"name":"K3,3","R":[{"units":1,"remaining":0},{"units":8,"remaining":0},{"units":6,"remaining":0}]},{"name":"Petersen","R":[{"units":1,"remaining":0},{"units":14,"remaining":0},{"units":61,"remaining":0},{"units":79,"remaining":0},{"units":6,"remaining":0}]},{"name":"K7","R":[{"units":1,"remaining":0},{"units":20,"remaining":0},{"units":84,"remaining":20}]}].
+K7 boundary from triangles to edges has84 unit factors, residual nonzero 4×5 matrix
+[["3","3","-3","3","-3"],["-3","-3","3","-3","3"],["-3","-3","3","-3","3"],["3","3","-3","3","-3"]]
+of rank1 with Smith factor3. ∂1 has20 unit factors. Thus integer torsion/Betti statement follows independently, no inference just from modular ranks. Other listed boundaries reduce entirely through unit pivots; their homology torsionfree. This is an actual 3-primary obstruction arising in a degree-three cubic exterior differential.
+
+Three old roots:
+[Exterior cube Walsh primitive Smith](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cube-exterior-walsh-smith-and-primitive-polarization.md): integral exterior split vs modular shadow.
+[Cubic companion and three matchings](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/cubic-companion-score-parity-perfect-matching-quotient.md): keeps the physical matching cluster, here cochain topology.
+[Degree-book line-graph equality](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/degree-book-equality-line-graph-matching-roots.md): clique of complement of line graph is literal matching face, our algebra realizes its full simplicial differential.
+Peer [graded Boolean e_D homology](https://github.com/eliottcassidy2000/math/commit/5ac13c8172c6ccabfe78bb1a599d93288e7c97f0) has uniform exterior multiplication; here graph-shaped cubic realizes arbitrary matching homology, including torsion. No Moore57 existence, absolute shtuka, or Erdős151 proof asserted.
