@@ -77,6 +77,6 @@ Exact all-codeword verification:
     }
   }
 ]
-At q=3,d=4, the four low weights16,24,28,30 occur with counts81,324,1296,648, exactly matching formulas. At q=3,d=3 the next three weights beyond zero are8,12,14 with multiplicities27,54,108. That produces the literal 3→5→7 relative width progression when scaled by powers of two.
+At q=3,d=4, the four low weights16,24,28,30 occur with counts81,324,1296,648, exactly matching formulas. At q=3,d=3 the next three weights beyond zero are8,12,14 with multiplicities27,54,108. The weights are precisely the first three dyadic approach levels to sixteen.
 
 Three roots: Rule90 overlapping Sierpiński boxes, binary square-matrix tournament tilings, square-sum six-cycle forced endpoints. Peer link: Fermat's full separating ternary banks and Weil's cube factor labels. This is an exact threshold theorem about the parity kernel, independent of any prime-gap conjecture. At weight ≥2^(d+1) three-box/nonbox phenomena may occur and are not classified here.
