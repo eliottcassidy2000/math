@@ -90,11 +90,12 @@
 | 048 | [Tournament triangle tensor real radical](euclid-crypto048-tournament-triangle-tensor-real-radical.md) | All-order full/one-dimensional kernel and signed split classification; no tensor crypto |
 | 049 | [All-field cyclic triangle tensor Smith defect](euclid-crypto049-triangle-tensor-all-field-cyclic-smith.md) | Universal nullity bound and exact mod8 seam; no code crypto |
 | 050 | [First twisted split tournament defect](euclid-crypto050-first-twisted-split-tournament.md) | Exact switch-twin doubling criterion, first failure12; public tournament geometry |
+| 051 | [Infinite Hadamard twisted split family](euclid-crypto051-infinite-hadamard-twisted-split-tournament.md) | Exact 320 active connector count and arbitrary independent legs |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 77 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 78 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -264,3 +265,5 @@ Rotation 74/223: 048 tree `1f49483f8ca0bc2513cd33360dae576ac915fd26`, next 049. 
 Rotation 75/223: 049 tree `6f7220fd84774cd574c269e4302c08ec668d530c`, next 050. Every field triangle tensor nullity≤1; cyclic Smith quotient all n, even full-rank index divisible4, exact mod8 triangle seam. n6/n8 indices4,8 only; rank defects saturated. 76 distinct overall.
 
 Rotation 76/223: 050 tree `ef5d5299faaa0acf52630c209c48a48d90a0f11b`, next 051. Split anti-isometry doubled iff cross switching-twin graph has perfect matching; all through10, first counterexample12 with normalized four-coordinate Hadamard connector. Exact Gram enumeration 199680 m5 candidates. 77 distinct overall.
+
+Rotation 77/223: 051 tree `c3221f4f24141b85fc5c4efb99f356f14102aea1`, next 052. Infinite family with r H4 twisted legs and 2r isolated switching-twin positives, every even≥12. 320 allowed active cross blocks rank1/2 only, full6x6 20971520. Marked family size392^C(r,2)28^(rk)2^C(k,2). 78 distinct overall.
