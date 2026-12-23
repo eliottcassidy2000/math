@@ -138,11 +138,12 @@
 | 000096-shamir-prime-field-leakage-resilient | [Sixth-generation affine kernel limits](https://github.com/eliottcassidy2000/math/commit/c080c0a5083d388cbccf009fff8b2c49b6abcc3b) | Manifest only; class-two cycle group exact all 65535 signed topologies and three mod4 fractions. |
 | 000097-shallow-prf-from-lpn | [Seventh-layer period census via gauge support](https://github.com/eliottcassidy2000/math/commit/5d91b720bcc4f32b42468a9360e37714e554e01e) | Manifest only; all 2^32−1 topologies, exact periods1/2/4, no8. |
 | 000098-sum-of-permutations-indifferentiable | [Seventh-layer cardinality and extremal menus](https://github.com/eliottcassidy2000/math/commit/002ddf84833f5a60415407b114a0bb99efdfe610) | Manifest only; exact period1 max13, period2 max25, period4 min8; independent ordered octet menus. |
+| 000099-xor-backdoored-oracles-secure | [Quartet/octets and Fibonacci capacity](https://github.com/eliottcassidy2000/math/commit/fdc6aa88080628cf2e7d64ffbee6b0af3136cd77) | Manifest only; exact q7 minimal period obstructions all4 or8; all-depth sufficient XOR motifs. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 125 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 126 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -446,3 +447,6 @@ Rotation 123/223: 097 tree `6a895a188ce6e3ab29ecc7a009e40fb127fa970b`, next 098.
 
 
 Rotation 124/223: 098 tree `29bb3eeb7c7d6d3dc303cb028a1785e356a68522`, next 099. Exact q7 cardinality polynomial over 2^32−1 masks, sharp extrema 13/25/8; counts16384/1024/4128, ordered octet independent menus, min4 splits4096+32. 125 distinct overall.
+
+
+Rotation 125/223: 099 tree `1b1c4d0bac022922d2e40ae03296d02c4731b551`, next 100. Exact minimal q7 period≥2 all4680 quartets, period≥4 all4128 octets, all-depth sufficient XOR motifs ΔQ=1 and ΔR=Q+const. Quartet-free capacities F_(d+2), exact polynomial and extremal counts through d5. 126 distinct overall.
