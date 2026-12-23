@@ -231,11 +231,12 @@
 | 000189 | [proof](euclid-crypto189-integer-staircase-ferrers-pareto-duality.md) | Manifest only; integer Ferrers energy-mass dual. |
 | 000190 | [proof](euclid-crypto190-weighted-ferrers-continuum-and-rational-shells.md) | Manifest only; weighted slope and continuum correction. |
 | 000191 | [proof](euclid-crypto191-simplex-shell-burnside-and-boundary-energy.md) | Manifest only; higher simplex symmetry. |
+| 000192 | [proof](euclid-crypto192-simplex-first-excited-hidden-pareto-frontier.md) | Manifest only; all-dimensional hidden Pareto shell. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 218 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 219 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -733,3 +734,5 @@ Rotation 215/223: 189 tree fb1ef0b4fb4c35560266feb0c559ee32d79e469d; exact integ
 Rotation 216/223: 190 tree 292a6b649c889fbbd1fe98965b5b9ccc5b13bb2f; weighted Ferrers second-order continuum energy and rational shell bifurcation. Next191. 217 distinct overall.
 
 Rotation 217/223: 191 tree 81d72bd841b3b1b857d2c6416417a8c308816ae4; all-dimensional simplex shell energy and exact Burnside. Next192. 218 distinct overall.
+
+Rotation 218/223: 192 tree 568be5ebd7f13fcb80edf328b73c6d97c6fba969; complete first-excited simplex moment Pareto exposure and counts. Next193. 219 distinct overall.
