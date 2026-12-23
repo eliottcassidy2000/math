@@ -1,0 +1,21 @@
+# 000155 — actual rough triprimes lie on a Young-order antichain, improving the edge ceiling
+
+Cycle 222/223. Independent arithmetic. Direct Andrica direction complementary to rank-based vetoes. Let v be the number of distinct prime labels among actual rough squarefree triprimes in (P,P+H), H=2√P+1, y=P^(1/4)√log P. Sort labels q_1<...<q_v. An edge is represented by its increasing triple i<j<k.
+
+**Theorem:** for sufficiently large P this edge set is an antichain in componentwise order on triples. Consequently its size is at most the central coefficient of Gaussian binomial [v choose 3]_z, asymptotically v²/8+O(v). The ordinary linear-hypergraph bound is v(v−1)/6; this uses additional actual order to remove approximately one quarter of that edge capacity.
+
+Proof of antichain. Every factor ≤R=(P+H)/y²≈√P/log P. If one distinct triple is coordinatewise at least another, one factor increased by at least2, so the larger product divided by the smaller is ≥R/(R−2), whereas both are in the physical short interval and ratio≤1+H/P. For large P the former exceeds latter. Contradiction. This is not just the nonrepetition of pair labels; comparable disjoint triples are forbidden too.
+
+Self-contained Sperner proof for these triples. On orthonormal basis e_i, i=1,..,v, put E e_i=√[i(v−i)]e_(i+1) (zero at v) and F=E*. Their commutator FE−EF has eigenvalue v+1−2i on e_i. Extend E,F as derivations on exterior cube with its orthonormal increasing triple basis. The commutator eigenvalue at sum-rank s=i+j+k is 3(v+1)−2s. E raises one index, with positive coefficient whenever no collision, and its adjoint lowers. Thus for vector z at rank s, ||Ez||²−||Fz||²=(3(v+1)−2s)||z||²; E injective below the middle, F injective above. Full column rank of each raising matrix gives a Hall matching from the smaller rank into the next; above the middle use the lowering matching. At the central transition of a half-integral center the adjacent ranks have equal size by reflection and match perfectly. Glue the adjacent matchings into disjoint chains, each meeting a fixed central rank. Any antichain has at most one element per chain, so the middle rank is maximal. Its exact size counts increasing triples of central sum S=floor(3(v+1)/2).
+
+Explicit number: [binom(S−1,2)−3binom(S−v−1,2)−3T+2E_0]/6, with binom(u,2)=0 for u<2, T=# i∈[1,v] with 1≤S−2i≤v, E_0=1 if 3|S else0. This follows by counting ordered triples and removing equal coordinates; central sum makes two simultaneous upper-bound violations impossible. Leading value v²/8. For v=3 handle directly (formula gives1). Thus the global ordered bound is exact for the abstract Young poset (central layer attains it), not claimed sharp for actual prime products.
+
+**Named tripartite consequence.** On three ordered sets of distinct labels of capacities a,b,c, the projection to the first two shores must have no chain of length c+1: along any chain in their grid, third index strictly decreases. So a complete a×b incidence rectangle needs at least a+b−1 distinct third labels. This excludes an ordinary full Latin-square 3-shore design with equal shore size r≥2 even though it may obey pair incidence and rank constraints. This fact may be useful for classifying mixed rough-composite repairs.
+
+Roots:
+* [Hadamard affine escape tournament star](./hadamard-rotation-209-affine-escape-exact-tournament-star.md): the Young boundary keeps named rooted coordinates.
+* [Shannon one-unit Smith Ferrers Dedekind fibers](../05-knowledge/results/shannon_one_unit_smith_ferrers_dedekind_fibers_20261212.md): equal spectra do not erase the shape order.
+* [Session68 tournament composition classification](../05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt): the historical exterior/representation-theory inventory suggests the correct raising/lowering algebra.
+* Kaczynski's named incidence local triangle restriction and Fermat's stronger Pasch-third-moment bound are complementary; the order inequality constrains even nonintersecting edges and does not assume regularity.
+
+This is a proven global capacity gain, not enough by itself to contradict complete coverage of rough sites in an actual failed Andrica interval.
