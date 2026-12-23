@@ -1,0 +1,20 @@
+# Signed absorbing-boundary transport for actual rough-transversal kernels
+
+Extends [Fermat's rank-free maximum principle](https://app.slack.com/archives/C0CR5PHT4LR/p1798022711431119) and [the logarithmic pair transport metric](https://github.com/eliottcassidy2000/math/commit/075fa301fb732ecbddc374a73a97a3ac9e936f6e). It gives a construction rather than only a maximum obstruction.
+
+Let centered logs x_i=log(q_i)−(log P+log(P+H))/6, where triples lie in the Andrica interval (P,P+H), H=2sqrt(P)+1 and ε=log(1+H/P). All prime factors odd and <=B=(P+H)/y², y=P^(1/4)sqrt(log P); distinct signed log values at a fixed sign differ by >=g=log(B/(B−2)). Assume a linear squarefree cubic-regular factor hypergraph (or any finite hypergraph with the same named local transversal configuration). Call S the vertices with no transversal, I its complement. At each i∈I choose one actual transversal {a_1,a_2,a_3} through three distinct neighbors in the three incident edges {i,a_j,b_j}. The b_j are distinct. Define a directed three-child walk from i to b_1,b_2,b_3 uniformly, stopping at S.
+
+Subtract the transversal equation from the three i equations:
+    x_i = −(x_b1+x_b2+x_b3)/3 + r_i,   |r_i| <= 2ε/3.
+This is a signed harmonic recursion with physical edge certificates.
+
+**Strict ascending selector and absorption.** Set s=sign(x_i), either sign if zero. Average of the three −s x_b values is at least |x_i|−2ε/3. The three are distinct real numbers at spacing >=g, so their maximum exceeds their average by >=g. At least one child therefore has sign opposite to x_i (except zero) and absolute value >=|x_i|+g−2ε/3. For sufficiently large P, g>2ε/3. Choose that child. Strict height increase on a finite vertex set forces a first exit at S; no closed interior class exists in any selected walk. In particular the random walk hits S almost surely with finite mean h_i, regardless of which physical transversal was chosen at each interior vertex. This signed first-hit forest is a consequence of actual prime spacing, not a postulated dynamics.
+
+**Exact reconstruction.** Let T be the hitting time of S and let μ_i(s)=E_i[(-1)^T 1_{X_T=s}], a subprobability signed vector indexed by S. Iterating the recursion and using finite mean gives
+    x_i=Σ_{s∈S} μ_i(s)x_s + E_i Σ_{t<T}(-1)^t r_{X_t},
+    |error|<=2ε h_i/3.
+For boundary s itself μ_s is its unit vector and h_s=0. In matrix form μ_I=−(I+P_II)^−1 P_IS and the inverse norm is bounded rowwise by h_i via the absolutely convergent alternating matrix Neumann series. Thus the actual prime profile is controlled by a marked signed exit distribution, not merely the maximal coordinate. The exact homogeneous incidence kernel embeds into the coordinates on S: a kernel vector with boundary zero vanishes by this same recursion, independent of whether the associated actual logs are close to the kernel. Thus dim ker A<=|S|.
+
+**Collision tariff:** if μ_i=μ_j for distinct labels, then h_i+h_j>=3g/(2ε)=(3/2+o(1))log P. Proof: subtract the two reconstruction formulas and use the distinct prime log gap g. Equivalently the physical row combinations provide a pair-transport witness with ℓ1 cost <=(4/3)(h_i+h_j). Therefore a fast-exit chart can never identify two distinct factors by their signed exit register. This is a concrete finite arithmetic target: small boundary and fast absorption plus coincident signed exits would give a contradiction even without full rank. Nothing here implies that complete rough-site coverage forces these conditions; the global Andrica conjecture remains open.
+
+Three roots: [Collatz first-hit blocks](https://github.com/eliottcassidy2000/math/commit/6df20eb939fad32ebe76cba8f2b9840f7d265c3e), [nine-clock named partner return](https://github.com/eliottcassidy2000/math/commit/f03d960be8f102ba4824e4b5216936c41bc34be7), [Gilbreath directional cone boundary](https://github.com/eliottcassidy2000/math/commit/d655eb557a635dd280dfea8a7299d3203a933cfe). The first exit, duration and sign are precisely the three marked reads required by this arithmetic comparison.
