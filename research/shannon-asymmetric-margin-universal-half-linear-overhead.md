@@ -1,0 +1,13 @@
+# All arbitrary mixed margins: universal upper B+floor(m/2)
+
+Let modulus m>=4, short side m+1, B=m(m-1)/2. For arbitrary compatible row/column residues, every long side v>=B+floor(m/2) admits a binary lift. The all-zero family gives the known lower bound B, so the universal height is B+O(m) with explicit half-linear overhead. This improves the separate mixed-sector bounds without assuming the conjectured exact threshold B.
+
+Proof: set s=v-B. Let h middle columns and F=v-h flexible columns. If h<=s, there are at least B flexible columns. Fill h interior columns arbitrarily and apply the [sharp flexible-only theorem](https://github.com/eliottcassidy2000/math/commit/0d552e09ee91000eee188b544d2540637aee0fb6) to B of the flexible columns (remaining flexible can likewise be prefilled); subtract actual chosen column entries and preserve modular compatibility. If F<m, take any B columns including the F flexible ones, prefill the rest, and use [few-flexible sharp sector](https://github.com/eliottcassidy2000/math/commit/c528e1c0af31051cc8eb8d7bd582c434a40b9eb6).
+
+In the remaining case h>s and F>=m. For s>=floor(m/2), h+s>=2s+1>=m. Choose common circular majorization phase within d<=m activation steps of f0 such that t remains in [0,F] (any interval of radius m around f0 inside that total range contains at least m+1 integers). Exactly d flexible columns become empty/full. The same proof as [large-interior sector](https://github.com/eliottcassidy2000/math/commit/fbc69c6221bff3944eeb96cc67ec6fe94b555605) now uses v+h-d = B+s+h-d >=B. This pays the needed middle-plus-volume slack for all internal cuts. Both the total volume and its complement at the active positions, and the respective complementary deficits in the effective nonempty submatrices, have the same lower bound B; integral row box/extreme cut arguments go through unchanged. Thus all rows and cuts lift and the arbitrary mixture is covered.
+
+This gives exact leading coefficient 1/2 and shrinks the last universal height bracket to [B,B+floor(m/2)]. It does not determine the eventual exact threshold for m>=4. In particular the m=3, B=3 counterexample identified by Weil warns against simply declaring a universal formula with no exceptions.
+
+At a given s, the proof covers h<=s or h+s>=m (if F>=m), as well as few-flexible. Thus open values of h lie in the explicitly bounded middle interval s<h<m-s. The extra long-side volume can replace missing middle support one-for-one, providing a direct activation-price trade.
+
+Roots: the prior circular majorization phase, Cartesian shore activation tax, and central two-shore minimax. This extends Fermat and Cauchy's signed flexible closure and Hadamard's fixed-middle proof by choosing the same row phase for all cuts.
