@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 21 / 223. Next cursor: 000184 (position 185). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 22 / 223. Next cursor: 000185 (position 186). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -25,3 +25,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |19|182|000181|Read abstract, intro, graph, missing-period and sign-gyration sections (selected); [loop-only tournament obstruction completion](https://github.com/eliottcassidy2000/math/commit/a89a45106b9730a3d8300ea93fcf0c982bd80f8c). Finite obstruction computation, not full conjugacy proof.|
 |20|183|000182|Pure tournament stabilizer depth, rank-three even-cell bound|33f423e1f2623a40a940a76d8a445d004d8e90a1|
 |21|184|000183|Weighted clique transfer to 64 x 16 tournament path histogram|fa4e9a6a88a2fd53a369b3711003205789efe0fa|
+|22|185|000184|Quadratic seam gluing reduces minor coefficient layers|090a8adf869a9fb7f6ee5eacdae4602500c3c317|
