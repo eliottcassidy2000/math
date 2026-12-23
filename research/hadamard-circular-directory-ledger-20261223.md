@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 132 / 223. Next cursor: 000072 (position 73). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 133 / 223. Next cursor: 000073 (position 74). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -136,3 +136,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |130|70|000069|Technology methods excluded; independent [physical junction birthday law](https://github.com/eliottcassidy2000/math/commit/53a58fcd81f02227fb171148f29bcc5114e6256d).|
 |131|71|000070|Technology methods excluded; independent [full coordinate symmetry Helly metagraph](https://github.com/eliottcassidy2000/math/commit/5dc3a1fa63d070311f066fbc0ef776be4eae3ed6).|
 |132|72|000071|Technology methods excluded; independent [one-swap metagraph components](https://github.com/eliottcassidy2000/math/commit/3d8d4a598e1f3527bfc534544822958605a761e8).|
+|133|73|000072|Technology methods excluded; independent [deformation metric and rectangle transfer](https://github.com/eliottcassidy2000/math/commit/7f3f0974813f90beefe0c4e717c024d7a1370283).|
