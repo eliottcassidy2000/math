@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 154 / 223. Next cursor: 000094 (position 95). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 155 / 223. Next cursor: 000095 (position 96). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -158,3 +158,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |152|92|000091|Technology methods excluded; independent [Moore complementary rank1728 mod16 phase](https://github.com/eliottcassidy2000/math/commit/50df222bb3650cb823f6ccbb5fca2869f0555427).|
 |153|93|000092|Technology methods excluded; independent [Moore two-phase linear and adaptive read budgets](https://github.com/eliottcassidy2000/math/commit/a0457a87a4c005cb9f5cf53195f296cb639e6b9e).|
 |154|94|000093|Technology methods excluded; independent [Moore raw adaptive star-matching code bounds](https://github.com/eliottcassidy2000/math/commit/cf68a7d9f455edeee8e1819fc1e0bbb48d45ae6e).|
+|155|95|000094|Technology methods excluded; independent [Moore induced matching saturation generalized quadrangle residual](https://github.com/eliottcassidy2000/math/commit/73d8db8caed23dff0cf3acffe20569e5d9c00c11).|
