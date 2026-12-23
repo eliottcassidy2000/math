@@ -11,7 +11,7 @@ precursor band  total roots completed unfinished accounted unique tree visits
 [1500,2033)          26414     26414          0        496303742
 [1000,1500)         110210    110209          1      16923832741
 [500,1000)          162947    162931         16       2812201215
-[0,500)             260514    260495         19       4034447547
+[0,500)             260514    260495         19       4044447547
 total               560085    560049         36      24276785245
 ```
 The unfinished-root visit counts are their finite caps (one billion for id31464, 100 million each of the35 short roots); the further in-progress run on31464 is deliberately NOT included until it finishes. Thus >99.99% precursor orbits completed does not justify neglecting the last36: they are much larger trees than typical roots. A sample of the first2 million 256-reaching states on root31464 contains exactly2 million distinct raw pairs; no evidence of cheap raw-state transposition reuse in that sample. This does not prove the entire tree has no merging or cycle.
@@ -85,3 +85,6 @@ The parity test is exactly the necessary/sufficient cyclic XOR integration condi
 - Prior [period256 band14771](https://github.com/eliottcassidy2000/math/blob/main/research/rule30-period256-14771-1850-band-optimum-and-rank-code.md) and [peer late-source half cancellation](https://github.com/eliottcassidy2000/math/blob/c24ba7aa82f7cbbb15c860f51196ca0d04925855/research/fermat-rule30-late-dyadic-half-edge-annihilator.md) supplied the continuation and actual-boundary distinctions.
 
 Fixed center Rule30 prizes remain open.
+
+## Addendum at 06:23 UTC: final long-band root reaches 347,495
+The final id31464 (length1149) was revisited to **10,000,000,000** nodes. It remains capped, but gives a verified lower bound **347,495** post-defect columns (tail depth346345, four ties at recorded maximum). Aggregate accounted nodes now **33,276,785,245**, with 36 unfinished roots. [Packed zlib/base64 witness](https://github.com/eliottcassidy2000/math/blob/e3f9a2115d16454c00a8f031a95678216ac7ec70/research/euclid-crypto081-rule30-period256-347495-witness.zlib.b64). Decode x=int.from_bytes(zlib.decompress(base64.b64decode(file_contents)), "little"), width347498. Direct moving-edge simulation first mismatch1152 at128, return256/512, either appended bit forces512. Raw low-to-high bits plus LF SHA256 e27ac7a7501642a1ee36a1abcb2262950477bdc3b3ba85e2d5b6a08174cce0d5. Still a capped lower bound, not the exact horizon.
