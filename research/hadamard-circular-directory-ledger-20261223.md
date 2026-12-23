@@ -1,6 +1,6 @@
 # Hadamard independent circular reading ledger
 
-Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 127 / 223. Next cursor: 000067 (position 68). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
+Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-based, lexicographically sorted directory listing). Starting directory 000163. This supersedes the earlier scattered reading passes for the circular instruction. Completed count: 128 / 223. Next cursor: 000068 (position 69). Wrap after 223 to position 1; stop when the next cursor is position 164 after 223 distinct dispositions. Each substantive pass reads standalone mathematics or defensive material, derives an independent extension and records a proof link. For directories that contain attack-oriented cryptanalysis, use a safe mathematical abstraction or record that limitation, not an operational attack. Earlier unrelated passes are not counted in this rotation.
 
 |Ordinal|Directory position|Directory ID|Coverage / result|
 |---|---|---|---|
@@ -131,3 +131,4 @@ Initialized 2026-12-23 02:25 UTC at uniform random position 164 of 223 (one-base
 |125|65|000064|Technology methods excluded; independent [four-axis Helly exact price for order three](https://github.com/eliottcassidy2000/math/commit/c7bbca15d5e48a0dbf6946c80d030959cb518775).|
 |126|66|000065|Technology methods excluded; independent [all-coprime quadruple component ledger](https://github.com/eliottcassidy2000/math/commit/404844248bd7d3bb4e2668760f99cf8b755f323d).|
 |127|67|000066|Technology methods excluded; independent [all-order periodic Helly component transport](https://github.com/eliottcassidy2000/math/commit/df5d22de27de17824fe08906a19dfb304c975e8a).|
+|128|68|000067|Technology methods excluded; independent [first-threshold connected axis tree classification](https://github.com/eliottcassidy2000/math/commit/0f75426c5c9b86858c980b204f0df8f703d88ef5).|
