@@ -1,0 +1,13 @@
+# Odd 3-power circles admit six optimal translation charts, versus four dyadic
+
+Ordered session 212/223 · directory 000171-random-cnf-bounded-depth-frege (manifest-only scope). Independent extension of 170 to a genuinely odd shell, directly engaging 27 vs degree-three structures.
+
+Take b=3 rows and k=3^e columns, e≥1. Allow arbitrary row translations with row0 fixed. By 170's general triple-normal criterion, three charts recover the switching quotient iff their three augmented normal columns are independent after evaluation in every nontrivial Fourier factor of t^k−1. Here k is odd, so the factors are squarefree. For a root ζ≠1, the vectors are (1,ζ^a,ζ^b), where (a,b) are row shifts; subtracting row0 would simply apply an invertible row transformation. At primitive third roots they are points of the 3×3 nonzero torus (F₄^*)². A bank for which every triple recovers must be an affine cap (no three collinear), with no repeated points. Each of the three horizontal rows has at most two points, yielding the upper bound six.
+
+This is attained by the six shift pairs
+(0,0),(0,1),(1,0),(1,2),(2,1),(2,2).
+At a primitive third root α, α²+α+1=0, the corresponding torus points are (1,1),(1,α),(α,1),(α,α²),(α²,α),(α²,α²). There are no three collinear: every horizontal and vertical line meets at most two; for triples with all x different, the y values must all differ (otherwise the line is horizontal). Each of the six possible permutations of the three nonzero y-values is affine-linear iff it is multiplication by a nonzero scalar (a translation preserving all nonzero field elements must fix zero). The selected set contains no complete scalar-multiplication graph. Therefore it is a cap.
+
+For roots of order 3^j, j≥2, any determinant of three augmented columns from these six shift pairs is a polynomial in ζ of degree at most 4, nonzero because it is already nonzero at α. But the minimal polynomial over F₂ of a primitive 3^j root has degree ord_(3^j)(2)=2·3^(j−1)≥6 (ordinary LTE: v₃(2^(2·3^i)−1)=i+1). No such nonzero polynomial can vanish there. The six-chart bank therefore works at every k=3^e, with exact maximum six and arbitrary three chart erasures. At k=27 this is a strict gain over the dyadic width k=32, which admits only four such translation charts for b=3.
+
+Roots: old 27 versus dyadic tournament metagraph shells, affine-plane 3/5 Moore motif, and the signed CRT Fourier gluing from the previous sessions. Here the odd root's semisimple geometry genuinely changes the chart capacity; no conclusion about Gilbreath or Fermat-prime counts follows.
