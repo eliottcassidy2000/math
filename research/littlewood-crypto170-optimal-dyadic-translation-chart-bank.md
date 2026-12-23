@@ -1,0 +1,13 @@
+# Optimality of the binary affine bank among all row-translation charts
+
+Ordered session 211/223 · directory 000170-frege-mod-p-pigeonhole (manifest-only scope). Independent converse to 169.
+
+First, in the switching quotient E, take three balanced charts W_i⊂E with equal positive codimension r=k−1, normals L_i=W_i^⊥⊂E*. The triple recovers all alternating forms on E iff the sum L₁+L₂+L₃ is direct.
+
+Sufficiency is 168. For necessity, if L₁∩L₂ contains nonzero λ and L₃ has μ independent of λ, the nonzero alternating form λ∧μ vanishes on each W_i (use a covector from the corresponding L_i). If no such μ exists, L₃=〈λ〉 and r=1, forcing all three normals equal; choose any other covector to get an invisible alternating form. The same argument handles any pair intersection. If pair intersections are zero but the triple sum is not direct, choose a nontrivial relation λ₁+λ₂+λ₃=0 with λ_i∈L_i. All three nonzero; λ₁,λ₂ independent. Then λ₁∧λ₂ equals λ₁∧λ₃ in characteristic2 and vanishes on all W_i. This gives an explicit invisible form, not just a dimension count.
+
+Now let k=2^s≥2, and permit every row shift to be an arbitrary residue modulo k rather than just 0/1. Normalize row0 shift to zero. Set H=F₂^k/<1>, which as an R-module is F₂[w]/w^(k−1), w=R+1. For a row shift v, R^v−1=w P_v(R), with P_v(1)=v mod2 (for v=0 take P=0). As in 169, compare a normal-space relation against row0 and divide by w: the exact system on H has first row all1 and further coefficients P_v(R), whose reduction modulo w is precisely the augmented parity-pattern matrix.
+
+A matrix over F₂[w]/w^(k−1) is column-injective iff its mod-w reduction has independent columns. Full column rank mod w gives a minor with unit determinant and a left inverse; if a nonzero mod-w null vector exists, multiply its constant lift by w^(k−2) to get a nonzero actual null vector. Thus any three translation charts recover iff their parity shift patterns are distinct (three distinct augmented binary columns are independent). No amount of extra shift depth inside the same parity pattern can repair that three-chart relation.
+
+Consequently the maximum bank in this entire row-translation family such that every triple recovers is exactly 2^(b−1), attained by the 0/1 patterns of 169. This is not asserted for arbitrary balanced partitions. It is a sharp upper bound where dyadic nilpotence truly determines the physical observation limit, combining the old 4/16/64 binary tiling motif, three-pronged Moore triangle checks and marked Frobenius/Witt nilpotent lifts. It also distinguishes a parity shadow that is sufficient in this auxiliary linear model from Gilbreath's absolute-value evolution where it is not.
