@@ -1,0 +1,32 @@
+# Ordering-principle local consistency: charge edges, not all named vertices
+
+Circular source pass 2/223. [Source 000173](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000173-frege-depth-hierarchy) claims an exponential sequent-calculus depth hierarchy on 3-CNFs and a relativized bounded-arithmetic separation. I read the definitions, the ordering-principle proof, the source evaluation/parameter proof, and the overview of lifts, upper/lower, arithmetic and formalization; a selection of the full technical switching and arithmetic proofs is surveyed, not independently reproduced or Lean-built. The result below uses only the explicit base principle.
+
+Let OP_N encode a strict partial order with no minimal vertex, with x_ab saying a precedes b and split-clause variables e_bj as in the source. The paper gives floor(N/2)-consistency using a named linear order on at most twice the number of queries. We can retain a total order on all N vertices, but charge only the comparisons needed to keep it.
+
+## Theorem
+OP_N is (N−1)-consistent for N>=2. This is sharp for the specific family of partial assignments admitting a total order and a named predecessor for every vertex with any queried e-variable. It is not asserted sharp among all possible locally consistent families.
+
+Define H to contain partial assignments consistent with a strict total order ≺ on all N vertices and, for each vertex b with a queried e_bj, a witness g(b)≺b such that e_bj=1[g(b)<j] in the fixed *label* order. Each x_ab is read as 1[a≺b]. This family is nonempty, downward closed, and locally consistent: transitivity and irreflexivity hold; the split-clause endpoint bits are correct, and e_bj=0,e_b,j+1=1 implies g(b)=j so x_jb=1 if it is queried.
+
+Suppose π∈H has at most N−2 assigned variables. Choose witnesses and a compatible order. Form a DAG D with one directed precedence edge from each assigned x_ab with a≠b (in the reverse direction if x_ab=0), and one edge g(b)→b for each b with any assigned e-variable. Ignore loops x_aa=0. There are at most |π| edges after duplicates collapse.
+
+For a new x_ab, answer according to the old total order. For a new e_bj with already named g(b), read that witness. Otherwise b cannot reach every other vertex in D: a directed reachability tree to N−1 distinct vertices requires at least N−1 edges. Choose a≠b not reachable from b and add a→b. This is still a DAG, so a topological sort gives a new total order retaining all queried comparisons and old witness edges. Put g(b)=a and read the requested bit. Thus the family satisfies the source extension condition up through N−1 assigned variables. No need to preserve the old order on unqueried pairs.
+
+Sharpness within H: query N−1 comparisons by a knockout minimum tournament on all N labels. Keep the earlier of the current champion and each new label. The final champion is forced earlier than all vertices by the retained directed tree. Query any e-bit for that vertex. No total order extending the comparison tree supplies a predecessor. This shows the particular family cannot provide N-consistency; it does not show a width-N refutation of the CNF itself, whose partial assignments may be supported by other strategies.
+
+## Exact greedy extension and enumeration for arbitrary partial transcripts
+
+For a transcript with no self-comparison contradiction, let P(v) be required earlier neighbors from the x-answers. If any e-bit is set for v, intersect all inequalities on label g(v) to obtain the allowed label interval I(v) (e_vj=1 means g(v)<j, 0 means >=j); otherwise do not require a predecessor. Starting with S=empty, repeatedly add an unplaced v iff P(v)⊆S and either no e-bit was read for v or I(v)∩S is nonempty. The criterion is monotone in S, so the final closure is independent of order. The transcript belongs to H iff closure reaches all vertices: any extension must add its first vertex outside the closure by a legal step, and a successful insertion order supplies the witnesses. Count simultaneously all full orders and choices of named predecessors by subset DP w(empty)=1, w(S+v)+=w(S) times |I(v)∩S| at a legal witness-bearing v, or factor one otherwise. This counts exact named completions, not just the possible order types.
+
+The witness-edge argument generalizes to allowed predecessor sets A_b in place of all off-diagonal labels: if each has at least r members, at most r−1 retained edges cannot make b reach all A_b; hence the corresponding named-witness extension game permits r retained bits/queries. This is a graph version with explicit eligibility sets, not an unqualified result for the same OP encoding.
+
+## Concrete source transfer
+
+The source's lower Proposition uses only the base family for at most 4D assigned variables, D=kh and h=8n (see its width remark). For the *sequent-calculus* separation proof one may replace its base OP_{Dh} with OP_{4D+1}; all switching parameters q,M and evaluation-height D are unchanged. The source's upper proof works with OP at every positive size. The base variable count drops from Θ((Dh)^2) to Θ(D²), and base clause count from Θ((Dh)^3) to Θ(D³); no change in claimed asymptotic hierarchy exponent is inferred. This is a parameter transfer to the written mathematical argument, not a rerun of its formal proof or a claim for the uniform arithmetic model.
+
+## Three archive roots
+- [clean-path-and-adversarial-budget-joint-tree.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/clean-path-and-adversarial-budget-joint-tree.md)
+- [brier240-weighted-phase-capacity-and-erasure-register.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/brier240-weighted-phase-capacity-and-erasure-register.md)
+- [book-triangle-trades-directed-port-cycle.md](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/book-triangle-trades-directed-port-cycle.md)
+The joint clean/one-lie boundary emphasizes a single strategy usable across stages; the DAG family works for every query rather than choosing different order models for different reads. Weighted Brier phase capacity suggests charging only actual witness edges, not all endpoint labels. Directed port-cycle book repairs match the “one predecessor per site” rule: insisting on a total order forbids directed cycles; the witness game exposes the first unreachable eligible predecessor exactly. These are structural analogies, not proofs for their original number-theoretic targets.
