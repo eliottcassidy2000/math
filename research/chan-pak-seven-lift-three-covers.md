@@ -134,13 +134,13 @@ $$
 $$
 For the first identity sum the geometric prefixes, using the final zero, and complete the square as in (7). The second follows by substituting $s=-1$ in (3) at odd $N$. Some $u$ always gives $H\ne0$ because a nonzero quadratic cannot vanish everywhere on the field.
 
-Use the following three readings of this same host,
+Use the following four readings of this same host,
 $$
- R=4K_3+10K_2-3H,\quad S=15K_2-7H,\quad M_-=4K_3+9K_2-H .
+ R=4K_3+10K_2-3H,\quad S=15K_2-7H,\quad M_\pm=4K_3+9K_2\pm H .
 $$
-One can add to the joint law of $\mathbf K\bmod q$ the residue of **any one** of $R,S,M_-$ modulo five. Its distribution is uniform and independent up to exponentially small absolute error per joint residue, even after all the restrictions above. We make no assertion of joint independence of all three modulo five.
+One can add to the joint law of $\mathbf K\bmod q$ the residue of **any one** of $R,S,M_-,M_+$ modulo five. Its distribution is uniform and independent up to exponentially small absolute error per joint residue, even after all the restrictions above. We make no assertion of joint independence of all four modulo five.
 
-For a character with a nontrivial fifth part, the large-conductor argument is unchanged. At bounded conductors the three filter constants are $120,-15/4,140/81$. If all projected differences vanish then $m\mid35$ by the triangular system, as each constant times its corresponding difference vanishes. Thus $m=5$ or 35. At five the only geometric frequencies are $2,3=2^{-1},-1$. The first two coefficients are $A/2$ and $B+C/4$ with the width normalization of (4). At $N\equiv3\bmod4$ these coefficients are respectively $(1,2),(4,0),(2,4)$ for $R,S,M_-$, reduced modulo five. In every case they differ.
+For a character with a nontrivial fifth part, the large-conductor argument is unchanged. At bounded conductors the three filter constants are $120,-15/4,140/81$. If all projected differences vanish then $m\mid35$ by the triangular system, as each constant times its corresponding difference vanishes. Thus $m=5$ or 35. At five the only geometric frequencies are $2,3=2^{-1},-1$. The first two coefficients are $A/2$ and $B+C/4$ with the width normalization of (4). At $N\equiv3\bmod4$ these coefficients are respectively $(1,2),(4,0),(2,4),(3,4)$ for $R,S,M_-,M_+$, reduced modulo five. In every case they differ.
 
 To see a uniform contraction, use separated central triples as in section 4. For center $j$ supply test triples centered at $j-7,j+5$ and leave enough separation that no other input triple lies between them or touches those tests. All outside contributions to the two center coefficients agree because 12 is a common period of the geometric terms modulo 5 and 7. The central difference 010 versus 000 gives $\kappa(5)-\kappa(7)$ up to sign, nonzero modulo five because the two reciprocal coefficients differ. Thus at least one center pays a fixed loss. Independent repetitions complete the proof.
 

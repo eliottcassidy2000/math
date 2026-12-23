@@ -72,6 +72,18 @@ For a prime $\ell\nmid210$ the exclusion $R S M_-\equiv0\bmod\ell$ consists of t
 
 Use the [fundamental lemma of the combinatorial sieve](https://websites.umich.edu/~lagarias/675notes/Estimate5-2015.pdf) in dimension three as in the [simultaneous count sieve](chan-pak-twelve-count-sieve.md). Sieve to $z=2^{c'L/u_0}$ for a sufficiently large absolute $u_0$. With $V=\prod_{\ell\le z,\ \ell\nmid210}(1-g(\ell))\asymp L^{-3}$, at least $0.9V$ of the conditional sample survives. For each individual test of divisibility by five the upper bound on the fraction surviving and satisfying it is $1.1V/5$, absorbing the summed errors. Subtract all three. A positive proportion on the scale $V$ remains, without any independence assumption between the three tests at five. This proves section 3 since $L\gg_\epsilon\log X$. There are $\gg_\epsilon \phi^L/(L^{9/2}Q^3)$ surviving words, without an assertion of injectivity for the individual heights.
 
+### The same base-seven digits on both sides of the flip
+
+A second form of the result synchronizes the **original** lift with both successor readings. For any chosen unit $p\bmod 7^k$ one can simultaneously impose
+$$
+ R\equiv M_-/7\equiv M_+/7\equiv p \pmod{7^k},\qquad 7\parallel M_-,\quad 7\parallel M_+ .
+$$
+All three integers $R,M_-,M_+$ lie in the same one-sided window of section 3. All four $R,S,M_-/7,M_+/7$ have only prime factors above $X^{\eta_\epsilon}$ after adjusting the constants. Both $7R$ and $7S$ are still attained. Under the unique inverse of the original $4+6m$ map the three congruent values have the identical first $k$ parameter digits. The quotients are arithmetic readings. The construction itself supplies the undivided counts.
+
+Indeed lift $p$ to a unit $p_0\bmod Q$ and prescribe $R=p_0$, $M_-=M_+=7p_0$ there. This determines $H=0$, $K_2=-6p_0$ and $4K_3=61p_0$ modulo $Q$. In particular $S=-90p_0$ is a unit at seven. Here the equality of the two residues $M_-,M_+$ forces a **nonzero** physical half-gap $H$ divisible by $7^{k+1}$. Thus matching more digits on both sides increases the minimum size of that gap.
+
+Repeat the argument in dimension four. The extra form $M_+$ is a unit at three, its row is pairwise independent of the others modulo primes above seven, and the marginal test at five still applies. The same sieve with the fundamental-lemma tolerance chosen below $0.05$ gives a surviving relative factor at least $0.95-4(1.05)/5>0$ times the dimension-four product. In the length-31 weight-eight census there are 14 words of Nim sum 23 satisfying this common first-digit condition for some unit $p\bmod7$.
+
 ## 4. One word gives four primes
 
 **FINITE-EXACT.** Take the length-31 apex word with ones at the one-based sites $1,4,7,9,11,21,28,30$. Its weight is eight, its Nim sum is 23 and it has no neighboring ones.
@@ -86,6 +98,12 @@ Use the [fundamental lemma of the combinatorial sieve](https://websites.umich.ed
 The four middle entries are prime. For each $n$ the checker supplies the full factorization of $n-1$, trial-divides its small prime factors, and gives a base of order $n-1$ modulo each prime divisor of $n$ by the Lucas criterion. Thus each such divisor is at least $n$. The last entry in the right column is the actual count $M_-$. No assertion of an ordinary realization of that last cofactor follows from division alone.
 
 ## 5. What still prevents the exact hit?
+
+**PROVED sparsity of the whole one-apex family.** Even allowing all widths and all legal weights, there are only $O(X^{\log_4\phi})$ distinct values up to $X$ among $R,M_\pm$ and their fixed multiples or integral sevenths, and $O(X^{\log_3\phi})$ among $S$ and its septuples. Here $\phi=(1+\sqrt5)/2$. In particular no choice of carries within this family can hit every prime. The estimates imply integer gaps of order at least $X^{1-\log_4\phi}$ somewhere in every $[X,2X]$ for the first family.
+
+To see this, remove $a$ leading zeros and $b$ trailing ones from a word of length $N$, leaving a middle of length $m$. If no inversion remains the board is transitive, producing at most logarithmically many heights. Otherwise its first and last surviving bits give an inversion of distance $m-1$. In (3) of the [kernel proof](chan-pak-seven-lift-three-covers.md) this single term gives
+$$K_3\gg 3^{a+b}4^m,\qquad K_2\gg 2^{a+b}3^m.$$
+Also $K_2\ge2H$, so $R,M_\pm\ge4K_3$ and $S\ge 11K_2$. For fixed $a+b=j$ the number of words within the first size budget is $O((j+1)(X/3^j)^{\log_4\phi})$ by summing the legal middle counts through the largest possible $m$. Sum the geometric tail over $j$ and argue similarly for $S$. With arbitrary binary middles the same proof replaces $\phi$ by 2. All exponents are strictly less than one. This is an obstruction for these explicit readings on one-apex hosts, without restricting the general shell operation on arbitrary hosts.
 
 The binary change of one coefficient has a measurable integer cost. Even between two near readings, $R-M_-=K_2-2H$ is positive and can be large. The digit theorem controls this cost modulo powers of seven. It does not force it to be small in the ordinary absolute value. In the construction of section 3 the available modulus is much shorter than the interval width, so multiple lifts remain possible. A solution by congruence and approximation would have to lock the remainder to the correct integer lift or give an independent count of exact fibers.
 

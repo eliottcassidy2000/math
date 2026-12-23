@@ -71,14 +71,14 @@ def exception():
             if n%2 and not word[-1]:
                 u = sum((-1)**(i-1) for i in labels)
                 assert (h-1-u-(u*u-len(labels))//2)%3 == (b-h)%3 == c%3 == 0
-    for a,b,c,left,right in [(-3,10,4,1,2),(-7,15,0,4,0),(-1,9,4,2,4)]:
+    for a,b,c,left,right in [(-3,10,4,1,2),(-7,15,0,4,0),(-1,9,4,2,4),(1,9,4,3,4)]:
         assert (3*a)%5 == left and (8*b+27*c*4)%5 == right
 
 
 def census():
     f = costs(31)
     classes = Counter()
-    lifted = 0
+    lifted = locked = 0
     for t in combinations(range(1,25),8):
         w = [j+i for i,j in enumerate(t)]
         nim = reduce(xor, w)
@@ -91,10 +91,14 @@ def census():
             assert s-15*(r-m) == 23*h
             if (r-23)%49==0 and (s-23)%7==0 and m%7==0:
                 lifted += 1
+            if r % 7 and (m-7*r)%49 == (m+2*h-7*r)%49 == 0:
+                assert h%49 == 0 and (s+90*r)%49 == 0
+                locked += 1
     print("Words, classes, min, max, special fits", sum(classes.values()), len(classes),
           min(classes.values()), max(classes.values()), lifted)
     assert len(classes)==32*343 and min(classes.values())==8 and max(classes.values())==293
-    assert lifted == 9
+    assert lifted == 9 and locked == 14
+    print("Shared first cofactor digit", locked)
 
 
 if __name__ == "__main__":
