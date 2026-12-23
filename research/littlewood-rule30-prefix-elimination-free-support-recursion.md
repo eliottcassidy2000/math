@@ -1,0 +1,17 @@
+# Elimination-free support recursion for Rule30 prefix marked quotient
+
+Independent continuation of the marked Jordan period decoder, based on Euclid's [complete quotient theorem](https://github.com/eliottcassidy2000/math/commit/58218ba2d93810db06cfe2339d916d5d22e957e2). The binary-tree structure makes all required ranks support recursions rather than general Gaussian elimination.
+
+For a subset A of coordinates at layer l, let P_l(A) be the set of parents with both sibling children in A. Let G_l(A) be the subset of grandparents with at least one parent in P_l(A). Write g_l(A)=|P_l(A)|−|G_l(A)|. With V_A the coordinate read subspace, the exact rank
+r_l(A)=dim(M_l∩V_A)=g_l(A)+r_(l−2)(G_l(A)), r_0=r_1=0.
+Indeed M_l consists of disjoint sibling-pair reads whose lower image under D_l lies in M_(l−2). Restricting support to A selects precisely the pairs P_l(A), and the pair-to-grandparent map is surjective to V_(G_l(A)), with kernel dimension g_l(A). Its preimage of M_(l−2)∩V_G is exactly the restricted M_l. This proves the recurrence.
+
+For the full lowering N on M, define G^j_l(A) by iterating the corresponding G at each lower layer. The same surjection implies
+N^j(M_l∩V_A)=M_(l−2j)∩V_(G^j_l(A)).
+Thus rank N^j on direct sum M is the sum over initial layers l of r_(l−2j)(G^j_l(V_l coordinates)). All ranks and Jordan multiplicities are obtainable by ancestor masks and cardinalities. The image of each initial layer remains in just one lower layer for a fixed j, so there is no overlap correction between initial layers.
+
+The marked length can also be read geometrically in the stated binary prefix model. At each layer ker D_l in M_l has disjoint generators corresponding to a complete quartet of four grandchildren of one grandparent. In Euclid's affine pair rule their quartet has constant difference 1 (two sibling-pair updates read complementary phases of the grandparent). Consequently c is nonzero on ker N∩im N^(j−1) iff some complete quartet at a lower layer is entirely retained in an iterated G^(j−1) mask from a higher layer. Indeed after intersecting the image with ker D_l, only full quartets supported on that mask remain; their supports are disjoint so no partial quartet cancellations can introduce a new direction. This supplies the exact marked height A in the preceding fixed-count formula without solving linear systems.
+
+A direct implementation using Boolean masks simply repeatedly selects parents with two retained children and their distinct grandparents. Precompute each initial-layer descendant chain; r_l obeys the sum of g over its downward chain. Then rank N^j is a suffix sum across these chains, and the marked obstruction is the first surviving full quartet along them. This is an exact geometric "peeling" rule for the affine quotient, not an approximation for the state transition graph.
+
+Roots: [Pascal bounded-hole decimation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/pascal-decimation-rank-and-constant-mode.md), [tournament two-chart partition seam](https://github.com/eliottcassidy2000/math/blob/def4deb5e2d694321650cdcabda88721dc3c9788/research/littlewood-crypto156-two-cyclic-tournament-derivative-charts.md), and [marked affine Jordan period decoder](https://github.com/eliottcassidy2000/math/blob/1e66054e9f43edf205c8fbb88aa6194c846501c6/research/littlewood-rule30-affine-jordan-marked-period-spectrum.md). The combinatorics depends on paired children and two-level ancestry; it is not a claim that all Rule30 dynamics or real-prime differences are linear.
