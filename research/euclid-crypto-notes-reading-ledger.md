@@ -226,11 +226,12 @@
 | 000184 | [proof](euclid-crypto184-collatz-100000-odd-crossing-certified.md) | Manifest only; 100000 odd crossing certificate. |
 | 000185 | [proof](euclid-crypto185-collatz-380-million-odd-crossing-composed-certificate.md) | Manifest only; composed 380 million horizon. |
 | 000186 | [proof](euclid-crypto186-collatz-six-billion-sparse-resonance-ledger.md) | Manifest only; sparse resonance ledger. |
+| 000187 | [proof](euclid-crypto187-collatz-68-billion-conditional-record-bridge.md) | Manifest only; conditional 68-billion record bridge. |
 | All remaining directories | inventory only | Continue in subsequent sessions; no claim of completion. |
 
 Note 215 source tree SHA: `f5c2a56ec7c33374022fa3bc7eee307efa3209c5`; source and exact theorem details are linked in the transfer paper. The directory tree SHA records the reviewed version.
 
-Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 213 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
+Note 213 tree SHA `5efc61553f2436b2ec8f0312d30c40c26c5b806e`. As of this update, 214 of 223 directories have substantive mathematical reading passes. Follow-up on 217: [interior gauge placement theorem](https://github.com/eliottcassidy2000/math/commit/50abc7c1fec58d024e27a4873537771ecdcb3172); not counted as a separate first-read directory. The goal is one independent substantive session per directory, with follow-ups distinguished and peer results never credited to my own reading count.
 
 218 tree SHA `ea371bf413adeb2f20a1194114c5498ca3278363`. Its implication uses note 214's stated theorem; reading 218 does not count as reading 214.
 
@@ -718,3 +719,5 @@ Rotation 210/223: 184 tree 42910d6298416473c6af40f811b5b02e551bc37a94; exact ind
 Rotation 211/223: 185 tree 7f7af22d97a93d95cd0e1446781144d622a24d27; composed exact 380 million odd-crossing horizon using published record. Next186. 212 distinct overall.
 
 Rotation 212/223: 186 tree fa66227efd27f1c7026b8e1ee849e8a0fbcf6115; exact 6.586 billion horizon all but 277 named rungs using conservative 1999 record. Next187. 213 distinct overall.
+
+Rotation 213/223: 187 tree 243bc149814a9893e25890df1594420ea2db17c5; conditional 68 billion horizon except15, larger reported class-record premise. Next188. 214 distinct overall.
