@@ -5,7 +5,7 @@
 \[
                          k\le3r-1.
 \]
-This is sharp for ranks 1, 2, 3 and 4, with respectively 2, 5, 8 and 11 repair vertices. It is not a claim that the bound is attained for every rank, nor a construction of all Chan–Pak targets.
+This is sharp for every rank. The colored Euler-trail construction below proves the exact rank resource rule, but does not give all Chan–Pak targets.
 
 ## Mark both names before compressing
 
@@ -47,3 +47,19 @@ For independent replay, start at \((S,T,i)=(\varnothing,\varnothing,0)\) with we
 - [One-clock rational ghost bounds](https://github.com/eliottcassidy2000/math/blob/1b10419581589c2b2b4ab81a743302a7d2143979/05-knowledge/results/absolute_f1_rational_multi_axis_ghost_one_clock_exact_20261210.md): denominator/period data leave a single exceptional arithmetic cost at the boundary. The boundary term here is explicitly deleted by \((\det Z)^3\), not by a dimension heuristic.
 - [Curved logarithmic center](https://github.com/eliottcassidy2000/math/blob/1b10419581589c2b2b4ab81a743302a7d2143979/05-knowledge/results/absolute_habiro_curved_log_curvature_azumaya_and_rational_index_20261210.md): prime-characteristic powering simplifies a formal algebra only after specifying what remains marked. This calculation is commutative, and asserts no Frobenius descent for shtukas.
 - [Heraclitus's power bank](https://github.com/eliottcassidy2000/each-problem/commit/89c5b268e46d78eb962488f7a7565be9bfb5b35d) keeps literal exponent probes before forming a no-hit product. Here replacing named repairs by an undifferentiated rank count loses exactly the highest determinant term; the analogy is about retaining named multiplicities, not independent probes on a graph.
+
+
+## All-rank sharpness by a colored Euler trail
+
+For \(r\ge2\), use \(r\) unit-coordinate colors. Take two pure names of type \(e_i\) per color, and one bridge name \(e_i+e_{i+1}\) across each adjacent color cut. Thus \(k=3r-1\). Take two diagonal internal blocks with \((R,L)=(e_i,e_i)\) per color, and one backward internal block with \((R,L)=(e_{i+1},e_i)\) for \(1\le i\le r-2\). Thus there are \(3r-2\) internal blocks. Start at color \(r-1\) and end at color \(r\).
+
+Interpret a name as a step from the prior exit color to the next entry color, and a block as a step from its entry \(R\) to its exit \(L\). Every nonzero weight is 1. For cuts \(i<r-1\), a fixed backward block crosses the cut and the net passage is zero, so the unique bridge must cross forward. For the last cut the net passage is one and there is no backward block, so its bridge must also cross forward. No bridge can stay on a color, or use its backward choice. The colored walk must now use every named arc of this explicit directed graph exactly once:
+- States \(E_i\) before names and \(I_i\) before blocks.
+- Two parallel directed arcs each way across \(E_i,I_i\) for every \(i\) (pure names and diagonal blocks).
+- A forward seam \(E_i\to I_{i+1}\), and its reverse for \(i<r-1\); the last seam only goes forward.
+
+In underlying order \(I_1,E_1,I_2,E_2,\ldots,I_r,E_r\) this is a path with named parallel arcs. Start at \(E_{r-1}\), end at \(I_r\). The endpoint degrees are exactly the Euler-trail degrees. There are \(2^r\) choices of a directed spanning tree of last exits rooted at the endpoint: each nonroot has to choose its unique underlying direction toward the root, choosing from either two or one physically different arcs. For a chosen tree, order all non-last outgoing arcs arbitrarily, and all outgoing arcs at the root arbitrarily. Following those lists from the start produces a trail using every arc: it can only end at the root, and if unused arcs remained, the set of vertices with unused outgoing arcs would have a last-exit path to the root, contradicting exhaustion there. Conversely every Euler trail specifies these local orders. This is the last-exit proof of the open-trail BEST count.
+
+There are \(2r-3\) nonroot sites of outdegree 3, each supplying \(2!\), and the root supplies \(2!\). The count is therefore **exactly \(2^{3r-2}\)** before reduction. After the contraction sign \((-1)^{3r-1}\) the physical Hamilton count is always \(2\bmod3\). Rank 1 has the two-name witness already given above, also with residue 2. The coordinate rank is exact (every pure name sees its diagonal coordinate), hence the resource law is \(r_{\min}(k)=\lceil(k+1)/3\rceil\) once one also supplies intermediate \(k\)'s as follows. Starting from a top witness, replace one chosen double color inventory (two pure names and two diagonal blocks) by singleton inventory for \(k=3r-2\), or do this at two distinct colors for \(k=3r-3\). The seams remain forced by the same cut argument, all local factors and tree multiplicities are 1 or 2, and each color still has a pure name on its coordinate. For \(r=1,\ k=1\) take the obvious one-name nonzero chart. Literal subset checks give 16 and 128 trails in the rank-2 and rank-3 top frames, respectively.
+
+The construction also attains \(pr-1\) for the formal path tensor in every prime characteristic \(p\): start with \(p-1\) of each pure name and each diagonal block; keep the same bridges and backward blocks. The spanning-tree factors are \(1,p-1\), and every factorial in the last-exit argument is at most \((p-1)!\), so none vanish. For rank 1 the residue of the top construction is \((p-1)!(p-2)!\) before any contraction sign. Again only the formal tensor is meant for \(p\ne3\).
