@@ -1,0 +1,21 @@
+# Missing-label twist: a structural proof of the 9 carrier and the 11 obstruction
+
+This supplies the oriented-antihole transfer suggested alongside the [Fermat-grid Lucas count](https://github.com/eliottcassidy2000/each-problem/commit/2baf59a328bb8641d3bedee5da919a2eaf96dc8b) and replaces two shape-search conclusions of the [seven-site census](https://github.com/eliottcassidy2000/each-problem/commit/f23756e42a1935cf0a35dd77f68c7a35aa9ddfe2) by short circular arguments.
+
+## The twist
+
+On 2k+1 physical sites, each adjacent disjoint pair of k-sets omits a unique label x_i. In binary incidence-vector notation the step is
+s_(i+1)=s_i+1+e_(x_i) over F₂.
+The omitted label is absent on both sides of the edge. Thus successive omissions of any one label must be an odd distance apart around the circle: its other steps alternate its bit, and omission endpoints have bit zero. Conversely a circular odd word in the labels with odd gaps for every label, each occurring at least once, determines the bit of each label on the whole circle, by starting at one omission and alternating until the next. At every edge exactly one coordinate is absent twice and every other coordinate appears exactly once; the adjacent set sizes therefore sum to 2k, and odd closure makes every size k. Equivalently, for an odd word of length L the closure twist requires every label to occur oddly.
+
+For an odd subinterval of edges, s_i+s_j=1+v, where v is the multiplicity-parity vector of its omitted labels. Since both endpoints have size k, they are disjoint iff its parity vector has weight one. Each unordered pair of positions in an odd cycle has exactly one odd directed separation around the positive cyclic order. Thus to obtain an induced cycle require distinct supports, and no proper odd block of lengths 3,5,…,L−2 with precisely one odd-multiplicity label. Consecutive occurrences of the same label are forbidden even before the parity test, because they make s_i=s_(i+2).
+
+The weighted transfer is simply the k-set matrix M with M_ST=z_x when S,T are disjoint and omit x (zero otherwise). Its trace of the L-th power counts rooted oriented closed walks with the named omission monomials; the odd-block parity filter above keeps induced carriers. To retain tournament orientability for triples, add the signed agreement constraints between constituent triples sharing an edge (prescribe reference cyclic orders on the triples). A consistent component has exactly two choices; an inconsistent one has a negative product around a constraint cycle. With c balanced components and e distinct forced physical edges, the support family admits exactly 2^(c+binom(2k+1,2)−e) tournament completions. The unrestricted trace alone does not perform either filter.
+
+## Seven sites: 9 yes, 11 no
+
+At L=7, every label occurs once. At L=9, a single label occurs three times and its successive gaps are odd, at least three, and total nine. Hence all three gaps are exactly three. This forces one shape. There are 7 choices of repeated label, three rooted phases and 6! assignments to singleton positions. Divide by 18 to get 840 undirected labelled carriers. For example omission word 625641603 reconstructs the supports 012,345,016,234,015,236,045,123,456, which pass the induced test. As in the linked orientation ledger there is one connected balanced constraint component, 18 distinct forced arcs and 3 free arcs, giving 16 completions per carrier.
+
+At L=11, one label occurring five times is impossible (five gaps at least three). Thus two labels occur three times, each with gaps (3,3,5). Rotate to make A occur at 0,3,6 and B at b,b+3,b+6 modulo 11. Their disjoint positions force b∈{±1,±2,±4}; exchange A and B to take b positive. For b=1,2,4 respectively, the windows 0..4, 2..6, 3..7 each contain two As, two Bs and one singleton. Its parity weight is one, so it creates a forbidden disjointness chord. Hence the 11-carrier is impossible even before orientation.
+
+The length-13 seven-site obstruction is different: the abstract carrier exists, but a negative orientation holonomy kills it. The [eight-site carrier](https://github.com/eliottcassidy2000/math/commit/185d90558e5dade5410253f3edc046f9314e73d3) admits orientation. The three filters (cyclic omission parity, inducedness, signed orientability) must not be conflated.
