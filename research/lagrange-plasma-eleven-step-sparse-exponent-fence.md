@@ -1,8 +1,8 @@
-# A sixty-one-bit floor for the eleven-step smooth witness
+# A 111-one floor for the eleven-step smooth witness
 
 For the [smooth eleven-step family](https://github.com/eliottcassidy2000/math/blob/a2052da0aaa9866e1a7f21a0b5da5f1db278ea16/research/lagrange-plasma-eleven-step-smooth-entrance.md), set P=2187, Q=2048, w_0=5/P^M, and Qw'=Pw+e with e=0 or 1 and both endpoints in Z₂. The first block requires M≡478 mod 512. In particular the three-step weight-one rail has no analogue in this eleven-step lane.
 
-**Exact results.** For all positive exponents M with at most 60 binary ones, at arbitrary height, the maximum is 14 closed blocks. For M≤10^36 the maximum is 12, attained by exactly two exponents. Neither class reaches its integer entrance. In particular an all-depth witness needs at least 61 ones and M>10^36. These are finite proofs about this family, not a bound on every positive start.
+**Exact results.** For all positive exponents M with at most 60 binary ones, at arbitrary height, the maximum is 14 closed blocks. For M≤10^36 the maximum is 12, attained by exactly two exponents. Neither class reaches its integer entrance. The larger all-height census gives maximum 20 at weight 80 and 28 at weight 110. In particular an all-depth witness needs at least 111 ones and M>10^36. These are finite proofs about this family, not a bound on every positive start.
 
 ## Why a finite tree covers all heights
 
@@ -53,6 +53,9 @@ def bank(cap=10**9,height=None):
                     G.append((n,uu,P*c+e*q,word+str(e)))
         F,q,p=G,qq,p*P
 assert [len(F) for F in bank(60)]==[1,2,4,8,16,32,64,128,244,378,391,200,38,3]
+assert [len(F) for F in bank(80)][-4:]==[717,125,12,1]
+N=[len(F) for F in bank(110)]
+assert len(N)==28 and N[-9:]==[224557,194403,114367,43808,11291,2070,261,26,3]
 H=list(bank(height=10**36))
 assert len(H)==12 and len(H[-1])==2
 ```
