@@ -1,12 +1,12 @@
-# Matched six-deck and different four-triangle correction on 21 vertices
+# Matched eight-deck and different four-triangle correction on 21 vertices
 
 A constructive answer to the question after [the deck census](https://github.com/eliottcassidy2000/each-problem/commit/5e6d6fb2573d0f5dd14a74b8f77dc19affee540c). These examples are tournaments, not claimed circulant. The outer quotient is the Paley tournament Q on Z/7 with forward differences {1,2,4}. Substitute a three-site module at every outer vertex. Use a directed triangle in each marked module and a transitive triple otherwise. Compare the marked sets U={0,1,3}, a directed triangle in Q, and W={0,1,2}, a transitive triple.
 
-**Result.** The resulting 21-vertex tournaments have identical induced decks in every size up to six. Their four-triangle contribution to tr(A^12) differs by exactly **324** (U larger). Equivalently the four-triangle coefficient in −log det(I−zA) differs by **27**.
+**Result.** The resulting 21-vertex tournaments have identical induced decks in every size up to eight. Their four-triangle contribution to tr(A^12) differs by exactly **324** (U larger). Equivalently the four-triangle coefficient in −log det(I−zA) differs by **27**.
 
-## The six-deck really matches
+## The entire eight-deck matches
 
-For either module type, its induced one- and two-site decks are the same. Thus in a card using at most six sites, only modules of which all three vertices are selected can contribute a dependence on the marking. A card using no full module is independent of the marks; with one full module it depends on the number of marks, not their positions, since Q is vertex-transitive. With two full modules the whole card consists of those two copies and one quotient arc between them. The number of quotient arcs in each of the four ordered marked/unmarked endpoint categories is independent of which three vertices are marked. Indeed among the three marked vertices there are exactly three arcs, and each marked vertex has total outdegree three and indegree three. The remaining mixed and unmarked counts follow by subtraction. This matches every six-card, not just a scalar aggregate. Equivalently, expanding each full module in the difference C3−transitive triples yields at most a quadratic set function of the marks, with constant coefficients by arc-transitivity.
+For either module type, its induced one- and two-site decks are the same. In a card using at most eight sites, only modules of which all three vertices are selected contribute a dependence on the marking; there can be at most two. For any fixed induced isomorphism type, substitute at each full module its transitive pattern plus its mark indicator times the difference (cyclic minus transitive). This expands the type count as a multilinear polynomial of degree at most two in the quotient's mark indicators. The linear coefficients are constant by vertex-transitivity, and the quadratic coefficients are constant by arc-transitivity of Q (in particular, unordered-pair transitivity). Both marked sets have cardinality three, so every coefficient of the complete eight-deck agrees. This includes the six-deck requested. The two symmetries follow from the affine maps x→ax+b with a a nonzero square; they preserve the unmarked substitution and any intrinsic card observable.
 
 ## Why four triangles see the hidden triple
 
@@ -14,7 +14,7 @@ Write F(X) for the four-directed-triangle contribution to the degree-twelve loga
 
 Constant terms agree automatically. Linear coefficients are constant by vertex-transitivity of Q, and quadratic coefficients are constant by arc-transitivity, which implies transitivity on unordered module pairs. The affine action x→a x+b with a a nonzero square proves both properties. A packet with four distinct internal module labels has disconnected overlap and weight zero. For three distinct internal module labels, the last triangle must be external and must meet each of the three otherwise disjoint internal triangles. Thus the three labels must form a directed triangle in Q. In that case there are exactly 3³=27 choices for the exterior triangle, and the overlap graph is a three-leaf star, of linear chromatic coefficient of absolute value 1. All four occurrences are different; no multiplicity divisor applies. Replacing the cyclic marked triple by the transitive one therefore loses exactly 27, or 324 after multiplying by 12 to interpret the trace.
 
-The scalar result implies some card with 7–9 vertices differs: four connected cycles of total length 12 use at most nine vertices, and the entire six-deck ties.
+The scalar result implies the nine-vertex decks differ: four connected cycles of total length 12 use at most nine vertices, and the entire eight-deck ties.
 
 ## Context
 
