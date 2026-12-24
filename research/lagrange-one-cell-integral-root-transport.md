@@ -1,6 +1,6 @@
-# One integral cycle-ring cell suffices for H₃ through shore size 13
+# One integral cycle-ring cell suffices for H₃ through shore size 17
 
-For anti-aligned cyclic shores of size n=3,5,7,9,11,13, the part of the path complex needed to compute H₃ admits an exact reduction over R=ℤ[z]/(zⁿ−1) to
+For anti-aligned cyclic shores of size n=3,5,7,9,11,13,15,17, the part of the path complex needed to compute H₃ admits an exact reduction over R=ℤ[z]/(zⁿ−1) to
 ```
      0 → R --(1−z)→ R
           degree 3  degree 2
@@ -23,8 +23,10 @@ In d₃ cancel every monomial unit ±zʲ found by the deterministic pivot order 
 | 9 | 103, 504, 2136 | 87 | 416 | 1 |
 | 11 | 159, 990, 5435 | 139 | 850 | 1 |
 | 13 | 227, 1716, 11568 | 203 | 1512 | 1 |
+| 15 | 307, 2730, 21819 | 279 | 2450 | 1 |
+| 17 | 399, 4080, 37712 | 367 | 3712 | 1 |
 
-The residual d₄ vanishes at every displayed size. The one surviving d₃ column has all entries of augmentation zero and one entry ±zʲ(1−z). Every other entry is divisible by 1−z integrally, so elementary row operations reduce the column to the claimed single entry. In particular the kernel is the span of the norm 1+z+⋯+zⁿ⁻¹, over ℤ or over any coefficient ring. There is no degree-3 boundary left. Over ℤ this gives H₃≅ℤ with trivial cyclic action and no torsion.
+The residual d₄ vanishes at every displayed size. The one surviving d₃ column has all entries of augmentation zero and one entry ±zʲ(1−zˢ) with gcd(s,n)=1. Here s=2 at n=15 for the displayed pivot order, and s=1 can be used at the other checked sizes. The ideals (1−zˢ) and (1−z) in R coincide: if sk≡1 mod n, then 1−z=(1−zˢ)(1+zˢ+⋯+zˢ⁽ᵏ⁻¹⁾). Clear all other entries using the coprime-step entry. It can then be replaced by 1−z using an invertible row operation **with a spare zero row**: add the displayed multiple into that row, then clear the old entry from the new one. All displayed reduced degree-2 modules have spare zero rows. In particular the kernel is the span of the norm 1+z+⋯+zⁿ⁻¹, over ℤ or over any coefficient ring. There is no degree-3 boundary left. Over ℤ this gives H₃≅ℤ with trivial cyclic action and no torsion.
 
 **The coinvariant comparison costs exactly n.** Specialize z=1 first, and the reduced d₃ becomes zero; the degree-3 homology of the coinvariant complex is also ℤ. But the natural map from coinvariants of actual homology to homology of coinvariants is multiplication by n: the integral generator was the norm, not an orbit seed. In characteristic dividing n this map is zero although both groups are still rank one over the field. Dimension agreement alone misses the entire comparison.
 
@@ -106,13 +108,14 @@ let D=cancellation(B,roots[1].U.length); const Gone=new Set(D.delRows); const su
 const out={n,dims:roots.map(r=>r.U.length),cancels:[C.delCols.length,D.delCols.length], surv,remA:surv.flatMap(j=>A[j].size?[[j,[...A[j]].map(([i,p])=>[i,[...p].sort((a,b)=>a[0]-b[0])])]]:[]), remB:D.rem.flatMap(j=>B[j].size?[[j,[...B[j]].map(([i,p])=>[i,[...p].sort((a,b)=>a[0]-b[0])])]]:[])};
 return out;
 }
-for(const n of [3,5,7,9,11,13]){
+function gcd(a,b){return b?gcd(b,a%b):a;}
+for(const n of [3,5,7,9,11,13,15,17]){
   const r=transport(n);
   if(r.surv.length!==1||r.remB.length||r.remA.length!==1)throw Error("unexpected residual");
   const rows=r.remA[0][1].map(x=>x[1]);
   if(rows.some(p=>p.reduce((s,t)=>s+t[1],0)!==0)||
      !rows.some(p=>p.length===2&&Math.abs(p[0][1])===1&&
-       [1,n-1].includes(p[1][0]-p[0][0])))throw Error("not a single difference");
+       gcd(n,p[1][0]-p[0][0])===1))throw Error("not a single difference");
   console.log(n,r.dims,r.cancels,r.surv);
 }
 ```
