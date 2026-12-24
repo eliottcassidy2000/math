@@ -1,0 +1,6 @@
+n 3 classes 2 checked 0 strict 0 inverse descents {}
+n 4 classes 6 checked 0 strict 0 inverse descents {}
+n 5 classes 24 checked 1 strict 0 inverse descents {3: 1}
+n 6 classes 120 checked 27 strict 0 inverse descents {3: 26, 4: 1}
+first strict w [1, 4, 3, 2, 7, 5, 6] sigma (3, 11, 9, 6, 1, 4, 2, 5, 7, 8, 10, 12) degrees {2: 1, 3: 2}
+n 7 classes 720 checked 360 strict 29 inverse descents {3: 302, 4: 57, 5: 1}
