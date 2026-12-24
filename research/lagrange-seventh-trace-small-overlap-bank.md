@@ -53,3 +53,42 @@ function verify(){
 }
 console.log(verify());
 ```
+
+## Length nine: the first genuinely three-cycle correction
+
+Let P and K count triples of **distinct** directed triangles whose intersection graph is respectively a two-edge path or a complete graph. Let o count unordered intersecting pairs of distinct triangles. Then
+```
+tr(A⁹)−9c₉ = 9(I₃₆+I₄₅+P+2K+2o) + 3c₃.
+```
+Here I₃₆,I₄₅ count intersecting pairs of those lengths. This corrects the failure of a pure pair overlap model at the first length where three simple cycles fit.
+
+For a proof, expand −log det(I−tA), whose degree-nine coefficient is tr(A⁹)/9. The determinant counts disjoint cycle collections with sign (−1)^(collection size). The two-cycle terms at nine give I₃₆+I₄₅, by subtracting disjoint pairs from all pairs. The three-triangle contribution is exactly
+`c₃³/3 − c₃ D₃₃ + D₃₃₃`,
+where D denotes disjoint packs. In a triple of distinct triangles the coefficient is 2 minus the number of disjoint pairs, plus 1 if all three are disjoint. Thus it contributes 1 for an intersection path, 2 for a clique, and zero otherwise. If two triangles are the same it contributes 1 precisely when the third intersects them, giving 2o after allowing either repeated choice. Three identical triangles contribute 1/3 each, accounting for the three rootings of a tripled triangle. Equivalently P+2K=Σ_C binom(deg(C),2)−K in the triangle intersection graph. Hence the genuine three-cycle part is not the total overlap edge count.
+
+Checked on 1,876 boards by literal matrix powers and independent simple cycles.
+
+```js
+function verify9(){
+ let total=0,seed=2513;const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0;};
+ for(let n=3;n<=11;n++)for(let z=0;z<(n<=5?1<<(n*(n-1)/2):130);z++){
+  const A=Array.from({length:n},()=>Array(n).fill(0));let b=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let a=n<=5?(z>>b++&1):rand()&1;A[i][j]=a;A[j][i]=1-a;}
+  const C=Array.from({length:10},()=>new Map());
+  function go(o,v,k,S){if(k>=3&&A[v][o])C[k].set(S,(C[k].get(S)||0)+1);
+   if(k<9)for(let j=o+1;j<n;j++)if(!(S>>j&1)&&A[v][j])go(o,j,k+1,S|(1<<j));}
+  for(let i=0;i<n;i++)go(i,i,1,1<<i);
+  function sum(k){return [...C[k].values()].reduce((a,b)=>a+b,0);}
+  function pairs(j,k){let a=0;for(let [s,c]of C[j])for(let [t,d]of C[k])if(s&t)a+=c*d;return a;}
+  let P=0,K=0,O=0,W=[...C[3].keys()];
+  for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++){
+   if(W[i]&W[j])O++;
+   for(let k=j+1;k<W.length;k++){let q=Number(Boolean(W[i]&W[j]))+Number(Boolean(W[i]&W[k]))+Number(Boolean(W[j]&W[k]));if(q===2)P++;if(q===3)K++;}
+  }
+  let T=A;for(let d=2;d<=9;d++)T=T.map(row=>row.map((_,j)=>row.reduce((s,a,k)=>s+a*A[k][j],0)));
+  if(T.reduce((a,row,i)=>a+row[i],0)!==9*(sum(9)+pairs(3,6)+pairs(4,5)+P+2*K+2*O)+3*sum(3))throw Error([n,z]);
+  total++;
+ }return total;
+}
+console.log(verify9());
+```
