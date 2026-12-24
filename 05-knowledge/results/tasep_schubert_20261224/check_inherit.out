@@ -1,0 +1,19 @@
+Five runs, minimal words and contained exceptions
+012020202012 010202012
+012020202021 0102020021
+02012020202 021202002
+02020120202 022012002
+02020201202 020201202
+020202020120 0202020120
+020202020210 02020020210
+02020202102 020202102
+02020210202 020210202
+02021020202 022102002
+02102020202 021202002
+Four runs 0202020210 139 terms all multiplicity-free
+4 8 lifts per letter, strict increases across both 0
+5 150 lifts per letter, strict increases across both 0
+6 1554 lifts per letter, strict increases across both 0
+7 12838 lifts per letter, strict increases across both 18
+8 97584 lifts per letter, strict increases across both 455
+9 728640 lifts per letter, strict increases across both 8238
