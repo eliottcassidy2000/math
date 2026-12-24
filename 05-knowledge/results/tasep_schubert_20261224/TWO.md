@@ -1,5 +1,7 @@
 # The one-alphabet test at two inverse descents
 
+**Further results.** The [positive graph criterion](DIAMOND.md) uses (2) below to give an all-size obstruction. [Insertion and finiteness](INHERIT.md) give a finite forbidden-subsequence characterization, with an explicit [six-pattern list for two returns](R2.md).
+
 **PROVED using the cited formulas.** Each one-alphabet Schubert coefficient at exactly two inverse descents has the form $c q^b$ with $c$ a nonnegative integer. A signed recurrence on pairs of permutations computes all the $c$ directly from the rotation heights. This gives an algorithmic criterion in the exceptional stratum of [Defant, Question 6.2](https://arxiv.org/abs/2612.35056). It involves no expansion of the stationary weight in monomials, enumeration of Schubert structure constants, or bound on the trace degree. The number of pairs can be large.
 
 Together with [the higher-descent construction](THREE.md) and [Long, Theorem 2](https://hexagonmath.org/pdf/2612.06708v1), we get two distinct conclusions for a cyclic representative starting at 1. Write $L=\operatorname{des}(w^{-1})$.

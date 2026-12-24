@@ -19,7 +19,7 @@ By (1), every prefix value stays fixed. The multiset to its right is enlarged by
 $$
  \ell(M)-\ell(w)=t+1-j.                                           \tag{2}
 $$
-To see this, the old prefix inversions and all unlisted comparisons are unchanged. Inside the suffix the number of inversions from listed to unlisted positions is the sum of listed ranks $\alpha_i-i$ minus the sum of the numbers of unlisted predecessors of each listed site, counting the prefix in both quantities. The new site adds rank $t$ and $j-1$ predecessors.
+To prove (2), first insert $G$ at $j$ and increase all old values at least $G$ by one. By (1) all $j-1$ earlier values are smaller, so the length gain is $G-j$. Now move $G$ successively through the first $h$ listed sites by exchanging it with $\alpha_1,\ldots,\alpha_h$. Each swap is a downward cover. Its intervening sites are in the suffix and all have values below the incoming record $\alpha_i$. The net gain is $G-j-h=t+1-j$. This argument only uses suffix records. A prefix value can exceed one of those records, so subtracting all unlisted predecessors from its global rank would give an incorrect individual inversion count.
 
 ## A cut at or beyond the insertion
 

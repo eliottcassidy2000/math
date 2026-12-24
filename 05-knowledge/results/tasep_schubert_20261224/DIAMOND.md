@@ -87,7 +87,7 @@ For $01002112$ the nontrivial instructions are $+1,+1,-2,-2,-2$, writing $+k$ fo
 ```
 The finish is $4213$ in $S_4$, giving $A=1324$. The start has length 2, so the coefficient is $2q^2$. In particular, the split persists through several letters. Searching only for two-step diamonds would miss this witness.
 
-**FINITE-EXACT.** The [full list of paths at eight](diamond.out) gives the following table. Only 2 slots and 0 slots are numbered, from the right. All six states have one repeated index each.
+**FINITE-EXACT.** The [pairs of witnessing paths at eight](diamond.out) give the following table. Only 2 slots and 0 slots are numbered, from the right. All six states have one repeated index each.
 
 | Word | $B$ | $D$ | Coefficient |
 |---|---|---|---|
@@ -102,7 +102,6 @@ The old signed recurrence had negative lowerings even when the final answer was 
 
 ### Reproduction
 
-Run `python3 -B diamond.py 01002112` for a witness, or `python3 -B diamond.py --census 11` for [the recorded census](diamond.out). The program assigns ranks in a linear extension of the start conditions. It omits a value if more than $r$ larger values would have to precede it. Each of the $r$ nonzero decreasing nilCoxeter rows can move it right at most once, so every omitted term is zero. It enumerates cut endpoints using [Bergeron–Sottile, (4.2.1)](https://arxiv.org/pdf/alg-geom/9703001#page=23), in order of strictly decreasing larger exchanged values. This also proves the support bound in the rule, since the first cover cannot reach past the first unused fixed point. The program skips idle instructions.
+Run `python3 -B diamond.py 01002112` for a witness, or `python3 -B diamond.py --census 12` for [the recorded census](diamond.out). The program assigns ranks in a linear extension of the start conditions. It omits a value if more than $r$ larger values would have to precede it. Each of the $r$ nonzero decreasing nilCoxeter rows can move it right at most once, so every omitted term is zero. It enumerates cut endpoints using [Bergeron–Sottile, (4.2.1)](https://arxiv.org/pdf/alg-geom/9703001#page=23), in order of strictly decreasing larger exchanged values. This also proves the support bound in the rule, since the first cover cannot reach past the first unused fixed point. The program skips idle instructions.
 
 For every ternary representative through eight the program compares the **entire** table of nonzero pairs with [the signed recurrence and original rotation filter](two.py), translating $A$ into $D$. The totals are 1,571 representatives and 14,323 nonzero pairs. It also checks [the closed rule at $r=2$](R2.md) and every one-letter inheritance implication up to the requested census size. The latter finite check includes 2 insertions. See [the insertion theorems](INHERIT.md) for what is proved at arbitrary size.
-

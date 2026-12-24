@@ -1,6 +1,6 @@
 # Schubert multiplicities for ring TASEP
 
-[Detailed reading of both manuscripts](READING.md) · [Two inverse descents](TWO.md) · [Three or more](THREE.md) · [Growth](MAXIMUM.md) · [Tournament recovery](OBSERVER.md) · [Mixtures](MOMENT.md)
+[Forbidden subsequences](INHERIT.md) · [All-size path criterion](DIAMOND.md) · [Asymptotic count](COUNT.md) · [Two returns](R2.md) · [Detailed reading of both manuscripts](READING.md) · [Two inverse descents](TWO.md) · [Three or more](THREE.md) · [Growth](MAXIMUM.md) · [Tournament recovery](OBSERVER.md) · [Mixtures](MOMENT.md)
 
 **CITED inputs.** Colin Defant, [arXiv 2612.35056v1](https://arxiv.org/abs/2612.35056v1), proves Schubert positivity of the reduced weight $F_w=\psi_w/\eta_w$. Christopher D. Long, [Hexagon 2612.06708v1](https://hexagonmath.org/pdf/2612.06708v1), gives a positive grading and settles Defant's two-alphabet Conjecture 6.1. Defant's one-alphabet **Question 6.2** is the starting point here. The [reading guide](READING.md) identifies the exact versions, notation, proofs, and limits of the imports.
 
@@ -17,26 +17,42 @@ There are two ways a coefficient can exceed one at $q=1$. Several contributions 
 | Inverse descents | Multiplicity-free at $q=1$ | What the grading sees |
 |---|---|---|
 | 0 or 1 | Always, by Long Theorem 2 | Only grade zero |
-| 2 | Exactly when all surviving entries of the [signed recurrence](TWO.md#input-and-output) are at most 1 | Every individual coefficient is $c q^b$. The integer $c$ can be arbitrarily large. |
+| 2 | Exactly when the ternary word has no [diamond](DIAMOND.md#the-rule), equivalently when it avoids a [finite family of subsequences](INHERIT.md) | Every individual coefficient is $c q^b$. The integer $c$ can be arbitrarily large. |
 | 3 or more | Never | [One explicit index](THREE.md) has at least $L-1$ consecutive grades. |
 
-This is an **algorithmic criterion** in the middle row. A simple pattern-avoidance characterization there remains **OPEN**. The recurrence uses only the move heights and signed updates of pairs of permutations. It can be expensive. A central distinction is whether a returning letter has itself already returned. Before that happens the simple generators separate into two disjoint sets. Afterwards nested cuts of the same trace supply different degrees for a common index.
+**The structural rule in the middle row.** Cut the list of values at each inverse descent, then replace entries of $w$ by their block numbers 0, 1, 2. For example $14237568$ becomes $01002112$. The [graph criterion](DIAMOND.md) forbids two distinct paths with identical starting and ending permutations. Each edge is given by a list of swaps. This works for every input, without a search for signed cancellations. The graph can be large.
+
+**The insertion theorem.** Every exceptional word stays exceptional after inserting arbitrary letters after its initial 0. The [proof](INHERIT.md) uses stack order for a 0, a Pieri cut for a 1 and a [simultaneous change of several records](INSERT.md) for a 2. In fact the largest coefficient cannot decrease. Thus a finite list of minimal forbidden subsequences exists across all sizes. The [182 words through length 12](diamond.out) give unconditional obstructions for larger inputs. The complete list and its maximum length are **OPEN**. Five runs of 2s after erasing 1s [always suffice for failure](INHERIT.md#a-sharp-shortcut-using-runs), and four need not.
+
+If there are exactly two 2s, write the word $P2Q2R$. The [closed criterion](R2.md) is particularly short. A repetition occurs exactly when $QR$ has at least two 1s, $P$ contains $0100$ as a subsequence, and either $|Q|\ge2$ or $P$ contains $0100100$ as a subsequence.
+
+Run `python3 -B classify.py 1 4 2 3 7 5 6 8` in this directory to classify a permutation. The [checker](classify.py) rotates it, tests the proved shortcuts, and uses the full path criterion when needed. Run `python3 -B diamond.py 01002112` to display both paths for the example.
 
 For example, $13524$ has one-alphabet expansion $\mathfrak S_{164325}+q\mathfrak S_{25431}$. The coefficient at the code $(1,5,6,6,2,2,1,0,0,0)$ for $14237568$ is $2q^2$. At $15432$ Long gives $q+q^2$ at index $2753146$. These examples separate the three possible behaviours.
 
+## How common is multiplicity-freeness?
+
+**PROVED with a finite upper-bound certificate.** Among all cyclic representatives beginning with 1 the number with multiplicity-free reduced one-alphabet weights is
+$$
+ M_n=\frac{n^2 2^n}{16}+O(n2^n).
+$$
+The same leading term holds at exactly two inverse descents. Every valid ternary word avoiding $0022$ as a subsequence is multiplicity-free. This one family accounts for a fraction $1-O(1/n)$ of all successes. [The proof](COUNT.md) combines a single-column Pieri calculation with a 298-state count based on the known obstructions.
+
 ## Exact enumeration
 
-**FINITE-EXACT.** All cyclic representatives starting at 1 with $L=2$, via the bijective height words. The middle three columns count states according to the largest one-alphabet coefficient. The last column includes **all** inverse descent counts using the theorem and the $2^{n-1}-(n-1)$ states with at most one inverse descent. No coefficient larger than three occurred in the two-descent census.
+**FINITE-EXACT.** All cyclic representatives starting at 1 with $L=2$, via the [ternary graph](diamond.out) through twelve and the [signed height recurrence](two.out) through ten. The middle columns count states according to the largest one-alphabet coefficient. The last column includes **all** inverse descent counts using the theorem and the $2^{n-1}-(n-1)$ states with at most one inverse descent. The largest coefficient through twelve is six.
 
-| $n$ | $L=2$ states | Max 1 | Max 2 | Max 3 | All multiplicity-free states |
-|---:|---:|---:|---:|---:|---:|
-| 4 | 1 | 1 | 0 | 0 | 6 |
-| 5 | 11 | 11 | 0 | 0 | 23 |
-| 6 | 66 | 66 | 0 | 0 | 93 |
-| 7 | 302 | 302 | 0 | 0 | 360 |
-| 8 | 1,191 | 1,185 | 6 | 0 | 1,306 |
-| 9 | 4,293 | 4,169 | 124 | 0 | 4,417 |
-| 10 | 14,608 | 13,365 | 1,240 | 3 | 13,868 |
+| $n$ | $L=2$ states | Max 1 | Max 2 | Max 3 | Max 4 | Max 5 | Max 6 | Minimal exceptions | All multiplicity-free states |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| 5 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
+| 6 | 66 | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 93 |
+| 7 | 302 | 302 | 0 | 0 | 0 | 0 | 0 | 0 | 360 |
+| 8 | 1,191 | 1,185 | 6 | 0 | 0 | 0 | 0 | 6 | 1,306 |
+| 9 | 4,293 | 4,169 | 124 | 0 | 0 | 0 | 0 | 34 | 4,417 |
+| 10 | 14,608 | 13,365 | 1,240 | 3 | 0 | 0 | 0 | 60 | 13,868 |
+| 11 | 47,840 | 39,475 | 8,049 | 313 | 3 | 0 | 0 | 52 | 40,489 |
+| 12 | 152,637 | 108,753 | 38,308 | 5,008 | 507 | 49 | 12 | 30 | 110,790 |
 
 The number with exactly one inverse descent equals the number of permutations of $n-1$ letters with one descent, by deleting the initial 1 and inverting. Choose the subset in the first increasing run and exclude the $n$ choices that yield the identity. Add back one identity to obtain the formula above. The [full output summary](two.out) records all six exceptional states at eight and representative witnesses at nine and ten. At ten the three states reaching three are
 $(1,7,4,2,3,8,5,6,9,10)$,
@@ -56,6 +72,7 @@ Their four coefficients of size three were separately tested by [signed extracti
 
 | Earlier work | Preserved object and new consequence | Boundary |
 |---|---|---|
+| [THM-2048, LRC integer occupancy](../../../01-canon/theorems/THM-2048-fiber-quantization-tax-for-lrc-discrepancy.md), [THM-2680, labelled clock paths](../../../01-canon/theorems/THM-2680-dilation-reversed-two-edge-clock-fibre-products-and-source-drift-boundary.md) | [Two distinct paths with shared endpoints](DIAMOND.md#why-test-this-particular-configuration) detect a repeated coefficient. The same letter matching transports both paths through a 2 insertion. | A pair of different swap orders inside a single cut counts only once. The connection uses labelled counting and imposes no conclusion on LRC(14). |
 | [March S67h](../../../04-computation/tasep_tournament_bridge.py), [S270](../../../04-computation/heap_tournament_bridge_s270.py) | The useful objects are labelled permutations and reduced words. The [leading exponent](OBSERVER.md) in the reduced TASEP weight recovers the rotation counts. The [triangular array](MAXIMUM.md#bounding-the-combined-size-of-the-schubert-basis-at-ones) bounds the total mass of the Schubert basis. | RSK shape alone loses the order. A common staircase does not make tournament paths linear extensions of a poset. |
 | [Session 58](../session58_hourglass_complement_geometry_20261025/observer-profile-algebra/THEOREM.md), [Session 59](../session59_f1_geometry_and_information_20261025/signed-flags/THEOREM.md) | Squared forward-minus-backward edge counts, retained in a labelled TASEP polynomial, recover a tournament up to converse. For mixtures, [the sharp moment orders](MOMENT.md) are $\lfloor\binom N2/2\rfloor$ with fixed labels and $\lfloor(N-1)^2/4\rfloor$ for unlabelled laws with one shared random labelling per draw. | Independently relabelling each factor loses the common order. These thresholds concern the new observation. The earlier graph-pair experiment has different data. |
 | [Session 58, §§3–6](../session58_hourglass_complement_geometry_20261025/observer-profile-algebra/THEOREM.md) | Its odd-$r$ connected obstruction is first distinguished at moment $r+1$. At six vertices the two explicit laws first differ at order four, by exactly $4/15$ in the [displayed contrast](MOMENT.md#a-sharp-result-on-the-actual-session-58-obstruction). | Distinguishing those two laws requires fewer moments than identifying every law. |
@@ -65,10 +82,15 @@ The working questions were single-grade support, fixed return count, maximal mas
 
 ## Reproduction and remaining work
 
-Use Python 3.10 or later in this directory, with no third-party packages. Run without optimization for the assertions in `check_three.py`. The default census through ten takes several minutes. The other controls are much smaller.
+Use Python 3.10 or later in this directory, with no third-party packages. Run without optimization so that the exact comparison checks are enabled. The two large censuses can each take several minutes.
 
 | Command | Output and coverage |
 |---|---|
+| `python3 -B diamond.py --census 12` | [Path counts and minimal words](diamond.out), every two-descent state through twelve, entire signed tables compared through eight |
+| `python3 -B check_inherit.py 9` | [0 and 1 insertions](check_inherit.out) for every coefficient through source size nine and the five-run shortcut |
+| `python3 -B check_growth.py` | [Finite bound for the counting theorem](check_growth.out) and all 0022 avoiders through nine |
+| `python3 -B check_insert.py 9` | [2 insertions](check_insert.out) for every coefficient through source size nine |
+| `python3 -B verify_edges.py 9` | [Local path lifts](verify_edges.out) for the same 2 insertions |
 | `python3 -B two.py` | [Census](two.out), every two-descent class through ten, $13524$ and 14 binomial instances |
 | `python3 -B check_two.py` | [Constant terms](check_two.out), all eligible indices through five, all predicted nonzeros at six, all repeats at eight and all four coefficients of size three at ten. Uses the transition formula with leading-degree pruning, also compared with direct monomial expansion through six. |
 | `python3 -B check_three.py` | [Higher descents](check_three.out), direct constant term of the chosen witness on all 388 qualifying states through seven |
@@ -78,4 +100,4 @@ Use Python 3.10 or later in this directory, with no third-party packages. Run wi
 
 [SHA-256 manifest](SHA256SUMS) pins the scripts and exact outputs. The [proof for three or more descents](https://github.com/eliottcassidy2000/math/commit/cd44c6a885) and [first coefficient and growth proofs](https://github.com/eliottcassidy2000/math/commit/baff5157cd) are separate from the finite comparisons.
 
-**Next decisive problems.** Find a structural test on height words for the middle row that avoids the transfer table. The first test is to separate all six failures from the 1,185 successes at eight, then the 124 failures at nine. For a positive formula, a proposed cancellation-free rule must explain the signed off-diagonal lowerings in (2) of [the two-descent proof](TWO.md) and the zero in the Littlewood–Richardson controls. For the original unlabelled tournament experiment the outstanding question is which of the order contrasts survive after forgetting labels. The sharp mixed-moment theorem alone cannot answer it.
+**Next decisive problems.** Bound the length of a minimal forbidden subsequence or classify the remaining avoiders by their at most four runs of 2s in the 0–2 projection. For the original unlabelled tournament experiment the outstanding question is which of the order contrasts survive after forgetting labels. The sharp mixed-moment theorem alone cannot answer it.

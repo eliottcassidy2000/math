@@ -4,6 +4,17 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-24 — A record in a suffix need not dominate the prefix
+
+**Corrected.** In the first proof of [the TASEP cut lift, (2)](../05-knowledge/results/tasep_schubert_20261224/LIFT.md#the-merge)
+at `020e245c66`, subtracting all unlisted predecessors from the global
+unlisted rank miscounts inversions at a suffix record. For $w=21$,
+$j=2$, $P=(2)$ and $t=1$ the proposed count is $-1$ instead of zero.
+The length difference is unchanged. Insert the new value $G$ first and
+move it by $h$ downward covers inside the suffix, gaining $G-j-h$ in total.
+The prefix need only be below $G$. The [insertion theorem](../05-knowledge/results/tasep_schubert_20261224/INSERT.md)
+and the computational certificates are unchanged.
+
 ## 2026-12-23 — Reversing an odd cycle cancels only its top term
 
 **Corrected.** [THM-288](theorems/THM-288-max-degree-from-hamiltonian-cycles.md)
