@@ -1,0 +1,23 @@
+# No pre-integer macro joins between distinct smooth Collatz starts
+
+For the plus mixed grammar {101,110}, set x_M=9^(−M), M>=0, as in the [smooth denominator compiler](https://github.com/eliottcassidy2000/math/blob/17e2f5641b33601cac9190cb9406568321d620a4). Compare only sites at completed macro boundaries before either start leaves the grammar. This is a literal site result, not convergence, not a disjointness claim after both reach integers, and not a statement about intermediate shortcut sites.
+
+**Theorem.** Sites with nontrivial denominator never coincide across distinct M,N. If both first integer entrances are attained and equal, the unique pair is M,N=0,1 at the site 1. Moreover exponent shift 2, the first eligible shift of the [valuation split law](https://github.com/eliottcassidy2000/math/blob/1ff69b4835f37b69cb6363a00b4ec935dff4ae26), never supports simultaneous depth three even on arbitrarily large exponents.
+
+## Exact phase and height proof
+Put r=9/8. At completed depth j<=M, the state has exact reduced denominator 9^(M−j); after multiplication by that denominator its numerator is 8^(−j) mod 9^(M−j), by the affine composition formula. A nonintegral join therefore forces M−j=N−k=R>=1 and, taking M>N, j−k=h=M−N. It also forces 8^h≡1 mod9^R. In particular h is even (mod9 is enough); in fact ord_(9^R)(8)=2·3^(2R−2), since v₃(8²−1)=2 and raising a principal unit to the third power increases its valuation by one.
+
+If N>=1, then 0<x_N<=1/9. For every admitted path of j macros the state is between 5(r^j−1)+r^j x_M and 7(r^j−1)+r^j x_M. If j−k>=3, the higher-depth lower bound exceeds the shorter upper bound, because 5r³=3645/512>64/9=7+1/9. Thus h<=2 for a nonintegral join, leaving h=2 and R=1.
+
+For h=2 put X=x_N (shorter exponent) and Y=x_(N+2) so X=81Y. At every equal-time macro compare D=X−81Y:
+    D'=(9D+c_X−81c_Y)/8.
+Both first blocks are 101; D_1=−70≡2 mod8. Both second blocks can pass only if X_1≡3 and Y_1≡1, so c_X=5,c_Y=7 and D_2=−149≡3 mod8. Two valid third blocks have residue differences among 0,±2, so this is impossible. At a putative join the longer side has j=k+2. If k>=3 this contradicts the two-block shared horizon. If k=2, the shorter exponent is N=k+R=3; it does not have a second block (its second residue is 5 mod8). If k=0,1, the shorter site is at most 1 (use its forced first intercept 7); the longer site after at least two blocks exceeds 5(r²−1)>1. This exhausts the last nonintegral case.
+
+For first integer entrances j=M,k=N, the same height argument gives h<=2 when N>=1. For h=1, the first-split law forbids simultaneous depth two, so N<=1, and M=2 already fails before entrance. For h=2 it forces N<=2, and M=3,4 both fail before entrance. Direct first two residues for M=2,3,4 are 7,5,7 at the second test. If N=0, its entrance is 1 at time zero; M>=2 cannot equal 1 at time M by the lower height bound, and M=1 reaches 1 at its first macro. This completes the entrance claim.
+
+## Random source pass and boundaries
+- [Plasma strict arrivals, lines 1–45](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p04_backward_tree/strict_arrivals.tex#L1-L45) converts affine start-target offsets into terminal parity constraints and separates first visit from merely sharing a site. The shrinking-interval density theorem is not used here.
+- [Mixed erasure/readiness frontier](https://github.com/eliottcassidy2000/math/blob/eb9c1a6440f68c3086e22fd1e36e65cfc7c3a8a3/research/gilbreath-mixed-erasure-readiness-frontier.md) makes collisions depend on the actual first overlapping cones. Its sufficient separation distances do not give a Collatz lag bound.
+- [Septenary denominator eight](https://github.com/eliottcassidy2000/math/blob/011b66c848bde137eaf752585313537f711812c6/research/littlewood-septenary39-invariant-denominator-eight.md) uses named local congruences to force an integral denominator restriction. Its Fano scale does not transfer, while our denominator exponent directly forces the lag.
+- [Pollock height collision separation](https://github.com/eliottcassidy2000/math/blob/c7e1fcd2578f7ac5f340e73a8844ab3882975d55/05-knowledge/results/pollock_height_collision_integer_division_expands_mean_range_20261210.md) divides an exact equality before comparing real heights. That is the methodological bridge, not a correspondence with tetrahedral representations.
+- [Heraclitus's bounded-weight next-one tree](https://github.com/eliottcassidy2000/each-problem/commit/64cf7ac967b6f9350d297cf2563a5f4fd7da3037) rules out individual finite-weight cases up to its proved bound. The current theorem forbids a family of joins at any weight but gives no sublinear single-start stopping estimate.
