@@ -1,0 +1,7 @@
+n 3 distinct pivots 2 maximum degrees [0, 1]
+n 4 distinct pivots 6 maximum degrees [0, 3, 4]
+n 5 distinct pivots 24 maximum degrees [0, 5, 9, 10]
+n 6 distinct pivots 120 maximum degrees [0, 8, 14, 19, 20]
+n 7 distinct pivots 720 maximum degrees [0, 11, 21, 28, 34, 35]
+n 8 distinct pivots 5040 maximum degrees [0, 15, 28, 40, 48, 55, 56]
+n 9 distinct pivots 40320 maximum degrees [0, 19, 37, 52, 66, 75, 83, 84]

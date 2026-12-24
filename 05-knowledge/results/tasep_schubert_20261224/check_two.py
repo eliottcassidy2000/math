@@ -86,4 +86,3 @@ def cross_check(n):
 if __name__ == "__main__":
     for n in (4, 5, 6, 8, 10):
         cross_check(n)
-

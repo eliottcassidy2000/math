@@ -83,7 +83,7 @@ The filter passes. Before $T_1$ the insertions take the largest unused entry in 
 
 We have $\mathfrak S_A=h_{a-1}(y_1,y_2)$, the complete symmetric polynomial, by the Grassmannian formula. The commuting generators of $B$ give $\mathfrak S_B(Z)=(y_1+y_2)^k$. For any homogeneous polynomial $g$ of degree $a+b-3$ the prefix functional is
 $$
- [\mathfrak S_U]g=[y_1^{a-1}y_2^{b-2}](1-y_1/y_2)g
+ [\mathfrak S_U]g=[y_1^{a-1}y_2^{b-2}]\,(1-y_1/y_2)g
 $$
 by the two-slot version of Long Lemma 5 at zero. As $(1-y_1/y_2)h_{a-1}=y_2^{a-1}-y_1^a/y_2$, (2) gives exactly
 $$

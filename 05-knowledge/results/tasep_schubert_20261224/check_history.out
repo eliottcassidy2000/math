@@ -1,0 +1,8 @@
+N 3 orders 6 distinct modulo converse 4
+N 4 orders 18 distinct modulo converse 32
+N 5 orders 36 distinct modulo converse 512
+N 6 orders 15 distinct modulo converse 16384
+cyclic disjoint reversals passed for N=7..64
+Session 58 nonzero even Walsh degrees [8]
+mask 255 expectation gap 4/15
+shared-label fourth-moment contrast gap 4/15

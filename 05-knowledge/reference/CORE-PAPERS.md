@@ -416,37 +416,28 @@ THM-4169 imports only prime deletion; all other claims are in-repo.
 
 ### Grinberg--Stanley — *The Rédei--Berge symmetric function of a directed graph*
 
-- **Primary / freshness:** [arXiv:2307.05569v1](https://arxiv.org/abs/2307.05569),
-  submitted 2023-07-10. **DRAFT:** the authors describe portions of Sections
-  3--8 as an outline.
-- **Imported role:** develops the Rédei--Berge symmetric function, proves
-  power-sum positivity for tournaments, recovers Rédei/Berge Hamiltonian-path
-  theorems, and yields the odd-cycle-collection formula
-  `H(T)=I(Omega(T),2)` plus its mod-4 refinement.
-- **Repo consumers:**
-  [THM-002 OCF][cp07],
-  [THM-466 higher Rédei tower][cp09],
-  [CONJ-001/Claim A](../../01-canon/theorems/CONJ-001-claim-a.md).
-- **Does not prove:** that OCF was first discovered in this repository, that
-  Hamiltonian-path count classifies tournaments, or any LRC/Paley equivalence.
-  Cite this paper as Grinberg--Stanley; **do not attach arXiv:2412.10572 to
-  their names.**
+[arXiv:2307.05569v1](https://arxiv.org/abs/2307.05569v1), 2023-07-10.
+**DRAFT.** The authors flag parts of §§3–8 as an outline. The Rédei–Berge
+symmetric function gives tournament power-sum positivity, the Rédei/Berge
+path theorems and `H(T)=I(Omega(T),2)` with its mod-4 refinement.
+See [THM-002 OCF][cp07], [THM-466][cp09] and
+[CONJ-001/Claim A](../../01-canon/theorems/CONJ-001-claim-a.md).
+No repo priority, classification by path count or LRC/Paley equivalence follows.
 
 ### Irving--Omar — *Revisiting the Rédei--Berge Symmetric Functions via Matrix Algebra*
 
-- **Primary / freshness:** [arXiv:2412.10572v3](https://arxiv.org/abs/2412.10572),
-  revised 2025-10-23. **PREPRINT / edited manuscript.**
-- **Imported role:** gives a matrix-algebra consolidation and extension of
-  Chow, Grinberg--Stanley, and Lass, including Hamiltonian-path consequences.
-  Its Corollary 20 is the repo's cleanest explicit citation of OCF, attributed
-  there to Grinberg--Stanley.
-- **Repo consumers:**
-  [THM-002 OCF][cp07],
-  [THM-466][cp09],
-  [canonical definitions](../../01-canon/definitions.md).
-- **Does not prove:** priority for the underlying Grinberg--Stanley formula or
-  a complete tournament invariant.  **Correct attribution:** this arXiv ID is
-  Irving--Omar, not Grinberg--Stanley.
+[arXiv:2412.10572v3](https://arxiv.org/abs/2412.10572v3), revised 2025-10-23.
+**PREPRINT / edited manuscript.** Irving–Omar extend Chow, Grinberg–Stanley
+and Lass by matrix methods. Cite their Corollary 20 for OCF, credited
+there to Grinberg–Stanley. This arXiv ID belongs to Irving–Omar.
+See [THM-002][cp07], [THM-466][cp09] and
+[definitions](../../01-canon/definitions.md). No priority or completeness follows.
+
+### Ring TASEP and tournament orders
+
+[CITED papers and extensions](../results/tasep_schubert_20261224/README.md)
+use Defant v1 Prop. 3.1 and Long v1 (4) for Schubert multiplicities.
+The Session 58 transfer retains shared labels across observations.
 
 ### Klanderman--Montee--Piotrowski--Rice--Shader — *Determinants of Seidel Tournament Matrices*
 
