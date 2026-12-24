@@ -1,6 +1,6 @@
 # A genuinely interior three-degree observer, against all endpoint wirings
 
-The [bidegreed optimizer](https://github.com/eliottcassidy2000/math/commit/5e7d8a0526f0115433a5c8809ac83b7d7aafef1b) exhausts cross capacity. [Parmenides's six-site witness](https://github.com/eliottcassidy2000/each-problem/blob/30ffb76de9634692ea6f3134ae79e8444e2296b8/research-index/math-transfer-0134-0136-three-degree-interior-observer.md) at degrees (1,1,1,2,2,3) shows a finite failure, and its blowups beat the two *named* endpoint blowups. Here the same scaled inventory is optimized against **all** graphs at the limiting order, including wirings that do not arise from any six-site blowup.
+The [bidegreed optimizer](https://github.com/eliottcassidy2000/math/commit/5e7d8a0526f0115433a5c8809ac83b7d7aafef1b) exhausts cross capacity. [Parmenides's six-site witness](https://github.com/eliottcassidy2000/each-problem/blob/30ffb76de9634692ea6f3134ae79e8444e2296b8/research-index/math-transfer-0134-0136-three-degree-interior-observer.md) at degrees (1,1,1,2,2,3) shows a finite failure, and its blowups beat the two *named* endpoint blowups. Here the scaled inventory has an **exact cross-allocation optimum at every scale**, against all graphs, not just blowups.
 
 ## Three separate loads determine a unique optimum
 
@@ -16,6 +16,23 @@ The s's are exact mean S_v/t² in the respective classes, not an independence as
     F(p,q,r)−952 ≥ 128δ−36p−28r ≥ 64δ.
 
 Therefore (0,3,0) is the unique limiting minimum. It is physically attainable as a limit: start from the complete low–high bipartite graph and the middle clique. Remove a matching of t low–high edges. Attach one half of the middle vertices bijectively to the exposed high vertices and the other half to the exposed low vertices. The exact degrees are restored. The normalized cross totals are (1/t,3−1/t,1/t), and each named neighbor load differs from its limiting mean by O(t); hence the normalized cost is 952+O(1/t). Every sequence of shape-maximizing observer graphs therefore satisfies the same unique load limit, and indeed 3−q=O(1/t).
+
+## Exact optimal cross counts at every t
+
+The limiting optimizer can be sharpened to an exact discrete statement. Every optimizer has unnormalized cross totals (t,3t²−t,t). In the matching construction each high site has S_H=3t²+t; the middle sites split equally between S_M=4t²+t and 4t²−t; and t low sites have S_L=3t²−t while the other 2t have S_L=3t². Its entire Jensen slack is therefore 6·(2+2/3)t³=16t³.
+
+Use the exact normalized Jensen function
+
+    F_t = F − (24/t)(3s_L+4s_M+3s_H).
+
+At (p,q,r)=(1/t,3−1/t,1/t), its gradient is (−36+20/t,−128+64/t,−28+12/t). For any other graph, write the changes in raw cross counts as (P,−D,R). Low and high degree capacities give P≤D and R≤D. Every middle site needs at least one cross edge, so P+R≥0, whence D≥0; D=0 already forces P=R=0. Otherwise D is an integer ≥1. Both the p and r gradient coefficients are negative, so the supporting plane lower-bounds the cost increase in physical units by
+
+    t³[(−36+20/t)P + (128−64/t)D + (−28+12/t)R]
+      ≥ t³(64−32/t)D ≥ 32t³.
+
+This is strictly greater than the entire Jensen slack of the literal matching graph. So no other cross totals can optimize, even at t=1.
+
+For these exact totals the low and high classes have no inside edges, the middle class is a clique, and every middle vertex has exactly one external neighbor. Exactly t middle vertices use each side. At fixed totals low S_v=3t²−t k_v and high S_v=3t²+t k_v, where k_v counts middle neighbors. Strict convexity makes the maximum require the k_v to differ by at most one on either side. Thus the t middle-to-high edges hit the high class bijectively, and the middle-to-low edges hit t distinct low vertices. These conditions are sufficient as well; different remaining low–high wirings then tie in this shape term.
 
 ## Compare with both feasible endpoints, not just particular witnesses
 
