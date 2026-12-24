@@ -235,4 +235,3 @@ if __name__ == "__main__":
     else:
         for arg in sys.argv[1:] or ["01002112"]:
             witness(arg)
-

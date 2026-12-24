@@ -63,4 +63,3 @@ The [path census](diamond.out) has $6,34,60,52,30$ minimal exceptions at lengths
 * `python3 -B verify_edges.py 9` checks [the actual lifted transitions](verify_edges.out) in the reordered graph, with the same input words and gaps. It retains vertices reachable from contributing starts and able to reach a legal finish, and checks the local inequalities, vertex injectivity and existence of every lifted edge. There are 2,491,614 edge tests at source size nine alone.
 
 All commands run from this directory with Python 3.10 or later and assertions enabled. The finite tests provide controls on the proofs. The finiteness conclusion does not rely on stabilization of the census.
-

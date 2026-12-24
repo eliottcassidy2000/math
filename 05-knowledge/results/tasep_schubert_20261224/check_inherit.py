@@ -104,4 +104,3 @@ if __name__ == "__main__":
     runs()
     for n in range(4, int(sys.argv[1])+1):
         run(n)
-
