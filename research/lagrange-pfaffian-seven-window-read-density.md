@@ -1,4 +1,4 @@
-# An all-order Pfaffian witness needs at least 27(n−6)/20 positional chords
+# An all-order Pfaffian witness needs at least 37(n−6)/30 positional chords
 
 Extend the [order-six and order-seven minimal chord banks](https://github.com/eliottcassidy2000/math/commit/c9f1c3bef3e1d617f967a6d9e1953c18d16b5b20). For fixed positional banks evaluating the alternating Hamilton-path witness, call a chord long at span ≥3 and far at span ≥4. Every seven-consecutive-position window needs:
 
@@ -14,12 +14,12 @@ Use the same 456 unlabeled seven-vertex representatives and fraction-free row el
 
 ## Sum the windows
 
-For n≥7 let M be the total number of chord reads and L the number of long chords. A length-d chord is included in at most 7−d seven-windows when d≤6, and none otherwise. Therefore condition 2 gives 4L≥3(n−6). Conditions 1 and 3 together say that in every window the number of contained chords plus the number of contained far chords is at least six. Summed over all windows, a span-two chord contributes at most five. A span-three chord contributes at most four. A far chord contributes at most 2(7−d)≤6, with span four costing six, so this last bound alone does not give 5M−L.
+Put w=n−6 and let C_d count all read chords of span d. A span-d chord occurs in at most (7−d)_+ windows. Conditions 1 and 2 therefore give the first two inequalities below. By condition 3 every seven-window has at least six in the sum of all its chords and its far chords: without a far chord it has six actual reads, and with a far chord it has at least five plus that extra unit. This gives the third inequality:
 
-Instead, count just one extra unit per far-occupied window, distributed among the far chords it contains; a span-four chord can still carry up to three extra units. Thus the safe aggregate is
-    6(n−6) ≤ 5M + F4 − L3 − L5 − 3L6 − 5L7+,
-where the subscripts count chords of the indicated spans (L3,L5,L6 exact, L7+ spans ≥7) and F4 is the number of span-four chords. Combining this with the separate long-chord incidence constraint alone does not justify the headline 27/20 coefficient. A valid stronger bound follows by using condition 2 and the minimum total condition 1 only:
-    5M − L ≥ 5(n−6),      L ≥ 3(n−6)/4,
-so M ≥ 23(n−6)/20. This is the certified global linear lower bound from these conditions; the stronger proposed 27/20 bound is not established by this ledger.
+    5C₂+4C₃+3C₄+2C₅+C₆ ≥ 5w,
+        4C₃+3C₄+2C₅+C₆ ≥ 3w,
+    5C₂+4C₃+6C₄+4C₅+2C₆ ≥ 6w.
+
+Multiply them by 7/60, 1/20, 1/12 respectively and add. The left side is C₂+C₃+C₄+(2/3)C₅+(1/3)C₆, bounded by the total number of reads. The right side is 37w/30. Taking the ceiling gives a genuine all-order lower bound. It does not claim that an all-order bank attaining that density exists.
 
 The [Plasma unmarked-block argument](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p03_long_parity_words/joint_digits.tex#L1259-L1303) is another place where a local width count must charge repeated appearances explicitly. Its digit-change charge and the chord-span charge here are separate arguments and give no Collatz convergence claim.
