@@ -77,3 +77,51 @@ for(const m of [192,194]){
   console.log(m,q);
 }
 ```
+
+## Minimality and action-equivalence census
+
+Nine vertices is minimal for any nontrivial **free cyclic** action with these parent homology groups and d>1. A tournament has no involutory automorphism: a transposed pair would reverse its arc. For orders below nine the only possible nontrivial free actions have (group order, orbit count) equal to (3,1), (5,1), (3,2), or (7,1). In each case the enumeration below is exhaustive up to relabeling the orbit blocks, translating indices independently in each orbit, and changing the common generator. Within an orbit, the forward short-step bits specify the full orientation; between two orbits all p offset bits are kept. The generators used on these masks produce exactly the allowed relabelings. No modular screen is needed for minimality.
+
+| Group order | Orbits | Action-equivalence classes | Parents (H₁,H₂,H₃)=(0,0,ℤ) | Norm defects on qualifying parents |
+|---:|---:|---:|---:|---|
+| 3 | 1 | 1 | 0 | none |
+| 5 | 1 | 1 | 0 | none |
+| 3 | 2 | 4 | 3 | three d=1 |
+| 7 | 1 | 2 | 0 | none |
+| 3 | 3 | 56 | 25 | twenty-three d=1, two d=3 |
+
+The last line is consistent with [Noether's fixed-action labelled census](https://github.com/eliottcassidy2000/each-problem/commit/7ca8ef849299b875a26bfc9c01acfd5f5d111bcb). It is a census of pairs of a tournament and a named cyclic action up to the specified equivalence, not an assertion about the number of underlying unmarked tournament types.
+
+Append the following to the exact replay to check the table.
+
+```js
+function orbitSetup(p,k){
+ const n=p*k, reps=[];
+ for(let i=0;i<k;i++)for(let a=1;a<=(p-1)/2;a++)reps.push([i*p,i*p+a]);
+ for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)for(let a=0;a<p;a++)reps.push([i*p,j*p+a]);
+ const tab=new Map(reps.map(([i,j],k)=>[i*n+j,k])),md=x=>(x%p+p)%p;
+ function bit(i,j){let a=Math.floor(i/p),b=Math.floor(j/p),s=md(j-i),flip=false;if(a>b){[a,b]=[b,a];s=md(-s);flip=true;}if(a===b&&s>(p-1)/2){s=p-s;flip=true;}return [tab.get(a*p*n+b*p+s),flip];}
+ const gens=[];
+ for(let c=1;c<k;c++)gens.push(i=>Math.floor(i/p)===c?c*p+md(i+1):i);
+ for(let c=1;c<k;c++)gens.push(i=>Math.floor(i/p)===c?i-p:Math.floor(i/p)===c-1?i+p:i);
+ for(let s=2;s<p;s++)gens.push(i=>i-i%p+md(s*(i%p)));
+ const gm=gens.map(g=>reps.map(([i,j])=>bit(g(i),g(j))));
+ const repset=[],seen=new Set();
+ for(let M=0;M<2**reps.length;M++)if(!seen.has(M)){
+  let a=[M];seen.add(M);
+  for(let h of a)for(let g of gm){let t=0;for(let j=0;j<g.length;j++){let [k,f]=g[j];if(Boolean((h>>k)&1)!==f)t|=1<<j;}if(!seen.has(t)){seen.add(t);a.push(t);}}
+  repset.push(M);
+ }
+ const E=(m,i,j)=>{if(i===j)return false;const [k,f]=bit(i,j);return Boolean((m>>k)&1)!==f;};
+ return {n,p,k,reps,repset,E};
+}
+for(const [p,k] of [[3,1],[5,1],[3,2],[7,1],[3,3]]){
+ const S=orbitSetup(p,k), bins={};
+ for(const m of S.repset){
+  const r=normExact(S,m);
+  const id=r.bs.join()+":"+(r.d??"");
+  bins[id]=(bins[id]||0)+1;
+ }
+ console.log([p,k,S.repset.length,bins]);
+}
+```
