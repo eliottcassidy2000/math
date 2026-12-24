@@ -1,6 +1,6 @@
 # Every prime dividing the order suffices for marked reconstruction
 
-The [marked critical pairing](https://github.com/eliottcassidy2000/math/commit/4f4f3c084070afe003117c4aaa69da73d27c7405) reconstructs a doubly regular tournament directly modulo n. One does not actually need all of n. **For every prime p|n, its reduction modulo p already reconstructs the named tournament**, even at p=3 where the two oriented cyclic triples collide. In the latter case the decoder is an explicit 2-SAT system. This concerns the marked pairing, not the group without the vertex classes.
+The [marked critical pairing](https://github.com/eliottcassidy2000/math/commit/4f4f3c084070afe003117c4aaa69da73d27c7405) reconstructs a doubly regular tournament directly modulo n. One does not actually need all of n. **For every prime p|n, its reduction modulo p already reconstructs the named tournament for n≥7**, even at p=3 where the two oriented cyclic triples collide. In the latter case the decoder is an explicit 2-SAT system. This concerns the marked pairing, not the group without the vertex classes.
 
 ## The top-height quotient is enough
 
@@ -25,3 +25,32 @@ To prove uniqueness, compare the true DRT S with any other satisfying tournament
 No DRT has such a module. If a module M contains two distinct sites i,j, their sign rows agree on every site outside M. The squared distance of those two rows is 2n by SSᵀ=nI−J. Inside M it is at most 4(|M|−2)+2, since their two own positions each contribute one. Hence |M|≥(n+3)/2. But an outside vertex of a regular tournament cannot dominate or be dominated by a set of that size: its in- and out-degrees are only (n−1)/2. Thus the partition by δ is constant and, since δ_r=0, the two solutions coincide. The argument excludes even nonregular competing tournaments.
 
 The rank of the rooted pairing table over p is exactly e_f: the rooted marked classes span K_p and their images span V_p, on which the pairing is nondegenerate. Hence this gives an intrinsic finite-field dimension bound for the reconstruction rather than a coordinate description depending on a Smith basis.
+
+## Independent decoder control
+
+The following clause/SCC replay reads the mod-three table only, then checks the resulting 26-bit root row on each of the 722 order-27 catalogue boards. All 18,772 signs agree. Reading the other arcs from the displayed formula is then deterministic. The degree-three DRT is an exception: its critical group is trivial, and neither orientation is distinguished by this marked pairing.
+
+```js
+const check=(lines)=>{
+const n=27,mod=x=>(x%3+3)%3;let check=0;
+for(const s of lines){
+let q=0;
+const S=Array.from({length:n},()=>Array(n).fill(0));
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)S[i][j]=-(S[j][i]=s[q++]==="1"?-1:1);
+const k=n-1,E=Array.from({length:2*k},()=>[]),F=Array.from({length:2*k},()=>[]);
+const arc=(i,j)=>{E[i].push(j);F[j].push(i)};
+for(let i=1;i<n;i++)for(let j=i+1;j<n;j++){
+ const c=mod(S[0][i]+S[i][j]+S[j][0]);
+ for(let a=0;a<2;a++)for(let b=0;b<2;b++)if(!mod(c-(2*a-1)+(2*b-1))){
+  const x=2*(i-1)+a,y=2*(j-1)+b;arc(x,y^1);arc(y,x^1);
+ }
+}
+const Q=[],z=Array(2*k).fill(-1);function f(i){if(z[i]>=0)return;z[i]=0;for(const j of E[i])f(j);Q.push(i)}
+for(let i=0;i<2*k;i++)f(i);z.fill(-1);
+function g(i,c){if(z[i]>=0)return;z[i]=c;for(const j of F[i])g(j,c)}
+for(let i=0;Q.length;i++)g(Q.pop(),i);
+const a=[0,...Array.from({length:k},(_,i)=>z[2*i+1]>z[2*i]?1:-1)];
+for(let i=1;i<n;i++){if(a[i]!==S[0][i])throw Error("wrong row");check++}
+}
+return check};
+```
