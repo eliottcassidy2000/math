@@ -1,0 +1,23 @@
+# A positive integer in the 4/5 carry shift must use a highly complex tape
+
+Consider the [explicit branching amplitude component](https://github.com/eliottcassidy2000/math/blob/49d348cc47719edc6fc1a205e2f9659e9f85057d/research/lagrange-plasma-eleven-step-branching-carry-counterexample.md) with plus loop words A=0001 and B=10000 in eleven-step macro letters. Arbitrary concatenations give valid carry walks and 2-adic starts, but an ordinary positive integer demands more.
+
+**Elementary bound.** Put Q=2048, P=2187, R=P/Q, and w=(x+17)/128. If x is a positive integer following this branch alphabet forever, then w is a positive integer at each macro boundary and Qw'=Pw+e. Let C=w_0+1/139. For its binary loop sequence write p_loop(n) for the number of distinct n-loop factors. Then
+```
+p_loop(n) >= 1 + floor((4n log Q−log C)/(5 log R)).
+```
+The coefficient of n is 92.888238882... . The assertion also applies as a finite-prefix test whenever there are enough complete loops for the displayed number of start positions.
+
+Indeed w increases strictly, and w_j<C R^j. Two identical macro words of L letters at starting depths i<j force their starts congruent mod Q^L, because Q^L w_(j+L)=P^L w_j+the same carry, and P is odd. Distinct starts must then differ by at least Q^L, so Q^L<C R^j. An n-loop factor has L>=4n; the second factor at loop position t begins at macro depth at most 5t. Thus no pair can repeat among positions 0 through the floor on the right. This uses positive ordinary height, not the modular word support, and already excludes the most familiar low-complexity tapes.
+
+**Stronger transfer from Plasma's high-interval proposition.** If the proposition in [Factor complexity](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p05_non_reaching_orbits/factor_complexity.tex) holds as stated, then p_loop(n)/n tends to infinity, not merely above the preceding numerical threshold. The source proves the proposition with its repeated-summand argument; we use it, not a new proof of that argument.
+
+Suppose p_loop(n)<=B n on an unbounded sequence. Each loop expands into 44 or 55 shortcut parity symbols. A parity factor of length m=44(n−1)+1 is determined by the containing n-loop word and its start offset in the first loop (at most 55 choices). Thus p_parity(m)<=55 B n. Let N=K m shortcut symbols for a sufficiently large fixed integer K. A length-m parity factor must repeat in this prefix when K>1+55B/44+1. With beta=(log₂ R)/11, the ordinary height along this itinerary is h_j=beta j+O_x(1). At macro boundaries this follows from w_0 R^i<=w_i<=C R^i and x=128w−17, and the intervening at most ten shortcut steps contribute a bounded correction. Therefore [floor(N/2),N−1] is a high interval, with log-height at least beta N/3 for large N.
+
+Plasma's high-interval proposition, which does not require distinctness of the intermediate shortcut sites, gives
+```
+N/2 <= beta N/2 + (log₂ 3)·55 B n + o(N).
+```
+This is impossible for fixed K sufficiently large in terms of B, since beta<1 and n/m tends to 1/44. Hence no fixed B can recur at arbitrarily large n. The result rules out all linear-complexity loop itineraries, not arbitrary aperiodic ones. This narrowing is compatible with the interval image of the carry shift and does not prove that an admissible high-complexity tape is realized by a positive integer.
+
+Random Plasma draw: Factor complexity L1–175, including the exact first-occurrence tiling and stated high-interval proposition. Three archive reads: [precision-losing future observers](https://github.com/eliottcassidy2000/math/blob/7aa86d85a019c1b5744e217af7c38e608234b470/05-knowledge/results/session172_memory_dynamics_20261103/observers/NOTE.md) give the correct residue-cylinder distinction, [winding-code thresholds](https://github.com/eliottcassidy2000/math/blob/7aa86d85a019c1b5744e217af7c38e608234b470/05-knowledge/results/session171_knots_information_20261103/winding_codes/NOTE.md) price hidden endpoint mismatch, and [square-root affine words](https://github.com/eliottcassidy2000/math/blob/7aa86d85a019c1b5744e217af7c38e608234b470/05-knowledge/results/session173_modular_clocks_20261103/squares/NOTE.md) show why a prescribed word does not place its own start. None turns the real height argument into a topological lifting theorem. [Euler's ordered square-sum compiler](https://github.com/eliottcassidy2000/each-problem/commit/ba28394c19796b7adbce64eec47538f2df2966e5) is the complementary carrier: there the two return words preserve a common endpoint while their valuation separates addresses; here distinct positive states with a common reading must first have room for the modulus.
