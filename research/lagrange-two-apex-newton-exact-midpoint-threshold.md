@@ -1,9 +1,9 @@
 # Exact Newton threshold in the cyclic-apex odd-cycle packing family
 
 For the strong family in [the arbitrary-index Newton counterexamples](https://github.com/eliottcassidy2000/each-problem/commit/0502ddeea2d38018d614a333c10db79ffc64ede2), the full packing polynomial is
-[
- F_k(x)=(1+x)^k+\frac{x}{2}((10+x)^k-(x-2)^k),qquad kge3.
-]
+$$
+ F_k(x)=(1+x)^k+\frac{x}{2}((10+x)^k-(x-2)^k),qquad k\ge3.
+$$
 The triangle-only comparison stays real-rooted by that construction. Put b_j=[x^j]F_k/binom(k,j) for 0≤j≤k. **The normalized Newton gaps b_j²−b_(j−1)b_(j+1) are positive up to one breakpoint and negative from there onward.** The first negative index is
 
     k even:       k/2+1
@@ -17,22 +17,22 @@ Thus the fraction of positive gaps tends to 1/2, but the middle index remembers 
 Set q=k+1−j and L_q=(10^q−(−2)^q)/2. Direct expansion gives b_j=1+j L_q/q. Scale each b_j to y_j=2b_j/10^q without altering the sign of the gap: the geometric scaling cancels across adjacent indices. Then y_j=d_j(1−(−1/5)^q)+2·10^(−q), where d_j=j/q.
 
 For q≥8 and j≥2, write y_l=d_l(1+e_l) for the three adjacent indices. Here |e_l|≤2·5^(−(q−1)): each index has corresponding q at least q−1, and the additive piece divided by d_l is at most 2(q+1)10^(−(q−1)). The unperturbed normalized gap is
-[
+$$
  1-\frac{d_{j-1}d_{j+1}}{d_j^2}
  =\frac{q^2-j^2}{j^2(q^2-1)}.
-]
+$$
 For j≠q this has absolute value at least 1/q³: check the two nearest integers q±1, since the expression is decreasing in j. Also d_(j−1)d_(j+1)/d_j²≤4/3, so the absolute error after division by d_j² is at most 12·5^(−(q−1))<1/q³. Hence the sign is the sign of q−j. For j=1 and q≥8, use y_0=2·10^(−q−1), y_1>1/(2q), y_2<3/(q−1) to give positive gap directly.
 
 At j=q≥8, first omit the additive term in y. The product of the neighboring d's and the middle d² both equal 1. For u=(−1/5)^q the gap reduces to
-[
+$$
  (1-u)^2-(1+u/5)(1+5u)=-36u/5.
-]
+$$
 The additive terms change this by at most 24·10^(−(q−1)), smaller than (36/5)5^(−q), so the gap is negative exactly when q is even.
 
 For q≤7 and j≤q only k≤13 occurs; verify those finite rows below. For 2≤q≤7 and j>q, the exact gap has the sign of
-[
+$$
  (q^2-1)(q+jL_q)^2-q^2(q+1+(j-1)L_{q+1})(q-1+(j+1)L_{q-1}).
-]
+$$
 As a quadratic in z=j−q−1, all three coefficients are strictly negative for each of these six q. The code checks them exactly. Here q never equals 1 at an interior index. The rules for q−j and the middle parity now give the threshold.
 
 ## Comparison notes
