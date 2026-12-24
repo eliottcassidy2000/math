@@ -1,0 +1,30 @@
+# Minimum asymmetric binary color models: the odd-view gap closes at five
+
+This closes the regime left open in [the preceding note](https://github.com/eliottcassidy2000/math/commit/2d06b2cb225d0fb7b81462c347c9538fa230b982). As there, assume [Plasma's distinct-offset binary color law](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p02_two_starts/polynomial_samples.tex#L1459-L1618): conditional on one U in [0,1] with infinite support the bits are independent Bernoulli(U). A finite candidate model makes b labeled k-bit words independent conditional on its state, but assigns each word any law.
+
+**For every b >= 4 and k >= 1, every minimum-size model is a common-parameter Bernoulli mixture state by state.** Its masses and parameters are exactly a positive quadrature rule with floor(bk/2)+1 nodes matching moments through bk. If bk is odd that rule is unique, by Gaussian quadrature. The previous note handled even b and odd bk. Here b is odd >=5 and k is even. The threshold of four words is sharp as a universal statement: the [three-view proof](https://github.com/eliottcassidy2000/each-problem/commit/2d1e5722454a38e7913e170e2a9d142c4529a2ee) gives nonproduct optimal models at k=2. This note also forces exchangeability of every word in *every* three-view optimum, even without input symmetry.
+
+## Full complementary read bank from a commutator
+
+Write a=k/2, d=(b-1)k/2, h=d+1. Group the words into A and B of (b-1)/2 words each and C of one word. For A and B use prefix-all-one reads of lengths 0,...,d; for C, use lengths 0,...,k. The moment matrices H_j factor as X D_j Y, with D_j diagonal and D_0=I, and with state masses placed in X. Put V=H_0^(-1)X and W=Y, so VW=I_h. Put E=I-WV. This is a projection along im W, with rank t-h for a t-state candidate. The normalized matrix H_0^(-1)H_j=V D_j W. As in the three-view proof, the observed commutator of the normalized slices a and 2a has rank 2a; its two terms are, up to sign,
+
+    V D_a E D_(2a) W     and     V D_(2a) E D_a W.
+
+At optimum t=h+a, each term has rank at most a and the difference has rank 2a; both terms must have rank exactly a. In particular E D_a W maps onto im E. Consequently the columns of [W | D_a W] span all t state coordinates: W spans a complementary h-space, and D_a W fills every quotient coordinate. These are measurements on B together with C, only using B-prefixes and two choices (empty or length a) for the C-prefix. They are legitimate products because B and C are conditionally independent.
+
+Fix two complete assignments to A having the same count of ones. The stipulated law gives identical probabilities with each B,C measurement. The difference of those two conditional A assignment probabilities, weighted by the positive state masses, thus annihilates the entire complementary read bank. It is zero in each state. A is therefore exchangeable state by state. Since the argument permits *every* selection of the (b-1)/2 words in A, all original word pairs appear together in some such group when b>=5. Between-word conditional independence plus exchangeability of a group implies internal iid and a common parameter within that group: swap one bit with a bit from another word while holding the first word's other bits fixed. The swapped-in bit is independent of those other bits. All bits of each word are therefore independent, and all word parameters coincide by pair coverage. Moments through bk match as required.
+
+When b=3 use each word in turn as A. This still proves statewise exchangeability but not iid, since A contains only one word. Thus for k=2 the nonproduct minima are consistent with this result. Indeed at b=3 and odd k optimal laws were already uniquely Gaussian via Kruskal.
+
+## What remains with extra states
+
+For t=h+a+e, let F be the sum of the images of E D_a W and E D_(2a) W. Both terms of the observed commutator factor through F, hence 2a<=2 dim F. The enlarged complementary read bank [W | D_a W | D_(2a) W] has rank h+dim F>=h+a. All probability-weighted equal-count differences in A therefore lie in a space of dimension at most e. This is a linear defect bound, not an approximate independence statement. The previous note's single-state split shows e=1 really can permit a nonzero defect.
+
+## Fresh archive checks
+
+- [Nested ternary flags](https://github.com/eliottcassidy2000/math/blob/1b10419581589c2b2b4ab81a743302a7d2143979/05-knowledge/results/absolute_artin_ternary_flag_sharp_regret_20261210.md#L7-L18): individually best detector budgets can conflict. In the color case the exact rank forces the conclusion under *all* regroupings simultaneously, so a single proof certifies every original pair, not just one convenient partition.
+- [Three-cycle probe supports](https://github.com/eliottcassidy2000/math/blob/1b10419581589c2b2b4ab81a743302a7d2143979/05-knowledge/results/alternating_probe_extremal_rare_obstruction_20261211.md#L7-L20): overlaps connect local alternating groups; here covering every pair by exchangeable windows identifies one parameter. Pair coverage alone cannot give the within-word product step without conditional independence.
+- [Arithmetic perspective board](https://github.com/eliottcassidy2000/math/blob/1b10419581589c2b2b4ab81a743302a7d2143979/05-knowledge/results/alpoge_statement_archive_arithmetic_perspective_board_20261208.md): a single global minor can fail even when local interpolation is exact. Here two compressed slices together span the missing latent coordinates; we did not prove one fixed minor works across mixtures.
+- [Plasma's overlapping progression windows](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p02_two_starts/geometric_progressions.tex#L239-L285) share one restart random variable so boundary errors cost only lost endpoints. That is a source-side example of exploiting overlapping reads; it does not identify finite latent states in the original trajectory.
+
+This is a reconstruction theorem for the stipulated color law, not a stopping-time bound or a solution of Collatz.
