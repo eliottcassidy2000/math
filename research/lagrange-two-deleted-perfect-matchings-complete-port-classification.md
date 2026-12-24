@@ -1,0 +1,25 @@
+# Complete mixed attachment classification for two deleted perfect matchings
+
+Let G be K_(n,n) minus two perfect matchings (overlap allowed), n≥9. Let D be the missing-edge graph, so its components are even alternating cycles or isolated matched edges. An exact port metric is the l1 nonexpansive-on-edges metric exact from every marked vertex to the whole crossing block. Combining the [same-shore theorem](https://github.com/eliottcassidy2000/each-problem/commit/ec437196ce1447a097d6cc588915893c9fc51ee8) and the [mixed three-port theorem](https://github.com/eliottcassidy2000/math/commit/3c1d70e34378a0138961f4587ae2d913c74daa08) gives a complete classification, including all four-port cases:
+
+* Up to two ports: always.
+* Three ports on one shore: exactly one shore of a component C6 of D. All additional ports must belong to that C6, and any subset of its six sites works.
+* Two ports a1,a2 on one shore and one b on the other: b can be a missing neighbor of *both* a1,a2, in any component. If b misses exactly one of the two, it works only if its missing edge to that mark is an isolated component of D or the three ports belong to a deleted C6. If b misses neither mark it cannot work.
+* Two ports on each shore: exactly the following three choices. All four vertices are endpoints of two isolated edges of D; all four vertices make a full C4 component of D; or all four are in the same C6 component of D. In the C6 case the ports can be any 2+2 subset.
+* Four ports on one shore: never. This and the preceding cases exhaust all possible larger sets as well.
+
+## Proof of the simplification and the 2+2 case
+
+A common-missing opposite port was already constructive in the mixed-three theorem. If b is exclusive to a1 and has missing degree one, then its edge to a1 is isolated: an overlap edge of the two perfect matchings uses both matchings at each endpoint. If b is exclusive and has missing degree two, let c be its other missing neighbor. By the mixed-three theorem the second missing neighbor b' of a1 must be shared by a2. It follows that a2 has missing degree two, since b' already has missing degree two and cannot meet a leaf in D. Its other missing neighbor d is exclusive to a2; the mixed-three rule requires d to miss c too. This closes the deleted six-cycle b–a1–b'–a2–d–c–b. All constraints are symmetric under interchanging the shores.
+
+Now let the port-induced missing 2×2 pattern have two rows and two columns. Each row and column must contain at least one missing edge, by applying the mixed-three criterion to each choice of singleton. Only three cases remain:
+
+1. **Two missing edges.** They form a matching. If one is isolated in D, its two endpoints cannot be in a C6. The mixed-three rule on the other edge with the first left port therefore forces that edge to be isolated as well. If neither is isolated, apply the mixed-three rule to the first right port to get a C6 containing both left ports and that right port. Applying it to the second right port puts that port in the same component.
+2. **Three missing edges.** The missing graph on the four ports is a path of length three. Choose its right leaf as the exclusive singleton; its missing edge is not isolated because the next vertex of the path has degree two. The mixed-three rule forces a C6 containing it and both left ports; the second right port is then in that component since it meets them.
+3. **Four missing edges.** They form a C4, already saturated so it is a full component.
+
+The C6 construction from the peer theorem certifies all of its port subsets. For two isolated matching edges a1b1,a2b2, use unit coordinates U,V,W: a1=U, a2=V, other left vertices=W, b1=V∪W, b2=U∪W, other right vertices empty. For a full C4, use a1=U, a2=V, other left vertices=W, b1=W∪Z1, b2=W∪Z2 for distinct extra unit coordinates, other right vertices empty. Direct Hamming distances certify both cases, including the named distances across missing edges. No existence theorem about other diameter-three graphs is invoked.
+
+Consequently among double-deletion blocks these checklists are sufficient for the [weighted Erdős 23 maximum-cut gluing theorem](https://github.com/eliottcassidy2000/each-problem/commit/0d8269e573eb2707841184a652173d3b8b55863e), with exactly the same other-block assumptions. Each same-shore pair has a common crossing neighbor, precluding any internal uncut edge in a triangle-free parent. The criterion classifies local exact port metrics only, not necessity for the global bound.
+
+Archive comparisons: [marked endpoint pairing](https://github.com/eliottcassidy2000/math/commit/40e11b1d140c3683ac8cd1a5b0c2c67ccaf9fc48), [sixfold marked fibers](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/sixfold-quotient-fibres/README.md), and [transpose collisions](https://github.com/eliottcassidy2000/math/commit/2f275a84794e4216b22b74f1a56d6eb4b3357138). The difference between two isolated deleted edges and two edges in a deleted six-cycle is invisible in the port-only 2×2 missing pattern; following the two missing paths disambiguates it.
