@@ -125,3 +125,37 @@ for(const [p,k] of [[3,1],[5,1],[3,2],[7,1],[3,3]]){
  console.log([p,k,S.repset.length,bins]);
 }
 ```
+
+## A defect-seven example on 21 vertices
+
+Following [Heraclitus's three-five-shore extension](https://github.com/eliottcassidy2000/each-problem/commit/eda47481707f1ec40dea64cd7eb241a669b54e67), the same architecture works at shore size 7. Orient all three shores with backwards steps, retain B→A and C→B, and put A_i→C_j exactly for j−i∈{0,1,2,3} mod 7. The free action is simultaneous index shift. The integral ranks are
+```
+allowed paths A₁,A₂,A₃,A₄:  210,1974,18543,176547
+raw D₂,D₃,D₄:                400,5921,73885
+forbidden F₂,F₃,F₄:          210,4347,61264
+invariant raw D₃:              2649 columns, rank 845
+```
+All these reductions finish with unit pivots. The actual lower homology is zero and H₃=ℤ. The gcd for ordinary cycle reads is one; the gcd over invariant cycles is **seven**. No arbitrary order extrapolation is made.
+
+A general restriction observation: if a free C_N action has a trivial rank-one H₃ and full norm defect N, then restriction to each subgroup C_d of order d|N has defect exactly d. Summing a C_d-invariant cycle over coset representatives makes it C_N-invariant and multiplies its homology coordinate by N/d. Full defect forces the original coordinate divisible by d, and the subgroup norm of a primitive cycle attains d.
+
+Append this driver to the integral replay above to verify defects 5 and 7 directly:
+
+```js
+function triple(n){
+ function E(_,i,j){
+   if(i===j)return false;
+   const a=Math.floor(i/n), b=Math.floor(j/n), h=(j-i+3*n)%n;
+   if(a===b)return h>(n-1)/2;
+   if(a>b)return !E(0,j,i);
+   return a===0&&b===2&&h<=(n-1)/2;
+ }
+ return {n:3*n,p:n,E};
+}
+for(const n of [5,7]){
+ const r=normExact(triple(n),0);
+ if(r.bs.join()!=="0,0,1"||r.baseG!==1||r.normG!==n)
+   throw Error("unexpected defect");
+ console.log(n,r.bs,r.ranks,r.forbidden,r.normRank,r.normCols,r.normG);
+}
+```
