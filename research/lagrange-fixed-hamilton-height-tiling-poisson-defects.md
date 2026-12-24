@@ -4,9 +4,9 @@ At fixed (h=3^a5^b), let (P_n) be the uniform law on isomorphism classes of orde
 
 ## First defect and the one-draw distance
 
-Write (k=a+b), (w_0=5^b). Each top-degree class has (k) non-singleton components and weight (w_0). At defect one, a single strong component has height 9, 15, or 25, replacing respectively two triangles, one of each kind, or two strong4s. Everything else has at most (k-2) components and total mass (O(n^{-2})) under either measure. For each replacement *type*, the table gives the (P_n)-probability coefficient (c) (probability (c/n+O(n^{-2}))), and its multiplicative tilt (lambda=w/w_0).
+Write (k=a+b), (w_0=5^b). Each top-degree class has (k) non-singleton components and weight (w_0). At defect one, a single strong component has height 9, 15, or 25, replacing respectively two triangles, one of each kind, or two strong4s. Everything else has at most (k-2) components and total mass (O(n^{-2})) under either measure. For each replacement *type*, the table gives the (P_n)-probability coefficient (c) (probability (c/n+O(n^{-2}))), and its multiplicative tilt (λ=w/w_0).
 
-| height | number of types | (c) per type | (lambda) by type |
+| height | number of types | (c) per type | (λ) by type |
 |---|---:|---:|---|
 | 9 | 2 | (a(a-1)) | (9,9) |
 | 15 | 4 | (ab) | (1,3/5,3,3) |
@@ -17,15 +17,13 @@ For example a 15-core consumes one of each prime. Its ((k-1)!/((a-1)!(b-1)!)) co
 The normalized mean tilt is (1+D/n+O(n^{-2})), where
 (D=16a(a-1)+(18/5)ab). The exact leading total variation, obtained by adding the positive deviations of the 9-cores and the two rigid 15-cores, is
 
-[
-  |Q_n-P_n|_{TV}=rac{16a(a-1)+4ab}{n}+O(n^{-2}).
-]
+    TV(Q_n,P_n) = (16a(a−1)+4ab)/n + O(n^(-2)).
 
 For (a=0) this gives an (O(n^{-2})) result, not a nonzero leading coefficient at a later order. If (a=1,b=0) the laws agree exactly.
 
 ## Repeated sampling has an explicit Poisson limit
 
-Assume (D>0), take (m/n	o s>0), and retain the count of each of the four distinct 9/rigid-15 types and of the 15-type with tilt (3/5). Drop absent or zero-rate types. Then the asymptotic full-sample TV is exactly the TV between the two products of independent Poissons, with means (sc_i) under (P) and (sc_ilambda_i) under (Q). To see this, the probability that a sample contains any defect-two or deeper class is (O(m/n^2)=o(1)) under both laws. Conditional on avoiding those classes, the likelihood ratio of an ordered sample depends only on the counts of the nonneutral types: every neutral class has the same likelihood ratio, and each type has constant weight. Under each law the count vector converges in TV to its independent Poisson limit by the rare multinomial limit (tightness plus pointwise convergence on the fixed countable state space). Thus (Theta(n)) draws distinguish the two laws with any prescribed constant advantage less than (1): (o(n)) gives vanishing TV by the one-draw bound, and the Poisson TV tends to (1) as (s	oinfty) since a positive-rate count has different means.
+Assume (D>0), take (m/n → s>0), and retain the count of each of the four distinct 9/rigid-15 types and of the 15-type with tilt (3/5). Drop absent or zero-rate types. Then the asymptotic full-sample TV is exactly the TV between the two products of independent Poissons, with means (sc_i) under (P) and (s c_i λ_i) under (Q). To see this, the probability that a sample contains any defect-two or deeper class is (O(m/n^2)=o(1)) under both laws. Conditional on avoiding those classes, the likelihood ratio of an ordered sample depends only on the counts of the nonneutral types: every neutral class has the same likelihood ratio, and each type has constant weight. Under each law the count vector converges in TV to its independent Poisson limit by the rare multinomial limit (tightness plus pointwise convergence on the fixed countable state space). Thus (Theta(n)) draws distinguish the two laws with any prescribed constant advantage less than (1): (o(n)) gives vanishing TV by the one-draw bound, and the Poisson TV tends to (1) as (s	oinfty) since a positive-rate count has different means.
 
 ## Contrast under self-converse conditioning
 
