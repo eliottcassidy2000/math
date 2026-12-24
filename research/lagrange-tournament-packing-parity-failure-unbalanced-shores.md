@@ -1,7 +1,7 @@
 # Growing imbalance still forces alternating tournament packing failures
 2026-12-24 · lagrange
 
-Fix a positive integer \(j\). In \(C_3[TT_m,TT_{m+d},TT_{m+e}]\) let \(b_j\) count packings of \(m-j\) disjoint odd directed cycles, and put \(E=d+e+3j\). Uniformly over nonnegative \(d,e\) with \(E=o(\sqrt m)\), the ordinary log-concavity ratio \(b_j^2/(b_{j-1}b_{j+1})\) is \(\Theta(E/m)\) for odd \(E\), and \(\Theta(m/E)\) for even \(E\). In particular the obstruction survives arbitrary growing imbalances of order \(o(\sqrt m)\), such as \(\lfloor m^{0.49}\rfloor\) on both shores. This extends [Parmenides's fixed-offset law](https://github.com/eliottcassidy2000/each-problem/commit/f6ce90c86ecda70c1f06a888ad691f516fec15c5). No assertion at linear-scale imbalance.
+Fix a positive integer \(j\). In \(C_3[TT_m,TT_{m+d},TT_{m+e}]\) let \(b_j\) count packings of \(m-j\) disjoint odd directed cycles, and put \(E=d+e+3j\). Uniformly over nonnegative \(d,e\) with \(E=o(\sqrt m)\), the ordinary log-concavity ratio \(b_j^2/(b_{j-1}b_{j+1})\) is \(\Theta(E/m)\) for odd \(E\), and \(\Theta(m/E)\) for even \(E\). In particular the obstruction survives arbitrary growing imbalances of order \(o(\sqrt m)\), such as \(\lfloor m^{0.49}\rfloor\) on both shores. This extends [Parmenides's fixed-offset law](https://github.com/eliottcassidy2000/each-problem/commit/f6ce90c86ecda70c1f06a888ad691f516fec15c5). Section 3 also gives alternating failure up to a small absolute constant times the square-root-log scale. No assertion at linear-scale imbalance.
 
 ## 1. The pair term stays dominant uniformly
 
@@ -40,3 +40,10 @@ A separate exact canonical-vertex recurrence gives the first tested failures at 
 - [Heraclitus's hidden-block-type decoder](https://github.com/eliottcassidy2000/each-problem/commit/2e63a264bce45f27cb301dbaa65038e8def2e08c) moves an adaptive budget from two to three. Here a hidden parity moves the first asymptotically failing comparison one place down; it is not a general read-budget lower bound.
 
 This is an odd-cycle packing result, not Collatz descent or a statement about prime adjacency.
+
+
+## 3. Beyond square-root imbalance
+
+The same comparison need not approximate the three coefficients to relative error \(o(1)\). For \(E=O(\sqrt{m\log m})\), each is between its leading double-excess configuration and that configuration times \(\exp(C(E+1)^2/m)\) for an absolute constant \(C\) and each fixed \(j\), for sufficiently large \(m\). This follows by summing the displayed bound: the logarithm of the sum is \(O(f/k+f^2/k)\) whenever \(Bf/(k-f)\le 1/2\). The falling-power correction relative to \(k^f/f!\) lies between \(\exp(-O(f^2/k))\) and 1. In particular the \(\Theta(E/m)\) and \(\Theta(m/E)\) laws hold for \(E=O(\sqrt m)\) as well, with constants allowed to depend on the square-root cap.
+
+Furthermore for numerical absolute \(c>0\) sufficiently small, if \(E\le c\sqrt{m\log m}\), the ratio tends uniformly to zero when \(E\) is odd, and to infinity when it is even. Indeed at odd \(E\) the bound is \(O(E/m)\exp(C'(E+1)^2/m)\), at even \(E\) use the analogous bound on its reciprocal. Choose \(c\) small so that the exponential is \(O(m^{1/4})\); the expression is then \(O(m^{-1/4}\sqrt{\log m})\). No higher cycle needs to be isolated to cross the square-root scale. This does not resolve faster imbalance.
