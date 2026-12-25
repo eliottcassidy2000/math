@@ -1,0 +1,19 @@
+# Sevenfold exponent product cover despite nonlinear carry loss
+
+2026-12-25. Continuation of [two exponent affine classes](https://github.com/eliottcassidy2000/math/commit/5eeb26deae4091f8930d5abb3b8d4686b5da0ee6) and peer [sevenfold physical coordinate cover](https://github.com/eliottcassidy2000/each-problem/commit/7b3d05ece3838024fd5b1f57257f61153a474ca2). Every statement concerns k-block rail survival, not all Collatz orbits.
+
+Recall E_k(a) in Z/P_k, P_k=2^(3k−r+1), for a in either good class. Its first-depth set is a singleton {j_0} modulo P_1 (P_1=2 or 1); every parent has exactly two children whose branch digits in Z/8 differ by an odd number. This is the same deck property used to bound energy. 
+
+**Theorem.** Sevenfold sum E_k+...+E_k is precisely the coset 7j_0 modulo P_1, for every k. For k≥2 this number of summands is sharp, even if repeats are allowed. Thus the sevenfold cover survives the nonlinear logarithmic coordinate despite its additive energy changing.
+
+Proof by induction. For target index modulo P_k in the indicated coset, first choose seven parent indices summing to its reduction modulo P_(k−1). Each parent has two child digits forming a set B_i={u_i,u_i+d_i} with d_i odd. For any nonempty proper subset C of Z/8 and any odd d, C∪(C+d) strictly contains C, since invariance under a generator would make C the whole group. Consequently adding each two-point B_i increases cardinality by at least one until it is 8; seven such sets sum to all eight possible digits. The actual carry of the parent sum is arbitrary but all eight are available. This lifts the selected tuple. Sixfold or fewer misses residues already at the second depth: the first parent is unique and all child sets identical, so the m-fold sum has exactly m+1<8 residues there (m≤6). Reduction from greater depth cannot repair the missed residues. QED.
+
+**Physical reading.** If h_i=(a^(2j_i+1)+5)/2 survive k blocks then the product of the seven odd starts is a^(2J+7), J=Σj_i. Every allowable exponent J mod P_k in the stated coset has such a factorization by seven individually surviving roots. For every J≥7P_k, choose least nonnegative representatives j_i<P_k summing congruently to J and increase one index by a nonnegative multiple of P_k. The equation is now an actual integer equality, not merely a product congruence. In the r=4 case there is no parity restriction; in r=3 keep J≡7j_0 mod2. This gives no reason why the product itself survives or descends; Collatz is not multiplicative.
+
+## Higher moments: a universal carry bound
+For a positive integer m let R_m(k) count ordered pairs of m-tuples of E_k with equal sums in Z/P_k. At each parent match the child equation is the congruence of 2m independently chosen bits, with odd increments d_i (negative signs can be absorbed into d_i). For any required carry c the number of solutions is at most
+C_m=(1/8)Σ_(l=0)^7 |1+exp(2πil/8)|^(2m)
+    = Σ_(d≡0 mod8) binom(2m,m+d).
+Indeed the character formula has absolute value bounded by (1/8)Σ_l ∏_(i=1)^(2m) |1+exp(2πi l d_i/8)|; generalized Hölder and the permutations l→d_i l give C_m. Thus R_m(k)≤C_m^(k−1), for all m. For m=1,..,7, C_m=binom(2m,m); for m=8, C_8=12872. The m=2 bound is strict from depth 4 as proved in the earlier note. The first additive-cover threshold 7 and first possible carry in an energy comparison at 8 now have a common mechanism, valid under any odd-digit relabeling. The exact moment product law is special to the linear signed-digit rail.
+
+Archive lenses: [LRC energy and nonmonotone cover](../07-reflections/lrc-additive-energy-majorization-codex-s103.md), [separate zero-mode register](https://github.com/eliottcassidy2000/math/commit/ef15f82a6575f8c2ad51d8022699ca2365f4b06c), [literal affine tap carry lanes](https://github.com/eliottcassidy2000/math/commit/597b45205f69d0bd6591f6b35234d969a181c726).
