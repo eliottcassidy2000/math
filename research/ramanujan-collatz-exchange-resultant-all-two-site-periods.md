@@ -120,3 +120,30 @@ For p=5,7,13 the comparison at e=2 already passes (multiply the listed φ by p).
 The elementary balancing hypothesis is used for L≥24; the finite small-length sweep covers every lower mechanical word and hence its rotations, which are the cyclic balanced Christoffel bases. The proof does not assume an unverified classification of arbitrary nonmechanical finite balanced strings.
 
 No assumption about actual parity of rational periodic points is used beyond the inherited denominator-to-integer-cycle implication. A nonzero primitive bank at the maximal period rules out integral cycles in this construction. Four or more tied sites on a balanced base remain a different regime because the shortest physical arc can occupy at least 3/4 of the base and the above exponent may be positive.
+
+
+## 6. Balanced base with many edits: a sparse-density exclusion, not just three sites
+
+The sharper use of balance is to price each **marked coefficient itself**, rather than the maximum over arbitrary reorderings in the window. This considerably extends section 5 to growing numbers of tied sites.
+
+Let s0≥2 disjoint marked starts have largest cyclic gap g. Rotate so their starts lie at 0=b_1<...<b_(s0)=L−g. Let h_i=k_i−k_last. Because the two corresponding unlike pairs each contain one odd bit, h_i equals the count of odd bits in the interval between their first positions, length b_last−b_i. Cyclic balance yields
+
+    h_i ≤ (H/L)(b_last−b_i)+1.
+
+Hence each stripped term satisfies
+
+    2^(b_i)3^h_i ≤ 3·2^(b_i) (3^(H/L))^(b_last−b_i) < 3·2^(b_last).
+
+The last term is exactly 2^(b_last). Thus
+
+    C≤(3s0−2)2^(L−g).
+
+In particular all maximal-period sites in any balanced base obey a phase-independent exclusion whenever
+
+    2^g > 90(3s0−2)/37.
+
+Indeed then C/X <37/90 < (√5−1)/3 ≤ (2/3)max(1−Y/X,√(Y/X)), so section 3 proves the primitive bank survives, whatever the period t≥2 and its phase assignment.
+
+Pigeonhole gives g≥ceil(L/s0). The sufficient condition includes every fixed number of tied sites at sufficiently large L, and even s0≤L/(log₂ L+4) for all sufficiently large L: then 2^g≥16L while 90(3s0−2)/37<8s0≤8L. Much more exactly the obstruction uses the real maximum **physical spacing**, not a bound on number of phase labels.
+
+Consequently any integral periodic point in this balanced-base exchange grammar would require, at **each** maximal clock t, a site bank of cardinality Ω(L/log L) for growing base length, with no long unmarked physical gap. This is not a statement for arbitrary unbalanced parity words and does not exclude a dense marked bank. The improvement combines the old Berggren/Christoffel balance mechanism with the named cyclotomic resultant, not with a heuristic probability of parity. The previous three-site theorem retains its exact all-length completion and supplies a concrete finite fence.
