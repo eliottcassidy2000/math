@@ -40,12 +40,14 @@ For any given target t, at most one distinct trace factor can be nonunit modulo 
 
 ## Exact obstruction and replay
 
-For a fixed offset, the test is a second unit-clock condition, not simply rank. A necessary residue test (away from their zero discriminant cases) is that the new quadratic discriminant has the same splitting sign as 5:
+For a fixed offset, the test is a second unit-clock condition, not simply rank. Away from zero discriminants, the necessary residue tests are
 ```
-L even: c²-4; L odd: c²+4;
-F even: 5c²+4; F odd: 5c²-4.
+L even: ( (c²-4)/p ) = (5/p)
+L odd:  ( (c²+4)/p ) = (5/p)
+F even: ( (5c²+4)/p ) = +1
+F odd:  ( (5c²-4)/p ) = +1.
 ```
-Indeed x and its required conjugate (inverse or negative inverse) must lie in the same quadratic algebra as the original golden root. If phi is split, x must be split; if phi is inert, Frobenius on the prescribed parity gives precisely the corresponding inverse map. A *distinct* pair then cannot be split. The degenerate trace roots ±2 or ±2i are covered by the extra quadratic factors above rather than a sign test.
+The first two hold because the complementary trace is sqrt(5) times the rational Fibonacci coordinate, hence has the same splitting sign as 5 when nonzero. The last two discriminants are squares of the rational Lucas coordinate by L_d²-5F_d²=4(-1)^d. Thus the field sign in the two Fibonacci banks is cancelled by the sqrt(5) scale; treating all four signs alike would be incorrect. The degenerate trace roots are covered by the distinct-trace polynomials rather than a sign test.
 
 An exact full-bank BigInt replay through prime m=101, all c=-8..8, gave 1,564 agreements of the four compressed gcds with the direct lcm. To evaluate the two sqrt(5)-scaled expressions without extensions, let Q_(2j+1)(c sqrt(5))/sqrt(5)=q_j and similarly C→s_j. Then
 ```
@@ -59,7 +61,7 @@ The blind prime ranks m=31,41 begin hitting at genuinely different offsets. Dire
 - m=31, N=1346269: no proper gcd for c=0..20. First is c=21, gcd(N,L_46-21)=gcd(N,L_78-21)=557.
 - m=41, N=165580141: no proper gcd for c=0..67. First is c=68, gcd(N,L_105-68)=gcd(N,L_141-68)=2789.
 
-Sign symmetry covers negative offsets too (index shifts by 2m negate both registers). Neither these thresholds nor the new character filters establish a universal finite offset bank. A second discriminant matching the field is only a necessary filter, not membership of the exact trace set. The best next step is a bound on the least nontrivial offset, not conflation of the two independent unit clocks.
+Sign symmetry covers negative offsets too (index shifts by 2m negate both registers). Neither these thresholds nor the new character filters establish a universal finite offset bank. The correct discriminant sign is only a necessary filter, not membership of the exact trace set. The best next step is a bound on the least nontrivial offset, not conflation of the two independent unit clocks.
 
 ## Archive translations
 
