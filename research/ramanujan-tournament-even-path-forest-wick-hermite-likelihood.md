@@ -57,3 +57,41 @@ Only (4,1) and (6,3) have r−c=3. The first coefficient 2/(n)_4 multiplies W_4�
 ## Boundary and next test
 
 Uniform independent orientation is essential: all signed characters in the moment proof use independent edge expectation. Conditioning on all scores breaks this cancellation and the proof cannot justify a conditional regular-tournament CLT. Nor does it control growing forest lengths or optimize Hamilton paths. The next test is whether exact conditioning suppresses the disconnected Hermite hierarchy while retaining the singleton four-path fluctuation. A graph of repeated vertices, or two paths sharing an edge, is not a legal vertex-disjoint forest; the overlap corrections are exactly what normal ordering removes.
+
+
+## Full fixed-order hierarchy and a rescaled random analytic function
+
+For every integer d≥1, group forest terms of the t=1 normalized likelihood L_n(1) by the excess d=r−c=Σ_l(l−1)m_l. Let A_(n,d) denote that entire Walsh group, including its exact coefficient. The finite-order normal-order theorem now gives, jointly for any finite bank of d,
+
+    n^(d/2) A_(n,d) ⇒ [z^d] F(z),
+
+where
+
+    F(z)=exp(√2 Σ_(l≥2 even) G_l z^(l−1) − Σ_(l≥2 even) z^(2(l−1))).
+
+Indeed the unordered forest coefficient is σ(F) 2^c/(n)_r for fixed r,c, hence after multiplying by n^(d/2) its ordered-slot normalization tends to ∏_l (√2)^m_l/m_l!. The Hermite exponential generating function gives the displayed F. For each fixed d, removing all terms of excess smaller than d from L_n(1) and scaling by n^(d/2) has this same limit: higher excess squared masses are O(n^(-d−1)) in total. To see this, group by multiplicities; use the geometric (e/n)^(r−c) bound below, and sum the factorial-weighted multiplicities. This closes every fixed order, rather than only the first three.
+
+There is even a useful rescaled polynomial process
+
+    F_n(z)=1+Σ_(d≥1) n^(d/2) z^d A_(n,d).
+
+It is a constructed Walsh tilt by excess r−c, NOT the original fugacity tilt. At z=n^(-1/2) it equals L_n(1) exactly. For any disk |z|≤ρ<e^(-1/2), it converges in distribution locally uniformly to F above, and its second moments converge. Here is a uniform tail argument.
+
+For multiplicities m_l let r=Σ l m_l, c=Σ m_l, d=r−c. There are (n)_(r+c)/(2^c ∏m_l!) unordered forests. At t=1 the exact absolute coefficient is at most 2^c/(n)_r (the n−r=0 edge is harmless). Parseval and the falling-factorial inequality from the source give the squared mass of this group after rescaling and weighting by z^d at most
+
+    (2^c/∏m_l!) (e |z|²)^d
+      = ∏_l [2(e |z|²)^(l−1)]^m_l/m_l!.
+
+The sum over every bank of nonnegative multiplicities is the exponential of the sum over l; if a=e ρ²<1 it is exp(2a/(1−a²)). This is independent of n. The tail of excess>d0 tends uniformly to zero in L² on |z|=ρ as d0→∞. To strengthen to uniform convergence in probability of the truncation error on an interior disk use the Cauchy integral and Cauchy–Schwarz on the bounding circle. Finite coefficient convergence and uniform tail tightness imply the stated locally uniform distributional convergence. The Gaussian series defining F converges on |z|<1 almost surely (for example all coefficients are eventually bounded by l with probability one). Its mean is one and covariance kernel is
+
+    E[F(z) F(w)] = exp(2 zw/(1−(zw)²)),
+
+with w replaced by its conjugate for the Hermitian second moment. This follows from independent Gaussian exponential moments; the deterministic subtraction is Wick normalization.
+
+The smaller radius e^(-1/2) for the finite-board L² limit is **sharp outside the boundary**. On odd n, take the one spanning even path of length r=n−1, c=1. There are n!/2 such paths and at t=1 the absolute coefficient is exactly 2/n!, because n−r=1. Their combined squared mass in F_n(z) is
+
+    2 n^(n−2)|z|^(2n−4)/n!.
+
+By Stirling this grows exponentially on every fixed |z|>e^(-1/2), however small its excess from that radius. Thus despite a limiting analytic F on the full unit disk, the normalized finite-board polynomials cannot converge there in uniformly integrable square norm. This is not a claim of failure of weak convergence beyond that radius; very rare large values could account for square mass. The exact boundary behavior is a separate test.
+
+This is a concrete discrete-to-continuous dictionary: individual connected even paths give independent Gaussian coordinates, unordered vertex-disjoint forests are Wick monomials, the excess controls the fluctuation scale, and the full Walsh generating function is a normal-ordered exponential. The top-degree finite-board term gives a natural e-based cutoff to the mean-square bridge. No statement about regular tournament conditioning or extremal H follows.
