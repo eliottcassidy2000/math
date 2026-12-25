@@ -1,0 +1,19 @@
+# A gap-only phase catchment for matched-slope Collatz tracks
+
+This extends the [marked numerator certificate](https://github.com/eliottcassidy2000/each-problem/commit/e638893550b1ac57b21a010ebad2cc251624674c) and the [single-anchor denominator method](https://github.com/eliottcassidy2000/each-problem/commit/58adf1fecbcf88dcb5aa6666d43a5c7eb35e3835). The match required here is equality of macro slopes at each paired edge, not equality of the full words. The observer need only mark the difference of the actual two coordinates modulo 2^t.
+
+Suppose two physical integer tracks use paired maps (A_e x+B_e^x)/N_e and (A_e y+B_e^y)/N_e on each edge of a finite recurrent observer graph, with A_e=3^k>N_e=2^h>1, and 0≤B_e^i≤M(A_e−N_e) on both tracks. Put z=y−x and Δ_e=B_e^y−B_e^x. Then z has the exact affine update (A_e z+Δ_e)/N_e, and its signed inverse-phase map (Δ_e+N_e c)/A_e preserves [−M,M]. Along a paired infinite tail the signed phase is the difference of the two bounded phases (equivalently the unique bounded reverse solution).
+
+Choose a directed anchor cycle C, and propagate its signed rational fixed points backwards by least-odd-cost paths to the anchor; call the transported signed center c_v. Its non-3 denominator before transport is
+```
+D_gap=(A_C−N_C)/gcd(A_C−N_C, B_C^y−B_C^x).
+```
+Here the B_C are the literal compositions of the two forward charts. The rotations share that reduced denominator, by reduction of their transition equation modulo A_C−N_C. In particular D_gap divides lcm(D_x,D_y) but can be strictly smaller than both axial denominators. If d(v) is the backward transport's total number of odd departures, at edge v→w the phase defect lies on the grid with denominator Q_e=D_gap·3^max(d(v),k_e+d(w)).
+
+The physical gap marks R_v=z mod 2^t satisfy G_e(−R_w)≡−R_v for the signed inverse phase G_e. The anchor fixed point obeys c_v≡−R_v since 1−N_C/A_C is a dyadic unit, and the catchment preserves this congruence. Hence every nonzero defect has magnitude at least 2^t/Q_e. Without a real observer the defect is bounded by 2M. If the marked actual phase differences lie in bins of radius ε, use 2Kε instead, where K=(1+ρ)/(1−ρ) and ρ=max N_e/A_e: the edge error is at most Kε(1−N_e/A_e), so the anchor and path errors telescope and the final defect is at most 2Kε.
+
+Whenever those bounds force exact coherence, z+c_v evolves homogeneously by A_e/N_e. An infinite physical tail then requires z+c_v=0 at every site, since otherwise dyadic valuation decreases by h_e each step but must stay nonnegative. In particular, a single |z|>M rules out that coherent tail. The zero-gap-mode exception is real: identical coordinates and labels make the difference method say nothing about the separate axial obstruction.
+
+Example of the arithmetic saving (synthetic charts, not a claim of an actual ordinary Collatz macro family): choose A=27,N=16 and the pair of offsets 1,12. The two center denominators are 11, but the gap center is 1. Positive integer starts x=13,y=28 satisfy the actual divisibility at this step, and the successor gap is 26. The marked valuation of z+1 drops from 4 to 0. This illustrates why simultaneous cancellation must be done before denominator counting. If the two slopes differ, z does not obey the one-variable affine update; no matched-slope hypothesis is inferred from adjacency, and no ordinary convergence theorem follows.
+
+Three archive comparisons: [shared-endpoint pieces](https://github.com/eliottcassidy2000/math/commit/15fcf38e15836b9bcb7b661e0f108e28ec0ae943) keep the actual meeting data; [transpose pairing](https://github.com/eliottcassidy2000/math/commit/248c8f317dbd7d33885b5afa5e25b2302c54718f) separates the relational signal from the two marginals; [root transport currents](https://github.com/eliottcassidy2000/math/commit/6f078dca77fb7e012b245b808b124f9daf7b419e) keep the stopping boundary rather than an unmarked transport count.
