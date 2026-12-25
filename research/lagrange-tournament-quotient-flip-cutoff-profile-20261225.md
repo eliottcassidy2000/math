@@ -27,3 +27,11 @@ At time t, rho² sqrt(L)→exp(-4s)/sqrt(2). The fixed-k likelihood sum thus app
 Finally a(T)=(sum_i s_i²-n(n−1))/(2L). Its maximum is 1/3 (transitive score sequence, or equivalently zero cyclic triangles); its minimum is at least -1/(n−2). Any sequence of worst founders has a subsequence along which a(T) converges. The profile formula and monotonicity in |a| bound that subsequence by the transitive one. This proves the worst-start statement.
 
 This is an independent-arc Markov chain on tournament classes, not the vertex-switch cube and not a statement about Hamilton count or number-theoretic dynamics.
+
+## Non-lazy discrete time
+
+The very same worst-start profile holds after floor(t) single-arc flips. A support of degree j has multiplier (1−2j/M)^floor(t). For j≤M/2 its squared absolute value is bounded by the continuous-time majorant with the rounded time, and for each fixed degree the ratio to the continuous multiplier tends to one.
+
+For j>M/2 write k=M−j. Multiplying an invariant function by the product of all arc signs transforms it by the sign of the vertex relabelling and complements its supports. A degree-k support in this alternating sector must touch at least n−1 vertices, since otherwise an untouched transposition fixes the monomial but negates the function. Thus k≥floor(n/2). The entire high-degree squared norm is at most
+`sum_{k >= floor(n/2)} binom(M,k) exp(-4 floor(t) k/M) = o(1),`
+because M exp(-4 floor(t)/M)=O(sqrt(n)) in the profile window. For example, bound the first majorant term by (e M w/k)^k and the subsequent ratio by O(n^(-1/2)). The positive low degrees then give precisely the same likelihood limit. Although the labelled non-lazy chain has a parity obstruction, it does not survive the quotient at this scale.
