@@ -2,7 +2,7 @@
 
 2026-12-25. Follows [fourth root on 1101](https://github.com/eliottcassidy2000/each-problem/commit/5a3c46bdb96819dbfdb6a259cb8c0af39c277701) and [deeper dyadic survivor ledger](https://github.com/eliottcassidy2000/each-problem/commit/643a538dead323320cafb6f6faf22a14ecedbd4a).
 
-On the exact (m,v)=(1,2) rail n=27 mod32 the first FIVE letters are 11011, with affine root T⁵(n)=(81n+85)/32. Through reverse depth28, retaining n≠2 mod3, the prefix-free ternary union for roots 0..4 is 67,950,476/3^18, independently reproducing the peer count. Adding root5 gives **67,965,209/3^18**, an extra 14,733 addresses. The gain is small but genuinely disjoint from the earlier bank. Combined with the recorded residual mass (381934/2^23)*(1/24) for this class (after n≠2 mod3 and before the ternary bank), the improvement is exactly
+On the exact (m,v)=(1,2) rail n=27 mod32 the first FIVE letters are 11011, with affine root T⁵(n)=(81n+85)/32. Through reverse depth28, retaining n≠2 mod3, the prefix-free ternary union for roots 0..4 is 67,950,476/3^18, independently reproducing the peer count. Adding root5 gives **67,965,209/3^18**, an extra 14,733 addresses. The gain is small but genuinely disjoint from the roots 0–4 bank. The concurrent [all-forced-prefix census](https://github.com/eliottcassidy2000/math/commit/1c0f4c6783eff7abd6af996d1e1faa034eb78cb8) subsumes this whole-class improvement; do not subtract it again. This separate replay supplies a named explicit fifth-root cylinder. Combined with the recorded residual mass (381934/2^23)*(1/24) for this class (after n≠2 mod3 and before the ternary bank), the improvement is exactly
     (381934/2^23)*(1/24)*(3/2)*(14733/3^18)
     =1.0821489495954668e−7
 of odd starts. Only the conditional local least-counterexample profile density is reduced; do not call this a convergence theorem.
@@ -46,6 +46,6 @@ for(let r=0;r<=8;r++){
 }
 ```
 
-On other physical branches later roots CAN yield j≤o and strict crossing: n=411 mod512, word 110111100 has root9 of slope729/512, and reverse O alone gives (243n+137)/256<n for this entire rail. This is already a dyadic-only smaller join, not a new ternary density subtraction; it illustrates why implementations must not silently skip j≤o cases in more general scans. The next useful move is target residual dyadic leaves, rather than further universal root marginals.
+On other physical branches later roots CAN yield j≤o and strict crossing: n=411 mod512, word 110111100 has root9 of slope729/512, and reverse O alone gives (243n+223)/256<n for this entire rail. This is already a dyadic-only smaller join, not a new ternary density subtraction; it illustrates why implementations must not silently skip j≤o cases in more general scans. The next useful move is target residual dyadic leaves, rather than further universal root marginals.
 
 Archive: [stopped basin currents](https://github.com/eliottcassidy2000/math/commit/95b55e703be284d4a61b3fc91268dd6b68e594e1), [first inverse slope crossing](https://github.com/eliottcassidy2000/math/commit/a495b1a3a73a98df038bbb111f88c73bb34bf7f3), [skip-and-patch](https://github.com/eliottcassidy2000/math/commit/226372b784c4ff8a9807142835ea036ed7ae36ba). The forward and reverse root marks are physical, not unlabelled table intersections.
