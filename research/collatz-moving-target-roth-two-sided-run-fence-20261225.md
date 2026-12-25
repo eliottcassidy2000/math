@@ -1,0 +1,27 @@
+# Moving-period two-sided Collatz fence (Vojta's moving-target Roth theorem)
+
+25 December 2026. Extends the [finite-template two-sided fence](https://github.com/eliottcassidy2000/math/commit/b2e25a42ce76b5c0a0b6957ad79e00d3e1ee1b5c) to unbounded sublinear periods, including sublinear seam buffers. It answers the explicit open step in that note. This is unconditional using classical moving-target Roth, not the announced new effective Subspace Theorem or abc.
+
+## The precise moving-target tool
+
+Use [Vojta, Roth's theorem with moving targets (1996), Theorem 1](https://doi.org/10.1155/S1073792896000104); its projective formulation is reproduced in [Maculan, Diophantine applications of GIT, Theorem 1.5, p.31](https://webusers.imj-prg.fr/~marco.maculan/files/papers/roth_book#page=31). For distinct moving rational targets of heights o(h(y)), a fixed finite set of places, and y of unbounded projective height, the sum of their nonnegative local projective proximity functions cannot exceed (2+epsilon)h(y) infinitely often. One may deduplicate targets that coincide and pass to a subsequence with fixed target count. We only need at most three targets in P^1(Q).
+
+## Application with moving clean templates
+
+Retain common macro slope P/Q, where P=3^a>Q=2^k. Let an infinite positive integer candidate orbit partition into successive periodic runs, with entrance j_i and period p_i=o(j_i). A whole period gives map (P^p_i x+c_i)/Q^p_i; for a partial final period, remove fewer than p_i macro blocks as a local seam buffer. Assume height log y_i=(log(P/Q)+o(1))j_i at the entrances, and buffers at seams have length o(j_i). This height law holds for the equal-odd-count GE macro grammars (including 110/101 or GE11), even with o(j) out-of-grammar macro blocks, on a nonrepeating positive orbit: log x_t=log x_0+number_of_odd_steps·log3−t·log2+o(t), using x_t→∞ and the vanishing mean contribution of log(1+1/(3x_t)). It likewise holds for runs of whole common-slope templates with a total o(j) buffer budget. The height law, not a claim about generic arbitrary periodic words, is the hypothesis.
+
+Let L and M be the whole-period lengths in adjacent runs measured in macro blocks. The outgoing and incoming forms A_i(y)=u_i y+v_i, B_i(y)=u'_i y+v'_i are exactly those of the earlier note. They satisfy P^L|A_i(y), Q^M|B_i(y), and both values are nonzero at the physical entrance y. The integer coefficients have logs O(p_(i−1)+p_i+buffer_length)=o(j_i): a length-m shortcut affine numerator is bounded by 3^m (for instance evaluate the all-odd affine map at zero and multiply by 2^m), and denominators ≤2^m. Cleared products across a seam obey the same log bound. Consequently the rational roots a_i=−v_i/u_i and b_i=−v'_i/u'_i have heights o(log y). 
+
+Use the three moving projective targets infinity, a_i, b_i. At infinity the proximity to infinity is exactly log y. At 3, the distance to a_i is |A_i(y)|_3/(max(|y|_3,1) max(|u_i|_3,|v_i|_3)); therefore its negative log is at least L log P−O(h([u_i:v_i]) + log gcd(u_i,v_i)), or more simply L log P−O(log max(|u_i|,|v_i|)). At 2 the corresponding bound for b_i is M log Q−o(log y). If the two roots coincide, count only one target but retain both distinct places. All other local proximities are nonnegative.
+
+By moving-target Roth, if L log P+M log Q≥(1+epsilon)log y infinitely often, the sum of those three proximities exceeds (2+epsilon/2)log y on that subsequence, contradiction. Hence
+    L log P+M log Q ≤ (1+o(1)) log y .
+For the previous run its truncated remainder and buffer are o(j_i). For the next run its truncated remainder and buffer may be only o(j_(i+1)); this is sufficient. Substitute L=j_i−j_(i−1)−o(j_i), M=j_(i+1)−j_i−o(j_(i+1)) and alpha=log_Q P. The height cancellation gives
+    j_(i+1) ≤ alpha j_(i−1)+o(j_(i+1)).
+Thus limsup j_(i+1)/j_(i−1)≤alpha, and the previously proved coefficient 2/log alpha for the number of runs survives. In particular 36.300513012... for 9/8, 233.219167936... for 2187/2048. This now allows genuinely moving periods of length o(their entrance time), not just fixed finite banks. Defects still need sublinear aggregate height cost, and no claim is made for arbitrary positive-density defects or templates comparable in length to their entrance time.
+
+## Structural dictionary
+
+The 2-adic future target and 3-adic past target may move independently, but cannot consume more combined arithmetic precision than the one physical height. This is a three-place projective inequality: the archimedean pole at infinity pays the first log y; the other two places share the remaining log y. [The prior actual norm-marker codimension-one test](https://github.com/eliottcassidy2000/absolute-shtuka/commit/ebd6f3c4758d8891479dd5be310595ed93b7632e) pays for exceptional time using a finite divisor register; here no fixed divisor register is required provided its targets move with negligible height. The new [proof survey of Alpöge's effective Subspace Theorem](https://math.mit.edu/~drew/abc-lean/) suggests a separate, much stronger finite-height version; no reliance on that announced result is needed here. The natural next question is whether the explicit linear-form height bounds of the decoded theorem can price periods of a small *linear* fraction of entrance time, rather than just o(time).
+
+The fundamental Collatz problem and the existence of infinite nonperiodic positive GE itineraries are still open.
