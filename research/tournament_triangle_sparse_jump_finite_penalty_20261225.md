@@ -22,7 +22,7 @@ Now the exact matrix inequality F W^a F ≥ (3/2)^(a/2) F^(a+2), entrywise for a
 FWF = [[135,45,90],[180,60,120],[90,30,60]]
 F^3 = [[97,34,63],[126,44,82],[68,24,44]]
 ```
-The smallest ratio is 45/34>5/4>sqrt(3/2). For a≥2 use W^a=3^a E₀₀+(12^a/2)J_active with a 2×2 all-ones active block. The active part of FWF alone is [[108,36,72],[144,48,96],[72,24,48]]≥F³. Consequently F W^a F≥12^(a−1)F³. Since F²≤8F (entrywise), F^(a+2)≤8^(a−1)F³. Their ratio is at least (3/2)^(a−1)≥(3/2)^(a/2). Each maximal skip run has an F on both ends, and replacing F W^a F by its lower bound leaves a string of F's, so even consecutive runs sharing the endpoint cause no difficulty. Multiply all penalties.
+The smallest ratio is 30/24=5/4>sqrt(3/2). For a≥2 use W^a=3^a E₀₀+(12^a/2)J_active with a 2×2 all-ones active block. The active part of FWF alone is [[108,36,72],[144,48,96],[72,24,48]]≥F³. Consequently F W^a F≥12^(a−1)F³. Since F²≤8F (entrywise), F^(a+2)≤8^(a−1)F³. Their ratio is at least (3/2)^(a−1)≥(3/2)^(a/2). Each maximal skip run has an F on both ends, and replacing F W^a F by its lower bound leaves a string of F's, so even consecutive runs sharing the endpoint cause no difficulty. Multiply all penalties.
 
 The only way to improve the 1.900520706... normalized exponential upper base is therefore to leave the exactly-one-backward-arc-per-cut class; this does not decide arbitrary branching or overlapping seams.
 
