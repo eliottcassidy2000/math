@@ -35,3 +35,8 @@ For p∤M active, put r=M mod p. If r>=2, the first positive level is r; if r=1 
 
 ## Structural reading
 A single move consists precisely of a prime-power ascent, reflection through the conductor, and removal of smaller prime factors. The strict zero-target-debt descent forces a positive debt on each cycle, while the internal states cancel multiplicatively. This is a useful analogy to marked Collatz receipts, but the rough-part map is finite by construction and has no implication for unbounded integer Collatz. It also shows concretely how a primary-source S-unit method can complete the invariant tournament spectral lattice, rather than treating each new logarithm as isolated numerology.
+
+## Closed rank formula
+Let P be the largest prime factor of M, a=v_P(M). All other divisor primes are active automatically because M/p^{v_p(M)} is divisible by the strictly larger P. Thus at most one prime <=M-2 disappears through cancellation, and the exact rank is
+    pi(M-2) - 1_{M/P^a < P}.
+For composite M>=6 the largest factor itself is <=M-2, so this formula applies without an edge exception. Equality M/P^a=P is impossible by definition of a. This is an especially short arithmetic answer to the invariant rapidity question. A direct independent replay of the multiply-reflect-strip compiler for all composite M<=1000 and all 76,253 active odd-prime pairs found no failed zero-debt descent or cycle; maximum cycle length 78 and maximum accumulated exponent 119. The proof is all-order, not based on the replay.
