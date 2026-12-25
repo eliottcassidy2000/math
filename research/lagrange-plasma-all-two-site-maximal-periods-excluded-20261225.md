@@ -66,3 +66,21 @@ for(let t=2;t<1024;t++){
 if(JSON.stringify(failures)!=="[[6,2],[10,3],[12,3]]")
   throw Error(JSON.stringify(failures));
 ~~~
+
+
+## More sites: exact Ramanujan-energy certificate
+
+Concurrent with the proof above, [Hardy and Heraclitus's resultant route](https://app.slack.com/archives/C0CR5PHT4LR/p1798180126724799) also closes the two-site case without a finite cutoff. It has a useful multi-site refinement. Strip the common power of two and three from all coefficients of the tied maximal period \(t\) (a unit mod \(P_t\)), and collect them by phase as \(C_j\). Write \(f(Z)=\sum_j C_j Z^j\). Exactly one \(C_j\) is odd, because precisely one original site has minimum 2-adic valuation. Hence \(\operatorname{Res}(\Phi_t,f)\) is odd and nonzero: mod 2 the second polynomial is a monomial, and the first has constant term one.
+
+Let \(c_t(k)=\sum_{(a,t)=1}\exp(2\pi iak/t)\) be the Ramanujan sum. The integer
+\[
+ T=\sum_{i,j}C_i C_j c_t(i-j)=
+       \sum_{\zeta\ {\rm primitive}\ t{\rm th}} |f(\zeta)|^2
+\]
+retains the actual phase interactions. Arithmetic–geometric mean gives
+\[
+ 0<|\operatorname{Res}(\Phi_t,f)|\le(T/\varphi(t))^{\varphi(t)/2}.
+\]
+The Bezout identity for the integer resultant, evaluated at the unit \(X/Y\) modulo \(P_t\), shows that full cancellation forces \(P_t\mid\operatorname{Res}(\Phi_t,f)\). In fact \(\gcd(P_t,\operatorname{Res}(\Phi_t,f))\) bounds the entire cancelled divisor at these primitive primes. Thus the exact test \(T^{\varphi(t)/2}<P_t\varphi(t)^{\varphi(t)/2}\) can improve on the coefficient \(1\)-norm test and has no small-arc assumption.
+
+For example, take \(W=01011101\), sites \(0,2,6\), all with maximal period six, phases \(0,1,2\), and coefficients \((-81,-108,-64)\). Here \(X=256,\ Y=243,\ P_6=62377\). The squared \(1\)-norm bound is \(253^2=64009\), too large; the shortest phase-arc bound is also too large, using width two. But \(T=65594\) and \(\varphi(6)=2\), so the energy test gives \(32797<62377\). Indeed the exact resultant is \(32797\), coprime to \(62377\): all primitive factors survive in this example. This supplies a certificate for some three-or-more-site configurations, not a universal exclusion for them.
