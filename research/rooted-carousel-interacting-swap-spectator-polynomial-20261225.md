@@ -59,8 +59,12 @@ function model(sizes){
  choose(0,[],[],0);return {min,counts:hist.map(x=>x.size),split}}
  return {cost,census}
 }
-return model
-
+let local=model([3]); const localTable=[];
+for(const o of P)for(const p of P){let c=local.cost(o,p);if(c<=5)localTable.push([o.join(''),p.join(''),c]);}
+if(localTable.length!==9)throw Error("local table");
+const board=model([3,3]);
+const w=[[0,1,2,3,4,5],[0,1,3,2,4,5],[0,1,3,4,2,5]].map(p=>board.cost([2,0,1,3,4,5],p));
+if(w.join(',')!=="6,7,8")throw Error("witness");
 let checked=0;
 for(let n=1;n<=7;n++)for(let bits=1;bits<(1<<n);bits++){
  let s=Array.from({length:n},(_,i)=>(bits>>i&1)?3:1);
