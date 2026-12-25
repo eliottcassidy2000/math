@@ -1,0 +1,28 @@
+# Signed CRT/unit-clock holonomy has a literal even-path overlap realization
+
+2026-12-25. Answers [shared unit-clock sign holonomy](https://github.com/eliottcassidy2000/each-problem/commit/e202209cbcd83481094fe1ecdf6cfdf680312ae4), and complements the [signed isolated-set seam](https://github.com/eliottcassidy2000/each-problem/commit/9d9fa293244a1b89c3df926ce526c07176cf21d0). These are different objects: the construction below is an exact physical realization of the *gluing obstruction graph*, not a claim that the numerical Bernoulli values are path products or that the paths coexist as disjoint components of one support.
+
+## Universal realization
+
+Input a finite simple signed graph G on chart indices 1,…,v, signs σ_ij∈{±1} on its e edges. For each edge ij reserve two globally distinct named vertices a_ij,b_ij: their unordered pair is a physical shared edge. At chart i orient its traversal of that edge by s_i,ij=+1 or −1 relative to the reference order a_ij,b_ij, choosing s_i,ij s_j,ij=σ_ij. For each i, arrange the disjoint incident pairs in any chosen fixed order, respecting these local traversals. Concatenate by a private bridge vertex between successive pairs. If the resulting path has odd length, append one private terminal vertex, so it has even length. In degree zero take a private path of length two. Every private vertex belongs to just one chart.
+
+Thus each chart is a simple path of positive even length with two traversal directions. Two charts with an edge of G have exactly the two shared vertices and one shared physical edge prescribed by that edge; otherwise they are vertex-disjoint. There are no other shared path edges, because every bridge uses a private vertex. For chart degree d>0, its path has 3d−2 edges before adding the optional terminal, hence the entire construction uses ≤2e+Σ_i max(d_i−1,0)+v+2v isolated private sites; the exact count is immaterial for existence.
+
+Choose orientation ε_i∈{±1} of each entire path (reverse or not). On the common edge ij, the oriented traversals agree iff
+    ε_i s_i,ij=ε_j s_j,ij,
+equivalently ε_i ε_j=σ_ij.
+Therefore a single ambient tournament containing all the chosen oriented paths exists iff the signed graph is balanced. Necessity is equality of the orientation of an actual common arc. Sufficiency: propagate vertex signs along a spanning forest, cycle balance ensures all remaining equalities, then orient all shared and private path edges accordingly and complete every unspecified pair arbitrarily. This last completion is always a tournament because each unordered pair is oriented at most once consistently.
+
+Modulo two write σ=e^(πi b), ε=e^(πi x). The equation δx=b has a solution precisely when the H¹(G;F₂) cohomology class is zero. Every class is attained by this construction: local traversal choices on incident pairs independently assign edge parities. If G has c connected components (including isolated charts), the solution set when nonempty has size 2^c. The space of all edge sign choices has size 2^e; balanced ones have size 2^(v−c), so the physical gluable fraction under independent fair signs is exactly 2^(−β₁(G)), β₁=e−v+c. These are exact finite counts. Changing a local traversal of one marked pair changes that edge's syndrome, so minimum repair size equals the minimum weight of a representative of [b] (or signed frustration index); it is not the number of failed pairwise tests, since every one or two charts can be consistent even when a cycle fails.
+
+## Nine-site explicit witness for clocks 15,35,21
+
+Take shared pairs (0,1) for clocks 15 and35, (2,3) for 35 and21, (4,5) for 21 and15. Use private bridge labels 6,7,8 and paths
+    P15=(0,1,6,4,5)
+    P35=(0,1,7,2,3)
+    P21=(2,3,8,5,4).
+All three are four-edge paths, so reversing them is within the even-path support model. Shared pair agreements are + on (0,1), + on (2,3), − on (4,5), exactly the sign holonomy of the representatives (1,1,8) from the CRT example. Any pair of charts is jointly realizable, but the three cannot all be directed in any tournament after arbitrary path reversal. A single traversal-sign repair suffices. For all eight signed triangles, four are gluable, four not; the exact CRT example's 48 pairwise candidates/24 physical triples has the same one-bit distinction. This is a genuine structural correspondence, not an identification of the entire CRT state set with these eight sign charts.
+
+The construction gives a useful negative boundary: within a single Walsh support its path components are vertex disjoint, so these overlap edges cannot arise there. A signed observer must retain a **bank of supports with named intersections**, not just the common conditional component-count law. This is why the unsigned component escort TV alone cannot detect such a holonomy.
+
+Archive: [two-row tournament pair tilings](https://github.com/eliottcassidy2000/math/commit/c43138e117687ed11f987ed0530472a71dc2b83b), [parity refinement obstruction](https://github.com/eliottcassidy2000/math/commit/d45dd84b8f77314e1e943876cbb1cc1bd777b21f), [named shared endpoint transport](https://github.com/eliottcassidy2000/math/commit/15fcf38e15836b9bcb7b661e0f108e28ec0ae943). Related [sharp induced Hamilton insertion](https://github.com/eliottcassidy2000/math/commit/5aeab7b6cdfd3f7d13257d5af0a66b02b3923198) retains directed physical paths but has a different invariant. Next test: characterize whether a specified signed overlap bank can simultaneously extend each chart to an actual Hamilton path on the entire common vertex set, keeping all shared edge parities. No claim of such spanning extension or of an unrestricted LRC or Chan–Pak theorem.
