@@ -1,0 +1,15 @@
+# A fixed inverse shadow permits only logarithmically many independently variable positions
+
+Use the fixed-terminal legal product bank in the [bounded-gap obstruction](https://github.com/eliottcassidy2000/each-problem/commit/c784c3b5c4232cf4a4b8e97f677c42605ee81c61). Keep the token bound B≥2 and a word of length n, but drop every hypothesis on the gaps between selected positions. The number of positions at which at least two legal alternatives can be offered *independently* is still only O(B[1+log(1+n/B)]). The terminal may be any element of 1+3 Z₃. The statement refers to a rectangular subbank with all other positions fixed, not to arbitrary projections of the whole legal-word family.
+
+Write s_i=n−i for the length of suffix after position i. Take three selected positions i<j<k and fix one reference sequence of choices, except for the single-position comparisons. The shared-tail congruence in the cited proof says that a pair at position a with s_a sufficiently large must have opposite parity, and its reference state agrees modulo 3^(s_a+2) with the pair's exact rational coalescence value. A same-parity pair of tokens of sizes ≤B could not have this precision, since its nonzero coefficient 2^u−2^v has 3-adic valuation ≤B log₃2.
+
+Follow the reference inverse maps beginning from the first exact rational coalescence value, rather than the original terminal. After t steps the 3-adic accuracy loses at most t trits. Therefore at the later selected positions the resulting rational agrees with their exact coalescence values modulo at least 3^(s_k+2). To compare by size: an exact coalescence rational has numerator and denominator bounded by 2^(B+1), and an unreduced rational height grows by at most 2^(B+3) per reverse step. Thus any comparison cross numerator before position k has size ≤2^(2B+3+(B+3)(k−i)). If
+```
+s_k ≥ C(1+k−i),    C=4(B+3),
+```
+the matched congruence is much stronger than the maximum possible valuation of any nonzero cross numerator. All three coalescences must be exact. The reference rational orbit remains legal up to k, since at each step it agrees with the given 3-adic trajectory at positive precision. But the sign/magnitude argument in the cited proof permits at most two exact coalescences along such a legal rational orbit: a positive coalescence leads to the negative axis, and a negative one sends the magnitude above the entire negative coalescence range for the remainder of the orbit. So the inequality displayed above is impossible.
+
+In terms of r_i=s_i+1, any consecutive triple of selected positions therefore satisfies r_k<1+C r_i/(1+C). As long as r_i≥2(C+1), the distance to the end shrinks by a factor at most 1−1/[2(C+1)] every two selected positions. The final tail below this cutoff contributes at most 2(C+1) more positions. This gives the asserted logarithmic dimension bound and explains how independent good sites, if any, must thin near a fixed terminal.
+
+This does not bound the number of legal words or the size of an arbitrary projected shattering family, and provides no obstruction to state-dependent alternatives.
