@@ -34,10 +34,12 @@ This is a complete finite proof certificate for the bounded word language: every
 |29|0|29692900|14282488|1525839|1517439|39|
 |30|1|4648372|1997613|11474|11173|37|
 |30|0|44854833|21839122|5212852|5198494|39|
+|31|1|15393828|7138634|173827|171500|38|
+|31|0|61645480|30208129|11643574|11625874|39|
 
-The s=26 and s=27 W16 counts reproduce the independent CRT replays exactly. At s=29/30 the largest odd-endpoint count is 39, utterly below the required cone rise count; one maximum witness is x=79210339772825587272843259. s=29's delta=1 had already been excluded by [shifted CRT replay](https://github.com/eliottcassidy2000/math/commit/e1a843c404bef61db6357ca1a2c2bcbdafb01e56); at s=30 the initial residual slack is strictly below 2, so delta=0,1 exhaust possibilities. The same signed cone inequalities certify 2d_cone-30h_cone>8/(X-1), excluding larger coefficient a at these rungs. Thus **through the collaboratively excluded earlier rungs, all non-descending contracting macros in this restricted language with physical x>=2^86 require**
- j >= 45,414,357,595,142,987,074,774,405
-by s>=31,a>=32,b>=63 and j>=a(2K_U-L_U)+b(2K_V-L_V).
+The s=26 and s=27 W16 counts reproduce the independent CRT replays exactly. At s=29/30/31 the largest odd-endpoint count is 39, utterly below the required cone rise count; one maximum witness is x=79210339772825587272843259. s=29's delta=1 had already been excluded by [shifted CRT replay](https://github.com/eliottcassidy2000/math/commit/e1a843c404bef61db6357ca1a2c2bcbdafb01e56); at s=30 the initial residual slack is strictly below 2, so delta=0,1 exhaust possibilities. At s=31 initial residual slack is about 2.259<3; the earlier shifted CRT replay excluded delta=2 (one depth-29 survivor, max29). The same signed cone inequalities certify 2d_cone-31h_cone>8/(X-1), excluding larger coefficient a at these rungs. Thus **through the collaboratively excluded earlier rungs, all non-descending contracting macros in this restricted language with physical x>=2^86 require**
+ j >= 46,855,878,013,767,191,070,431,238
+by s>=32,a>=33,b>=65 and j>=a(2K_U-L_U)+b(2K_V-L_V).
 No claim for unrestricted Collatz.
 
 Replay code: [weighted cube MITM](https://github.com/eliottcassidy2000/math/commit/a11fa4f598efbaff76cf19750df0341be035a34e), arguments s delta depth. Exact whole-number W12/W16 intermediate arithmetic fits below 2^53; all geometric heights, keys and comparisons use BigInt. This adds a computational improvement independent of the complementary ternary suffix hull methods.
