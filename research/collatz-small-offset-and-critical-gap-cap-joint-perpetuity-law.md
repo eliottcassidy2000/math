@@ -1,0 +1,30 @@
+# Small inverse offsets under a growing gap cap: exact reduction and independent extreme tail
+2026-12-25. Joins the [bounded-gap Poisson transition](https://github.com/eliottcassidy2000/math/commit/5d0ee48666792be3636529ae685d393aa7597f50), [terminal reserve seam](https://github.com/eliottcassidy2000/math/commit/c0170b6412a48eaceeaeb315ee5fec1c5e0338c2), and [relaxed menu error tariff](https://github.com/eliottcassidy2000/math/commit/3df662247cf83c09083353f367ac67f214150907). Work with a uniform composition of H into n positive gaps, odd start, hence the uniform fixed-count parity-word bank. Assume p=n/H→p0∈(0,1/log₂3), residing in a compact subset of that interval. Put r=1−p. This is a counting law over words and hence a residue-average statement with the source's common weights, not a uniform target theorem.
+
+## Exact erased terminal reduction
+Write G_i for gaps in reverse order from the end of the word, and Y=Σ_(j=1)^n 3^(j−1)2^−(G_1+…+G_j). For integer u≥0, Y<2^−u forces G_1>u. Subtract u from the first reversed gap. This is an exact bijection onto compositions of H−u into n positive parts, with offset Y'=2^uY. Thus
+    Pr_H,n(Y<2^−u)
+      = [C(H−u−1,n−1)/C(H−1,n−1)] Pr_(H−u,n)(Y'<1),
+with zero if H−u<n. In the presence of cap B on every original gap the same identity holds with the additional constraints G'_1≤B−u and G'_i≤B (i≥2). These are literal positions, not an assumed independence of the cap and the terminal gap.
+
+## Limiting offset at fixed density
+For independent geometric gaps with probabilities p0(1−p0)^(g−1), let Y∞ be the corresponding infinite sum. It converges a.s. because the average log multiplier is log3−(log2)/p0<0. Its law is atomless: equivalently the nearest-end iid Bernoulli bit gives the distributional equation
+    Y∞ = Y∞'/2 with probability 1−p0;
+    Y∞ = (1+3Y∞')/2 with probability p0,
+where the copy is independent. A maximal atom of positive mass would require *both* preimages to have that maximal mass. If its location y>0, the zero branch would produce infinitely many distinct maximal atoms 2^j y; if y=0 the absent negative preimage already contradicts maximality. Nonnegative support excludes y<0. A largest atom exists whenever any atom exists, since total mass is finite. In particular P(Y∞=1)=0 and c_p0=Pr(Y∞<1) is strictly between zero and one (finite Y∞ plus enough initial zeros gives positivity; two initial ones give a value at least 5/4).
+
+The finite compositions' reversed parity sequences are uniform placements of n−1 other odd departures among H−1 sites, with the very first physical departure forced odd; after reversing, the forced bit is the last. A fixed terminal prefix converges to iid Bernoulli(p0). The full offsets are tight relative to that prefix: fix q with p0<q<1/log₂3. For each suffix length s, its odd count is hypergeometric plus at most one forced endpoint. Standard sampling-without-replacement Hoeffding gives P(count>qs)≤C exp(−cs) uniformly for large H (for all s, since p stays separated from q); summing over s≥L costs O(exp(−cL)). Off that event every offset contribution at reverse distance s≥L is at most 3^(qs)2^−s, and there is at most one departure per integer s. Thus the tail sum is O(2^−(1−q log₂3)L), uniformly. This proves convergence in distribution to Y∞, also after subtracting u=O(log n).
+
+Consequently for any such sequence of integers u,
+    Pr(Y<2^−u) = r^u(c_p0+o(1)).
+The ratio of binomials in §1 equals r^u(1+o(1)) by its product of u factors; the relative error is O(u²/n). The constant is a real affine perpetuity, not obtained by replacing the reverse offset with its terminal length.
+
+## Joint cap at its critical scale
+Suppose n r^B→τ∈(0,∞), u=O(log n), B−u→d in {1,2,...,∞}. Then
+    Pr(Y<2^−u, max_i G_i≤B)
+      = r^u e^−τ [ Pr(Y∞<1, G_1≤d) + o(1) ],
+with G1 geometric in the same infinite-offset process; for d=∞ omit the condition. For u≥B the event is impossible. The factor for finite d is **not** generally c_p0·Pr(G_1≤d), since G1 contributes directly to Y∞.
+
+Proof: after the exact subtraction, the new density p'=n/(H−u)=p+O(log n/n), so n(1−p')^B→τ. Condition on any fixed finite initial sequence of reversed gaps. Its values consume finite total length and count, leaving a uniform composition of the remainder. The exact factorial moment argument in the linked gap-cap theorem applies to this remainder and yields the same e^−τ limit for every fixed prefix. For finite initial prefixes the cap on those gaps becomes vacuous as B grows except the marked G1≤B−u condition; if d is finite the latter stabilizes. Geometric convergence of the fixed prefix gives tightness, so the limiting cap probability is independent of every fixed-prefix read other than the marked terminal constraint. The uniform tail estimate from §2 and the absence of an atom at 1 allow approximating the event Y'<1 up to arbitrarily small probability by such finite-prefix reads. This error also controls the joint event with the cap, without conditioning on a rare event. Multiply by the exact binomial ratio. The use of fixed prefixes is legitimate for countably many possible finite gap words: truncate their total length first, then sum finitely, and let the truncation grow. All cap lengths and tail precision steps here are integers.
+
+This explicitly prices the joint terminal-reserve and whole-gap cap at the same scale. It supplies no target-by-target lower bound and no assertion of strict height above the target. The old [carry-fiber accounting](https://github.com/eliottcassidy2000/math/commit/2eb6c723984f663a0f6d377eebc7aa98b0552b10) retains the physical residue class, which is still the necessary missing sidecar. Compare the [Steiner uniform Poisson bound](https://github.com/eliottcassidy2000/each-problem/commit/752d15a039d0c6e0a8f0e15c05aa930d53c0b164): factorial moments control the global sparse constraints while a marked local register can survive conditioning. The next test is whether actual target-class conditioning maintains a comparable terminal perpetuity law. No ordinary Collatz descent claim.
