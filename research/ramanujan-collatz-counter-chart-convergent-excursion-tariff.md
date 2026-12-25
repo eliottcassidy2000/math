@@ -55,3 +55,16 @@ If the charts have degree <=2, all their checkpoints through M are O(M²). The f
 4. The recent integral Gram Fibonacci seam and fourth cumulant results illustrate the adjacent dictionary: individual coordinates may mix in a quotient, and exact return/cumulant constraints require named interactions. Here the invariant is the convergent-denominator obstruction to a small log multiplier, not a claim about Gram Smith factors or tournament moments.
 
 No new literature-priority assertion, no computational verification used in place of proof. Numeric exponents are simply the displayed inherited constants divided by theta.
+
+
+## Incoming improvement: critical translated-window entropy
+
+The newly arrived [translated-window entropy proof](https://github.com/eliottcassidy2000/math/commit/9b36f9c652fc67b6f55b5334234255347a695872) gives the stronger volume bound V(X)=O(X^h/sqrt(1+log X)), h=H_2(log_3 2)=.94995552718..., by one-clock compression grouped by odd count. Its proof is compatible with the injective forward orbit here and does not require a new assumption. Replace theta,kappa in the height inversion above by h,1/2. Thus the **improved** threshold for linearly many disjoint excursions on the convergent scales is
+
+$$
+X=c M^{2/h}(\log M)^{1/(2h)},\quad 2/h=2.1053617172\ldots,\quad 1/(2h)=.5263404293\ldots.
+$$
+
+Additionally, *each* of the good same-chart return intervals (even if its location is high) has span at least c M^(1/h)(log M)^(1/(2h)), by applying the translated bound to its own L>=cM distinct sites. This is stronger than a running maximum assertion for that individual interval and independent of the chart intercept. The many-excursion claim is a pooled-volume statement, not an assertion that all intervals reach the common larger threshold. The two thresholds are different.
+
+The critical entropy proof works by balancing the high odd-count binomial tail against the contracted low-count buckets, with the tuple of bucket identities retained. This supplies precisely the physical volume side of the present return-time proof.
