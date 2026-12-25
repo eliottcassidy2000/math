@@ -95,3 +95,38 @@ The smaller radius e^(-1/2) for the finite-board L² limit is **sharp outside th
 By Stirling this grows exponentially on every fixed |z|>e^(-1/2), however small its excess from that radius. Thus despite a limiting analytic F on the full unit disk, the normalized finite-board polynomials cannot converge there in uniformly integrable square norm. This is not a claim of failure of weak convergence beyond that radius; very rare large values could account for square mass. The exact boundary behavior is a separate test.
 
 This is a concrete discrete-to-continuous dictionary: individual connected even paths give independent Gaussian coordinates, unordered vertex-disjoint forests are Wick monomials, the excess controls the fluctuation scale, and the full Walsh generating function is a normal-ordered exponential. The top-degree finite-board term gives a natural e-based cutoff to the mean-square bridge. No statement about regular tournament conditioning or extremal H follows.
+
+
+## Critical circle: uniform L² convergence of the truncation tails
+
+The boundary radius ρ=e^(-1/2) is actually included in the square-mass convergence, and the rescaled process converges in distribution in the uniform norm on the **closed** critical disk. The finite polynomial tails vanish uniformly in mean square there. This follows from a two-range exact factorial estimate, avoiding a rough geometric bound that becomes divergent at criticality.
+
+The total squared mass of the (r,c) family on |z|=ρ is at most
+
+    V_(r,c) = (2^c/c!) binom(r/2−1,c−1) (n)_(r+c)/(n)_r² (n/e)^(r−c).
+
+We use r positive even, 1≤c≤r/2, r+c≤n.
+
+**Low-edge range r≤n/2.** Since (n−r)_c≤n^c, the factorial ratio times n^(r−c) is at most n^r/(n)_r. From the increasing function −log(1−x), a left Riemann sum gives
+
+    log(n^r/(n)_r) ≤ n ∫_0^(r/n) −log(1−x) dx ≤ (1−log 2)r.
+
+The last average increases with r/n, and its value at 1/2 is 1−log 2. Since r−c≥r/2, the entire exponential factor is at most exp(−(log 2−1/2)r). Sum the combinatorial factor using
+
+    (2^c/c!) binom(r/2−1,c−1) ≤ 2 r^(c−1)/(c!(c−1)!).
+
+The sum over c is ≤2 exp(2√r) (compare ∑ r^j/(j!)² with (∑(√r)^j/j!)²). Hence for some positive γ and absolute constant C, Σ_c V_(r,c) ≤ C exp(−γr). The bound is uniform in n, with a finite adjustment for small r.
+
+**High-edge range r>n/2.** Write s=n−r, so 1≤c≤s<n/2. Exactly
+
+    (n)_(r+c)/(n)_r² = s! (s)_c / n!.
+
+By the lower Stirling estimate n!≥C⁻¹√n(n/e)^n and binom(r/2−1,c−1)≤(n/2)^(c−1)/(c−1)!,
+
+    V_(r,c) ≤ C n^(-3/2) s!(e/n)^s e^c (s)_c/[c!(c−1)!].
+
+The sum over c of the final factor is at most e s exp(2√(es)), by (s)_c≤s^c and the same factorial-square bound. Also s!(e/n)^s≤C√s(s/n)^s≤C√s 2^(-s). Summing all s gives a uniform finite constant, so the entire high-edge squared mass is O(n^(-3/2)).
+
+For the uniform norm on the critical disk, write a Walsh polynomial as Σ_d B_d (z/ρ)^d, where B_d is the random coefficient including ρ^d. Its sup norm is bounded by Σ_d |B_d|. Different supports are orthogonal within each coefficient. For the high-edge subpolynomial there are at most n possible d, so Cauchy–Schwarz gives E sup²≤n Σ_d E|B_d|²=O(n^(-1/2)). For the low-edge subpolynomial, group by r first: there are at most r possible d at each r, giving L² norm of the sup ≤Σ_r √(r Σ_c V_(r,c)), an exponentially summable series. Excess>d0 entails r>d0. Thus the low-edge excess tail tends uniformly to zero in L² of the sup, as d0→∞, while the high-edge tail vanishes as n→∞. The Gaussian limit F extends analytically well beyond this compact disk, hence its series tails also vanish uniformly almost surely; it has uniformly finite square norm there by a bounding circle inside the unit disk.
+
+Combine finite coefficient convergence with these uniform truncation controls. This proves the closed-disk convergence in distribution and convergence of all pointwise second moments, including the boundary. Coupling with the Gaussian coefficient via finite-dimensional Skorokhod representation is optional; we make no assertion of original-space mean-square convergence to an externally sampled independent Gaussian field. The exterior divergence already proved makes e^(-1/2) the exact closed mean-square radius for this Walsh excess tilt. Weak convergence outside remains distinct.
