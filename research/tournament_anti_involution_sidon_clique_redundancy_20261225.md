@@ -1,0 +1,14 @@
+# Finite-field Sidon compiler cuts one-error triangle-query redundancy to 4 log m + 2
+2026-12-25. Improves the [clique-parity forced-sign code](https://github.com/eliottcassidy2000/math/commit/82eac205861e9c8b958216ae7f9343f6894626b8). Each data bit is a forced source sign in an anti-involution lift, and a query on an induced whole-pair subset returns exactly its clique parity, via the length-resolved mod4 triangle count. We retain Q and fixed root information separately.
+
+Choose t=ceil(log₂ m), for m≥2, and distinct elements x_i in F=GF(2^t). Fix an F₂ basis. Give pair-vertex i the binary vector of (x_i,x_i³) in F², of length 2t. For every bit position ask both the subset with that bit 1 and the complementary subset with bit 0. Add two repeated full-vertex queries. This is 4t+2 extra queries beyond the binom(m,2) single-edge reads, with no random construction or search.
+
+The syndrome column of a data-edge error ij has in each coordinate-pair the two ANDs
+(v_{i,l}v_{j,l}, (1−v_{i,l})(1−v_{j,l})).
+The XOR v_i+v_j is therefore recovered: it is 1 precisely when both ANDs vanish. The graph x→(x,x³) is Sidon for sums of two distinct field elements. Indeed if x+y=s≠0 and x³+y³=t', in characteristic two
+x³+y³=s³+sxy.
+Thus xy=(t'+s³)/s, and the unordered pair consists exactly of the roots of X²+sX+xy. The recovered XOR identifies the named edge uniquely. Hence all data syndrome columns are distinct. Both full-vertex queries have value 1 on every data column, so it has Hamming weight at least two and cannot be confused with any single erroneous extra query (a unit syndrome column). The standard systematic linear decoder therefore corrects any one wrong extracted bit. The two full read repetitions are physical repeats, not extra isolated algebraic coordinates; the model allows at most one error among all query instances.
+
+Total read budget N+4 ceil(log₂ m)+2, N=binom(m,2). The Hamming lower bound for a general binary one-error code requires R≥ceil(log₂(N+R+1))≈2 log₂ m, so this deterministic *physical clique* construction is within factor two of optimal redundancy; exact minimum within this class remains open. When m=1 there are zero data bits and no queries needed.
+
+This creates an actual finite-field dictionary for the tournament anti-involution metagraph: coordinates x and x³ retain pair identity and the edge parity read has endpoint intersections, unlike the root-angle bank's graph cuts. Archived source hooks: [Paired Möbius/Pell symmetry](https://github.com/eliottcassidy2000/math/commit/b9f27ef7f71c346a09e34868943848d2ad42b279), [signed root-site line graph](https://github.com/eliottcassidy2000/math/commit/889ee9c3b3a598da84a058d460949825ac448ff0), [named Petersen duads](https://github.com/eliottcassidy2000/math/commit/34e49c1e921f8a4fa762f83a68c0fd633dddd0e5). Not an assertion of any universal absolute-shtuka geometry or tournament extremal theorem.
