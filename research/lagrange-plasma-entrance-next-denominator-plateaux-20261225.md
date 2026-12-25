@@ -1,6 +1,6 @@
 # Next-denominator plateaux of the first-entrance error series
 
-In [Plasma's entrance-rate chapter](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p01_one_random_start/entrance_rates.tex), the worst entrance total variation \(\Delta(h)\) is comparable with
+In [Plasma's entrance-rate chapter](https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/parts/p01_one_random_start/entrance_rates.tex), the worst entrance total variation \(\Delta(h)\) is comparable with \(D(h)\), where
 \[
  D(h)^2=\sum_{k\ge1}\frac{\exp(-2ah\|k\theta\|^2)}{k^2},
  \qquad \theta=\log_2 3,\quad a=\pi^2/(2\gamma^3).
