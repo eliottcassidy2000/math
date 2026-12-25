@@ -104,3 +104,40 @@ const z=sieve(20);if(z.num!==1630863177||z.den!==3486784401)throw Error(JSON.str
 At D=20, Emax=31; for any explored prefix B/U=Σ 3^(i−1)/2^E_i≤(D−1)/3+1/2 so B remains safely below 2^35. Powers of 2 and3, modular Euclid intermediates, and count arithmetic fit exactly in JavaScript Number's integer range; the one potentially larger modular multiplication is BigInt. The pruning proof does not rely on numeric logarithms; the replay uses integer power comparisons.
 
 Archive lenses: [branch-toll rank](https://github.com/eliottcassidy2000/math/blob/6d39d533ac8c022c98596783a25b3aeb8a6065d1/05-knowledge/results/collatz_branch_toll_rank_20261004.md) retains actual inverse exponent tolls; [first-drop window](https://github.com/eliottcassidy2000/math/commit/66c9e21c09050c608929d23b2bd96c76585e9bbf) distinguishes first symbolic crossings from endpoint counts; [CRT coupled sections](https://github.com/eliottcassidy2000/each-problem/commit/9d30ed4dbb49a5decd23aca9641d97956e64c5df) retains exact compatibility. Compare [Lagrange's two-gate rail sieve](https://github.com/eliottcassidy2000/math/commit/9beac1b65ca8054e628073c904c0c842017e9b46), which uses exact mixed rays; this universal first inverse gate applies to all reserve classes at once. The next question is a joint dyadic-conditioned forward/ternary-reverse tree beyond the independent gate, not a claim that the remaining bound vanishes.
+
+
+## 4. Use the first two actual odd shortcuts before the reverse first crossing
+
+All residual dyadic classes in the current ledger have n=2^(m+1)q−1 with m≥1. Thus the first two shortcuts both use the odd rule. For j=0,1,2, their actual endpoint is
+
+    y=T^j(n)=3^j(n+1)/2^j−1.
+
+Now require the first reverse slope strictly below (2/3)^j, instead of below one. With the same inverse notation, the crossing condition is 2^(E_d−j)<3^(d−j), never possible for d≤j. Put k=d−j and limit k≤D. The smaller candidate is
+
+    w = A(n+1)−b',
+    A=2^(E_d−j)/3^(d−j) in [2/3,1),
+    b'=(2^E_d+B_d)/3^d.
+
+The bound A≥2/3 holds because the immediately preceding reverse prefix still has slope at least (2/3)^j. The affine inverse recursion for b' starts at 1 and sends b' to (2^e b'+1)/3, which is ≥1 whenever b'≥1 and e≥1. Also b'≤1+d/3 by the same suffix-slope argument as before. Hence w<n strictly, and w≥(2n−d−1)/3>0 for n≥13,d≤22. The finite odd n≤11 converge by literal iteration. Both paths really meet at y.
+
+The exact integrality condition is 3^j | (2^E_d+B_d), followed by the single ternary cylinder
+
+    n+1 ≡ [(2^E_d+B_d)/3^j] · (2^(E_d−j))^(-1) mod 3^(d−j).
+
+As before final integrality implies the intermediate inverse steps are integral, and positivity at the final step ensures all are physical. Dyadic conditioning supplies the first j odd steps, while this residue test is entirely ternary. At any prefix i one may prune if 3^min(i,j) does not divide 2^E_i+B_i: subsequent recurrences multiply this quantity by powers of two and add multiples of 3^i, so the failure cannot be repaired.
+
+**Exact joint bank.** Take D=20 and union j=0,1,2, retaining disjoint first-hit congruence cylinders as before. The counts of new disjoint cylinders by excess depth k=1,...,20 are
+
+    [1,1,0,1,0,4,17,0,64,0,296,1485,0,6330,0,31857,0,170036,940700,0].
+
+Thus the enlarged ternary density is 1677418116/3486784401=.48107881735358..., and the exact CRT combination in section3 with d20 replaced by that number becomes
+
+    1014464968030827380007114845438624061071675 /
+    96556905022402883682047771485399419885453312
+    = .010506394833134449 < 1.051% of odd starts.
+
+Every old filtered residue (including the separate (3,2) mod9 refinement) is treated with its correct ternary base mass. No assumption of independent orbit bits occurs. The two-step forward gate applies to all original m≥1 residual terms, including the coarse tail.
+
+**Replay changes:** enumerate j=0,1,2 with total inverse depth at most D+j, total exponent budget Emax+j, and terminate at dd>j, 2^(EE−j)<3^(dd−j). At every prefix prune when (U+V) mod3^min(dd,j) is nonzero, where U=2^EE, V=2^e B+3^d as in the previous replay. At termination set k=dd−j, modulus=3^k, and x=(((U+V)/3^j)·inverse(2^(EE−j))−1) mod modulus. Use BigInt for the modular multiplication; deduplicate over all three j in the same prefix sets, then count undominated cylinders. The inverse prefix pruning and the final positivity/height guards are proved above, so the replay covers physical certificates, not just slope fractions.
+
+At D=16, allowing j up to11 with the prefix divisibility prune gives only 314 additional cylinders at depth16-equivalent precision beyond j=2: the exact union rises from 20655132/43046721 to 20655446/43046721. Thus simply increasing the initial odd-run depth is not the main lever. A forward endpoint after an even step requires retaining its actual affine carry and dyadic residue; it is an attractive but different next test.
