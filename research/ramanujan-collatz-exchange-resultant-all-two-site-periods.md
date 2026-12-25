@@ -77,3 +77,46 @@ The bound is not universally satisfied for three or more sites, and a large resu
 Enumerate every base word of lengths 4..8 with X>Y>1, every disjoint pair of unequal adjacent sites, and every relative phase at periods 6,10,12,14,15,18,20,21,22,24,26,28,30,33,35,36,42,45,60. Compute Φ_t via the divisor recurrence, strip its possible largest-prime factor, and take the exact gcd of normalized signed phase numerator with that bank. All 636,160 tests survive, including 6,358 partial cancellations; minimum surviving bank 127. The elementary proof, not this finite screen, handles the unbounded mixed or proportional families.
 
 Archive roots: [wild repeated cyclotomic Frobenius order](https://github.com/eliottcassidy2000/math/blob/6d39d533ac8c022c98596783a25b3aeb8a6065d1/research/frobenius-wild-repeated-cyclotomic-two-step-exact-coupled-order.md) retains coupled prime powers; [minimal cyclotomic directions](https://github.com/eliottcassidy2000/math/blob/6d39d533ac8c022c98596783a25b3aeb8a6065d1/05-knowledge/results/collatz_cyclotomic_minimal_directions_20261210.md) distinguishes physical marks from omitted modes; [simplex/cuboid cyclotomic](https://github.com/eliottcassidy2000/math/blob/6d39d533ac8c022c98596783a25b3aeb8a6065d1/05-knowledge/results/simplex_cuboid_cyclotomic.md) supplies an older homogeneous norm viewpoint. The general phase covariance is a cyclotomic Ramanujan kernel, not a GRH zero statement. The closure is for the specified periodic exchange construction, not ordinary Collatz cycles in general, and says nothing about divergent orbits.
+
+
+## 5. Three tied sites on a balanced cyclic base: all periods
+
+The phase-independent window tariff closes the three-site case for **every cyclically balanced mechanical/Christoffel base**, including repeated nonprimitive mechanical bases. It does not require the phases to fit a short arc or the edits to be consecutive. Other edit periods may still be arbitrary, provided the three tied sites have maximal period t.
+
+Choose the largest cyclic gap g between the three marked starting positions, so g≥ceil(L/3). Rotate the base cut to the next marked start. Each marked unlike pair remains intact (the cut lies at its start, not inside another disjoint pair). The physical window from first start to the end of last pair has length w=L−g+2≤2L/3+2. This rotation of the periodic word preserves the primitive bank: the cyclic shift acts affinely on its rational cycle point by a numerator multiplier power of 3 and division by a power of 2, both units at every primitive prime. Equivalently the old sites are relabelled and their phase origins shift by whole base blocks, leaving their periods and maximality unchanged. For an integer cycle one may also simply rotate its starting state.
+
+A balanced cyclic base of H ones and length L has h≤(H/L)w+1 ones in this window. Since X>Y, H/L<p=log_3 2. With three dominoes the sharp bound from section 3 becomes
+
+    C≤ (37/216) 2^w (3/2)^h
+     ≤ (37/144) 2^((2−p)w).
+
+Consequently
+
+    C/X ≤ (37/144) 2^((2−p)(2L/3+2)−L).
+
+The exponent decreases for L≥24 because p>1/2. At L=24, using p>0.6309, its value is at most .6438<2/3. Therefore
+
+    C/X < (37/144)(8/5) = 37/90
+        < (√5−1)/3 ≤ (2/3)max(1−Y/X,√(Y/X)).
+
+The last inequality follows because the two functions cross at (3−√5)/2 and their maximum is minimized there. For the middle comparison, (67/30)^2<5. This is exactly the period-independent sufficient bound in section 3, so every such balanced base of L≥24 is excluded.
+
+**Small lengths.** For lower mechanical words w_i=floor((i+1)H/L)−floor(iH/L), L=6..23, enumerate all three disjoint cyclic unlike start positions and all three rotations to a start. There are 28,326 triples. All but two satisfy the same exact sufficient test C<(2/3)max(X−Y,√XY), verified by integer comparisons 3C<2(X−Y) or (3C)^2<4XY. The two are the same alternating length-six base (H=3), starting all three dominoes at the even or odd positions. The canonical normalized magnitudes are 9,12,16, hence C=37 and X=64,Y=27. All primitive ζ≠1 satisfy |64−27ζ|>37. If κ=1 the resultant bound closes directly. If κ=p≥5, use Φ_t(X,Y)≥(1728)^(φ(t)/2). For p≥37, (1728/1369)^((p−1)/2)>p: at p=37 the exact comparison is 1728^18>37·1369^18, and the ratio grows faster than p thereafter. Thus Φ_t>p·37^φ(t). For the remaining primes, let d=ord_p(64/27). A nonprimitive p in Φ_t requires t=d p^e, e≥1. Here is the exact finite order/inequality table at e=1:
+
+|p|d|minimal t|φ(t)|1728^(φ/2)>p·1369^(φ/2)?|
+|---:|---:|---:|---:|---|
+|5|4|20|8|no|
+|7|2|14|6|no|
+|11|5|55|40|yes|
+|13|2|26|12|no|
+|17|16|272|128|yes|
+|19|6|114|36|yes|
+|23|11|253|220|yes|
+|29|28|812|336|yes|
+|31|10|310|120|yes|
+
+For p=5,7,13 the comparison at e=2 already passes (multiply the listed φ by p). Higher e only improves it. The three remaining individual clocks t=20,14,26 have exact primitive banks 47798026766381, 6920732911, 255482254825706096917, respectively, exceeding the corresponding bounds 37^φ(t)=3512479453921, 2565726409, 6582952005840035281. These are homogeneous cyclotomic evaluations divided by p, with no approximate root computations. So the exceptional base also satisfies the strict resultant test in every case.
+
+The elementary balancing hypothesis is used for L≥24; the finite small-length sweep covers every lower mechanical word and hence its rotations, which are the cyclic balanced Christoffel bases. The proof does not assume an unverified classification of arbitrary nonmechanical finite balanced strings.
+
+No assumption about actual parity of rational periodic points is used beyond the inherited denominator-to-integer-cycle implication. A nonzero primitive bank at the maximal period rules out integral cycles in this construction. Four or more tied sites on a balanced base remain a different regime because the shortest physical arc can occupy at least 3/4 of the base and the above exponent may be positive.
