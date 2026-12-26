@@ -25,3 +25,14 @@ if(solutions.length!==17||Math.min(...solutions.map(([b,e])=>C(b-1).length+C(e-1
 ```
 
 This is an exact positive instance of Chan–Pak, not universal coverage. The group-theoretic obstruction forces a different construction interface, rather than preventing the number from occurring.
+
+## Follow-up: the minimum order is 12, and every minimal witness is strong
+
+Two independently found 12-vertex literal witnesses have outgoing rows respectively
+
+    [1460,481,2442,4083,2726,580,2197,1056,1264,1479,2166,931]
+    [1270,96,3458,3927,3270,2460,3748,2826,3667,3127,162,1027]
+
+The same H recurrence above independently verifies 140077 on both; the public [first witness's proof/replay](https://github.com/eliottcassidy2000/each-problem/commit/cf508a045cbc4c3cffc1107855cb977d87fe97be) also uses odd-cycle packing and tests strength. These supersede the 19-site witness in size, not in its different construction grammar. The [archived order-11 census](https://github.com/eliottcassidy2000/math/blob/main/01-canon/theorems/THM-4889-the-hamiltonian-path-spectrum-by-order-and-by-value-exact-censuses-to-order-11-resolved-by-cyclic-triangles-least-orders-strong-windows-level-floors-and-the-zone-law.md) over 903753248 classes gives max H(11)=95095, independently reported by [Gordon Royle's original computation](https://mathoverflow.net/questions/415359/maximum-number-of-hamilton-paths-in-a-tournament-on-n-vertices), [OEIS A038375](https://oeis.org/A038375). A direct replay of the stated Paley maximizer gives 95095; this checks attainment, not the exhaustive upper-bound census itself. Insertion monotonicity or sink padding now excludes every order ≤11. Thus using the recorded exact order-11 maximum, the least order is exactly 12. 
+
+For any H=7p with p=20011, the SCC product and the known impossibility of a tournament with H=7 imply exactly one nontrivial strong component; if two nontrivial factors occurred they would have to be 7 and p. All remaining SCCs are singletons. Therefore every minimum-order realization is strong (otherwise remove singleton padding). Together with the all-order rigidity theorem, every 12-site witness is both strong and rigid. This does not assert that all 12-site witnesses are isomorphic, or settle any higher-order spectrum.
