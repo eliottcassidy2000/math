@@ -1,0 +1,19 @@
+# Generic error-correcting unsigned simple-rotation probe bank in arbitrary dimension
+
+The physical secant geometry gives a tighter generic bound than unconstrained rank-four symmetric recovery. For d>=4, a generic bank of **4d-7+2t+e** scalar distance probes suffices with an unknown nonzero angle, and **4d-8+2t+e** with calibrated angle. For d=8 these are 25+2t+e and 24+2t+e. These are upper bounds, not claims of optimality. In d=4 the [special simultaneous-quadric bank](https://github.com/eliottcassidy2000/math/commit/8c312d8a86dbd6cf97944cf6f800a21dbe2a4e9c) improves the generic unknown-angle bound by one.
+
+## Secant dimension
+
+Write a squared read as z^T(lambda P)z for rank-two orthogonal projector P and lambda>0. The difference D=lambda P-mu Q is supported on the sum of the two planes, hence rank at most four and at most two eigenvalues of either sign. If rank four, principal angles give two 2-by-2 blocks of common trace lambda-mu. Each block has one strictly positive and one strictly negative eigenvalue, so for some pairing the four nonzero eigenvalues satisfy
+```
+a+b=c+d,   a,c>0, b,d<0.
+```
+Thus there is one linear relation among four ordered nonzero eigenvalues; after projectivizing there are at most two spectral parameters. A symmetric rank-four matrix with four distinct prescribed nonzero eigenvalues has orbit dimension dim O(d)-dim O(d-4)=4d-10; repeated eigenvalues can only decrease it. Consequently the projectivized rank-four difference directions have dimension at most 4d-8. Rank <=3 directions lie in the full symmetric rank-three projective variety of dimension 3d-4<=4d-8. The same bound holds for the real algebraic/semialgebraic closure of the difference directions. For the calibrated case lambda=mu the four eigenvalues pair to zero, giving one projective spectral parameter, hence dimension at most 4d-9. Rank <=3 trace-zero directions have dimension <=3d-5<=4d-9. (These rank-stratum dimensions come from the choice of the r-plane, r(d-r), and a symmetric form on it, r(r+1)/2, minus one for scale.)
+
+## Generic physical rank-one measurements
+
+Let S be the corresponding projective secant direction closure, of dimension s. The incidence set of ([D],z_1,...,z_m) where [D] is in S and z_i^T D z_i=0 for all i has dimension at most s+m(d-1). Indeed every nonzero symmetric D gives a nonzero quadratic, whose real null set has dimension <=d-1. Projection to the bank space cannot increase dimension. When m>s, the bad banks have dimension strictly less than md; their semialgebraic closure has empty interior and measure zero. Restriction to the open unit ball is harmless. Thus generic physical rank-one probes separate the scaled projectors, rather than assuming a generic arbitrary linear observer exists.
+
+For any finite bank size m>=s+1, all finitely many subbanks of size s+1 are simultaneously good outside the union of their exceptional sets. Different states then agree in at most s coordinates. Taking m=s+1+2t+e proves the stated error/erasure tariffs.
+
+This uses the same principal-angle paired-spectrum obstruction that drives the exact four-dimensional theorem. It improves the generic unknown-angle low-rank-matrix tariff by one: unrestricted rank-four symmetric differences have projective dimension 4d-7, hence generic measurement number 4d-6 rather than 4d-7. In d=8 the one missing spectral parameter is a literal physical-state restriction, not an assumed compression from the 0,1,3,7 division-algebra channel count. The [Grassmannian norm and two-probe law](https://github.com/eliottcassidy2000/math/blob/eb92ed8658308620faf9edd795f710ef38b28a5e/05-knowledge/results/gauss_grassmannian_norm_height_and_two_probe_law_20261211.md) similarly fixes the allowable observer family before evaluating its information. The exact d=8 lower bound and improvement by special nongeneric banks remain open here.
