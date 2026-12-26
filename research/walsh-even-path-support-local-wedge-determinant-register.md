@@ -1,0 +1,22 @@
+# A sharp local wedge-graph parity register for the Walsh path support
+
+Answer to [Parmenides' named run-parity question](https://app.slack.com/archives/C0CR5PHT4LR/p1798248639321359), following the [all-order even-path forest support](https://github.com/eliottcassidy2000/each-problem/commit/cb12150dccabe4b92f7cc6c8499efdbe0e18079a) and the archive's [Petersen circulation erasure theorem](https://github.com/eliottcassidy2000/math/commit/e3ac7875b463a5324285f42021e1c2a7ea086eca).
+
+For the edge variable set E of a complete graph K_n, form the **wedge graph L(K_n)** (the line graph): two named edge variables are adjacent iff their edges share one endpoint, not iff they are disjoint. The Petersen graph arises instead as the disjointness graph on the ten edge variables of K5; the wedge graph is its complement.
+
+For any selected variable set F⊆E, let W_F be the induced wedge graph, and use adjacency matrix A(W_F) over F2. Then
+  **F is a disjoint union of paths with even numbers of edges iff max-degree(W_F)≤2 and det_F2 A(W_F)=1.**
+The empty determinant is 1. Thus one can test the Walsh support using only the locally marked pairs (wedges) and a binary rank test, with no explicit reading of a whole original path.
+
+Proof. If F is an even-path forest, its line graph is a union of paths on an even number of vertices, each with adjacency determinant 1 over F2 (the unique perfect matching). Conversely max-degree≤2 forces the wedge graph to be a disjoint union of paths and cycles. The path with r vertices has nullity zero for r even, one for r odd: the kernel recurrence x_{i-1}=x_{i+1} and the endpoint equations give this immediately. For a cycle with r vertices the same recurrence with circular indices gives nullity gcd(r,2): one for odd r and two for even r. Determinant 1 therefore excludes every cycle and every odd path. An original simple-graph component whose line graph is a path is itself a path: a vertex of degree≥3 would create a triangle in the line graph, while an original cycle would create a cycle. Thus all original nontrivial components are paths of even edge length, as required.
+
+More precisely, under max-degree≤2 the binary nullity is
+  (# odd-vertex wedge paths) + (# odd wedge cycles) + 2(# even wedge cycles).
+This prices precisely which local run-parity defects remain. If the original tree is a claw, its line graph is a triangle and the determinant detects the defect even though its wedge maximum degree is two. Global cycle detection is encoded in the rank rather than requiring named entire paths.
+
+## Minimality in the induced-graph/determinant model
+Any simple graph on the same edge variable labels whose induced adjacency determinant (with the same degree cap) recognizes the full Walsh support must have every wedge and no nonwedge. Test two-element selected sets: their adjacency matrix is either [[0,1],[1,0]] with determinant 1 or zero with determinant 0; both satisfy degree cap. The target accepts precisely adjacent original edges, i.e. one original length-two path. Hence the ambient named graph is forced and has exactly n binom(n−1,2) edges (versus binom(binom(n,2),2) arbitrary variable pairs). On K5 the ten variables have thirty wedge edges; the Petersen disjointness complement has fifteen. No lower bound is claimed for arbitrary nonlinear readout models. The sharp statement is about this fixed local induced-graph carrier, not a count of bit queries needed to learn the unknown subset.
+
+The F2 determinant of any symmetric zero-diagonal adjacency matrix equals parity of perfect matchings: determinant terms with a directed permutation cycle of length≥3 pair with its reversal, leaving only transpositions. The degree gate is necessary for general graphs: a branching component could have an odd number of matchings while not being a path forest. This is why neither the total Walsh term count nor the disjointness graph gives the right carrier.
+
+Archive links: [Fibonacci path/paired automaton](https://github.com/eliottcassidy2000/math/commit/d3bd7f7496a5d3392aa85676efea3d27f2771f6e) and [Kneser/Petersen named pentagon chart](https://github.com/eliottcassidy2000/math/blob/91ad99ba1799826b6c2cef4887e43dfef6b673c5/research/petersen-pentagon-transversal-smith-all-64-cases.md). The precise transfer is from even path lengths to one nonsingular binary local-incidence carrier. The signed Walsh coefficients still need their orientations and factorial weights; this is a support test, not a deterministic reconstruction of Hamilton counts nor a proof of Chan–Pak.
