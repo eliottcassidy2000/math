@@ -18,3 +18,16 @@ Write \(k=2^a A,\ dk-w=2^b B\), with \(A,B\) odd disjoint Fermat products by Gau
 Set \(\alpha=d2^a\), \(\beta=2^b\), so \(\alpha A-\beta B=w\). If there is a Fermat factor, take the largest \(F\). The product of all smaller Fermat numbers is \(F-2\). If \(F\mid B\), write \(B=B_0F\) and \(F=cA+2\). Then \((\alpha-\beta B_0c)A=w+2\beta B_0\), whence \(A\le w+2\alpha\) and \(k=O(d^3)\). If \(F\mid A\), write \(A=A_0F\) and \(F=cB+2\). Now \((\alpha A_0c-\beta)B=w-2\alpha A_0<0\). The integer coefficient is at most \(-1\), and \(\alpha A_0<\beta\), so \(B\le2\beta\). Finally \(k=(w+\beta B)/d=O(d^9)\). If both odd parts are 1, the bound on \(2^a\) is sufficient.
 
 The exponent is not claimed sharp. The digit obstruction was also checked on 8,385 odd pairs \(0<p<q<260\) using exact bit generation. A hostile control explains the \(F_5\) omission: when all formal Fermat factors are allowed, \(P_6(k)=k(2k-1)\) at \(k=2^{2^j-1}\) has odd part \(\prod_{i<j}F_i\) for arbitrarily large \(j\).
+
+## Sharper bound: \(k=O(d^6)\)
+
+The digit test needs only \(D+\ell\) bits, with \(\ell=\lceil\log_2(p+q)\rceil\) and \(D\) the least power of two at least \(\ell\). In the missing-generator case, just the first \(\ell\) zeros of the second block force the impossible divisibility \(2^\ell\mid u_D\). In the present-generator case, just the first \(\ell\) copied digits give the same congruence modulo \(2^{D+\ell}\), since \(2D\ge D+\ell\). The magnitude of the nonzero negative integer is less than \(2^D(p+q)\le2^{D+\ell}\). Consequently, when \(b>v\), with \(q=d'\),
+\[
+\beta=2^b=O(2^v q^3),\qquad \alpha=2^v q .
+\]
+In the branch \(F\mid A\), the disjoint factor sets also give \(A_0\mid c\) in \(F=cB+2\). Thus \(A_0^2\le A_0c<\beta/\alpha\). The same linear equation now bounds \(B\le 2\alpha A_0\le2\sqrt{\alpha\beta}\). Hence
+\[
+k\le\frac{w+2\beta^{3/2}\alpha^{1/2}}{d}
+ =O\!\left(1+\frac{2^{2v} q^5}{d}\right)=O(d^6).
+\]
+When \(b\le v\), \(\beta\le d\) and the earlier \(B\le2\beta\) suffices. The branch \(F\mid B\) retains its original \(O(d^3)\) bound.
