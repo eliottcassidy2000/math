@@ -45,3 +45,14 @@ for(let n of [3,5,7]){
 - [Ordinary score-lattice forest polynomial](https://github.com/eliottcassidy2000/each-problem/commit/11050071273a0b108c7a87a69e63edbb62694d47) retains the literal incidence integrality. Here cube-facet coverage, not just covariance rank, certifies uniqueness of minimum fourth-moment directions.
 - [Regular five crown](https://github.com/eliottcassidy2000/each-problem/commit/6e0dddee97fc96d6892113fee0dc86bf6da37ad3) concerns antipodal quotient adjacency; edge projections in the dual direction sphere are a different object.
 - [Named score erasure signed cactus](https://github.com/eliottcassidy2000/math/commit/4a490d1eb14a2bef1d571e09452600fbedff78b4) also uses exact binary feasibility rather than identifying the integer carrier with its Euclidean span. No statement about all quartic stationary directions or maximum fourth moment is made.
+
+## A second exact five-site slice: the frame points are not quartic stationary
+
+The fivefold rotational stabilizer of the cyclic regular tournament on Z/5 fixes the plane spanned by unit signed cycle directions c₁,c₂ for the step-1 and step-2 pentagons. Their supports are disjoint, so they are orthonormal. They span the entire rotationally invariant cycle space (the rotation has two arc orbits, and each directed pentagon is a circulation). For direction u=a c₁+b c₂, a²+b²=1, the exact fourth-moment profile is
+```
+F(u)=83/1500·(a⁴+b⁴)+2/125·(a³b−ab³)+67/250·a²b²
+    =3/40 − (59/3000)cos(4θ) + (1/250)sin(4θ), a=cos θ, b=sin θ.
+```
+This follows from the exact 24-board table of signed pentagon sums (S₁,S₂): (±5,±5), each of four choices once; and (−3,−1),(1,−3),(−1,3),(3,1), each five times. The normalized inner product is (a S₁+b S₂)/sqrt(50). The table is a finite integer claim reproduced by the mask loop above with S₁=Σ_{i→i+1}x_e and S₂=Σ_{i→i+2}x_e (indices mod5, oriented signs). In particular the exact fourth moment extrema *on this plane's unit circle* are (45±sqrt145)/600, approximately 0.0549306757 and 0.0950693243. The higher value is also a rigorous lower bound for the full-sphere maximum, not a global upper bound.
+
+At the cyclic regular frame point θ=π/4 the fourth moment is 71/750≈0.0946666667, but its derivative along this circle is −2/125≠0. Since all 24 frame points are relabelings of that board (the five-site regular unlabeled tournament is unique), **none is even a stationary direction of the full-sphere fourth-moment functional**. This is a sharper distinction from assuming point directions maximize their own fourth moment; no global maximum classification is claimed.
