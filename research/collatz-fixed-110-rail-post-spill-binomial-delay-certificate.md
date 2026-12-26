@@ -54,3 +54,7 @@ for(const a of [1n,3n,5n,7n,9n,11n,13n,15n])for(let L=7;L<=12;L++){
 }
 console.log({checked,fail});
 ```
+
+## Exact next-block limitation and recovery with extra physical sources
+
+Take an interval of M·2^L consecutive positive exponent indices, M≥1. Condition on the **entire** named (L+8)-bit parity prefix. By the LTE and Terras bijections this fixes exactly one exponent class modulo 2^L, with M consecutive lifts in the interval. For any k≥0, the next k parity bits run through a permutation of all Q=2^k residues as the lift index runs through any Q consecutive values: the same LTE raises the original spill precision by k and the parity isometry transfers it to the next bits. Thus the exact conditional TV to uniform equals s(Q−s)/(MQ), s=M mod Q. This does not require the next bits to be in numerical cyclic order; the permutation is enough. In particular M=1 gives 1−2^(−k), maximal finite-source concentration: every future read is fixed by the actual positive exponent representative once the full initial prefix is named. For Q≤M the error is at most Q/(4M). For arbitrary interval length each prefix has M or M+1 lifts with M=floor(Y/2^L); the same formula holds with its actual count. This is a precise joint original-source read budget, not a new bound on the distribution of actual long orbit delays.
