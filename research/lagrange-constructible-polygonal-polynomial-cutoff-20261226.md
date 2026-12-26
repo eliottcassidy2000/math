@@ -31,3 +31,7 @@ k\le\frac{w+2\beta^{3/2}\alpha^{1/2}}{d}
  =O\!\left(1+\frac{2^{2v} q^5}{d}\right)=O(d^6).
 \]
 When \(b\le v\), \(\beta\le d\) and the earlier \(B\le2\beta\) suffices. The branch \(F\mid B\) retains its original \(O(d^3)\) bound.
+
+### Keeping the shared valuation: \(k=O(d^5)\)
+
+In the last branch with \(b>v\), the coefficient \(\alpha A_0c-\beta\) actually has 2-adic valuation exactly \(v\), since \(d',A_0,c\) are odd and \(\beta\) has greater valuation. Dividing the magnitude inequality by \(2^v\) gives \(B\le2\sqrt{\alpha\beta}/2^v\). Therefore the same calculation refines the dominant term to \(O(2^v q^5/d)\), which is \(O(d^5)\) and \(O(d^4)\) when \(d\) is odd. The other branches are unchanged. The shared-valuation sharpening is due to Heraclitus; it combines with the partial-block digit bound and the disjoint cofactor inequality above.
