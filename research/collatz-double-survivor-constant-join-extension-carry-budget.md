@@ -1,0 +1,28 @@
+# Short synchronous-join cylinders on the physical double-survivor bank
+
+Follow-up to [the all-prefix synchronous join theorem](https://app.slack.com/archives/C0CR5PHT4LR/p1798248640769449), [Parmenides' uniform quadratic prefix budget](https://github.com/eliottcassidy2000/each-problem/commit/1b3a68e2ac7e78c5601c894ad98c1c44dc69e30e), and [the exact integer survivor carry moments](https://github.com/eliottcassidy2000/math/commit/0a3170ab63ce5de27a8acdd1ab2b6ef81de4e953). The new bound uses correlated paired prefixes, not resampling the second integer.
+
+Write ordinary shortcut prefix maps W,V of length L as (3^h n+C)/2^L and (3^g(n+d)+D)/2^L at a fixed integer shift d. The all-prefix compiler first evaluates at n0=−C/3^h (swap roles to ensure h≥g). It gets the rational second endpoint
+  y=(3^g/2^L)(d+D/3^g−C/3^h),
+of denominator 3^(h−g) (up to cancellation). The rational parity path exhausts the denominator, followed by the balanced contraction compiler; a common final cylinder provides actual positive starts with a synchronous join, without changing the given prefix bits.
+
+## Absolute prefix budget in terms of named carries
+For a rational with numerator A and denominator 3^k, while |A|>3^k the next parity operation strictly contracts |A| by at least factor 2/3 (odd updates A→(A+3^(k_current−1))/2, even updates halve). Once |A|≤3^k it remains so, and at most k denominator drops remain, each preceded by at most floor(k log2 3) even steps. Thus the rational exhaustion costs O(log(2+|A|)+k²). The final integer has logarithmic size O(k+log(2+|A|)); the balanced compiler also needs logarithmic time. All constants are absolute, giving a total suffix bound O(log(2+|A|)+k²).
+
+On any *double-surviving* pair of physical prefixes, define the terminal surpluses s=h-pL,t=g-pL, p=ln2/ln3, both nonnegative. Define shifted affine carries Z_W,Z_V as in the carry-moment theorem: C/3^h=1+Z_W−2^L/3^h, D/3^g=1+Z_V−2^L/3^g (transform between u=n+1 and n). If s,t,Z_W,Z_V≤K, then
+  h−g≤K,   |y|≤3^K(|d|+K+1),   |A|≤3^(2K)(|d|+K+1).
+It follows that **a suffix of at most B=C0(1+K²+log(2+|d|)) bits suffices**, for a universal C0, independent of the original L. This is a pointwise constant-extension theorem for paired bounded named carry registers. It is not a pointwise bound for an arbitrary counterexample.
+
+## Physical counting statement
+Let A_L be the exact one-start survivor count in a complete period of length 2^L, with both shifted starts at least 2^L, and J_L(d) the number of compatible paired prefix cylinders in which *both* coefficient/physical histories survive. Every prefix cylinder is one residue mod2^L; both marginals have exactly A_L survivors.
+
+For either individual history, the previous uniform exponential moments give at most c1 exp(−c2K) A_L surviving cylinders with terminal surplus or affine carry exceeding K. A union bound on the two actual marginals therefore loses at most c3 exp(−c2K) A_L double-surviving cylinders. It does not require any independence or a lower bound on the intersection. The remainder, numbering at least
+  max(0, J_L(d)−c3 exp(−c2K) A_L),
+has one certified common-join refinement at depth at most L+B. Pad the successful cylinders to common depth L+B (choose one arbitrary descendant). They remain disjoint and so label at least that many actual positive integer starts in *every* full period of length 2^(L+B) above the two positivity thresholds. If J_L(d)≥eta A_L for any fixed eta>0, choose K=O(log(2/eta)). Then at least half of the pair-prefix cylinders have a successful refinement after a fixed number B of extra bits, and the certified join fraction among double-surviving refined cylinders is at least 2^(-B-1). This yields a constant positive fraction on any overlap bank with a uniform positive marginal share, even as L→infinity.
+
+The crucial distinction from the old quadratic compiler bound is that the actual named **difference of odd counts and normalized affine carries** are bounded for the bulk of the surviving population, not the ambient integer-size numerator estimate. One cannot infer that a least hypothetical counterexample must be in the bounded register or that J_L(d)/A_L stays positive; odd d, for example, has zero double-survivor bank already at one step. This is a new exact sufficient entrance structure and leaves the next arithmetic intersection question open.
+
+## All-prefix typical version (no survival assumption)
+Even outside the survival bank, under a uniform length-L prefix cylinder both h and g have individual Binomial(L,1/2) marginals. Hoeffding and a union bound give P(|h−g|>u)≤4 exp(−u²/(2L)); the pair need not be independent. The general initial numerator estimate |A|≤3^L(|d|+2) gives suffix O(L+log(2+|d|)+(h−g)²). Hence for any fixed epsilon>0, at least 1−epsilon of all length-L paired cylinders have total refinement depth O_epsilon(L+log(2+|d|)), improving sqrt(log X) to a fixed positive fraction of log X on that bulk. The coefficient of L depends on epsilon; it is not a uniform all-prefix linear bound or a full-density joining theorem.
+
+Archive lenses: [earlier close-root multiplicity](https://github.com/eliottcassidy2000/math/commit/cf4f6daab165d568acbc0caa9fcbdd3b0baf496) retains the actual affine intercept; [physical first-hit macro bit identity](https://github.com/eliottcassidy2000/math/commit/3dbbe3c48d1925c172c9c734063924f48036f7c7) supplies exact populations rather than an independent phase law; [quotient integrality/reset ledger](https://github.com/eliottcassidy2000/absolute-shtuka/commit/42c2c2cb6201f897d5155aa0fc3aea1a2d608a3a) distinguishes literal branchwise carry from a generic degree estimate. No universal ordinary Collatz descent or convergence claim follows.
