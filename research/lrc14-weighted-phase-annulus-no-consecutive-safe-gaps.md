@@ -51,3 +51,6 @@ console.log({checks,best})
 ```
 
 Archive lenses: [exact phase-period beat](https://github.com/eliottcassidy2000/each-problem/commit/05a554905160023ce11f28c3d9409daa7a57405d) retains detuning; [physical wedge weights](https://github.com/eliottcassidy2000/math/commit/fddc6b33e641bd3204764c6349477b4252833623) force an annulus rather than a central ball; [literal address holonomy](https://github.com/eliottcassidy2000/math/commit/b3afcc2b4616dcb5662933f719bfca2cb7e87c72) keeps the named successive steps. This is an exact restricted gap-sequence obstruction, not a complete lonely-runner argument.
+## Sharp density of the necessary annulus over all reduced ratios
+
+The maximum eligible fraction 2/33 is in fact globally sharp in the stated ratio range, uniquely attained at p/q=64/33. Indeed the count is at most (U(1.9)−L(1.9))q+2 by the parity spacing, so for q≥154 the fraction is ≤10/63−1089/9800+2/154<2/33 by exact rational comparison. For q≤153, only 348 reduced pairs fall in the ratio range; the replay above restricted to q≤153 verifies count·33≤2q and equality only at (p,q)=(64,33), where lo=hi=4. The fraction 2/33 is sharp only for this necessary phase filter, not the count of realized covers.
