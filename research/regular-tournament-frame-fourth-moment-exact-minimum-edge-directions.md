@@ -72,3 +72,40 @@ For unit u=v+w in the two Hodge eigenspaces set q_i=||P_i u||²=(a_i·v)²+(b_i�
 ### Tiny exact signed-plane replay
 
 In the first-half-edge-positive list of 12 regular sign vectors in increasing mask order, pair zero-dot vectors (0,3),(1,9),(2,5),(4,10),(6,7),(8,11). In lexicographic pair-of-planes order, determinant signs of the raw 2x2 transition Gram matrices (dot products divided by 10) are −,+,+,−,+,+,+,−,+,−,+,−,+,−,+. Each matrix times its transpose equals I/5. The twenty triangle products are −1. This is reproducible by selecting the regular vectors in the mask replay above whose first sign is +, pairing the unique zero-dot mate, and taking the two-by-two matrices of dot products. The orientation obstruction is independent of these arbitrary pair gauges.
+
+## Global maximum closes: exactly 24 maximizing directions, four per mate plane
+
+**PROVED** (sharpens the bounds above). The full six-dimensional unit sphere has fourth-moment maximum (45+sqrt145)/600, attained precisely at the four circle maxima in each of the six orthogonal-mate planes. Thus there are exactly 24 maximizing directions, not the original 24 frame directions.
+
+### The complementary three-dimensional coordinate banks
+
+Choose the Hodge eigenline gauges consistently by transporting an orthonormal pair a_i,b_i from one plane via A₅, with a_i in the + sector and b_i in the − sector. The plane stabilizer in A₅ is D₅ (the normalizer of its unique C₅); a generator of the involutory complement reverses the cyclic generator and acts by −I on the two directed pentagon circulation directions, so the choices differ only by a simultaneous sign. The action of A₅ on the six planes is two-transitive: the C₅ in a stabilizer acts transitively on the other five subgroups because it cannot normalize any other C₅ (the latter normalizer has a unique Sylow 5-subgroup). Thus signs of transition determinants in these simultaneous gauges are constant by transitivity and the orientation-preserving action on the two-line plane gauges. Their intrinsic triangle products are all negative by the verified table, so the constant determinant sign must be negative. Consequently the two six-line Gram matrices G_a,G_b satisfy G_a+G_b=2I (unit diagonals, opposite off-diagonal signs at absolute value 1/sqrt5). They each have rank three and nonzero eigenvalues 2 by the frame identity; hence G_aG_b=0 and their image coordinate subspaces in R⁶ are orthogonal. In particular, for u=v+w in the Hodge decomposition, x_i=a_i·v, y_i=b_i·w satisfy Σ_i x_i y_i=0.
+
+In those same gauges each orthonormal mate pair of frame vectors has coordinates (α,β),(−β,α) with constant α,β, signs of the frame vectors being irrelevant. α²+β²=1 and α²β²=1/5. For an explicit check in the ordered step-1 and step-2 normalized pentagon direction basis, star has matrix (1/sqrt5)[[2,−1],[−1,−2]], obtained by the exterior-star formula on the sum-zero hyperplane (wedge with the all-ones unit vector then use the ambient star in R⁵). Thus the equal combination of the pentagon directions has star expectation −1/sqrt5, giving its squared Hodge coordinates (1∓1/sqrt5)/2. In particular α⁴+β⁴=3/5 and |4αβ(α²−β²)|=4/5. The gauges transported by A₅ give a single constant cross-term sign in all six planes.
+
+### Exact quartic inequality
+
+Let p=||v||², q=||w||², p+q=1, t=(p−q)². The preceding three-dimensional design identities give
+```
+Σx_i²=2p, Σy_i²=2q,
+A=Σ(x_i⁴+y_i⁴)=6/5(p²+q²)=3/5(1+t).
+C=Σx_i²y_i² ≤ 6pq/5 =3/10(1−t).
+```
+Expanding the two orthonormal frame coordinates per plane gives 12F=(3/5)A+(12/5)C ±(4/5)D, D=Σ x_i y_i(x_i²−y_i²). Since Σ x_i y_i=0, subtract the average (p−q)/3 from the second factor before Cauchy:
+```
+|D| ≤ sqrt[C(A−2C−(2/3)t)] = sqrt[C(3/5−t/15−2C)].
+F ≤ [ (9/25)(1+t) + (12/5)C + (4/5)sqrt(C(3/5−t/15−2C)) ]/12.
+```
+This uses the actual signed complementary subspaces; omitting their orthogonality would give a weaker bound.
+
+For fixed t, write K=3/5−t/15. The C-dependent concave function g(C)=(12/5)C+(4/5)sqrt(C(K−2C)) has unconstrained maximum (K/5)(3+sqrt11) at C*=(K/4)(1+3/sqrt11). Under the constraint C≤(3/10)(1−t), its maximum is at min(C*,(3/10)(1−t)). The crossing t₀=9(2−s)/(18−s), s=1+3/sqrt11, lies between 0 and 1/16. In 0≤t≤t₀ the resulting bound on F is linear increasing (coefficient [9/25−(3+sqrt11)/75]/12>0). For t≥t₀ the bound becomes
+```
+F ≤ (27−9t+8 sqrt(t(1−t)))/300.
+```
+On [0,1] this has its unique maximum (45+sqrt145)/600 at t*=(1−9/sqrt145)/2>1/8>t₀, by writing z=2t−1 and maximizing the linear form −(9/2)z+4sqrt(1−z²). Thus the earlier plane lower bound is the full-sphere exact maximum.
+
+### Equality classification
+
+A global maximum forces t=t*, C=Cmax and equality in both Cauchy inequalities. Since p,q>0, equality in the first gives x_i²/p=y_i²/q=s_i². Equality in the centered inequality gives x_i y_i proportional to x_i²−y_i²−(p−q)/3. Since t*>0 and the cross term doesn't vanish, no s_i is zero. Write y_i/sqrt q=ε_i x_i/sqrt p with ε_i=±1. The equality relation makes s_i² constant within each of the two sign groups. Both groups are nonempty as Σ x_i y_i=0; in fact their sums of s_i² are each 1 (total sum 2). If the positive group has k elements, then Σs_i⁴=1/k+1/(6−k)=6/5 by the projective design, forcing k(6−k)=5 and k=1 or5. Hence one distinguished i has s_i²=1, and all the others have s_i²=1/5. This forces v parallel to a_i and w parallel to b_i by unit-direction Cauchy equality, i.e. u lies in L_i. Each distinct plane has exactly four maximum unit vectors by its nonconstant circle quartic profile, and two such planes meet only at 0 by their isoclinic angle <1. This proves precisely 24 global maxima, with no further solutions. In the opposite direction the plane profile supplies equality, including the required constant cross-term sign at its circle maxima.
+
+The 24 maxima, 24 original regular tournament vectors, and 20 minimum coordinate directions are three distinct sets in the same six-dimensional cycle-space carrier. None needs identification with the four-dimensional 24-cell.
