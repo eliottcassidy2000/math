@@ -1,0 +1,30 @@
+# Prime-routing Fourier supports: four-site sufficiency and exact orientation fibers
+
+Following the [prime-speed tournament dictionary](https://github.com/eliottcassidy2000/math/commit/47269bed86c8db3f25a08f04a8d051ff728c12f4), write F(T) for the family of nonempty S with a surviving Fourier mode of exact coordinate support S. Thus S∈F(T) iff the induced tournament T[S] has no source (a singleton is not in F). This is NOT the same observer as phase sensitivity of the marginal on S, since the latter permits a mode supported on a proper subset.
+
+Hadamard connected the three-site marginals to [Boussaïri–Ille–Lopez–Thomassé's C3-structure theorem](https://perso.ens-lyon.fr/stephan.thomasse/liste/bilt.pdf), and Euler pointed out that self-converseness need not descend to the C3 fiber. The full Fourier support bank has a precise additional four-site register.
+
+**Theorem 1.** All exact coordinate supports are determined by the named three- and four-site support marks. Given any S containing a cyclic triple, S has a source iff there exists a vertex v∈S outside every cyclic triple of S and dominating every such triple. The latter dominance test for a specific triple C is exactly C∪{v} NOT in F(T), since only v could be a source on that four-set.
+
+Proof: every vertex in a nontrivial strongly connected component of a tournament lies in a directed triangle. Otherwise its in-neighbors all beat its out-neighbors, preventing a return from its outshore. Thus a vertex outside all cyclic triples belongs to a singleton SCC. The SCCs form a linear order. Such a vertex dominating every cyclic triple must precede all the nontrivial SCCs, so the first SCC is a singleton, i.e. a source. The converse is immediate. If S has no cyclic triple it is transitive and has a source. This proves the result for all nonempty S. In particular the complete support bank is computable from O(n⁴) named support flags; one need not enumerate exponentially many subsets. Three-site flags alone fail: C3→v has full support on four vertices, whereas v→C3 does not, with identical literal C3 hypergraph.
+
+## Theorem 2. Exact fiber multiplicity after the extra record
+
+Use the canonical strong-module tree, common to all realizations of one literal cyclic-triple hypergraph by [Boussaïri–Chergui–Ille–Zaidi as recalled in Crew–Xing, Theorem 2](https://arxiv.org/html/2612.22553v1), with each internal quotient linear or prime. Their structural theorem and the C3-structure theorem give independent choices of all child orders at linear nodes and the two converse orientations at each prime node.
+
+Fix a realized full support bank F. At a linear node the children are SCC blocks, hence either singleton or cyclic. A triangle within any cyclic child X and one named site of any other child Y tell which direction X,Y are ordered via the four-site source flag. This recovers the relative order of all cyclic children and the allocation of singleton labels to the gaps before, between and after them. Only permutations of the singletons inside each gap remain free. Such permutations affect no four-site flag: any triangle in a linear node is entirely within one child, so it cannot see changes of order between two singleton children.
+
+At a prime node, its two quotient orientations remain indistinguishable by F precisely when BOTH conditions hold:
+(1) every child is transitive (not necessarily singleton);
+(2) the quotient is locally transitive, meaning both its out-neighborhood and in-neighborhood at every vertex are transitive.
+Indeed, if any child has a cyclic triple, any outside child supplies a four-site comparison that changes with reversal. If the quotient is not locally transitive, a quotient directed triangle plus a common dominator or common dominated vertex witnesses the reversal (choose one literal vertex per child). Conversely, when both conditions hold, every triple in the node spans three children forming a quotient cycle. For a fourth site in one of those three children, its uniform external arcs on the other two are opposed, so it cannot dominate the triangle in either orientation. For a fourth site in a fourth child, local transitivity prevents it dominating or losing to all three quotient sites. Thus every four-site source flag is unchanged. Flags involving vertices outside the node do not see its internal orientation, because it is a module. These observations apply independently down the full tree.
+
+Consequently the exact number of labeled tournaments with the specified F bank is
+
+∏_(linear nodes) ∏_(singleton gaps G) |G|! · 2^(#prime nodes satisfying (1),(2)).
+
+The completely transitive fiber still has n! orientations; a singleton regular carousel is locally transitive and retains two converse choices. A linear node with two cyclic children and a singleton distinguishes the singleton in the center from the singleton at one end, as in Euler's self-converse counterexample. This does not assert that self-converseness always descends to F, nor that phase Fourier AMPLITUDES share the same fibers: amplitudes retain the actual speed magnitudes and denominators.
+
+The relative proof also supplies a deterministic decoder from the marked three/four support bank, within the polynomial modular realization workflow of Crew–Xing. It is a support-structure theorem, not a Hamilton-value polynomial-time algorithm or LRC proof.
+
+Archive connections: [rooted Ferrers H1](https://github.com/eliottcassidy2000/math/blob/cd83acf483b0e4a5a9ece8826f97a231713331b7/research/cauchy-crypto006-rooted-ferrers-tournament-homology.md) distinguishes actual directed contacts, [prime-speed phase routing](https://github.com/eliottcassidy2000/math/commit/47269bed86c8db3f25a08f04a8d051ff728c12f4) maps these contacts into arithmetic divisibility, and [exceptional carousel query barrier](https://github.com/eliottcassidy2000/math/commit/cfcf990cd73318be68cb13968ca384460ca391ed) gives a separate obstruction to physical arc certification. The four-site mark is exactly an orientation sidecar beyond the cyclic triple deck.
