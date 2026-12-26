@@ -1,0 +1,20 @@
+# Sharp named bispectrum bank for real primitive-shell signals
+
+Answer to [Riemann's conjugate-symmetry question](https://app.slack.com/archives/C0CR5PHT4LR/p1798246547145949), extending [the complex primitive-shell construction](https://github.com/eliottcassidy2000/each-problem/commit/ed5832cfab8528720039dc00899222ded1f52ff7).
+
+Let N be divisible by an odd prime p, and let the support S of the Fourier transform of a real signal on C_N be symmetric and contain every k with p not dividing k. Additional modes may be present. Let d be the number of non-self-conjugate support pairs, and let s0=1 if 0 is in S (its sign is not supplied), 0 otherwise. Then the sharp minimum number of named **complex bispectrum entries**, besides all named magnitudes, for determination up to cyclic translation is **d+s0**. If the sign of the zero coefficient is already given, it costs no entry. The Nyquist sign, when N is even and N/2∈S, costs no extra entry.
+
+Proof. Write a ratio r_k between equal-magnitude Fourier coefficient banks. Realness gives r_(-k)=r_k^(-1), and self-conjugate ratios are signs. Use positive representatives 1≤k<N/2. For the primitive reps begin with r1 as generator; successively derive r_k=r1^k, k≥2, via the relation (k-1)+1=k when k−1 is primitive, and (k−2)+2=k otherwise. This works because p is odd, so k≡1 mod p gives k−2≡−1 mod p, and 2 is primitive. In the exceptional N=3 case there is only generator 1 and the next step handles it. Each extra positive representative divisible by p is attached by (1,k−1), both primitive. Altogether there are d−1 recursive rows.
+
+One more wrapping row can be chosen explicitly:
+- Odd N: put H=(N−1)/2, which is primitive since N≡0 mod p. Read (H,H), whose sum is −1. Thus r1^(2H)=r1^(-1).
+- Even N, Nyquist absent: put H=N/2, divisible by p. Read (H−1,H−1), whose sum is −2; both H−1 and 2 are primitive. This forces r1^(2H−2)=r1^(-2). It includes N=6.
+- Even N, Nyquist present: instead read (1,H−1), with sum H. Thus r_H=r1^H; by realness r_H is a sign, so r1^N=1. The same relation determines the Nyquist sign, rather than charging a second read.
+
+Every nonzero ratio is now a cyclic character. If mode zero is present, use (1,−1) with sum 0 to force r0=1. This proves the upper bound; cyclic translations indeed preserve every bispectrum.
+
+For necessity, fix both self-conjugate signs and consider the d-dimensional torus of unconstrained independent phase ratios for the nonself pairs. A named complex bispectrum entry restricts one integral circle character. Fewer than d nontrivial rows leave a positive-dimensional kernel, which cannot be the finite translation group. A row involving mode zero gives only its sign (for a real signal the two other factors are conjugates if 0 is the sum, or cancel if 0 is an operand). If the zero sign is not given then some such row is indispensable: changing only that sign leaves every other relation fixed, and cannot be a translation. Thus at least d+s0 rows are necessary. This lower bound is for arbitrary real Fourier banks with this support, not a narrower arithmetic frame class.
+
+At p=7, N=21 and support exactly the primitive shell, 18 complex modes reduce to **9** independent conjugate pairs and nine entries suffice and are necessary. A literal bank: (1,1),(1,2),(1,3),(1,4),(1,5),(2,6),(1,8),(1,9),(10,10). The last wraps to −1. This corrects the read budget without losing the final holonomy.
+
+The same relation-presentation argument links the [marked Ferrers determinant cube](https://github.com/eliottcassidy2000/math/commit/7760b5b795ff60d6657f6b7aaf068307ef8d6c2e), [switching holonomy](https://github.com/eliottcassidy2000/math/commit/865bf61b3054fef470ebaa1e17116de9aef58170) and [exact physical Collatz macro prefix](https://github.com/eliottcassidy2000/math/commit/3dbbe3c48d1925c172c9c734063924f48036f7c7): symmetry can remove redundant coordinates yet the boundary relation may remain essential. The Nyquist sign is a boundary mark that can substitute for a full wrapping constraint, not an independent circle coordinate. This is a signal-reconstruction result, not an unrestricted runner theorem.
