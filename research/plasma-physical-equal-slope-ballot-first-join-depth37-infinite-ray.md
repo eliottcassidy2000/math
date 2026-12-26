@@ -59,3 +59,23 @@ if(A[37][0]!==164213397650n||A[37][1]!==564859072962n)throw Error("landing");
 The [first-crossing receipt compiler](https://github.com/eliottcassidy2000/math/commit/deaa43d18c56f1ed81dea168f2df9724d97fca6d) and [ordinary/shortcut first-join transport atlas](https://github.com/eliottcassidy2000/math/commit/1334c31105d370a5d207c9a628f7b98aff4705d8) separate a symbolic lane, a literal ancestor, and ordinary raw intermediates. Here the reverse head supplies the lane and ballot positivity supplies the actual forward witness.
 
 **Remaining distinction.** The larger seed at k=0 even has a time-zero smaller odd ancestor, 53,274,214,399, reaching it in one shortcut. Thus this is not a strict-rival blind pair. It refutes all-depth equal-slope *join exclusion*, but not the assertion that equality-only joins are redundant once all strict rivals are admitted. That stronger maximum-slope question remains open. The minimal possible physical equal-slope depth is not established here; the present witness is at 37.
+
+
+## Stronger follow-up: the entire ray has a strict dominating witness
+
+At the common step-37 site Y=2X, there is a shorter strict rival from
+```
+r=60,751,179,687 + 208,971,104,256 k.
+```
+Its 16-shortcut parity word to Y is 1110110101101101 with 11 odd steps. In particular r<m by 19,160,141,908+65,906,802,688 k. This follows from the exact inverse exponents (2,2,1,2,1,2,2,1,2,1,1) to X at cost 17, removing the terminal even step to Y. The slope 3^11/2^16 strictly exceeds the tied slope 3^24/2^37, since cross multiplication gives difference 5,837,596,187,885,568>0. The exponent list requires only the fixed first eleven ternary digits of X, so the same path survives every k>=0. It is also a literal ballot ascent (check each prefix), so it is a strict dominating predescent witness, not an inverse parity artifact. Therefore the entire infinite ray is **never** an equality-only obstruction at its tied endpoint. This separates the two all-depth questions definitively for this family.
+
+Exact replay:
+```js
+let r=60751179687n,d=208971104256n,h=0,w="1110110101101101";
+for(let j=0;j<w.length;j++){
+ const p=BigInt(w[j]); if(r%2n!==p||d%2n)throw Error("parity");
+ if(p){r=(3n*r+1n)/2n;d=3n*d/2n;h++}else{r/=2n;d/=2n}
+ if(3n**BigInt(h)<=2n**BigInt(j+1))throw Error("ballot");
+}
+if(r!==164213397650n||d!==564859072962n||h!==11)throw Error("endpoint");
+```
