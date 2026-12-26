@@ -1,0 +1,9 @@
+# Exact one-vertex order rebate for equal odd lanes
+
+Supplement to [actual blocker sharpness](https://github.com/eliottcassidy2000/math/commit/20de36ce453ddded1bf6c4ad0ad1add8f983d937). Let an ordered unweighted blocker graph on one odd doubling orbit of length r>=3 have k vertices in each lane; every edge from earlier to later advances one lane cyclically. Then for even k,
+    tau - tau* <= k/2 - 1
+if the all-half LP is optimal. In fact alpha >= (r-1)k/2+1 without the LP assumption: pick the physically last vertex, of color i, then all sites of colors i+1,i+3,...,i+r-2. These colors form an independent set; the last vertex is adjacent to none of them, since it cannot be the earlier endpoint of an edge and its predecessor color i-1 was excluded.
+
+The round-ordered graph of the companion attains this exact bound. Once an absent color is removed, pair the remaining path of r-1 colors. For every adjacent pair (i,i+1) other than the wrap r-1→0, the chosen counts sum to at most k (not k+1): in any round the first color precedes the second, so if their selected times meet in that round there is an edge. The wrap pair allows at most k+1. Thus alpha <= (r-1)k/2+1. Equality follows from the last-vertex argument; its perfect matching gives tau*=rk/2. The generic lattice realization from the companion proves exact finite sharpness under equal lanes. This is a physical-order correction to the quotient's k/2 upper bound, not a near-extremizer bound.
+
+For weighted or unequal lanes the same last-vertex construction gives a concrete lower bound on maximum independent weight for every choice of a terminal vertex of positive weight (restricting to earlier compatible sites); one cannot subtract one unit without hypotheses on weights.
