@@ -4,7 +4,7 @@ Fix two named apices a→b, an increasing transitive spine with contact letters 
 
 ## Three small evaluations decide the rail
 
-Collapse maximal consecutive fiber runs. If c_j counts the resulting Hamilton words with j occurrences of the mark, then H_t=Σ_j c_j j!S(t,j). Each run contains increasing spine vertices, so filling a collapsed word amounts to an onto assignment of the t sites to its j ordered runs. Runs can only be separated by apices: no exterior spine vertex can have both an incoming and an outgoing contact to the fiber. Thus j≤3. In particular,
+Collapse maximal consecutive fiber runs. If c_j counts the resulting Hamilton words with j occurrences of the mark, then H_t=Σ_j c_j j!S(t,j). Each run contains increasing spine vertices, so filling a collapsed word amounts to an onto assignment of the t sites to its j ordered runs. Each excursion between two runs must leave for a vertex after the mark and return from one before it if it uses only exterior spine vertices. That is impossible on the increasing spine, so each excursion uses at least one distinct apex. Thus j≤3. In particular,
 ```text
 c1 = H1,    c2 = (H2−H1)/2,    6c3 = H3−3H2+2H1.
 ```
