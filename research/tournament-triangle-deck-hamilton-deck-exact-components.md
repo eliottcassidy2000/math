@@ -24,3 +24,16 @@ For a transitive node v let r_v be its number of nonsingleton children and s_v t
 single-edge components. In a chosen component the size is the product of g! over all blocks of g singletons in the node gaps, and the graph is the product of their adjacent-transposition graphs.
 
 Checks: an empty triangle deck is the whole labeled transitive class and is connected via one permutohedron. A deck with one named cyclic triple and all other triples transitive has p=1 and root (r,s)=(1,n−3) when n>3. It gives 2·2^(n−3) components for that fixed triple, reproducing the order-three-path fiber count after summing over the choice of triple. An indecomposable whole tournament has exactly two deck realizations, itself and its converse, isolated under single flips.
+
+## Exhaustive finite check
+
+Enumerate every labeled orientation on orders 3 to 6, grouping by the bit word of named cyclic triples. For each group count its vertices and run breadth-first search under twin flips. For one representative of each group compute the Gallai tree directly: enumerate all intervals, discard intervals that overlap any interval without containment, take the maximal proper remaining intervals as children, and recurse. Test the two formulas for every group.
+
+| Order | Labeled boards | Deck fibers | Single-edge components |
+|---:|---:|---:|---:|
+| 3 | 8 | 2 | 3 |
+| 4 | 64 | 11 | 29 |
+| 5 | 1,024 | 208 | 555 |
+| 6 | 32,768 | 8,563 | 20,909 |
+
+Both counts matched in every fiber. The finite check concerns the component formulas; the identified-deck theorem is the all-order interval-reversal argument above.
