@@ -1,0 +1,8 @@
+order, mask, paths: 3 2 3
+order, mask, paths: 4 4 5
+order, mask, paths: 7 179 35
+All prescribed sign words for both centers, lengths 1 to 6: 252
+16384 clipped Fano blocks. Means: 343/32 25444352/2250423
+Periodic word, score 14, residues: [8, 4, 1, 1, 1, 2, 8]
+Odd starts 1 through 69. Accelerated steps to 1: 0 2 1 5 6 4 2 5 3 6 1 4 7 41 5 39 8 3 6 11 40 9 4 38 7 7 2 41 10 10 5 39 8 8 3
+214^49 < 2^78 * 71^49

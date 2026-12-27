@@ -1,0 +1,9 @@
+Class pairs meeting the three four-class sets, all transitive 558
+Paths [(4, 1590), (56, 6)]
+rank mod 71 221
+Six boards with transpositions, seven-cycles and more than 28 translations
+((1, 11), (2, 44), (4, 24), (12, 45), (16, 33)) class 0 target (0, 3, 0) words []
+((1, 39), (2, 44), (4, 24), (12, 21), (16, 33)) class 0 target (0, 3, 0) words []
+((2, 44), (4, 24), (11, 21), (16, 33), (39, 45)) class 0 target (0, 3, 0) words []
+((1, 11), (2, 44), (4, 24), (12, 21), (16, 33), (39, 45)) class 0 target (0, 3, 0) words [(-1, 0, 0, 0, 0, 1)]
+((1, 39), (2, 44), (4, 24), (11, 21), (12, 45), (16, 33)) class 9 target (1, 4, 5) words [(-1, -1, 0, 1, -1, 1)]

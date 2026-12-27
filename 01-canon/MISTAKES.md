@@ -4,6 +4,19 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-27 — Both directions of a Moore switch consume capacity
+
+**Corrected during the search.** The preliminary exterior-class price test
+counted at most 28 nonzero signs per pair after exchanging at most 28 slots
+in each direction. Opposite directions can be used by different leaves.
+Already a one-slot exchange can supply one positive and one negative sign
+on two leaves. For an outside class the absolute sum is at most twice the
+one-way exchange size. The 2,016 upper bound in the first test requires
+sizes at most 14. The [corrected proof and integer certificates](../05-knowledge/results/moore57_six_20261227/SUPPLY.md)
+exclude five maximal choices without that restriction. The other three
+require at least 392 changed quadruple locations by the second moments.
+The larger cases remain open.
+
 ## 2026-12-27 — Odd holes before the second seed
 
 **Corrected.** At `9582a9d51a3`, the examples in §§2 and 4 of the
