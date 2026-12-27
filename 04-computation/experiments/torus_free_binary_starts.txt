@@ -1,0 +1,13 @@
+Core and free-entry profiles (135, 21, 231, 45) (536, 94, 736, 144)
+Core and free-entry profiles (141, 21, 231, 45) (530, 90, 736, 144)
+Inputs 8,9,1000,1001 (midpoint,scale) [(27286, 78174), (28694, 82206), (3045066, 8721990), (2881306, 8252838)]
+All first Fano triples of width eight [(69, 119, 205, 131), (155, 193, 219, 189), (162, 187, 230, 193)]
+Ternary digit multiplicities [(0, 10), (1, 10), (2, 10)]
+Modulus, residues, surviving cofactors 1001 [4, 136, 158, 213, 246, 400, 466, 477, 521, 598, 631, 697] [31, 113, 3503, 4537, 121103]
+Modulus, residues, surviving cofactors 1729 [4, 213, 612, 631, 764, 1068, 1144, 1296, 1334, 1410, 1429, 1467] []
+Address, p, residue, 7p, two ports 1792 5507519 383 38552633 (141, 145) (54983, 106207)
+Address, p, residue, 7p, two ports 1708 5133503 479 35934521 (9, 11) (988803, 1228877)
+Address, p, residue, 7p, two ports 4495 12403583 863 86825081 (33, 37) (777455, 826609)
+Address, p, residue, 7p, two ports 536905 1547564549 581 10832951843 (1757, 3031) (1030861, 1488243)
+Fano parents [815582925, 1405883081, 2421227641] child 1547564549
+Synchronized ray, first p and 7p 333909888383 2337369218681

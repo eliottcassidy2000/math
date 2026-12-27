@@ -35,6 +35,10 @@ least five other than 7, or with $3^2$ using 63. This leaves just
 the proposed exceptions. The restriction to a prescribed step two
 is stronger than the original question.
 
+The [two-arc construction](torus-free-binary-starts.md) now escapes
+all the divisors of §6 at once while retaining the thirty choices
+of §2. The one-arc results here keep their original scope.
+
 ## 1. Preparing the difference before the height
 
 Use the [four registers and transfer formulas](torus-return-heights.md)
