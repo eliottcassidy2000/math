@@ -99,8 +99,7 @@ field and orbit-stabilizer. Cross-order accidental equality is
 possible only in the intersection of the relevant real fields;
 the full algebraic order labels therefore cannot be discarded.
 
-This gives a precise reconstruction analogue of the
-[fixed-lag finite frequency bank](https://github.com/eliottcassidy2000/math/commit/c3bc7a21):
+This gives a precise reconstruction analogue of finite frequency banks:
 the visible field degree controls how many independent read
 coordinates remain. The prime circulant adjacency case can have
 a single sufficient read because it lives in one irreducible
