@@ -1,0 +1,5 @@
+coarse tuples before choosing the maximum entry 1391
+support multiplicities [(1, 750), (2, 641)]
+exclusions [('contacts', 3017), ('incidence', 1857), ('remaining mass', 9035), ('row', 121069), ('signed sum', 7973), ('tie', 784), ('two largest', 106817), ('width', 13497)]
+survivors 0 []
+nonbinary score at least 171518
