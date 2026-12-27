@@ -1,0 +1,5 @@
+224, rejected after first bounds [('incidence', 901), ('partners', 5192306), ('squared norm', 2032)]
+surviving parameter tuples 0
+226, first unexcluded numerical tuple h,s,r,V,q,u (95, 7, 1, 44, 13, 35)
+score of a completion 154336
+nonbinary score at least 170382
