@@ -1,0 +1,38 @@
+weights (4, 1) representatives 3 separators 3
+weights (3, 2) representatives 3 separators 3
+weights (3, 1, 1) representatives 86 separators 86
+weights (1, 2, 2) representatives 86 separators 86
+progress 2000 2000
+weights (2, 1, 1, 1) representatives 2885 separators 2885
+progress 2000 2000
+progress 4000 4000
+progress 6000 6000
+progress 8000 8000
+progress 10000 10000
+progress 12000 12000
+progress 14000 14000
+progress 16000 16000
+candidate (1, 1, 1, 1, 1) [ 0 12 24 36 84]
+candidate (1, 1, 1, 1, 1) [ 0 12 24 50 86]
+candidate (1, 1, 1, 1, 1) [ 0 12 25 48 75]
+candidate (1, 1, 1, 1, 1) [  0  12  29  36 115]
+candidate (1, 1, 1, 1, 1) [ 0 12 29 58 75]
+candidate (1, 1, 1, 1, 1) [ 0 16 32 37 53]
+candidate (1, 1, 1, 1, 1) [ 0 16 32 37 58]
+candidate (1, 1, 1, 1, 1) [ 0 16 32 37 74]
+candidate (1, 1, 1, 1, 1) [ 0 16 32 37 79]
+candidate (1, 1, 1, 1, 1) [ 0 16 32 53 58]
+candidate (1, 1, 1, 1, 1) [ 0 16 32 53 79]
+weights (1, 1, 1, 1, 1) representatives 16691 separators 16680
+0,12,24,36,84 variance 6 rows 2970
+0,12,24,50,86 variance 5 rows 2970
+0,12,25,48,75 variance 7 rows 2970
+0,12,29,36,115 variance 3 rows 2970
+0,12,29,58,75 variance 5 rows 2970
+0,16,32,37,53 variance 0 rows 270
+0,16,32,37,58 variance 0 rows 270
+0,16,32,37,74 variance 0 rows 270
+0,16,32,37,79 variance 0 rows 270
+0,16,32,53,58 variance 0 rows 270
+0,16,32,53,79 variance 0 rows 270
+ordered alignments 145200 pair cover 174
