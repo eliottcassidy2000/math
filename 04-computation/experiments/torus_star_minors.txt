@@ -1,0 +1,9 @@
+1 binary matrices 2 all shore cuts and transitive probes OK
+2 binary matrices 16 all shore cuts and transitive probes OK
+3 binary matrices 512 all shore cuts and transitive probes OK
+1 tournaments 1 all shore cuts and return degrees OK
+2 tournaments 2 all shore cuts and return degrees OK
+3 tournaments 8 all shore cuts and return degrees OK
+4 tournaments 64 all shore cuts and return degrees OK
+7 exterior [361, 294, 60] gain/2 14401 - 14400 = 1
+8 exterior [779, 637, 130] gain/2 31199 - 31200 = -1
