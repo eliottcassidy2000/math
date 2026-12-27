@@ -53,3 +53,20 @@ for(const a of [-.49,-.45,-.375,-.25,-.125,-.01])for(let m=1;m<=16;m++){
 }
 if(reads!==96096)throw Error(reads);
 ```
+
+## Exact finite energy equilibrium: beta-binomial, not just a scaled beta limit
+
+For h=a+1/2 in (0,1/2), the unique maximizing mass vector on {0,...,m} for the Gamma distance kernel is
+```
+u_j = binom(m,j) (h)_j (h)_(m−j) / (2h)_m.
+```
+In particular all its coefficients are strictly positive. At h=0 with m≥1 the limiting vector consists of the two endpoint masses 1/2. These are mass coordinates of a spectral factor, NOT the signed quadrature weights in the moment representation.
+
+To prove the claim, put y=cos(θ/2), so t=1−y². The even/odd decomposition of orthogonality for the Gegenbauer weight (1−y²)^(h−1/2) shows that C_m^h(y)/C_m^h(1)=Y(1−2t) on 0≤θ≤π: in the even case the substitution gives exponent −1/2 on 1−t; in the odd case dividing off y and testing odd polynomials adds y², giving exponent +1/2. The [Gegenbauer generating function](https://dlmf.nist.gov/18.12) factors as (1−z exp(iθ/2))^(−h)(1−z exp(−iθ/2))^(−h). Taking its z^m coefficient and using C_m^h(1)=(2h)_m/m! gives
+```
+p_*(sin²(θ/2)) = 2 |Σ u_j exp(ijθ)|² − 1.
+```
+
+For completeness let d_k=(1/π)∫_0^π (1−cos kθ) sin(θ/2)^(−1−s)dθ with s=−2a. Conditional strict negative definiteness on the grid follows by integrating minus the squared Fourier polynomial of a zero-sum real vector; a nonzero polynomial cannot vanish on the whole interval. For every grid probability v, the polynomial 2|Σ v_j exp(ijθ)|²−1 is admissible and has −L_n value −F+2Σ v_iv_j d_|i−j|. The explicit u attains the sharp dual bound, hence is the unique maximizing grid probability. Since u is all-positive, its potential is constant by the first variation; subtracting u times the mass then proves optimality even among signed or complex mass-one grid vectors, using the Hermitian version of strict conditional negative definiteness. The ground case follows by the limit or directly from linear distance.
+
+As a local check of the kernel, its second differences equal (4/π)c_k, where c_k=∫_0^π sin(θ/2)^(2h) cos(kθ)dθ. Integrate the derivative of sin(θ/2)^(2h+1) against cos((k+1/2)θ): both boundary terms vanish and the product identities give c_(k+1)=(k−h)c_k/(k+h+1). Consequently c_k<0 for k≥1 at h>0. This is an explicit concavity recurrence compatible with the equilibrium, independent of the quadrature proof.
