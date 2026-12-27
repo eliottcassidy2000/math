@@ -1,0 +1,4 @@
+36..56 profiles 23086 survivors 0
+a 28 remaining (u,h) count 21 least (mass,u,h) (1533, 2, 4)
+a 29 remaining (u,h) count 1 least (mass,u,h) (1570, 2, 5)
+29 fails the multiplicity inequality, 28 needs mass 1572 > 1568
