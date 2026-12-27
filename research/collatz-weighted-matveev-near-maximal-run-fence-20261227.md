@@ -57,3 +57,25 @@ Suppose h−a≤(r log₂3−δ)k and h=O(k). If A=max(1,ln(eu),ln(dv))=o(k), th
 * [S242 cofactor boundary](https://github.com/eliottcassidy2000/abstract-structures/commit/3a92fbb77cccf1104fdd75b13aee5378d1eda5c8) separates cofactor from raw observable in an unrelated tournament setting; this is a structural analogy, not a shared theorem. [Named algebraic registers](https://github.com/eliottcassidy2000/abstract-structures/commit/72697d3f8f37d3ae1b8ce25af59508b2f996bf94) similarly keeps marked multiplicative data.
 
 All the inequalities above are effective but the universal numerical constants are enormous. This does not exclude large-cofactor runs, arbitrary long variable motifs, nor generic Collatz orbit profiles. The next test is to force entry into one of these strongly contractive adjacent-run families without conditioning on the actual cofactors.
+
+## 5. Reduced rational height and an integrated all-orbit rarity law
+
+The preceding bound improves further without any small individual cofactor hypothesis. Put g=gcd(u,v) and A=max(1,ln(u/g),ln(v/g)), the actual height used by Matveev for u/v. The exact identity implies g divides 2^h−1. Also
+
+    T ln2=L ln3+ln(u/v)−ln(1−d)≤L ln3 + A + ln2,
+
+with d as in §1. Hence the same (★) holds with this smaller A, while the left side retains the FULL ln v. In particular put X=ln(x+1). L ln3≤βX, β=log₂3, and along any consecutive-run pair
+
+    X_next ≤ β X,   X_next ≤ C A ln(e[2+X/A])
+
+for an effective universal C (e.g. C=2^40 suffices after absorbing ln2 and the fixed factor β+1 inside the logarithm). The first bound follows simply because y+1≤3^L u and β≥1. The second follows from (★), A≥1, and β<2. These bounds are exact, with no asymptotic dependence on u,v. Thus low reduced-ratio height relative to X forces contraction even when each individual cofactor is large. Conversely if X_next≥θX for any fixed θ>0, then A≥c_θ X, by monotonicity and z ln(1/z)→0.
+
+For a nonperiodic positive orbit set a_j=A_j/X_j and S(a)=max(0,ln[β/(C a ln(e(2+1/a)))]). At every step
+
+    ln X_(j+1)−ln X_j ≤ ln β−S(a_j).
+
+All integer states of a nonperiodic orbit are distinct, so X_j→∞. Summing and taking limsup gives the exact integrated rarity inequality
+
+    limsup_(N→∞) (1/N) Σ_(j<N) S(a_j) ≤ ln β.
+
+This controls a whole range of cofactor-ratio severities simultaneously; for any ε with S(ε)>0 the upper density of transitions a_j≤ε is at most ln β/S(ε). In particular any subfamily with a_j tending to zero has zero upper density among run transitions. This is log-log height accounting, not a bound on unweighted odd-step time density. It extends the adjacent-small-individual-cofactor frequency test but still provides no unrestricted lower bound on how often such low reduced heights occur.
