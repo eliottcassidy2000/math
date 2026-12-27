@@ -1,0 +1,10 @@
+Direct binary counts on the diagonal, one and two free orbits: 6 43 8356
+Odd labels in open square cells 1 through 100: 5050
+Primitive split, first hundred: [3, 5, 7, 11, 13, 17, 19, 23, 27, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
+Primitive Gaussian, first hundred: [5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97]
+Full Gaussian extras: [45]
+Eighth turns at 1025: [(5, 45), (23, 39), (31, 33)]
+Five-site H histogram and reversal orbits: [(1, 4), (3, 2), (5, 4), (9, 2), (13, 2), (15, 2)] [(1, 3), (3, 1), (5, 2), (9, 1), (13, 2), (15, 1)]
+Order, packets, total Hamiltonian paths, residue: 5 [1] 104 8
+Order, packets, total Hamiltonian paths, residue: 7 [1] 104 8
+Order, packets, total Hamiltonian paths, residue: 7 [1, 2] 11008 0

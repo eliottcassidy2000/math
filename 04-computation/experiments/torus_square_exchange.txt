@@ -1,0 +1,10 @@
+Unordered subdivisions, L=4,...,4096 dyadic: 1864131 reciprocal triangles: 435974 one integral shape per L
+Marked mixtures, 2 through 64 cells: sharp gap and equality verified
+Order 64 mod 512, sectors 2,4,rest and total: [304, 408, 0, 200]
+Valuation of the unnormalized count: 35
+All odd cycle partitions, even orders 4 through 64: parity verified
+Two-cycle valuations d=1..15 and Mersenne specialization d=5..15 verified
+Reciprocal-triangle restricted parity d=2..15: 01000100101100
+Order 64 admissible odd offsets: [1, 3, 5, 7]
+Scores at (32,32,64) and (31,33,64): 2 2050/1023
+Cycle edit verified; no uniqueness search
