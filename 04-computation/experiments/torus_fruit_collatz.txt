@@ -1,0 +1,9 @@
+Odd n 3..1201, direct floors through 151. Pairs, positive, integral scores: 180300 33392 600
+All four rays and the odd tables at magnitudes 1..4096 passed
+n, m-, m+, sign, Q, opposite-step output: 2 7 9 -1 1 4
+n, m-, m+, sign, Q, opposite-step output: 4 15 17 1 3 8
+n, m-, m+, sign, Q, opposite-step output: 8 31 33 -1 5 16
+n, m-, m+, sign, Q, opposite-step output: 16 63 65 1 11 32
+n, m-, m+, sign, Q, opposite-step output: 32 127 129 -1 21 64
+n, m-, m+, sign, Q, opposite-step output: 64 255 257 1 43 128
+Dyadic corners b=2..128 and staircase at x=1..4096 passed

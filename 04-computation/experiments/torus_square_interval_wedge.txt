@@ -1,0 +1,4 @@
+Degree cosine fixed point bracket and 1.000026 via rational bounds
+Square cells n=2..512, all nonempty reduced half-classes mod 24: 8004
+Rows, positive ranks, positive ranks without primes, prime entries: 87467 7971 612 23077
+Fourth moment constant < 0.00234, exact sign tests through degree four
