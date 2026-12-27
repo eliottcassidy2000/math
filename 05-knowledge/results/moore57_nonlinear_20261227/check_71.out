@@ -5,3 +5,4 @@
 2499 cases through 91 least excess 307/16 at h,s 91 48
 2590 cases through 92 least excess -1905/16 at h,s 92 53
 3 branches: roots 29,49 of order 35, 5040 nonzero waves
+single and double hits: 2238 or 2205, failures >= 2136 across >= 39 branches

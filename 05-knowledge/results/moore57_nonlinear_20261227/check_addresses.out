@@ -1,0 +1,12 @@
+rotation {2: 8, 4: 2, 6: 6, 8: 4} reflection {2: 8, 4: 4, 6: 6, 8: 2}
+0 3 half power 0 ghost tail period entry min peak 3 2 2 1 8
+1 5 half power 4 ghost tail period entry min peak 0 5 5 5 20
+2 17 half power 16 ghost tail period entry min peak 0 18 17 17 272
+3 257 half power 256 ghost tail period entry min peak 76 18 122 17 33212
+4 65537 half power 65536 ghost tail period entry min peak 221 18 122 17 326886032
+5 4294967297 half power 10324303 ghost tail period entry min peak 504 18 74 17 21107058088640492
+Hamiltonian paths
+15 8 1 15 10 6 3 13 12 4 5 11 14 2 7 9
+23 2 23 13 12 4 21 15 10 6 19 17 8 1 3 22 14 11 5 20 16 9 7 18
+moment 2 partial through 5 > 1/10000
+moment 4 partial through 5 > 1/10000

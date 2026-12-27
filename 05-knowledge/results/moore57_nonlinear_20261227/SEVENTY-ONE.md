@@ -26,9 +26,30 @@ Take $S$ to be three branches of leaves. The induced graph is 2-regular. Each co
 $$
  z_{j+1}=7z_j-z_{j-1},\qquad z_j=a\,29^j+b\,49^j .
 $$
-Indeed 29 and 49 are the two reciprocal roots of $X^2-7X+1$ modulo 71. Both have order 35 (raise to powers 5, 7 and 35). Hence a nonzero component requires $35\mid m$, forcing $m=35$. There is room for only one such component. On each branch of that component each value occurs at most twice. The parameter $u=29^j$ runs over the subgroup of order 35 once in that branch since $\gcd(3,35)=1$, and $au+b/u=c$ is a nonzero polynomial equation of degree at most two after clearing $u$.
+Indeed 29 and 49 are the two reciprocal roots of $X^2-7X+1$ modulo 71. Both have order 35 (raise to powers 5, 7 and 35). The link to the Fibonacci step is exact at the level of these two roots as well. In the quotient,
+$$
+ 29=3D^2,\qquad 29^7=D,\qquad (29^3)^7=D^3=5 .
+$$
+Indeed $3^7=57=D^2$ and $D^5=1$. Thus each circuit through three branches advances the first mode by $29^3$, and seven such circuits advance it by the inverse of $57$. The reverse mode inverts all these multipliers. This refers to solutions of the recurrence on the three branches before imposing the exterior equations.
+
+Hence a nonzero component requires $35\mid m$, forcing $m=35$. There is room for only one such component. On each branch of that component each value occurs at most twice. The parameter $u=29^j$ runs over the subgroup of order 35 once in that branch since $\gcd(3,35)=1$, and $au+b/u=c$ is a nonzero polynomial equation of degree at most two after clearing $u$.
 
 Choose a leaf with nonzero value $c$. Follow its edge into each of the 54 outside branches. At the target the contributions from the three marked branches must sum to zero. If just one other nonzero leaf contributes, its value is $-c$. There are at most four such partners on the other two marked branches together. No partner can occur twice since that would give a 4-cycle. Therefore at least $2\cdot54-4=104$ distinct partners are needed. Only $2\cdot35=70$ are available. This proves surjectivity and the dimension count.
+
+## How many outside equations fail?
+
+**PROVED conditional on the presence of the 105-cycle.** Start with any nonzero solution of the 7-recurrence on the three selected branches, extended by zero elsewhere. At least **2,136 exterior leaf equations in at least 39 distinct branches** must fail. In particular, retaining any 16 of the 54 exterior branches suffices to detect every such wave.
+
+Write $H=\langle 29\rangle$. Each branch sees the same multiset $au+b/u$ on $H$. For distinct $u,v$, equality of values requires $uv=b/a$ and opposite values require $uv=-b/a$ since $-1\notin H$. With both coefficients nonzero these two possibilities exclude each other. If $-b/a\in H$, then squaring permutes $H$, giving one zero and exactly one opposite for every nonzero term. Otherwise there are no zeros and no opposite pairs. With only one nonzero coefficient there are again no zeros or opposites. Let $w$ denote the number of active slots per branch, respectively 34 or 35.
+
+Let $n_j$ count exterior leaves hit by precisely $j$ active slots. Then
+$$
+ n_1+n_2=\sum_j\left(j-\binom j2\right)n_j
+       =162w-3w^2+6(2w-35).
+$$
+Indeed each pair of marked branches has $w^2$ active pairs. Exactly $2w-35$ are joined directly and the same number meet via the third marked branch. These two bijections on the 35 slots are shifts by one and two places along the cycle, in suitable directions. With a zero, its occurrences are separated by 35 steps, so neither shift matches zeros. Every remaining pair meets at exactly one exterior leaf by the sharp route property. This proves the pair count even when the intermediate slot on the third branch has value zero.
+
+For $w=35$ all $2,205$ single and double hits fail. For $w=34$ there are 2,238 such hits, with at most $3\cdot34=102$ cancellable opposite pairs. Triple hits were left completely unrestricted. The branch count follows from $38\cdot56<2136$.
 
 **Application to changes of coordinates.** Give each of three branches a marked zero slot, split the other 55 as desired into five elevens, and prescribe on each eleven the residues from a chosen functional on the Fibonacci quotient, in any order. Even incompatible choices on the three branches can be interpolated by this linear test. The eigenvector produced need not carry the partitions on subsequent branches. [Actual transport of the partitions](TRANSITIONS.md) meets an obstruction. This is where the condition on whole permutations matters.
 

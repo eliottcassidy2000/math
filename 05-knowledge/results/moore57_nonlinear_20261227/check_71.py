@@ -39,4 +39,12 @@ if __name__ == '__main__':
                 continue
             seq = [(x*pow(29,k,71)+y*pow(49,k,71))%71 for k in range(35)]
             assert max(seq.count(v) for v in set(seq)) <= 2
+            w = 35-seq.count(0)
+            assert w in (34,35)
+            assert sum(seq.count(-v%71) for v in seq if v) == (34 if w==34 else 0)
+            hits = 162*w-3*w*w+6*(2*w-35)
+            assert hits == (2238 if w==34 else 2205)
     print("3 branches: roots 29,49 of order 35, 5040 nonzero waves")
+    assert (3*57%71, pow(29,7,71), pow(29,21,71)) == (29,25,5)
+    assert 2136 == 2238-3*34 and 38*56 < 2136 <= 39*56
+    print("single and double hits: 2238 or 2205, failures >= 2136 across >= 39 branches")
