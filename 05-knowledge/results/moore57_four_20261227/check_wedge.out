@@ -1,0 +1,5 @@
+all ordered spine words, 0 through 5 unmarked sites: 321
+x=1, y=8, prefix and suffix: 1000 0 corners: (25, 27, 33, 35)
+odd joint parity up to 100: 30 extras: [9, 25, 27, 49, 81]
+prime split (diamond, circle): [2, 3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83] [5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97]
+up to 65535 joint parity marks: 6620 primes: 6542

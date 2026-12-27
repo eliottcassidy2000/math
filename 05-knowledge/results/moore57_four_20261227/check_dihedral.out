@@ -1,0 +1,5 @@
+Fermat orbit lengths 2,4,8,16,32,64 and both address rotations passed.
+Transfer for orders 2..128: zero on [2, 3, 4, 6] one nonzero level at {8: -8, 12: -12}
+Affine label constraints and transitivity for 2..128 passed.
+At p=15031 all 240 nonconstant maps have distinct nonzero coefficients.
+Both norm formulas give the exact 30 and 60 element root orbits modulo p.

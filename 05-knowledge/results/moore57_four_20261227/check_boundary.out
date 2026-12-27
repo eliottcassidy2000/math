@@ -1,0 +1,5 @@
+Hamiltonian paths and multiplicities [(1, 120), (3, 120), (5, 240), (9, 240), (11, 120), (13, 120), (15, 64)]
+norm 1025 [(31, 8), (32, 1)]
+r, second point, reciprocal triangle 8 (7, 4) False
+r, second point, reciprocal triangle 32 (31, 8) False
+r, second point, reciprocal triangle 128 (127, 16) True
