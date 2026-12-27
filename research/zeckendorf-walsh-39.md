@@ -180,7 +180,7 @@ zero and seven opposite pairs. An odd sign on the nonzero classes
 selects one of each pair, hence a circulant tournament by
 [LEM-004](../01-canon/theorems/LEM-004-tournaments-are-odd-functions.md).
 There are $2^7$ such choices on labelled differences. For any odd
-$t=2r+1$, write $x=r+1$ and $T_x=x(x+1)/2$. In a set of $r$ ordinary
+$t=2r+1\ge3$, write $x=r+1$ and $T_x=x(x+1)/2$. In a set of $r$ ordinary
 names and two marked names, the pairs avoiding both marks number
 $T_{x-2}$ and the pairs meeting a mark number $1+2r=t$.
 Consequently

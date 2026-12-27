@@ -302,6 +302,15 @@ frequency group and applying Cauchy–Schwarz. The chart keeps
 only the syndrome, so it cannot reconstruct the two original
 digits or their arithmetic carries.
 
+For a second reading of the same table, the
+[ordered valuations at start two](zeckendorf-walsh-39.md#4-an-ordered-reading-at-consecutive-integers)
+and four line families recover its symmetric part over the rationals.
+All seven comparisons are then determined. The nine undetected directions
+are skew and disappear from every quadratic sign comparison. The
+[projective frame calculation](zeckendorf-knight-frames.md#4-the-two-and-three-independent-constraints)
+describes the separate integral obstruction for signed knight moves.
+Neither reconstruction bounds the observed signs on actual words.
+
 The three-bit Rule 90 boundary is
 $P(x,y,z)=(x,x\oplus y,x\oplus z)$ in low-first order.
 On syndromes it simply permutes frequencies by $P^\top$ and
