@@ -1,0 +1,8 @@
+Rectangular sign normalization h=72..91
+Real null vector cost at least 6160 budget 3003
+h 91 cases 32536
+half least excess 189 at f s m 1 1 1
+paired least excess 57/4 at f s m 91 82 3
+h 92 cases 33178
+half least excess 64 at f s m 1 1 1
+paired least excess -811/4 at f s m 92 82 3
