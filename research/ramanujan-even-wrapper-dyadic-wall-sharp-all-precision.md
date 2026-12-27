@@ -73,3 +73,36 @@ return {b,M,result}}
 - [Reflected tiling information law](https://github.com/eliottcassidy2000/math/commit/3aeb5edf0aa533ec6b349db91a2c0c5357431c92) describes a probability law for reflected paths, whereas this is a pointwise ordinary-H residue realization.
 
 No unrestricted Chan–Pak, nontrivial ordinary count coverage within intervals, or prime infinitude follows.
+
+## 6. Improvement: logarithmic padding, two seeds, common order O(b 2^b)
+
+It is unnecessary to make the odd-sample multiplier **exactly** the identity. Choose initial pad L0=2 ceil(b/4) (even and at least b/2); after each two-flag block choose L=4 ceil((ceil(b/2)+2)/4)-2 (at least b/2 and L+2 divisible by 4). Thus even values are killed mod 2^b at each boundary, but the odd-sample operator is now
+    T'=R(I+E), R(q)=q^(2L+4), D=R-1, Delta=T'-I=D+R E.
+Since 2L+4 is a multiple of 8, D is uniformly divisible by 32 on odd q. Delta increases uniform divisibility by at least one. For any even integer polynomial F with v2(E F(1))=4, Delta F(1)=E F(1) (R(1)=1), and Delta²F is uniformly divisible by 64:
+- D²F divisible by 1024;
+- D R E F divisible by 32*16;
+- R E D F divisible by 64 because E gains at least one;
+- R E R E F = R E² F + R E D E F, divisible by 256 by the preceding E² estimate and the D and E factors.
+
+Consequently Delta^j F is divisible by 2^(j+4) for j≥2. As before, for d0>0 with s=v2(d0), every term beyond the linear one in the binomial expansion has valuation ≥s-v2(j)+j+4≥s+5. Applying earlier iterates to the linear term changes it only by the more divisible Delta² F. Thus
+    v2( (T'^(t+d0)F)(1)-(T'^t F)(1) )=4+v2(d0).
+This is the same exact isometry with only O(b) physical padding, not O(2^b).
+
+Use the simpler two seeds 0 and 010. Before padding their (F(1),F(3)) are (1,9) and (5,1053): for 010 the polynomial is q^6+4q^4. Both E F(1)=2(F(3)-F(1)) have valuation 4. Multiplication by q^(2L0) does not alter F(1) and preserves F(3) modulo 16 since L0 is even; hence the padded seed still has valuation exactly 4. Each sequence of 2^(b-4) iterates covers its entire allowed mod16 class. Append unflagged outer pairs to any shorter board, which leaves H unchanged, to put both families at a common order. The number of mate pairs needed is at most
+    3+L0+(2^(b-4)-1)(L+2)=O(b 2^b).
+This improves the initial O(4^b) construction for all precisions. The unpadded repeated-flag search [finite replay through 2^19](https://github.com/eliottcassidy2000/each-problem/commit/c6d66459c7ec2b5d60edaa65636e91df07e57e56) suggests a further O(2^b) order without padding, but does not prove the eventual lift; the current logarithmic-padding theorem is unconditional.
+
+Replay of the short block, checking both full seed orbits and comparing the first block against literal U,V:
+- b=5: initial pad 4, repeat pad 6, attained 2+2 residues, common bound 15 pairs.
+- b=6: initial pad 4, repeat pad 6, attained 4+4 residues, common bound 31 pairs.
+- b=7: initial pad 4, repeat pad 6, attained 8+8 residues, common bound 63 pairs.
+- b=8: initial pad 4, repeat pad 6, attained 16+16 residues, common bound 127 pairs.
+- b=9: initial pad 6, repeat pad 6, attained 32+32 residues, common bound 257 pairs.
+- b=10: initial pad 6, repeat pad 6, attained 64+64 residues, common bound 513 pairs.
+- b=11: initial pad 6, repeat pad 6, attained 128+128 residues, common bound 1025 pairs.
+- b=12: initial pad 6, repeat pad 6, attained 256+256 residues, common bound 2049 pairs.
+- b=13: initial pad 8, repeat pad 10, attained 512+512 residues, common bound 6143 pairs.
+
+```js
+function lift(b){let M=2**b,N=M/2,mod=x=>((x%M)+M)%M, L0=2*Math.ceil(b/4),L=4*Math.ceil((Math.ceil(b/2)+2)/4)-2;function inv(q){let a=q,x=1,r=M,y=0;while(r){let t=Math.floor(a/r);[a,r]=[r,a-t*r];[x,y]=[y,x-t*y]}return mod(x)}function pow(q,a){let x=1;while(a){if(a&1)x=mod(x*q);q=mod(q*q);a>>=1}return x}let iq=Array.from({length:N},(_,i)=>mod(inv(2*i+1)**3)),R=Array.from({length:N},(_,i)=>pow(2*i+1,2*L+4));let ret=[];for(let [word,target] of [[[0],1],[[0,1,0],5]]){let a=Array(M).fill(1);for(let flag of word)a=a.map((z,q)=>mod(q*q*z+flag*q*(a[(q+1)%M]-a[(q+M-1)%M])));a=a.map((z,q)=>mod(z*pow(q,2*L0)));let f=a.filter((_,i)=>i%2),h=new Set();function step(f){return f.map((z,i)=>{let q=2*i+1;return mod(R[i]*mod(z+iq[i]*mod((q+1)*(f[(i+1)%N]-z)+(q-1)*(f[(i+N-1)%N]-z))))})}let next=step(f);for(let c=0;c<2;c++)a=a.map((z,q)=>mod(q*q*z+q*(a[(q+1)%M]-a[(q+M-1)%M])));a=a.map((z,q)=>mod(z*pow(q,2*L)));for(let i=0;i<N;i++)if(a[2*i]||a[2*i+1]!==next[i])throw Error('literal');for(let t=0;t<M/16;t++){if(f[0]%16!==target||h.has(f[0]))throw Error('bad lift');h.add(f[0]);f=step(f)}ret.push(h.size)}return {b,L0,L,ret,pairBound:3+L0+(M/16-1)*(L+2)}}
+```
