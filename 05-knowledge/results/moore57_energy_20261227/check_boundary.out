@@ -1,0 +1,8 @@
+scalar halfway 3977 8 1
+29 holes, orbit sizes and counts 48 [(2, 8), (4, 8)]
+fixed by reverse, complement, product 0 0 16
+hole multiplicity, number of projected pairs [(1, 40), (2, 4)]
+42 (1143, 3291) reverse at 42 (3213, 4146) open, closed 3 0 first word 100001000101000100100010100000101010010101
+42 (3213, 4146) reverse at 42 (1143, 3291) open, closed 3 0 first word 100001010000101010001001001000100001010101
+43 (1143, 3291) reverse at 42 (3213, 4146) open, closed 12 9 first word 0100001000101000100100010100000101010010101
+43 (3213, 4146) reverse at 42 (1143, 3291) open, closed 20 10 first word 0100001010000101010001001001000100001010101

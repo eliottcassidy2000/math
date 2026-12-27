@@ -1,0 +1,58 @@
+strong,self-converse [((False, False), 18), ((False, True), 3), ((True, False), 26), ((True, True), 9)]
+H, c1, c2, multiplicity, least representative, carried H
+1 0 0 1 0 1
+3 1 0 4 2 1
+5 2 0 3 4 3
+9 2 1 1 87 5
+9 4 0 4 8 5
+11 5 0 2 12 5
+13 6 0 2 73 7
+15 7 0 6 18 7
+17 6 1 1 83 9
+17 8 0 1 16 9
+19 9 0 2 20 9
+23 9 1 2 81 11
+23 11 0 2 24 11
+25 12 0 2 89 13
+27 11 1 2 80 13
+29 10 2 1 153 15
+29 12 1 3 154 15
+31 13 1 2 146 15
+33 12 2 1 145 17
+33 14 1 2 156 17
+33 16 0 2 88 17
+37 14 2 3 144 19
+37 16 1 2 148 19
+41 16 2 1 280 21
+43 19 1 2 344 21
+45 14 4 1 408 23
+45 20 1 1 1332 23
+H,Z,marked signatures 19 27 27
+R outputs missing at six [3, 10]
+carry ambiguity 3 (1221, 40)
+((1, 0, 0), (1, 12, 2), (1, 16, 1)) (1, 28, 195, 44, 2) (1, 209, 44, 2) 16
+((1, 1, 0), (1, 5, 0), (1, 14, 2)) (1, 20, 91, 82, 10) (1, 101, 82, 10) 13
+same class [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 77504
+same H [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 4, 5, 5, 5, 6] 73480
+same Z [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 6] 74924
+same carry [2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 7, 8] 71132
+same Z multiplicity [6, 8, 9, 9, 24] 57352
+strong [21, 35] 36708
+self converse [12, 44] 26388
+H>=9 [8, 48] 19152
+fixed by converse among the 48 large heights 10
+multiplicities of formal output with H=7,21 Counter({7: 8, 21: 3})
+29-hole orbits plus neutral [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 8] 73000
+orbit size only [8, 16, 32] 44688
+converse orbits [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 76316
+forbidden output [3, 8, 45] 25935
+forbidden vs allowed [11, 45] 24738
+signature and converse fixed [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6] 75248
+1 different products and signatures 27 27
+2 different products and signatures 377 377
+Ferrers cut [13, 21, 22] 50993
+star Z 83552
+star converse fixed 29568
+star carry possible 27720
+star hole orbits 81536
+star Ferrers cut 57176
