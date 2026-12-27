@@ -13,7 +13,7 @@ Use the strict two-parent convention of [Session 259](../session259_arithmetic_g
 | Use $b$ again | $a+2b$ | $ab^2$ |
 | Both orders of the two further steps | $2(a+b)$ | $(ab)^2$ |
 
-Only the two displayed paths are compared. At $(2,3)$ the two columns give $5,7,8,10$ and $6,12,18,36$. The last equalities are legitimate even when doubling or squaring a child directly would repeat a parent. In particular $36=2\cdot18=3\cdot12$. The product shadow contains $6\to18$ but this does not by itself identify the other factor. [The graph conventions and the doubling exception](QUARTET.md#which-arrows-reverse) matter here.
+Only the two displayed paths are compared. At $(2,3)$ the two columns give $5,7,8,10$ and $6,12,18,36$. The last equalities are legitimate even when doubling or squaring a child directly would repeat a parent. In particular $36=2\cdot18=3\cdot12$. The product shadow contains $6\to18$ and the quotient identifies the other factor 3. A static arc alone does not certify that 3 is available at a given round. [The graph conventions and the doubling exception](QUARTET.md#which-arrows-reverse) matter here.
 
 ## A whole interval of reversals
 
