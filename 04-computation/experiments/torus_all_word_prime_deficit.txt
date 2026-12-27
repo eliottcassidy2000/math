@@ -1,0 +1,7 @@
+Scales [78, 82, 5976, 16574, 16826, 135456, 157470, 219922, 230232, 513368, 3946728, 5188296, 238661616, 283114276, 6904361760, 8637929968]
+Reciprocal sum below 0.025328, inverse square-root sum below 0.277
+Density below 0.0568 including empty, below 0.00167 for nonempty
+273 words through length two, both endpoints, x < 100
+Class, missed p, 7p and strip witnesses (x,y,actual y) 383 742559 5197913 [(262, 229, 180), (1723, 1011, 1606)]
+Class, missed p, 7p and strip witnesses (x,y,actual y) 479 831647 5821529 [(295, 264, 279), (1954, 1256, 1243)]
+Class, missed p, 7p and strip witnesses (x,y,actual y) 863 596159 4173113 [(211, 188, 189), (1366, 724, 966)]

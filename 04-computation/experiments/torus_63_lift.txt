@@ -1,0 +1,5 @@
+Block extrema and Q 9225908964683642 9394975632155596 25366448111847648
+Ternary choices [10, 10, 10]
+Binary and shear tests passed
+Width, accepted starts, covered, missing 20 60524 3967 2
+Width, accepted starts, covered, missing 21 122540 3969 0
