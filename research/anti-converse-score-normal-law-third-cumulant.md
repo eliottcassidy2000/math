@@ -29,4 +29,4 @@ tr(B³)=m k³−3k tr(D²)+2tr(D³).
 ```
 This yields the displayed quantities. For the wedge 1−S/[n(n−1)] the leading standardized skew is the negative of the above.
 
-Direct sign enumeration through n=8 checked the moment formulas on 70,726 boards. In particular at n=8 the exact variance and third centered moment are 1152 and 30720.
+Direct sign enumeration through n=8 checked the moment formulas on 70,230 boards. In particular at n=8 the exact variance and third centered moment are 1152 and 30720.
