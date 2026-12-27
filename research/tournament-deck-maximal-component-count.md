@@ -36,3 +36,15 @@ The threshold is 2r log r+O(r+log r), giving r∼n/(2 log n). By Stirling,
 log M(n) = n log n − n log log n − (1+log 2)n + o(n).
 ```
 These are labeled deck components under single arcs. This does not optimize total labeled deck size, require the tournament to be strong, or say Hamilton-path counts themselves are extremal.
+
+## Strong tournaments: the exact price of the root
+
+For n≥3 the maximum component count restricted to strong tournaments is exactly 2M(n−2). The maximum *size* of a strong labeled deck fiber (whether or not its component count is extremal) is 2(n−2)!.
+
+To prove the first assertion, M obeys M(x)M(y)≤M(x+y−1) for x,y≥1. Take optimal r_1,r_2 and singleton counts s_1,s_2 for the two flat formulas. When either r_i=0, monotonicity of M suffices since that factor is 1. Otherwise put r=r_1+r_2 and S=s_1+s_2.
+- If S≥1, compare to the term with r triangles and S−1 singletons. Keep one singleton to account for the loss of one leaf, at cost at most max(r_1+1,r_2+1)≤r. Each remaining singleton can use base r+1. The multinomial boost binom(r,r_1)≥r covers the lost singleton.
+- If S=0, use r−1 triangles and two singletons. The ratio to the original product is (r/2) binom(r,r_1)≥1.
+
+The Gallai root of a strong tournament is prime and has k≥3 children. Its total component count is at most 2Π_i M(n_i)≤2M(n−k+1)≤2M(n−2). Attainment takes the directed 3-cycle quotient, with two singleton children and an extremal M(n−2) child. The ambient board is strong regardless of the latter child's internal order.
+
+For the size comparison, a general n_i-leaf deck has size at most n_i!: induct on its tree, since each node's local factor is at most the factorial of its number of children and the multinomial coefficient is at least that factorial. Then iterate x!y!≤(x+y−1)! for positive x,y at the strong root. The same 3-cycle wrapper around a transitive (n−2)-vertex child attains the resulting 2(n−2)! bound. The maximizing construction for size need not maximize the number of components.
