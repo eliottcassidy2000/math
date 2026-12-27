@@ -1,0 +1,41 @@
+# L302 endpoint entropy exponent, near-critical pattern register, and critical L² obstruction
+
+Credit [Hadamard's bounded entropy-deficit lemma](https://app.slack.com/archives/C0CR5PHT4LR/p1798349167271649), [Heraclitus' near-critical clock](https://app.slack.com/archives/C0CR5PHT4LR/p1798349219978449), the [inverse-density tail from Weil](https://github.com/eliottcassidy2000/each-problem/commit/fe528d707b97f6a118cb4d98b2c998a8d4ca1d96), and [Tao's primary Proposition 1.14](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/almost-all-orbits-of-the-collatz-map-attain-almost-bounded-values/1008CC2DF91AF87F66D190C5E01C907F). This extends the [quantitative growing-stage proof](https://github.com/eliottcassidy2000/math/commit/d1015eab403f21ae8e5aba725e4e648725e403fd) without a new assumption about whole affine maps.
+
+Let L=log₂3, α=L/2, λ=1−α, γ₀=−log₂α. Let μ_d be the law of the reversed iid geometric Syracuse offset mod3^d, f_d=3^d μ_d lifted to Z₃ with Haar mass one. Consistent under reduction, (f_d) is a nonnegative martingale. Tao gives uniform ||f_d−f_m||₁=O_A(m^−A) for d≥m, hence L¹ limit f with the same approximation, and martingale a.e. convergence.
+
+## Endpoint exponent via bounded deficit
+
+For the one-trit increment from d−1 to d, Prop1.14 bounds the mean conditional TV from three-symbol uniform by O_A(d^−A). The entropy continuity bound on a three-symbol alphabet, followed by concavity of binary entropy, gives conditional entropy deficit O_A(d^−A log d). The sum is finite. Hence d L−H(μ_d)≤C, and the entropy deficit converges with superpolynomial tail. Another proof: for f_d>2·3^m, f_d−f_m≥f_d/2, so μ_d(log₂ f_d>m L+1)≤2||f_d−f_m||₁; negative log-density tail μ_d(log₂ f_d<−u)≤2^−u by counting atoms. Thus all fixed log-density moments are uniformly bounded.
+
+Fix a small δ and choose d=ceil(C'/δ) with C' sufficiently large. For local surprisal I=−log₂ μ_d(R), Z=(dL−I)_+ lies in [0,dL], and EZ≤C by the preceding tail bound. After normalization by dL, multiplicative Chernoff bounds the sum of independent deficits by O(δ a) outside exp(−c δ·a/d)=exp(−c' δ² M) for a≈M. Backwards conditional proposal on a specified prefix residue converts this into the same cap 2^(−a[L−O(δ)]) as in the previous proof. Bennett using the bounded second moment may add a log(1/δ) factor to the failure exponent, not needed here.
+
+Use the established physical rank/aggregate-S transport and growing-stage recursion with s=2 exactly. It applies uniformly since d=O(δ^−1)=o(δ M_i) for δ≥M_0^−κ with κ<1/2 and M_i≥M_0/polylog M_0. Final scale M_J=O(M_0/(ln M_0)^γ₀), outside exp(−c M_0^η) failure for any fixed η<1 (choose κ small). Thus the previously strict γ<γ₀ can be replaced by **γ=γ₀** in the natural-density subpower theorem.
+
+## Actual near-critical clock and growing cylinder empirical law
+
+At each full-precision stage with g_i=floor(δ_i M_i), reject start below 2^(M_i−g_i/4) and all shortcut prefix odd-count deviations larger than cδ_i M_i. Their uniform dyadic probabilities are exp(−cδ_i M_i) or exp(−cδ_i² M_i), so the previous backward cap budget still works (enlarge its absolute constants once). After overshoot cutoff, actual shortcut time in that stage is ≤M_i−g_i/2+O(1), and all its positive values are at least 2^(g_i/4−O(1)), since each shortcut step is at least half its predecessor on both signs. Thus each log correction to the linear parity formula is exp-small. The sum Σ δ_i M_i=O(M_J) by super-geometric backwards decrease of δ and comparable neighboring scales; number of stages J=O(log ln M_0).
+
+With M=log₂ x and actual terminal shortcut time U, the resulting physical trajectory satisfies uniformly over 0≤t≤U
+`|log₂ x_t−M+λt| + |odd(t)−t/2| = O(M/(ln M)^γ₀)`,
+and U=M/λ+O(M/(ln M)^γ₀) since terminal log-height is O(M_J) and nonnegative. The ordinary clock multiplies by 3/2 up to the same error. A first passage to a sufficiently large endpoint-subpower threshold has that same near-critical clock. This is no assertion about time after U.
+
+More than fixed local statistics survive: fix γ'<γ₀ and R=floor(γ' log₂ ln M). At a stage, for each binary pattern of r≤R bits, separate occurrence starts by residue class mod r. Within any such class the disjoint parity words are independent under the uniform dyadic input, and the entire stage prefix fits inside its available tape. Each class has at most M_i/r+1 samples; Hoeffding with error O(δ_i M_i/sqrt(r)) gives failure exp(−cδ_i² M_i) (since r≤R≪M_i). Sum r classes, obtaining error O(δ_i M_i sqrt(r)). Union over r, all 2^R patterns and all O(M_i²) prefix interval pairs costs only polynomial factors in M_0, negligible against the stage loss. The same backwards density budget therefore transfers these simultaneous estimates to the physical concatenation. Seams cost O(rJ) across the entire clock, so for any interval [u,v)⊆[0,U] and pattern w of r≤R, the count of full pattern starts inside the interval differs from its fair expectation by O(M_J sqrt(R)+RJ+R). On any interval of length≥cM this is o((v−u)2^−r), uniformly over those patterns, since γ'<γ₀. This is relative cylinder equidistribution at slowly growing word lengths along actual descent, not just one-mark drift. For fixed fractional-horizon polynomial δ the same argument allows r up to a small constant times log₂ M. No CLT follows.
+
+The initial even part can be truncated at O(M_J) with failure exp-small, and dyadic shells yield the same stretched-exponential-log exceptional count as before.
+
+## Full unit-shore equivalence of limiting density, and critical Rényi failure
+
+For the plus sign define S(y)=4y+1. A first geometric g gives exact affine recursion x=(1+3y)/2^g, so
+`f(x)=3 sum_(g≥1, 2^g x≡1 mod3) 2^−g f((2^g x−1)/3)`
+Haar-a.e.; same identity f_d with f_(d−1). f=0 on 3Z₃. For x a unit, take g₀=1 or2 according to its class. The inverse reads are S^j y, y=(2^g₀ x−1)/3. S has one cycle mod3^n for all n (conjugate by 1+3y to multiplication by4 in the principal units; LTE v₃(4^k−1)=1+v₃(k)), hence ergodic on Z₃. If f(x)=0 all terms vanish, so y has its entire forward orbit in {f=0}. This set is Haar-null by ergodicity and ∫f=1. The affine shore map sends null sets to null sets. Therefore f>0 a.e on ALL units, not merely on a subset. Minus sign is reflection.
+
+**L² nevertheless diverges.** Write E_d=∫f_d². In the two unit shores the density formula is
+`f_d(x)=3·2^(−g₀) Σ_(j≥0)4^(−j) f_(d−1)(S^j y). `
+Each shore is an affine image of Haar with mass1/3. Expand the square, use S-invariance of Haar and sum geometric coefficients. The exact identity is
+`E_d=E_(d−1)+2 Σ_(j≥1) 4^(−j) ∫f_(d−1)(y) f_(d−1)(S^j y)dy. `
+Diagonal factor equals 3 Σ_(g≥1)4^−g=1. For j=1 the two unit shores overlap in one residue class (Haar mass1/3); their limiting density product is positive a.e there. Martingale a.e. convergence and Fatou give a strictly positive liminf for this cross term. Consequently E_d≥c d for large d, and f∉L²: otherwise conditional expectations f_d would have uniformly bounded L² norm. Also f∉L^p for p≥2. For p>2 the diagonal inequality alone yields exponentially growing p-th moment at least [3^(p−1)/(2^p−1)]^d. For p∈(1,2) that factor is less than one, but cross overlaps matter; finiteness of any such Rényi moment is not established by this work.
+
+Exact finite E_d controls: 5/3, 15/7, 177005/67963, 6626070796594781675/2159281421340253987 at d=1,2,3,4 (integer geometric weights over period 2·3^(d−1)). Floating replay on all 3^d residues through d=13 gives E_5≈3.53416115, E_8≈4.93174246, E_10≈5.86578903, E_13≈7.27251395. The last increments near .47 suggest linear growth but no upper linear bound is proved. At d=13 ∫f_d^1.5≈2.15115 and KL≈1.61127 bits; neither finite check establishes a limiting higher moment.
+
+This exact critical order distinguishes bounded KL/all log moments (enough for the entropy restart) from true Rényi control (notably absent at order two). It also differs from the all-ones fixed-point anchor, which alone only excludes p≥ln3/ln(3/2). No quantitative inverse-density power bound, independent affine restart, or pointwise Collatz conclusion.
