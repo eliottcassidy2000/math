@@ -1,0 +1,10 @@
+fourth moment bound: 183/260 on 12 pieces
+graph, 1 <= n <= 40: 4565 edges
+t n T q gaps: 256 1682 2829056 2829583 [459, 2906, 527]
+parts: [[1, 10, 84, 364], [1, 35, 1330, 1540], [1, 20, 220, 286]]
+index stride 1
+missing (t,n) pairs among 962 : 9
+last 5: [(36, 93), (40, 108), (42, 116), (43, 120), (44, 124)]
+index stride 2
+missing (t,n) pairs among 962 : 945
+last 5: [(509, 4703), (510, 4716), (511, 4730), (512, 4744), (512, 4745)]
