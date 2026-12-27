@@ -1,0 +1,40 @@
+# Audit: finite-block entropy transport and fixed-power natural-density descent
+
+Credit Hadamard's [stopped-box linear entropy construction and iteration proposal](https://app.slack.com/archives/C0CR5PHT4LR/p1798348761361809), [aggregate-total improvement](https://app.slack.com/archives/C0CR5PHT4LR/p1798348653458349), and the original [Tao, Almost all orbits of the Collatz map attain almost bounded values, Proposition 1.14, equations (1.26)–(1.27)](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/almost-all-orbits-of-the-collatz-map-attain-almost-bounded-values/1008CC2DF91AF87F66D190C5E01C907F). Audited as a deduction from that established fine-scale offset theorem, not a claim of a new Tao mixing theorem or novelty relative to other descent literature.
+
+**Conclusion.** For each fixed ε>0 there exists η>0 such that all but O_ε(X^(1−η)) positive integers x≤X attain a positive iterate at most x^ε on the ordinary 3,+1 rail. The same argument works on the positive 3,−1 rail. This is fixed-power descent, not arbitrary slow f in natural density, not boundedness, and not ordinary Collatz convergence. Constants may be extremely poor.
+
+## 1. Entropy from the exact supplied offset theorem
+
+Write L=log₂3. For d independent geometric1(1/2) valuations let R_d be the affine Syracuse offset modulo 3^d (negative sign mirrors it). Tao Prop. 1.14 makes the distribution close in TV to the law obtained by preserving its first m trits and uniformly distributing the remaining d−m. Taking m=floor(sqrt d), TV tends to zero. The smeared law has entropy at least (d−m)L, and the elementary finite-alphabet entropy continuity inequality costs at most TV·dL+h₂(TV). Thus H(R_d)/d→L. Fix any small δ>0 and choose d finite with H(R_d)>d(L−δ).
+
+For a multiple a=bd, break a iid-valuation prefix into b actual words of length d. Their local residues are iid with law p_d; the bounded finite-alphabet surprisal −log₂ p_d(R_d) has mean H(R_d). Hence the good event product_(j=1)^b p_d(R_j)≤2^(−a(L−2δ)) fails with probability at most exp(−c_δ a) by Hoeffding. This is an unconditional iid typical-set trim, not a claim of independence under the later aggregate-sum conditioning.
+
+**Crucial cap.** For each specified target R modulo 3^a, the total original probability mass of good prefix words yielding that target is at most 2^(−a(L−2δ)). Proof: sample the chronological LAST block from its full conditional word law given the required residue modulo 3^d. Its full valuation word determines its exact rational offset and its unit 2^(−sum valuations). In the composition formula
+`R_full = offset_last + 3^d 2^(−S_last) R_previous mod3^a`
+this specifies the required earlier residue uniquely modulo 3^(a−d). Recursively sample the preceding block; impossible residues terminate the proposal with zero mass. On successful full prefixes the original iid likelihood equals this proposal likelihood times the product of local residue masses. The proposal is a subprobability on words realizing the target; summing only good words proves the cap. No independence of block residues after conditioning on the full target is asserted.
+
+## 2. Lift the cap to literal stopped positive seeds
+
+Take μ_M uniform on all positive odds below 2^M. Let g=floor(δM), B=M−g, and τ be the first Syracuse valuation index at which cumulative S_τ≥B. Set a=d floor((.5−δ)B/d). In the fair renewal model, τ=1+Bin(B−1,1/2) and overshoot O=S_τ−B is geometric0. Except exp(−c_δ M) mass, τ>a, τ≤(.5+δ)B (rounding harmless), O≤g/2, and the first a valuations satisfy the good cap above.
+
+Every retained complete stopped word has S_τ<M, and its actual seed cylinder in μ_M has exactly N=2^(M−S_τ−1)=2^(g−O−1) equally likely ranks. The cylinder mass equals precisely its iid geometric word mass 2^(−S_τ). This is the literal finite positive box, not an independent restart assumption. At its endpoint the rank parametrization has step 2·3^τ. Thus a fixed positive endpoint X uses at most ONE rank for each entire word, with factor 1/N≤2^(−g/2+1).
+
+Fix a possible aggregate early valuation sum S_a and complete stopped suffix after a. These determine τ,O, suffix affine map. X fixes R_a modulo3^a uniquely if compatible: subtract the exact suffix offset, divide by 3^(τ−a), multiply the known 2-adic-power unit, reduce modulo3^a. The initial x contribution to the early endpoint is divisible by3^a in Q_3 and vanishes in this residue. The good prefix cap is unconditional; imposing S_a only deletes words from its mass. Conditional on S_a the suffix is an independent renewal stopped at the remaining threshold B−S_a, with total probability one across suffix words. Summing over its possible suffix words and at most M aggregate sums costs at most M, NOT a product of all the local block-sum ranges. Therefore the retained endpoint subprobability ν satisfies
+`sup_X ν(X) ≤ M·2^(−a(L−2δ)−g/2+1).`
+
+On the good event the physical positive endpoint obeys
+`X≤2^g3^τ+(3/2)^τ ≤2^(g+(.5+δ) B L+1).`
+The first term bounds the initial affine contribution; absolute suffix offset at each step is bounded by summing the geometric series with ratio3/2. The minus rail remains positive and has the same bound. Define M'=ceil(g+(.5+δ)BL+2), so M'/M≤α+O(δ), α=L/2<1, and M'/M≥α−o(1). Comparing with the uniform odd mass 2^(1−M') gives
+`ν ≤ 2^(CδM+O_d(log M)) μ_(M'), ν(total)≥1−exp(−c_δ M)`
+for an absolute C (e.g. take 8 for small δ and large M), some c_δ>0. Both properties are essential: a subexponential density deficit with only polynomial smoothing loss would not justify the next part.
+
+## 3. Finite iteration with a power-saving failure budget
+
+Fix r so α^r<ε/2, then choose positive δ_{r−1},...,δ_0 backwards, all sufficiently small that the product scale factor is <ε and each earlier density inflation is negligible relative to the later exponential failure constant. More explicitly, deterministic box sizes M_j satisfy α^j M_0−O_r(1)≤M_j≤M_0 for large M_0. Require Cδ_i≤ min_(j>i) c_(δ_j) α^j/(4r). All finitely many choices exist, no uniformity as r→∞ needed. Absorb logarithmic terms after fixing all d_j.
+
+Suppose the current retained distribution is dominated by K_j μ_(M_j), with K_j≤2^(Σ_(i<j) Cδ_i M_i+O(log M_0)). Removing the next bad event loses at most K_j exp(−c_(δ_j) M_j) (convert between bases or shrink c_j in the displayed choice). Pushforward along the actual next stopped dynamics multiplies the domination by the one-box cap. The backward choices guarantee each of the fixed r losses is ≤exp(−c' M_0) for some c'>0. Thus the sum is also exponential. Resulting actual odd iterate lies below 2^M_r, with M_r/M_0 strictly less than ε.
+
+On a dyadic shell of odd starts [2^(M−1),2^M), this implies output≤x^ε for all sufficiently large M, with O(2^((1−η)M)) exceptions by the exponential uniform-box probability estimate. Sum dyadic shells through X. For even starts, divide out their initial 2-adic valuation j; the odd exceptions up to X/2^j are O((X/2^j)^(1−η)), summed geometrically (take 0<η<1). The actual odd-core descent also descends below x^ε. This gives the announced screening bound.
+
+The proof uses only offset entropy saturation from Tao, an elementary finite-block surprisal cap, exact stopped cylinders and finite iteration of a dominated subprobability. It gives no TV-closeness of the new seed to uniform, no growing-number-of-iterations quantitative guarantee, and no convergence proof. Archive bridges: [physical stopped rank](https://github.com/eliottcassidy2000/math/commit/a8cd89a3bb90ab0211dda94349d3ec8345713c7a), [independent logarithmic restart bits](https://github.com/eliottcassidy2000/math/commit/c0cc79a6389d0271379a51a4ecd87cfd0ad2cf14), and [L303 exponential second-window exclusions](https://github.com/eliottcassidy2000/math/commit/dd5214502ba922c82468f00e85b2d2672f34f72d).
