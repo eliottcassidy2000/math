@@ -109,3 +109,22 @@ function equilibriumReplay(){let count=0;for(let d=3;d<=16;d++)for(let v=1;2*v<d
 for(let m=1;m<=18;m++){let u=A.slice(0,m+1).map((x,j)=>x.mul(A[m-j]).div(B[m]));if(!u.reduce((x,y)=>x.add(y),new F(0)).eq(new F(1)))throw Error('mass');count++;for(let i=0;i<=m;i++){let p=u.reduce((x,y,j)=>x.add(y.mul(R[Math.abs(i-j)])),new F(0));if(!p.eq(new F(1).div(B[m])))throw Error('potential');count++}}}return count}
 console.log(equilibriumReplay())
 ```
+
+
+## Read each signed atomic weight directly from the frequency factor
+
+Use a single symmetric m-node Gaussian rule in y for (1−y²)^a dy/π, with normalized node polynomial G_m(y)=C_m^λ(y)/C_m^λ(1) (Chebyshev limit at λ=0). Push paired roots ±y into t=1−y², counting multiplicity r_j=2 for y>0 and r_j=1 for y=0. The rule integrates any polynomial of degree≤m−1 in t, since it becomes even of degree≤2m−2 in y. For the original positive ν(t), substitution t=1−y² indeed gives this symmetric measure. Standard Gaussian Jacobi weights, with the node polynomial normalized at y=1, are
+```
+W_i = C / [(1−y_i²) G_m'(y_i)^2],
+C = 2^(2a+1) Γ(a+1)^2 m! / [π Γ(m+2a+1)] = 2a K_m.
+```
+(For example this follows from the Christoffel–Darboux kernel normalization and the Jacobi derivative identity; [DLMF Gaussian quadrature](https://dlmf.nist.gov/3.5) and [Jacobi norm](https://dlmf.nist.gov/18.3).) These are for m≥1. Dividing by t after the pushforward gives the positive signed atom
+```
+μ_j = r_j C/[t_j² G_m'(y_j)^2].
+μ_0 = K_m,                 Σ_{j>0} μ_j=f(n)−K_m.
+```
+The endpoint identity follows at once from L(q_m)=K_m since q_m=1 at 0 and zero at all positive atoms. Since U(θ)=Σu_j exp(ijθ)=exp(imθ/2) G_m(cos(θ/2)), its derivative at a zero θ_j is −exp(imθ_j/2)√t_j G_m'(y_j)/2. Thus equivalently
+```
+μ_j = r_j C/[4 t_j |U'(θ_j)|²].
+```
+This is an exact frequency-to-physical read of every individual weight; it requires the zero location and derivative, not just the spectrum magnitude moments or total variation. At λ=0, e.g. m=2, the formula gives positive mass 2 at t=1/2 and negative mass −2 at 0. At m=1 it gives the positive mass f(n+1), located at 1, with endpoint f(n)−f(n+1). These checks include the two degenerate ground cases.
