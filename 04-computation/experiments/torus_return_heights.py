@@ -151,6 +151,7 @@ def extra_seeds():
             U=[v|((1-(Y>>i&1))<<n) for i,v in enumerate(T)]+[Y]
             check(strong(extend(U,r,w)[0]))
             rows=initial(T,Y,r)
+            check(rows==list(labelled_initial(T,Y,r)))
             a=apply(dot((1,60,-300),rows),w)
             check(abs(a[0])==1 and a==(a[0],3*a[0],a[0],3*a[0]))
             h,g,u,z=apply(dot((2834747,61596018,618485178),rows),w)
@@ -173,6 +174,114 @@ def extra_seeds():
     print("All integral unit-step reads mod 48",sorted(image))
 
 
+def labelled_initial(T,Y,r):
+    """Independent subset recursion with labelled copies of the visit marker."""
+    n=len(T)
+    X=((1<<n)-1)^Y
+    for k,multiplicity in [(1,1),(2,2),(3,6),(4,24)]:
+        markers=((1<<k)-1)<<n
+        W=[v | (markers if X>>i&1 else 0) for i,v in enumerate(T)]+[Y]*k
+        counts=brute(W,r)
+        check(all(t%multiplicity==0 for t in counts))
+        if k==4:
+            check(not any(counts))
+        else:
+            yield tuple(t//multiplicity for t in counts)
+
+
+def extended_bank():
+    """Separate the 2,3 components from all other prime factors of a scale."""
+    rows = Path(__file__).with_name("torus_return_starts.txt").read_text().splitlines()
+    check(len(rows)==75)
+    all_pairs=[(h-2,d) for h,g,d in BASE]
+    for starts in TAG.values():
+        for T,Y,r,w in starts:
+            v=initial(T,Y,r)
+            h,g,u,z=apply(dot((2834747,61596018,618485178),v),w)
+            e=apply(dot((1,60,-300),v),w)[0]
+            all_pairs.append((h+e-1,3*h-g))
+    bank=[]
+    for line in rows:
+        Y,r,w,*T=line.split()
+        Y,r,T=int(Y),int(r),list(map(int,T))
+        n=len(T)
+        check(min(n-Y.bit_count(),Y.bit_count())==2 and Y>>r&1)
+        U=[v|((1-(Y>>i&1))<<n) for i,v in enumerate(T)]+[Y]
+        check(strong(extend(U,r,w)[0]))
+        v=initial(T,Y,r)
+        check(v==list(labelled_initial(T,Y,r)))
+        h,g,u,z=apply(dot((2834747,61596018,618485178),v),w)
+        a=apply(dot((1,60,-300),v),w)
+        check(abs(a[0])==1 and a==(a[0],3*a[0],a[0],3*a[0]))
+        d=3*h-g
+        lower=h+a[0]-1
+        check(h==u and g==z and lower%6==5 and d%48==0 and d%7)
+        bank.append((lower,d))
+    check(len(set(bank))==len(bank))
+    def coprime(x,y):
+        m=gcd(x[1],y[1])
+        while m%2==0:
+            m//=2
+        while m%3==0:
+            m//=3
+        return m==1
+    certificate=[]
+    for a in range(5,288,6):
+        hits=[i for i,(h,d) in enumerate(bank) if (h-a)%gcd(2*d,288)==0]
+        i,j=next((i,j) for i,j in combinations(hits,2) if coprime(bank[i],bank[j]))
+        for k in (i,j):
+            h,d=bank[k]
+            check(any((h+2*d*t-a)%288==0 for t in range(3)))
+        certificate.append((i,j))
+    print("Index pairs for lower 5,11,...,287 mod 288 (zero-based)")
+    for i in range(0,48,8):
+        print(certificate[i:i+8])
+    all_pairs+=bank
+    missing=[r for r in range(5,864,6)
+             if not any((r+1-e*(h+1))%gcd(864,d)==0 for h,d in all_pairs for e in (-1,1))]
+    check(missing==[383,479,863] and all(prime(a) for a in missing))
+    print("All preparations, omitted lower classes of integral unit-step reads mod 864",missing)
+    return bank,certificate
+
+
+def target_example(p, target, bank, certificate, exponent=1):
+    """Construct a physical word for one prescribed class. Memory grows with M."""
+    check(p>=5 and target in (p,7*p) and prime(p) and exponent>=1)
+    M=(7*p)**exponent
+    low=target-2*(target%6==1)
+    i=next(i for i in certificate[(low%288-5)//6] if bank[i][1]%p)
+    h,d=bank[i]
+    digit=next(t for t in range(3) if (h+2*d*t-low)%288==0)
+    pre=next(w for w in TERNARY[digit] if gcd(loop(w)[2],M)==1)
+    if loop(pre)[0]<0:
+        pre+=next(w for w in TERNARY[2] if gcd(loop(w)[2],M)==1)
+    e,b,m=loop(pre)
+    check(e==1 and (h+b*d-low)%288==0 and (2*d*m)%288==0)
+    goal=(low-h-b*d)*pow(2*d*m,-1,M)%M
+    for j,k in ((0,1),(1,2),(0,3)):
+        a,c=SWAPS[j],SWAPS[k]
+        r,s=loop(a+c)[1]//2,loop(c+a)[1]//2
+        Q=loop(a+c)[2]
+        if gcd(Q*(r-s),M)==1:
+            break
+    else:
+        raise ArithmeticError("no swap")
+    table={0:""}
+    # Add a pair before the existing word. A single representative suffices
+    # for each residue because its remaining action is purely affine.
+    while goal not in table:
+        table={(z+Q*y)%M:bit+t for z,bit in [(r,"0"),(s,"1")] for y,t in table.items()}
+    address=table[goal]
+    word=pre+"".join(a+c if q=="0" else c+a for q in address)
+    g=3*h-d
+    left=apply((h,g,h,g),word)[0]
+    right=apply((h+2,g+6,h+2,g+6),word)[0]
+    check(right==left+2 and (left-low)%(288*M)==0)
+    print("Target, index, prefix, swaps, bits, endpoint digits",
+          target,i,pre,(j,k),address,len(str(left+target-low)))
+    return i,word,left,right
+
+
 def test_seeds():
     core = paley(11)
     core[0] ^= 2
@@ -193,6 +302,7 @@ def test_seeds():
         check(min(X.bit_count(),Y.bit_count()) <= 2 or
               all((T[j]&X) & ~((1<<3)|(1<<0))==0 for j in bits(Y)))
         rows = initial(T,Y,r)
+        check(rows==list(labelled_initial(T,Y,r)))
         final = [apply(x,word) for x in rows]
         delta = dot((1,60,-300),final)
         start = dot(weights[0],final)
@@ -382,5 +492,9 @@ if __name__=="__main__":
     check(gcd(308821756,18081467)==1)
     test_seeds()
     extra_seeds()
+    bank,certificate=extended_bank()
+    for p in (23,41,61,83,101,383,479,863):
+        for target in (p,7*p):
+            target_example(p,target,bank,certificate)
     test_alphabet()
     sevenfold()

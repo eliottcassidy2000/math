@@ -12,6 +12,30 @@ Extra seed, mask, root, word, sign, lower, scale 5 115 0 PPPMMMPKPPKPMKPKMMPKjMK
 Extra seed, mask, root, word, sign, lower, scale 7 21 2 PPKMMPPPKPKKKKKPM 1 272192579090615 727199807716320
 Extra seed, mask, root, word, sign, lower, scale 7 121 0 MKPKKKKKMMPPKMMPKKKPKPM 1 61963255035409991 169096356671154048
 All integral unit-step reads mod 48 [5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37, 41, 43]
+Index pairs for lower 5,11,...,287 mod 288 (zero-based)
+[(22, 32), (0, 14), (15, 60), (1, 37), (42, 66), (33, 58), (10, 57), (30, 38)]
+[(8, 24), (2, 13), (26, 31), (19, 74), (28, 43), (21, 49), (5, 59), (12, 36)]
+[(22, 54), (4, 17), (6, 7), (1, 27), (42, 70), (39, 41), (9, 25), (30, 38)]
+[(23, 44), (2, 13), (61, 73), (19, 20), (28, 29), (18, 21), (62, 69), (45, 56)]
+[(22, 51), (4, 68), (15, 60), (1, 64), (34, 42), (16, 55), (52, 72), (30, 35)]
+[(24, 46), (2, 3), (50, 63), (11, 67), (28, 43), (40, 53), (47, 65), (48, 71)]
+All preparations, omitted lower classes of integral unit-step reads mod 864 [383, 479, 863]
+Target, index, prefix, swaps, bits, endpoint digits 23 1 PKPKPKKMKKMMPKMPKMK (0, 1) 0101100 60
+Target, index, prefix, swaps, bits, endpoint digits 161 61 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 01100110 72
+Target, index, prefix, swaps, bits, endpoint digits 41 10 PKPKPKPKPKPKPKKPKMPKKMK (1, 2) 10001100 94
+Target, index, prefix, swaps, bits, endpoint digits 287 48 PKPKPKPKPKPKPKKPKMPKKMK (1, 2) 1110110 88
+Target, index, prefix, swaps, bits, endpoint digits 61 2 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 0011110 62
+Target, index, prefix, swaps, bits, endpoint digits 427 9 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 10010001 68
+Target, index, prefix, swaps, bits, endpoint digits 83 21 PKPKPKPKPKPKPKKPKMPKKMK (0, 3) 1101000 77
+Target, index, prefix, swaps, bits, endpoint digits 581 22 PKPKPKPKPKPKPKKPKMPKKMK (0, 3) 01011 62
+Target, index, prefix, swaps, bits, endpoint digits 101 22 PKPKPKPKPKPKKKMMMKPKPKPKPKPKPKKKMMMK (1, 2) 0000000001 117
+Target, index, prefix, swaps, bits, endpoint digits 707 39 PKPKPKPKPKPKPKKPKMPKKMK (1, 2) 00111111 97
+Target, index, prefix, swaps, bits, endpoint digits 383 12 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 11011101101 86
+Target, index, prefix, swaps, bits, endpoint digits 2681 5 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 1000100 62
+Target, index, prefix, swaps, bits, endpoint digits 479 45 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 1100010010 83
+Target, index, prefix, swaps, bits, endpoint digits 3353 62 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 10101111011 90
+Target, index, prefix, swaps, bits, endpoint digits 863 48 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 0000011110000 100
+Target, index, prefix, swaps, bits, endpoint digits 6041 47 PKPKPKPKPKPKPKKPKMPKKMK (0, 1) 01101000 72
 Disjoint letters, floor sum / 1e9 154 1003866409
 Basic loops [(1, 28, 78), (1, 30, 82)]
 Digit 2 0 UKMMMK 1 6204 16826

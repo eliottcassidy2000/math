@@ -14,10 +14,10 @@ selected stages. The extensions give a quantitative result.
 * At least $X^{0.18}$ starts can be placed in **one** gap between
   consecutive integer squares contained in this interval.
 * For a prescribed prime $p\ge5$ and $N=p$ or $7p$, either endpoint
-  can be prescribed modulo $7^c p^d$. With six additional preparations
-  one endpoint can equal $N$ modulo $24(7p)^k$ for **every** $k$.
-  There are also independent binary and ternary choices for the
-  normalized height. The quantitative statements hold together under
+  can be prescribed modulo $7^c p^d$. With the larger list of preparations
+  one endpoint can equal $N$ modulo $288(7p)^k$ for **every** $k$.
+  The normalized height admits binary and ternary digits,
+  with at most one ternary digit used in the modulus-288 construction. The quantitative statements hold together under
   the size condition in Section 5.
 * Even without a size condition, the two integer equations for $N$
   and the unit step have linearly many solutions for large $N$ coprime
@@ -339,6 +339,52 @@ If $p=3$, the prime height 3 is a triangle and 21 is excluded.
 For $p=7$, the lone prime is excluded and 49 has its own realization
 in [THM-4094, two prime lanes](../01-canon/theorems/THM-4094-hamiltonian-matching-deficit-and-two-prime-lane-completeness.md).
 
+### Simultaneous control modulo 288 and the target prime powers
+
+**PROVED with FINITE-EXACT seeds.** For any $p\ge5$ prime and
+$M=7^c p^d$, any $N$ coprime to six can be prescribed modulo
+$288M$ on one endpoint. The other differs by two, the lower endpoint
+always being $5\bmod6$. This includes $N=p$ or $7p$ and
+$M=(7p)^k$ for arbitrary $k$. Some low digits of $x$ are now specified
+by the desired endpoint.
+
+The preceding eight preparations miss two classes modulo 48 under
+all integer linear extensions retaining the gain, as shown in Section 6.
+To pass that obstruction, use the [list of 75 preparations](../04-computation/experiments/torus_return_starts.txt).
+Each line gives a $Y_0$ mask, the exterior root, the preparation
+word, then the exterior outmasks. The smaller shore has size two.
+In the one case with only two **outgoing neighbors of the module**,
+new sites never return to $X_0$, so still only two distinct sources
+of $Y_0\to X_0$ arcs are available. The same three-weight calculation
+therefore works throughout. These preparations were selected by
+propagating the signed registers, retaining small signed entries to
+search for returns to $\pm(1,3,1,3)$, then looking at both actual
+height and scale. Only the listed witnesses are needed.
+
+For each $a=5,11,\ldots,287$, the checker supplies two zero-based
+indices with lower values $L_0$ and scales $D_0$ satisfying
+$$
+ 48\mid D_0,\qquad 7\nmid D_0,\qquad
+ L_0+2D_0 t\equiv a\pmod {288}\quad\text{for some }t=0,1,2 .
+$$
+Within the pair the gcd of the two scales has no prime divisor above
+three. Choose $a=N\bmod288$ if $N\equiv5\bmod6$ and
+$a=N-2\bmod288$ otherwise. Select the index with $p\nmid D_0$.
+Since $288\mid 6D_0$, imposing $x\equiv t\bmod3$ preserves the chosen
+lower class. Simultaneously solve
+$L_0+2D_0x\equiv N-[N\equiv1\bmod6]\,2\bmod M$.
+Apply (4) with $R=3M$. This argument needs two alternatives per
+class to guarantee a scale prime to the **prescribed** prime.
+
+The function `target_example` constructs a word for a requested $p$ or
+$7p$ at modulus $288(7p)^k$. It stores one suffix per residue and
+prepends each of the two possible swap orders. Its memory grows
+with $(7p)^k$. The [recorded examples](../04-computation/experiments/torus_return_heights.txt)
+include $p=23,41,61,83,101,383,479,863$, both targets, and $k=1$.
+For $23$ the resulting endpoint has 60 decimal digits. This illustrates
+the size of the gap between prescribing a residue and prescribing an
+integer.
+
 ## 5. Counting distinct heights and placing their scale
 
 **PROVED.** The first two bounds in the introduction hold even imposing
@@ -465,8 +511,9 @@ where $L_n=L_{BA}$ outside the specified indices. This is an explicit
 encoding of the ternary Jacobi test by a choice of order. The order
 is selected externally and cannot establish primality of an endpoint.
 
-**PROVED obstruction.** The six extra preparations remove the
-obstruction modulo 8. There is still an obstruction modulo 48, even
+**PROVED obstruction for the first eight preparations.** These
+remove the obstruction modulo eight. They still miss two classes
+modulo 48, even
 if we allow **every** common integer linear readout of the four
 registers that retains the step. On the plane, every such readout is
 $\alpha h+\beta g=(\alpha+3\beta)h-\beta D_0$. The step condition
@@ -478,12 +525,36 @@ $$
  (12,0),(36,24),(42,0),(18,0),(6,0),(30,0),(24,0),(24,0).
 $$
 No resulting endpoint is $1$ or $-1\bmod48$. For instance
-the prime 47 cannot be hit by these extensions. All common integer
+the prime 47 cannot be hit from these eight states. All common integer
 linear readouts together occupy exactly the other fourteen classes
 coprime to six modulo 48, as an arithmetic statement allowing arbitrary
 integer coefficients. The obstruction applies to this choice of
 prepared seeds and register reads. It says nothing against a tournament
 obtained in some other way.
+
+**PROVED obstruction after enlarging the list.** Include the
+75 preparations from Section 4. The previous two missing classes
+are now covered modulo 48 by actual tournaments. To test the
+next ternary digit, consider a desired lower value $l\equiv5\bmod6$.
+The test for a common integer linear readout with unit step is exactly
+$$
+ \gcd(D_0,864)\mid l+1-\epsilon C_0
+ \quad\text{for some preparation and some }\epsilon=\pm1 .
+$$
+Necessity follows from the preceding plane calculation. Conversely
+solve for $\beta$ in $\epsilon C_0-\beta D_0\equiv l+1\bmod864$
+and set $\alpha=\epsilon-3\beta$. This is sufficiency for the
+unrestricted integer row only. Across the whole list the missing
+lower classes are **383, 479 and 863 modulo 864**. Each of the
+three representatives is prime. Equivalently, the missing midpoints
+are $0,\pm384\bmod864$. All are multiples of 96. On division
+by 96 the missed ternary readings are $0,\pm4\bmod9$.
+This is one concrete place to search for different starting data. For example one can
+prescribe 383 modulo $288(7\cdot383)^k$ for any $k$, yet no endpoint
+from these prepared states and linear extensions preserving the
+step can equal 383. Further progress along this route needs new
+preparations or operations that use more information than these
+four registers.
 
 **OPEN.** Even on compatible classes, matching $N$ modulo a large $M$ leaves
 $H=N+eM$. The range proved here does not allow $M$ comparable with
@@ -497,5 +568,8 @@ from the root. The [output](../04-computation/experiments/torus_return_heights.t
 includes all seed vectors, the two digit tables, the integer entropy
 bound, the prime pairs and the exact sevenfold example. The checker
 uses independent ordinary path counts on small grafts, direct gap
-enumeration on the seven exterior sites and squarefree multiplication
-on the two modules. The bit convention is source row first throughout.
+enumeration on the initial exteriors and squarefree multiplication
+on the two modules. A second check on every starting board repeats
+the calculation with $k=1,2,3,4$ labelled nonadjacent star copies,
+by subset recursion divided by $k!$. All four registers must vanish
+at the fourth level. The bit convention is source row first throughout.
