@@ -19,7 +19,7 @@ Now fix R0=257 and prefix length L0=406. Exact floor(256β)=405 and floor(257β)
 
 Let R=10^20. The same interval bounds give the continued fraction prefix
 [1;1,1,2,2,3,1,5,2,23,2,2,1,1,55,1,4,3,1,1,15,1,9,2,5,7,1,1,4,8,1,11,1,20,2,1,10,1,4,1,1,1,1,1],
-whose last convergent p/q=325919355854421968365/205632218873398596256 has q>2R. For any 1≤r≤R and integer k, the rational p/q gives a nonzero integer numerator kp−? More directly |k−rp/q|≥1/q because gcd(p,q)=1 and r<q. The convergent bound |β−p/q|<1/q² gives |k−rβ|>1/q−r/q²>1/(2q). The terminal gap δ=k−βr is positive. C≤r 3^(r−1); 2^δ−1≥(ln2)δ>δ/2. Hence
+whose last convergent p/q=325919355854421968365/205632218873398596256 has q>2R. For any 1≤r≤R and integer k, the rational p/q gives a nonzero integer numerator kq−rp, so |k−rp/q|≥1/q because gcd(p,q)=1 and r<q. The convergent bound |β−p/q|<1/q² gives |k−rβ|>1/q−r/q²>1/(2q). The terminal gap δ=k−βr is positive. C≤r 3^(r−1); 2^δ−1≥(ln2)δ>δ/2. Hence
 Θ≤r/[3(2^δ−1)]<4rq/3<2Rq=41126443774679719251200000000000000000000.
 This is strictly below the fixed prefix minimum. Thus every r from 257 through 10^20 is now certified, even when δ is unusually small. No need to enumerate words of those large lengths.
 
