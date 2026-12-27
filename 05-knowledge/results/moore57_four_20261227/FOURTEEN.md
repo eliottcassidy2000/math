@@ -62,3 +62,18 @@ $$
  T\ge40\cdot28+14+8\cdot43+2(63-28)+2(40-28)=1572>1568.
 $$
 This finishes the proof. A vector in either obstruction space vanishing on any 42 slots in one branch would be supported on three full branches plus fourteen slots, so it is zero. The extension counts follow from the [two global dimensions](OVERLAP.md). No obstruction has been shown to exist.
+
+## A joint bound using only the exterior rows
+
+**PROVED under the same graph assumption.** For the exterior incidence $N$ in [the four-branch tests](ABELIAN.md), a nonconstant solution of $Nf=0$ over $\mathbb F_{71}$, meaning one that varies within at least one branch, has **no label occurring more than 42 times on any branch**. This strengthens the frequency bound used in [the address search](ADDRESSES.md).
+
+Indeed if a label occurs at least 43 times on the fourth branch, subtract it on that branch and add it to one other branch. The exterior equations are unchanged. With at most thirteen exceptional slots, use only the 53 exterior routes, dropping the direct route entirely. We still have $M(x)\ge53-13=40$ and total weighted mass at least $53\cdot43=2279>2268$. The large-support hole bound only improves, since at most thirteen exceptional slots contribute. Every step for $a\ge2$ goes through unchanged. At $a=1$ the first three branches are constant and the rows force the fourth constant as well.
+
+Let $k_\lambda$ be the dimension of the space of global $\lambda$ eigenfunctions supported on the selected 224 slots. Then
+$$
+ \dim\ker N=3+k_7+k_{-8},\qquad k_7+k_{-8}\le42,\qquad
+ \operatorname{rank}_{71}N\ge179.
+$$
+To see this, summing the exterior equations gives $53\sum f=0$. The four branch means therefore sum to zero, so their branchwise constant vector is in $\ker N$. Subtract it and extend by zero to obtain $v$ with all branch sums zero. For the global adjacency $G$, both $v$ and $Gv$ are supported on the selected slots by the parent and exterior equations. Since $(G-7I)(G+8I)v=Jv=0$, the vectors $(G+8I)v/15$ and $(7I-G)v/15$ split $v$ into the two supported eigenspaces. Conversely both have the required zero sums and exterior equations. This proves the dimension identity.
+
+Finally restrict the mean-zero space to any 43 slots in one branch and subtract the first recorded value from all the others. This map into 42 coordinates is injective by the new frequency bound. The same 42-dimensional allowance is thus shared between the two interpolation problems.
