@@ -1,0 +1,27 @@
+# Exact chronology cost of an ordered gap deck
+
+A width-r deck lists the multiset of consecutive r-words in a finite word, together with its first and last (r−1)-words, where n≥r≥2. In contrast with [the established large-fiber bound for the whole leading column](https://github.com/eliottcassidy2000/each-problem/commit/7d967daba120e4343ef29af504cacd5e8a11c92e), here we give an exact count for *each* deck and quantify the first crossing alone.
+
+## Last-exit count
+
+Form the directed overlap multigraph: each distinct r-word e is an edge from its prefix to its suffix with multiplicity m_e. Restrict to vertices incident to the deck, and let s,t be the marked first and last vertices. For a realizable deck let d_v be the outgoing degree with multiplicities. Write τ_t for the number of spanning directed trees oriented toward t, counting parallel edges as distinct. Then the number M of distinct gap words in the fiber is
+
+    M = τ_t · ∏_v (d_v−1+1{v=t})! / ∏_e m_e! .
+
+This includes s=t, with a fixed starting vertex but no first edge fixed. The empty tree on one vertex contributes one, and loops never contribute to τ_t. This is the directed Euler-trail last-exit count with indistinguishable repeated blocks.
+
+To prove it, temporarily label every edge occurrence. A trail marks each vertex's last outgoing edge except at t. These selected edges cannot form a directed cycle, because the time of the last exit strictly increases on every selected arc not entering t. They therefore form a tree toward t. Conversely, order the outgoing lists with each designated last edge last, and take each next unused edge starting at s. It cannot get stuck outside t by balance. If it stops at t with edges left, the residual edge set is balanced. Any vertex with an unused outgoing edge has its last exit unused, so follow the last-exit tree and use residual balance at its successive vertices: t would also have an unused outgoing edge, a contradiction. Thus each tree and list order give one labeled trail. Each unlabelled word has exactly ∏_e m_e! labelings. The directed matrix-tree theorem computes τ_t as the t-cofactor of the out-Laplacian.
+
+An exact sufficient return mark is the chronological list of exits *at each overlap vertex*; a global clock is unnecessary. Start at s and drain the next exit from the current list. In the fixed-length or worst-case prefix-free binary convention, the minimum supplementary length for exact word reconstruction in a known fiber is ⌈log₂ M⌉, for example by numbering all legal trails. This is not a lower bound on computing only one statistic of a general fiber.
+
+## A sharp family for the first crossing alone
+
+Choose even positive a and b with b>2a, b≡a mod 4. Keep n−1 entries equal to a and let the unique b occupy any zero-based position j in [r−1,n−r], assuming n≥2r−1. Each position gives the same deck: exactly one window with the b in each slot, n−2r+1 constant windows, and unchanged end words. These are the entire fiber, since the deck's first letters plus the suffix determine the single-letter multiplicities and both marked ends exclude the other positions. Thus M=n−2r+2.
+
+All initial gaps are a. At positive depths less than j the left value is zero; at depth j it is b−a>a. This follows directly because the first window reaching the spike has the spike at its rightmost end, and the all-a portion has zero differences. Thus even the first positive-depth crossing of the initial height has exactly M possible outputs on this known fiber and needs exactly ⌈log₂(n−2r+2)⌉ extra bits. Conversely, for any n-gap word the first crossing takes at most n outcomes (including no crossing), so the worst information scale for the first crossing at fixed width is logarithmic rather than linear.
+
+All half-gap parities can be kept fixed. For simultaneous wheel admissibility, take a=4P,b=12P with P the product of primes up to n+1. All n+1 offsets then lie in one class mod each prime ≤n+1; larger primes cannot be filled. A consecutive-prime realization for every such word would follow **conditionally** from the prime-tuples conjecture for admissible affine forms: for each non-target offset in the span, choose a distinct prime larger than the span and impose by CRT that only that offset is divisible by its assigned prime. The target affine forms remain admissible: at a modulus prime their values are nonzero by construction, and at all other primes the original admissibility is unchanged. For sufficiently large simultaneous prime outputs, every barred offset is composite. This is not an unconditional realization or a leading-one counterexample.
+
+Formula replay: all 5,312 fibers of binary words for lengths 2–10 and widths 2–min(5,n) matched direct enumeration.
+
+Three archived mechanisms: [reserved Euler loops](https://github.com/eliottcassidy2000/math/blob/97abcf5a9e7be5fac40e511b25fb8a12a1578fd0/research/cauchy-gilbreath-half-discount-all-one-stride-widths.md#L15-L25) preserve the chronological choice at an overlap state; [frozen first-hit seams](https://github.com/eliottcassidy2000/math/blob/97abcf5a9e7be5fac40e511b25fb8a12a1578fd0/research/littlewood-gilbreath-frozen-pair-first-hit-every-seam.md#L23-L31) separate the first hit from the terminal value; [mixed bridge histograms](https://github.com/eliottcassidy2000/math/blob/97abcf5a9e7be5fac40e511b25fb8a12a1578fd0/05-knowledge/results/slack_seminar_endings_bridge_finite_memory_obstruction_20261209.md#L6-L24) distinguish a streaming state from unordered counts.
