@@ -1,0 +1,16 @@
+bank 0 class 10 possible words 58 required 2072 available if each size <= 14 2016
+bank 1 class 0 possible words 56 required 728 available if each size <= 14 672
+bank 2 class 0 possible words 58 required 448 available if each size <= 14 392
+bank 3 class 10 possible words 54 required 1792 available if each size <= 14 1764
+bank 4 class 0 possible words 59 required 224 available if each size <= 14 196
+bank 5 class 0 possible words 59 required 112 available if each size <= 14 84
+bank 6 class 10 possible words 57 required 1736 available if each size <= 14 1708
+bank 7 class 0 possible words 59 required 448 available if each size <= 14 392
+bank 0 lower bounds in cosets of seven [3, 2, 1, 3, 0, 3, 2, 2, 0]
+bank 1 lower bounds in cosets of seven [3, 2, 2, 3, 3, 6, 3, 2, 3]
+bank 2 lower bounds in cosets of seven [6, 2, 6, 3, 6, 2, 3, 2, 3]
+bank 3 lower bounds in cosets of seven [3, 2, 3, 2, 3, 2, 0, 1, 0]
+bank 4 lower bounds in cosets of seven [3, 2, 2, 6, 3, 3, 3, 2, 3]
+bank 5 lower bounds in cosets of seven [6, 2, 2, 6, 4, 6, 4, 2, 4]
+bank 6 lower bounds in cosets of seven [3, 1, 3, 0, 3, 2, 0, 2, 2]
+bank 7 lower bounds in cosets of seven [6, 2, 3, 3, 3, 2, 3, 2, 3]

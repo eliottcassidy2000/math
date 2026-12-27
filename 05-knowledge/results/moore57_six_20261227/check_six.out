@@ -1,0 +1,8 @@
+Proper two-class switches by subgroup size: [(7, 12), (8, 3)]
+Chosen class pairs: ((1, 19), (2, 9), (4, 11), (6, 23), (7, 40), (8, 31), (15, 29), (18, 32), (37, 49))
+original available path counts by branch pair: [(4, 1590), (56, 6)]
+common row rank mod 71 221
+switched available path counts by branch pair: [(4, 1590), (56, 6)]
+common row rank mod 71 221
+All six boards have 38 untouched translations and 18 seven-cycle changes.
+The 2,968 quadruples are unchanged.
