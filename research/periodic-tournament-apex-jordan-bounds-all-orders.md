@@ -1,13 +1,12 @@
 # The periodic-spine Hamilton transfer for any fixed number of apices
 
-An increasing transitive spine has contact word (P W^t S) to (k) named apices, whose mutual tournament is fixed. Write (p=|W|>0), (r=k+1), and let (H_t) count directed Hamilton paths. For (tge r+1),
-[
- H_t=sum_{j=1}^r Q_j(t)(j^p)^t,qquad deg Q_jle r-j.
-]
+An increasing transitive spine has contact word `P W^t S` to (k) named apices, whose mutual tournament is fixed. Write (p=|W|>0), (r=k+1), and let (H_t) count directed Hamilton paths. For `t ≥ r+1`,
+```text
+H_t = Σ_{j=1}^r Q_j(t)(j^p)^t,    deg Q_j ≤ r−j.
+```
 The polynomials are rational; zero polynomials are permitted. This extends the two-apex Jordan bound in [Session 194](https://github.com/eliottcassidy2000/math/blob/188bb29fa08b6dfd51ab94cc8e494d6d56f5e9ec/session194/two-apex/PROOF.md). The tail onset (r+1) is an upper bound, not a sharp claim.
 
-If each apex sees both contact directions somewhere in (W), then (Q_r) is a positive constant. In particular two mixed apices give base (3^p), not a Mersenne progression of any fixed integer exponent stride. More generally an eventual (m(2^{at+b}±1)), with (a>0) integral and (m
-e0), is impossible in the fully mixed case unless (r) is a power of two and (a=plog_2 r). This does not exclude one constant apex among two, or rule out rails in the power-of-two case.
+If each apex sees both contact directions somewhere in (W), then (Q_r) is a positive constant. In particular two mixed apices give base (3^p), not a Mersenne progression of any fixed integer exponent stride. More generally an eventual (m(2^{at+b}±1)), with (a>0) integral and `m ≠ 0`, is impossible in the fully mixed case unless (r) is a power of two and `a = p log₂ r`. This does not exclude one constant apex among two, or rule out rails in the power-of-two case.
 
 ## A nonnegative flag
 
@@ -19,7 +18,7 @@ A strict triangular chain can visit at most (u-j+1) states with (j) active slots
 
 ## Positive top coefficient
 
-Fix any apex order and use all (r) slots. In the first (r) copies of (W), choose in successive copies one starting site for each slot, using mixedness for the start contacts. Assign every site before the first selected start to the first slot, instead starting it at the first spine site if necessary; this slot has no predecessor apex. As starts appear, fill unused sites with that first slot. In the last (r) copies, choose a finishing site for every slot except the last, using mixedness again; fill unused sites there (and in (S)) with the last slot, which ends at the last spine site and has no successor apex. The prefix (P) can be placed in the first slot. Every middle site may now be assigned independently to any of the (r) slots. This gives at least (r^{p(t-2r)}) paths for (tge 2r), so the top coefficient cannot vanish. This construction does not need either orientation of an arc between two apices, since a nonempty slot lies between them.
+Fix any apex order and use all (r) slots. In the first (r) copies of (W), start the first slot at the first spine site (it has no predecessor apex), and choose one starting site for each of the remaining slots in successive copies, using mixedness for the start contacts. As starts appear, fill unused sites with that first slot. In the last (r) copies, choose a finishing site for every slot except the last, using mixedness again; fill unused sites there (and in (S)) with the last slot, which ends at the last spine site and has no successor apex. The prefix (P) can be placed in the first slot. Every middle site may now be assigned independently to any of the (r) slots. This gives at least (r^{p(t-2r)}) paths for (tge 2r), so the top coefficient cannot vanish. This construction does not need either orientation of an arc between two apices, since a nonempty slot lies between them.
 
 Checks: the nonnegative scan matched a separate subset Hamilton DP on all 256 four-letter words with two apices; the positive-root annihilator held at (t=3) for all 84 period words of lengths one through three with a fixed one-letter prefix and suffix. These replay counts supplement the triangular proof.
 
