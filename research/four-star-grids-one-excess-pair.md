@@ -17,3 +17,16 @@ For four leaf contacts on a designated pair a,b, pick a root row 0 outside that 
 Of the six allowed edges on a,b remove two. Each 2-by-2 rectangle has at least two available edges; it becomes empty precisely if it has exactly two and both were removed. Such a rectangle uses the same two labels on both sides and its two edges are opposite on the 6-cycle. Thus 15−3=12 removals work. The six adjacent pairs removed leave P5 plus a singleton; the six remaining nonopposite nonadjacent pairs leave P4 plus P2. Multiply by the 6^(m−1) independent root matchings, 4^m center placements and binom(m,2) choices of a,b. For m=4 the degree multiplicities (numbers at degrees 3,4,5) are respectively (2,14,0), (5,8,3), (4,10,2); these prove that forgetting the row labels still leaves three distinguishable shapes.
 
 Independent finite replay for fixed centers and a designated pair at m=4: normalize the three root matchings to identity, try the four orientations of the two other matched pairs, and try all 1820 four-subsets of the 16 possible exceptional contacts. Direct checks of triangles and all nine rectangles leave respectively 6 center-center, 12 leaf path-plus-singleton and 12 leaf two-path boards, matching the formulas. No claim is made for variable column width or the ordinal Erdős problem.
+
+## Ordinary isomorphism census at four rows
+
+The 30 normalized survivors give precisely four ordinary graph isomorphism classes. This extra finite classification forgets the row labels entirely. Index rows 0–3, leaves 0–2, centers 3, fixing the defect at rows 1,2. Let s and q be the gains from rows 1,2 respectively to row 3, and encode the exceptional contacts in bits 4i+j. Representatives are:
+
+| (s,q,mask) | Normalized boards in class | Ordinary automorphism order |
+|---|---:|---:|
+| (1,1,86) | 12 | 2 |
+| (1,1,326) | 12 | 2 |
+| (1,1,33090) | 4 | 6 |
+| (1,2,33090) | 2 | 12 |
+
+The replay jointly refines vertex colors by degree and the multiset of neighbor colors in the two compared graphs. It then recursively assigns an unmapped vertex to an unused vertex of equal color and with matching adjacency to all image vertices so far, branching on the vertex with the fewest legal images. A complete assignment is recorded as an isomorphism. For automorphism counts, keep every complete assignment from a representative to itself. Thus even the two center-edge graphs with equal degree multiset are intrinsically distinct.
