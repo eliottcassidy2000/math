@@ -211,4 +211,3 @@ python3 -B double.py
 The first and third runs check integer separators. The second reads the supplied integer witnesses. The option `--rebuild` on the second run asks an integer optimizer for fresh witnesses and overwrites `tables.json`. The proof requires only the exact checks. No run enumerates candidate graphs.
 
 **OPEN.** The remaining question at the five-color boundary is whether a surviving table lifts to distinct labels, the missing matching in each pair of groups, and all the remote adjacency equations simultaneously. The orbit version also needs the differences of the eleven labels in a pair of slots, information erased by the color map. A lift must explain the extra remote Jordan blocks and the loss of lattice saturation together. Conversely, even eliminating all eleven color exceptions would constrain the local matrices and would still leave graph existence open.
-

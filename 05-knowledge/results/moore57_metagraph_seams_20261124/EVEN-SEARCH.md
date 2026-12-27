@@ -1,5 +1,7 @@
 # Even Gewirtz transport leaves one sharp-set seed
 
+**Update, 2026-12-27.** The [exhaustive two-bound search](../moore57_eleven_20261227/HOLONOMY.md#no-sharply-transitive-set-in-k) excludes the final seed below. The even subgroup has no sharply transitive set in this action.
+
 **PROVED reduction with finite inventories.** This applies to a Moore seam system using the degree-56 Gewirtz action, not to every sharp 56-set in the full group. The [parity gluing theorem](moore-tournament-holonomy.md) confines every normalized seam to K=G∩A56. This is a normal subgroup of order 40,320. The collineation-only subgroup fails the projective incidence denominator, so this is the one surviving ambient Gewirtz group.
 
 Let e(g) be the number of labels moved by g to an adjacent label in the Gewirtz graph. Among even derangements the exact counts are

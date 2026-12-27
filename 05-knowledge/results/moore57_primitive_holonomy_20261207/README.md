@@ -1,5 +1,7 @@
 # The 56-slot holonomy of a degree-57 Moore graph
 
+**Update, 2026-12-27.** The [sharp-set exclusion in the even Gewirtz group](../moore57_eleven_20261227/HOLONOMY.md) closes both small cases left by the tests below. The current conditional list at every root is $A_{56},S_{56}$. See also the [one-leaf theorem on 55 slots](../moore57_eleven_20261227/PENTAGONS.md).
+
 **Status:** Structural restrictions conditional on existence; not a nonexistence proof. The four groups below are possible under these tests, not known to be realizable by a finished matching chart. This extends the repository's [rooted matching and off-branch work](https://github.com/eliottcassidy2000/math/commit/9de996f86ff03b87438885e12261a0c98a1513f3). Compare [Derek–Roberto, group derangement obstruction](https://www.mdpi.com/2227-7390/14/23/4318), which addresses a group of derangements as the source of the matchings. Here the group is the one *generated* by loop transports; we do not require its other elements to be derangements and never assume a graph automorphism.
 
 ## 1. A spectral divisibility rule before imposing any symmetry
