@@ -38,3 +38,11 @@ Let Q_A(z)=Σ_packing z^(number of cycles) x_(union of cycle vertices), counting
 Q_new(z)=Q_A(z) [1+b_t z xy P_A^odd].
 ```
 The square-zero rules enforce named disjointness with the preexisting packing. This gives a compact factorization for this nested carrier, not a complete packing invariant on arbitrary simultaneous tournament pairs. Nor does any of these restrictions settle full Chan–Pak.
+
+## The mod-eight question for every even self-converse board
+
+Under reversal of a cycle followed by applying J, all directed odd simple cycles form two-element orbits (their odd supports cannot be invariant). The positive odd-cycle packing identity gives H≡1+2c+4d (mod 8), with c the number of odd cycles and d the number of unordered disjoint odd-cycle pairs. An invariant disjoint pair must be {C,JC}, so d modulo two is exactly the number of disjoint-mate orbits modulo two. Consequently
+
+    H ≡ 1 + 4 · #(odd-cycle reversal orbits whose cycles contain a full mirror pair)  (mod 8).
+
+The reason is cancellation: each disjoint-mate orbit contributes once through 2c and once through 4d, and contributes zero mod 8 in total. A remaining orbit has C meeting JC iff its cycle contains both vertices of at least one mirror pair. This statement is not restricted to the nested selector.
