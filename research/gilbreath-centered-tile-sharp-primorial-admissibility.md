@@ -59,7 +59,7 @@ For any one constructed finite tape, let A be its 4B+1 offsets and take the CRT 
 
 ## 5. Exact finite wheel replay
 
-The adaptive implementation does not build the enormous integer P: choosing residues in normalized units is legitimate for each nonpromoted prime. It independently checks the full offset set modulo each such q, the local ceiling, tile sums and the mod-five walk. For B=1000,5000,20000 it constructs admissible tapes with respectively 1,100,568 rising ramps; the finite ramp densities are not the asymptotic half. At B=20000 no additional primes were promoted: log D≈19806.00. For all five replay heights 16,100,1000,5000,20000, 472,126,415 individual prime/offset checks passed (sum of the displayed per-row checks). Some smaller boards have no unaffected ramp; the theorem asserts the asymptotic existence and density, not half at every finite B.
+The adaptive implementation does not build the enormous integer P: choosing residues in normalized units is legitimate for each nonpromoted prime. It independently checks the full offset set modulo each such q, the local ceiling, tile sums and the mod-five walk. For B=1000,5000,20000 it constructs admissible tapes with respectively 1,100,568 rising ramps; the finite ramp densities are not the asymptotic half. At B=20000 no additional primes were promoted: log D≈19806.00. For all five replay heights 16,100,1000,5000,20000, 472,160,542 individual prime/offset checks passed (sum of the displayed per-row checks). Some smaller boards have no unaffected ramp; the theorem asserts the asymptotic existence and density, not half at every finite B.
 
 ```javascript
 function primesTo(n){let a=new Uint8Array(n+1);let p=[];for(let i=2;i<=n;i++)if(!a[i]){p.push(i);if(i*i<=n)for(let j=i*i;j<=n;j+=i)a[j]=1}return p}
