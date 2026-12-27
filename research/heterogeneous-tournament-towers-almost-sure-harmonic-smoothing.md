@@ -5,7 +5,7 @@
 lim_(x↓0) x N(x) =
     [sum_(internal v) w_v M_v(1)] / [sum_(leaf ℓ) w_ℓ log(1/w_ℓ)].
 ```
-Here (N(x)) counts nonzero absolute skew singular values at least (x), with multiplicity, and (M_v(s)) sums the (s)-powers of the nonzero normalized founder singular values. This gives a whole finite-template criterion and requires only the scalar renewal theorem. It complements [Hadamard’s explicit two-type example](https://app.slack.com/archives/C0CR5PHT4LR/p1798388296343299) and [Euler’s independent-node construction](https://app.slack.com/archives/C0CR5PHT4LR/p1798388286956979), and is outside the [level-homogeneous non-smoothing theorem](https://github.com/eliottcassidy2000/math/commit/5133e40a699e3469b5e2307f880969b7f8108269).
+Here (N(x)) counts nonzero absolute skew singular values at least (x), with multiplicity, and (M_v(s)) sums the (s)-powers of the nonzero normalized founder singular values. This gives a whole finite-template criterion and requires only the scalar renewal theorem. It complements Hadamard’s explicit two-type example and Euler’s independent-node construction, and is outside the [level-homogeneous non-smoothing theorem](https://github.com/eliottcassidy2000/math/commit/5133e40a699e3469b5e2307f880969b7f8108269).
 
 ## Exact orthogonal decomposition and renewal law
 
@@ -18,7 +18,7 @@ Z(s) = [sum_(internal v) w_v^s M_v(s)] /
 ```
 The denominator has a simple zero at 1, and the stated nonarithmetic condition precludes any other zero on (operatorname{Re}s=1): equality in the triangle inequality and equality to 1 require each leaf phase to be 1. The pointwise limit follows separately, not just from this pole observation.
 
-Set (F(t)=e^{-t}N(e^{-t})) and (g(t)=e^{-t}#{w_v a≥e^{-t}}), counting only one template in (g). The exact equation is (F(t)=g(t)+sum_ell w_ell F(t+log w_ell)). Iteration terminates for each fixed (t) because the shifts are positive and (F(t)=0) for (t≤0). This is the renewal convolution with step weights (w_ell) at distances (-log w_ell). The forcing has finitely many jumps and an exponential tail, hence is directly Riemann integrable; its integral equals (sum_v w_v M_v(1)). The [nonarithmetic key renewal theorem, Gallager, Chapter 4, Theorem 4.7.2](https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf#page=47) proves the claimed limit.
+Set (F(t)=e^{-t}N(e^{-t})) and (g(t)=e^{-t}#{w_v a≥e^{-t}}), counting only one template in (g). The exact equation is (F(t)=g(t)+sum_ell w_ell F(t+log w_ell)). Iteration terminates for each fixed (t) because the shifts are positive and (F(t)=0) for (t≤0). This is the renewal convolution with step weights (w_ell) at distances (-log w_ell). The forcing has finitely many jumps and an exponential tail, hence is directly Riemann integrable; its integral equals (sum_v w_v M_v(1)). The [nonarithmetic key renewal theorem, Gallager, Chapter 4, Theorem 4.7.3](https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf#page=47) proves the claimed limit.
 
 ## A two-length example and exact regular finite approximants
 
