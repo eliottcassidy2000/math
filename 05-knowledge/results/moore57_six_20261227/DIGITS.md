@@ -175,7 +175,6 @@ $$
  \begin{pmatrix}0&2\\5&7\end{pmatrix},\quad
  \begin{pmatrix}0&7\\4&3\end{pmatrix}
 $$
-in the binary notation above. This is a candidate for further tests. No claim is made that it obstructs interpolation or occurs in any graph.
+in the binary notation above. The [Fano character test](FANO.md) further restricts this case to at least five active positions. No obstruction or occurrence in a graph is asserted.
 
 Run `python3 -B check_digits.py` in this directory with Python 3.9 or later and assertions enabled. The [checker](check_digits.py) uses only exact integer operations and standard library modules. Its [recorded output](check_digits.out) includes the nullity table, every nonempty small projective search after the quadratic test, and the coefficients needed in the moment proof.
-
