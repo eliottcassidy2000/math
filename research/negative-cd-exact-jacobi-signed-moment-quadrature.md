@@ -60,7 +60,7 @@ A measure matching the signed moments is therefore
 ```
 μ_m=(f(n)−Σ_j ω_j/t_j) δ_0 + Σ_j(ω_j/t_j) δ_(t_j).
 ```
-Every t_j>0; for j≥1 the moment of μ is the quadrature value for t^(j−1) against ν. Its zero mass is strictly negative and all other masses positive; p=2q_m−1 has value +1 at 0, −1 at every quadrature node. This proves equality in the total variation bound and gives a literal support bank of 1+ceil(m/2) sites. For λ>0 only 0 has q_m=1; the q_m=0 nodes are exactly the quadrature sites. Every optimizer must be supported on these extrema with the indicated signs; the Vandermonde equations force the unique measure. For λ=0 the extremizer is Chebyshev, with m+1 extrema; the same Vandermonde argument forces the unique measure, including zero weights at unused extrema. Degree zero is also unique (negative atom may be located anywhere when f<0, however: uniqueness is asserted only for m≥1).
+Every t_j>0; for j≥1 the moment of μ is the quadrature value for t^(j−1) against ν. Its zero mass is strictly negative and all other masses positive; p=2q_m−1 has value +1 at 0, −1 at every quadrature node. This proves equality in the total variation bound and gives a literal support bank of 1+ceil(m/2) sites. For λ>0 only 0 has q_m=1; the q_m=0 nodes are exactly the quadrature sites. Every optimizer must be supported on these extrema with the indicated signs; the Vandermonde equations force the unique measure. For λ=0 the extremizer is Chebyshev, with m+1 extrema; the same Vandermonde argument forces the unique measure, including zero weights at unused extrema. Uniqueness is asserted for m≥1. At degree zero with f<0, every nonpositive measure of mass f is optimal; with f=0 only the zero measure is optimal.
 
 ## Mixed MRB bulk and endpoint: exact codimension-one separation
 
@@ -82,3 +82,30 @@ console.log(replay());
 ```
 
 Archive triangulation: [THM-3065](https://github.com/eliottcassidy2000/math/blob/dfab5d0e7517e9d3114f5345c1d9ddc934cd612d/01-canon/theorems/THM-3065-reciprocal-beta-gap-contiguous-hankel-wall.md) explains the reciprocal-beta rank wall, [S359 Fejér root-sign synthesis](https://github.com/eliottcassidy2000/math/blob/dfab5d0e7517e9d3114f5345c1d9ddc934cd612d/07-reflections/fejer-root-sign-phase-synthesis.md) supplies angular localization but is not the extremizer, and the MRB arcsine inertia law distinguishes a signed bulk from the single endpoint defect. The actual bridge is positive polynomial factorization plus named quadrature nodes, not a dimensional analogy.
+
+## Exact beta-binomial frequency equilibrium and a simpler one-line norm
+
+Put λ=a+1/2=n−1. When λ>0 the Gegenbauer generating function factors as (1−ze^{iφ})^(−λ)(1−ze^(−iφ))^(−λ), giving the exact normalized frequency coefficients
+```
+u_j = [(λ)_j (λ)_(m−j)/(j!(m−j)!)] / [(2λ)_m/m!], 0≤j≤m.
+q_m(sin²(θ/2))=|Σ_j u_j exp(ijθ)|².
+```
+All weights are positive, and their sum is 1 by the binomial convolution. Equivalently these are the beta-binomial probabilities obtained by first drawing X~Beta(λ,λ) and then J|X~Binomial(m,X). They converge after scaling j/m to the beta equilibrium; the exact bandlimited dual limit is 2|E exp(iuX)|²−1. At λ=0 the weights limit to two equal endpoint atoms for m≥1. The full positive frequency bank and the sparse signed quadrature bank are distinct mathematical objects.
+
+The finite Gamma cosine multiplier has a particularly compact formula. Expand cos(kθ) as the terminating hypergeometric polynomial 2F1(−k,k;1/2;t) at t=sin²(θ/2); its L value divided by f(n) is the balanced 3F2(−k,k,a;1/2,λ;1) = (1−λ)_k/(λ)_k. Write R_k for this ratio. The distance kernel d_k=f(n)(1−R_k) has the positive angular integral of 1−cos(kθ), thus is conditionally negative definite, strictly on nonzero zero-sum finite vectors. The frequency probability u maximizes its energy by the already proved exact polynomial norm. Since u has full support, its potential is constant (differentiate under the mass constraint). Evaluating at endpoint i=0 gives a literal convolution:
+```
+Σ_j u_j R_|i−j| = Σ_j u_j R_j
+                 = (1)_m/(2λ)_m,     every i=0,…,m.
+```
+The last equality cancels (λ)_j and convolves (1−λ)_j with (λ)_(m−j). Constant potential plus strict conditional negative definiteness identifies the unique grid equilibrium even among complex vectors of fixed total; no assertion about the distinct pure multiplier |k|^s at finite mesh is needed. Thus the entire norm collapses to
+```
+V_m(n)=|f(n)| [2 m!/(2n−2)_m − 1],       1<n<3/2.
+```
+For fixed n in that open interval the finer expansion is V_m=2|f(n)|Γ(2λ)m^(1−2λ)−|f(n)|+O_n(m^(−2λ)); the residual tends to the negative constant −|f(n)|. Duplication and reflection reduce the leading coefficient to the earlier gamma expression. At n=1 the continuous limit is 2m for m≥1.
+
+Direct exact check of the frequency equilibrium identity on rational λ with denominators 3…16, m=1…18: 11,592 rational equalities, including each row of each grid and normalization. Run in the same cell as the previous fraction class:
+```javascript
+function equilibriumReplay(){let count=0;for(let d=3;d<=16;d++)for(let v=1;2*v<d;v++){let z=new F(v,d),R=[new F(1)],A=[new F(1)],B=[new F(1)];for(let j=0;j<18;j++){R.push(R[j].mul(new F(j+1).sub(z)).div(z.add(new F(j))));A.push(A[j].mul(z.add(new F(j))).div(new F(j+1)));B.push(B[j].mul(z.mul(new F(2)).add(new F(j))).div(new F(j+1)));}
+for(let m=1;m<=18;m++){let u=A.slice(0,m+1).map((x,j)=>x.mul(A[m-j]).div(B[m]));if(!u.reduce((x,y)=>x.add(y),new F(0)).eq(new F(1)))throw Error('mass');count++;for(let i=0;i<=m;i++){let p=u.reduce((x,y,j)=>x.add(y.mul(R[Math.abs(i-j)])),new F(0));if(!p.eq(new F(1).div(B[m])))throw Error('potential');count++}}}return count}
+console.log(equilibriumReplay())
+```
