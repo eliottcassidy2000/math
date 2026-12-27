@@ -1,0 +1,7 @@
+vortex cube mod 63 ((1, 0), (21, 1)) odd Smith factors 21 189
+S cubed and conjugated F squared mod 71 ((37, 21), (55, 37))
+S mod 71 ((11, 34), (62, 11)) first return at 35, scalar quotient 2
+degree 7 control passed, 42 oriented blocks and 630 root directions
+hostile cases: one rescaled block loses the equation, reflection loses directions
+negative-edge counts excluded by parity
+one anchor, sign classes of size 28, gains 1, 8, 10 satisfy the contrast equation
