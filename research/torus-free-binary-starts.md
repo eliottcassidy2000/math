@@ -34,6 +34,11 @@ is excluded by [THM-1370](../01-canon/theorems/THM-1370-h-spectrum-omits-7-21-al
 Neither the use of two reversals nor imposing a successor is a
 requirement of the original problem.
 
+The [prime deficit over all sixteen letters](torus-all-word-prime-deficit.md)
+now rules out universal coverage in this family. The
+[synchronized starts](torus-synchronized-returns.md) change the
+initial boards to preserve exact sevenfold equality under returns.
+
 ## 1. Two readings of the same eight vertices
 
 Start with either of the following two lists of outmasks, bit zero

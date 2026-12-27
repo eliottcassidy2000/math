@@ -46,6 +46,9 @@ at least two. The [checker](../04-computation/experiments/torus_all_word_prime_d
 exhausts the remaining addresses at lengths zero and one and checks
 the positive control $857411,7\cdot857411$.
 
+The [paired join](torus-synchronized-returns.md#4-recovering-the-targets-missed-by-all-sixteen-letters)
+realizes every one of these six integers on other tournaments.
+
 ## 2. Cost of all the words
 
 Write $(\sigma,b,M)$ for a word acting on midpoint and scale as
