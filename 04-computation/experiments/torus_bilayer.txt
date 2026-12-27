@@ -1,0 +1,11 @@
+Addresses, contacts, bound at each digit [(8, 28, 28), (9, 31, 33), (10, 34, 36)]
+S normalized swap magnitudes AB, BJ, AJ [21, 12159, 45458]
+L normalized swap magnitudes AB, BJ, AJ [75972003549, 68597638107, 2317992052544]
+Deficits in SSS SSL SLS SLL LSS LSL LLS LLL [73, 4, 7, 2, 1, 0, 5, 3]
+Good preparation classes modulo 36 [0, 2, 4, 8, 10, 12, 14, 16, 20, 22, 24, 26, 32, 34]
+Single 999,1000,1001 [999, 125, 1001]
+Dropping 999,1000,1001 [24039, 26658, 24127]
+Start mod 864, count, lower unit, both units 383 600 319 143
+Start mod 864, count, lower unit, both units 479 600 324 167
+Start mod 864, count, lower unit, both units 863 600 309 152
+All 27 groups: starts, components, contacts, global and component losses 1000 30 5000 128 700

@@ -1,0 +1,12 @@
+mod 16 addresses [(8, ['ABJBJ', 'JABBJ']), (9, ['BABJJ', 'BJABJ', 'BJJAB'])]
+B positions, sign, translation [(0, 2, -1, 2), (1, 4, 1, 3)]
+transposition cubes, covered pairs 5857 189
+last AB swap, covered pairs 1708 172
+BJ, BJ, AB adjacent pairs at depths 3,4 113 567
+ordered 1,2,4 additionally at depths 3,4,5 66 556 1701
+fixed cube length, pairs, minimum populated 4 27 1
+fixed cube length, pairs, minimum populated 5 640 1
+fixed cube length, pairs, minimum populated 6 5054 1
+fixed cube length, pairs, minimum populated 7 15309 24
+all blocks mod 27*49, min and max 1323 7 36
+digit span, distinct triple sums, minimum padded residual 12076190533711 3970 3

@@ -1,0 +1,18 @@
+Return [7, 5, 7] cost 3
+Return [7, 11, 17, 13, 5, 7] cost 8
+n 1 words 4 common output 8523250765
+n 2 words 28 common output 1100693992177993561
+n 3 words 220 common output 142143801562986812576509309
+n 4 words 1820 common output 18356473703283771742980861231296233
+Thirty-input upper products: peak at 9 < 161/100, final < 97/100
+Plus hitting times [(5, 1), (7, 5), (11, 4), (13, 2), (17, 3), (19, 6), (23, 4), (25, 7), (29, 5), (31, 39)]
+Simple equality cycles, least vertex first
+5 7 11 17 13
+7 11 17 13 19
+7 11 17 25 19
+7 11 17 25 37
+11 17 13 19 29
+11 17 25 19 29
+7 11 17 13 19 29 43 65 49 37
+7 11 17 25 19 29 43 65 49 37
+Independent path counts r=0..7 [39, 73, 139, 271, 535, 1063, 2119, 4231]
