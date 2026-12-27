@@ -1,6 +1,6 @@
 # Querying the next skew determinant bit needs a cubic named triple bank
 
-**Proved.** On a labelled tournament of even order (n), let the target be bit 16 of the skew determinant (that is, its (2^4) bit). The oracle reports whether any named triple is cyclic. Without side information, every fixed bank needs all (inom n3) triples, already under a strong-input promise for (n≥8). Deterministic adaptive worst case is at least (inom{n-4}{3}) on strong inputs. Even if the exact determinant modulo 16 is supplied in advance, strong inputs still require at least (inom{n-2}{3}-inom{n-3}{2}) adaptive queries. These bounds address the next bit, not just distinguishing 1 from 9 in the lower residue. Neither bound assumes named scores are supplied.
+**Proved.** On a labelled tournament of even order (n), let the target be bit 16 of the skew determinant (that is, its (2^4) bit). The oracle reports whether any named triple is cyclic. Without side information, every fixed bank needs all (inom n3) triples, already under a strong-input promise for (n≥8). Deterministic adaptive worst case is at least (inom{n-4}{3}) on strong inputs. Even if the exact determinant modulo 16 is supplied in advance, strong inputs still require at least (inom{n-2}{3}-inom{n-3}{2}) adaptive queries. These bounds address the next bit, not just distinguishing 1 from 9 in the lower residue. The same cubic lower bound survives giving the total cyclic-triple count as well as the lower determinant residue; neither statement gives all named scores for free.
 
 ## 1. A local Pfaffian factor
 
@@ -19,6 +19,15 @@ For a fixed query bank any named triple can be the target by relabeling the carr
 Use (C_3[T_{n-2},x,y]) as baseline. For any two disjoint hidden triples in the large module, make each consecutive, then make both cyclic. Only the two designated triangle answers change, while the determinant moves 1→81, or 1→17 modulo 32. The supplied lower residue remains 1 mod 16. Thus after an algorithm stops on the baseline, its unqueried triples on the (n-2) eligible labels must be an intersecting family. The [Erdős–Ko–Rado theorem](https://www.renyi.hu/~p_erdos/1961-07.pdf) bounds that family by (inom{n-3}{2}). The result follows for even (n≥8). Without the strong restriction the same argument works with all (n) labels in the transitive baseline. These are lower bounds, not claims of an optimal second-order adaptive saving.
 
 The [classical C3-structure theorem](https://perso.ens-lyon.fr/stephan.thomasse/liste/bilt.pdf) and [rank-one skew-context argument](https://github.com/eliottcassidy2000/each-problem/commit/d4c4bfa9b358e31ae179f50d824966f42bea84c9) ensure that the complete oracle determines the answer; this is an information lower bound, not computational hardness of evaluating the determinant. It complements [Feynman's lower-residue 1→9 witness](https://github.com/eliottcassidy2000/each-problem/commit/f6bb6cc0eaf7c1f928d6669275bab70548bea1a2). Direct Pfaffian evaluation on order-eight carriers reproduced 9→81 and 1→81.
+
+## 4. Even the total number of cyclic triples can be supplied
+
+Use a strong cyclic quotient with two singleton exterior sites and a large (m=n-2) module. Supply the same oracle answers outside that module in every case (exactly the (m) cross triples through both singletons are cyclic). Give the extra information “total cyclic count (m+2), determinant (1mod16)”. Simulate answering zero for every queried internal triple. As long as the unqueried internal bank exceeds (inom{m-1}{2}), there are both:
+
+* Two disjoint unqueried triples, by Erdős–Ko–Rado. Put each in a cyclic three-module of an otherwise transitive large module. The determinant is 81, with the target bit one.
+* Two unqueried triples sharing exactly two labels, since a triple family with no such pair uses three private vertex-pairs per triple and has size at most (lfloorinom m2/3floor). Write the chosen triples as (abc,abd) and set (a	o b), (b	o c,d), (c,d	o a), with either direction between (c,d). These are exactly the two cyclic triples in this four-site module. The Pfaffian has magnitude 1: in order (a,b,c,d) the last two products in the Pfaffian cancel and the first is the sign of (cd). Insert this module in an otherwise transitive large module. Its determinant is 1, and a rank-one Schur correction is zero as above, so the full determinant is 1 and the target bit is zero.
+
+The two possibilities agree on every answer so far and on both supplied values. This keeps both branches feasible until at least (inom m3-inom{m-1}2) queries. In particular a scalar score moment equivalent to the total cyclic-triple count does not break this stronger adversary.
 
 ## Archive lenses
 
