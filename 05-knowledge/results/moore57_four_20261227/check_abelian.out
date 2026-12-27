@@ -1,0 +1,30 @@
+Singular character triples by order [(8, 12), (28, 96), (56, 48)]
+Subgroups by size [(28, 24), (56, 366)]
+Representatives by (component size, nullity) [((28, 4), 2), ((56, 2), 10), ((56, 4), 11), ((56, 6), 2)]
+8 24 29 0 0 0 6 hits 25769664 orb 460512 hist 0
+8 16 53 0 0 0 6 hits 25769664 orb 920376 hist 0
+10 16 24 0 28 28 4 hits 5184 orb 432 hist 0
+10 16 24 0 28 0 4 hits 5184 orb 432 hist 0
+10 16 24 0 0 28 4 hits 5184 orb 432 hist 0
+2 6 26 0 28 28 4 hits 5184 orb 432 hist 0
+2 6 26 0 28 0 4 hits 5184 orb 432 hist 0
+2 6 26 0 0 28 4 hits 5184 orb 432 hist 0
+5 36 40 0 0 0 4 hits 5184 orb 432 hist 0
+5 36 12 0 0 0 4 hits 5184 orb 432 hist 0
+5 8 12 0 0 0 4 hits 5184 orb 432 hist 0
+1 3 41 0 0 0 4 hits 5184 orb 432 hist 0
+1 3 13 0 0 0 4 hits 5184 orb 432 hist 0
+8 48 37 0 0 0 2 hits 0 orb 0 hist 0
+8 48 29 0 0 0 2 hits 0 orb 0 hist 0
+8 48 21 0 0 0 2 hits 0 orb 0 hist 0
+8 48 13 0 0 0 2 hits 0 orb 0 hist 0
+8 24 53 0 0 0 2 hits 0 orb 0 hist 0
+8 24 45 0 0 0 2 hits 0 orb 0 hist 0
+8 24 21 0 0 0 2 hits 0 orb 0 hist 0
+8 16 45 0 0 0 2 hits 0 orb 0 hist 0
+8 16 37 0 0 0 2 hits 0 orb 0 hist 0
+8 16 21 0 0 0 2 hits 0 orb 0 hist 0
+tries 333189072 M4 183212 M6 181512 M8 181512 M10 181512 M12 181512
+10 16 24 0 0 0 4 hits 363024 orb 25992 hist 0
+tries 333189072 M4 362072 M6 181512 M8 181512 M10 181512 M12 181512
+2 6 26 0 0 0 4 hits 363024 orb 25992 hist 0
