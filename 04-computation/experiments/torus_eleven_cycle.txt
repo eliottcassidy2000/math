@@ -1,0 +1,27 @@
+Torus points, facets, pair incidences, scaled distances squared: 11 44 [9, 3, 4, 4, 4] [5, 20, 34, 25, 26]
+Fermat residues at indices 0..8: [3, 5, 6, 4, 10, 5, 6, 4, 10]
+n, totals, generators, boundary pairs: 9 (141, 114, 309) [1, 2, 4] [3]
+n, totals, generators, boundary pairs: 11 (270, 225, 630) [1, 2, 3, 4, 5] []
+j, A, B, H, crossings, R: 1 90 45 90 0 10
+j, A, B, H, crossings, R: 2 66 45 114 8 18
+j, A, B, H, crossings, R: 3 48 45 132 14 24
+j, A, B, H, crossings, R: 4 36 45 144 18 28
+j, A, B, H, crossings, R: 5 30 45 150 20 30
+n, totals, generators, boundary pairs: 15 (728, 645, 1820) [1, 2, 4, 7] []
+All odd n from 3 to 151 passed, triangle iff through 31
+First nonzero by residue: [(11, 1), (1, 1), (2, -2), (3, -1), (4, 2), (5, 1), (6, 2), (7, -2), (30, 2), (9, -2), (10, -2)]
+First odd by residue: [(0, (11, 1)), (1, (1, 1)), (3, (3, -1)), (4, (15, -1)), (5, (5, 1)), (9, (31, 7))]
+Golden words: 11 det(I-tP): [1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1]
+Trace minima: all 2046 nonempty proper subsets, 11 intervals at every size
+p, minimum masses, number at mass p: 5 (5, 5) 10
+p, minimum masses, number at mass p: 7 (7, 7) 14
+p, minimum masses, number at mass p: 11 (11, 22) 11
+p, minimum masses, number at mass p: 13 (26, 26) 0
+p, minimum masses, number at mass p: 17 (34, 34) 0
+p, minimum masses, number at mass p: 19 (38, 38) 0
+p, minimum masses, number at mass p: 23 (69, 46) 0
+Mass 11, then energy, then moments 1,2,3: [352716, 4400, 286, 99, 11]
+Verified normalized modes 1,2,11 in the cyclotomic power basis
+Every walk contrast through length 40, direct eta coefficients at 3^0..3^7: [1, -1, -2, 5, 1, -16, 13, 35]
+F4 weight enumerator: [(0, 1), (6, 165), (7, 165), (8, 165), (9, 330), (10, 165), (11, 33)]
+Minimum lifts above one top mask: [(0, 32), (1, 160), (2, 60)] total 252

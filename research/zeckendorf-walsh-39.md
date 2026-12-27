@@ -88,7 +88,9 @@ consecutive nontrivial perfect powers exist invokes
 [Mihăilescu's theorem](https://www.math.kth.se/4ecm/program/mihailescu.pdf).
 The graph argument independently singles out the same two integers.
 The number 23 here measures sum plus product, without assigning those
-23 units to paths in any tournament.
+23 units to paths in any tournament. Keeping the ordered exponent
+rows $(2,7),(3,5)$ also recovers an [eleven-cycle and its integer
+edge weights](torus-eleven-cycle.md) from the embedded torus kernel.
 
 ## 2. The changing Fibonacci corner and the 39 tree labels
 
