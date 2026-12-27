@@ -1,0 +1,4 @@
+70 scalar stars pass; three-leaf example misses 52 slots; path fails only last comparison
+directed and wheel comparisons 4244240 151580
+six-slot labelled trees 1296 with cyclic edge list 6
+binary energy 154336 first unexcluded larger score 167400
