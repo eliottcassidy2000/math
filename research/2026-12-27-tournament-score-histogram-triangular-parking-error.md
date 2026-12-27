@@ -74,11 +74,9 @@ and F_k^- >=c r_k/sqrt(n), while outside it F_k^- >=c.
 
 For two distinct matching edges, condition on the four arcs joining
 their four endpoints. The remaining pre-scores at these endpoints
-are independent Bin(n-6,1/2), shifted by integers 0..2 (or a
-bounded shift in the same range). More explicitly each vertex
-excludes its matching partner, has two conditioned mutual arcs,
-and n-4 residual incident arcs, so the residual law is Bin(n-4,1/2);
-using a bounded-n shift is all that matters. Changing the shift
+are independent Bin(n-4,1/2), shifted by integers 0..2: each vertex
+excludes its matching partner and has two conditioned mutual arcs.
+Using a bounded-n shift is all that matters. Changing the shift
 or restoring the finitely many conditioned trials changes the
 probability of the named moderate-deviation threshold k by
 relative O(sqrt(ln n/n)): telescope adjacent binomial ratios
