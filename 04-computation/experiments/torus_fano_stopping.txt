@@ -1,0 +1,15 @@
+Four strong seeds and all widths 0..9 by recurrence, 0..1 by subset paths
+All three averages, every prefix residue, missing-spacer negative control
+Address 23 has 1000 words, A mod 13 {1: 100, 5: 600, 12: 300}
+Last-block BA -> AB pairs 147 density bound below 10^-27
+Order of Q mod 1597 133 thirteen swap subset sums cover all
+Blocks 3 hits per lift of 23 [746]
+Blocks 4 hits per lift of 23 [1592, 1592, 1592]
+Five blocks, all ternary and prime residues 388071 min 29 max 104
+Root board order 209 multiplier 1
+Root board order 211 multiplier 7
+ABJBJJBBJABAJJB prime 2727209627772890174134634947448209824733334618634472267841524571089 physical paired nodes 40
+Root board order 209 multiplier 1
+Root board order 211 multiplier 7
+ABJBJJBBJAABJJB prime 2727209627772902366597388157321992246993024832579284393182611282897 physical paired nodes 40
+Shared scale D 451151937365860256 swap gain 12192462753209873782422259690213944812125341086711808

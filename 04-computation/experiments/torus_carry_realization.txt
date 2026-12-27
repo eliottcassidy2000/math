@@ -1,0 +1,8 @@
+Mixed masks, minimum, attaining (1,6,1) 510 6 18
+Input, carried output (1, 89, 14, 0) (1, 58, 0, 0)
+Input, carried output (1, 177, 36, 0) (1, 124, 0, 0)
+Input, carried output (1, 353, 80, 0, 0) (1, 256, 0, 0)
+Paley and carry (1, 21169, 10879, 1155) (1, 21463, 1155) heights 95095 47547
+Checked 1024 unrestricted five-site chains against subset counts
+Survivors at widths 1 through 19 [2, 9, 36, 144, 576, 2304, 9216, 36864, 143758, 310088, 335682, 307274, 281878, 283482, 287105, 119373, 76126, 74536, 74532]
+Exact Paley carry hits 0

@@ -1,0 +1,20 @@
+Six classes, packing profiles, heights, misses 56 27 19 [(13, 2), (15, 6), (41, 1), (43, 2)]
+Cells, total ones, trace, trace norm bound, mean bound 19 257 1 29645983/560000 146907949/12544000
+Local maximum 42
+Cells, total ones, trace, trace norm bound, mean bound 17 415 1 32975121/560000 192603363/12544000
+Local maximum 47
+Nonuniform two-triangle counts [17, 23, 27, 29, 31, 33, 37, 41, 43, 45]
+order, classes 3 1
+order, classes 4 1
+order, classes 5 6
+order, classes 6 35
+order, classes 7 352
+order, classes 8 675
+order, classes 9 357
+order, classes 10 68
+Root 41 [(1, 14, 3), (1, 16, 2)]
+Depth and physical endpoint hits 1 []
+Depth and physical endpoint hits 2 []
+Root 43 [(1, 19, 1)]
+Depth and physical endpoint hits 1 [(87, (1, 13, 13, 1), (1, 19, 1))]
+Depth and physical endpoint hits 2 []

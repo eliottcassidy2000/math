@@ -1,0 +1,11 @@
+Odd leg, Eisenstein, Gaussian 5 7 13
+Odd leg, Eisenstein, Gaussian 9 21 41
+Odd leg, Eisenstein, Gaussian 13 43 85
+Odd leg, Eisenstein, Gaussian 15 57 113
+Odd leg, Eisenstein, Gaussian 41 421 841
+Odd leg, Eisenstein, Gaussian 43 463 925
+Enumerated cyclic supports through length 16
+XOR impulses through dyadic length 512
+Floor and sign checks through 200 triangle
+Floor and sign checks through 200 cycle
+Dyadic lift to 63 and all inequalities verified
