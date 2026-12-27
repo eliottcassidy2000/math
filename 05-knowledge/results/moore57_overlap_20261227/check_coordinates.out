@@ -1,0 +1,4 @@
+A,C,B,defect {15: (728, 645, 1820, 32), 17: (1080, 960, 2760, 0), 23: (2772, 2541, 7392, 0)}
+multiplier 8 slot cycles ((1, 1), (4, 1), (10, 1), (20, 2))
+multiplier 48 slot cycles ((1, 1), (4, 1), (5, 2), (20, 2))
+common actions 110 changed positions 44 for each corrected root
