@@ -1,0 +1,15 @@
+intervening singles 0 defect:frequency [(0, 2), (4, 18), (7, 36), (9, 12), (10, 54), (11, 36), (12, 36), (14, 36), (17, 36), (18, 6)]
+intervening singles 1 defect:frequency [(0, 1), (9, 9), (17, 18), (24, 6), (45, 1)]
+intervening singles 2 defect:frequency [(0, 1), (18, 9), (35, 18), (51, 6)]
+core ((0, 1), (1, 2)) polynomial (1, 29, 11, 1) L 18 mod 42 18
+core ((0, 1), (0, 2)) polynomial (1, 48, 11, 1) L 37 mod 42 37
+core ((0, 2), (1, 2)) polynomial (1, 48, 11, 1) L 37 mod 42 37
+core ((0, 1), (2, 3)) polynomial (1, 12, 38, 12, 1) L 16 mod 42 16
+core ((0, 2), (1, 3)) polynomial (1, 316, 212, 12, 1) L 190 mod 42 22
+core ((0, 3), (1, 2)) polynomial (1, 636, 196, 12, 1) L 174 mod 42 6
+mask 27 exterior cost 0 successes m>=3 []
+mask 27 exterior cost 1 successes m>=3 []
+mask 1 exterior cost 0 successes m>=3 []
+mask 1 exterior cost 1 successes m>=3 []
+mask 1 exterior cost 2 successes m>=3 [(3, ((0, 1), (1, 4))), (3, ((0, 2), (1, 5))), (3, ((1, 2), (1, 4)))]
+mixed cases in shifted basis [((-56, -82, -58, -80), 1), ((-38, 0, -42, 0), 1), ((-27, -42, 0, 0), 1), ((-16, 0, -16, 0), 3), ((-15, 0, -18, 0), 1), ((-13, -22, 0, 0), 1), ((-11, -18, 0, 0), 1), ((-6, 0, 0, 0), 1), ((5, 0, 2, 0), 1), ((32, 32, 0, 0), 3)]
