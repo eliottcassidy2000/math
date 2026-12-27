@@ -21,3 +21,14 @@ Deleting the new vertices x,y from a proposed cover gives a unique old cover, sp
 A finite replay comparing against independent labeled Held–Karp subset DP checked all 1,365 two-bit words through five pairs (11 vertices). Ordinary counts at five vertices are exactly {1,3,9,11,13,15} for this family. The reflected count depends on the first sidecar and not the second; in particular (11,3) is a realized (ordinary,reflected) pair. The finite replay does not show an all-order obstruction at 7 or resolve unrestricted Chan–Pak.
 
 One useful monotonicity is independent of both bits: adding an outer pair cannot lower H. If a=0, insert x and y as endpoints. If a=1 and the old Hamilton path has c strictly inside, again use x and y as endpoints. If it starts or ends at c, use c,x,...,y or x,...,y,c respectively. These three images are disjoint and decode by deleting x,y; the one-vertex base case follows directly. This does not say toggling an existing sidecar is monotone.
+
+## A permanent gap at ordinary 5 and 7 in the same odd family
+
+In fact the small exclusion is permanent. If all sidecars outside pair 1 are zero, every added pair is a source and sink, so H remains 1 or 3 from the inner triangle. Otherwise let t≥2 be the first outer pair whose (a,b) is nonzero. On the induced five-site board with pair 1, pair t and c, the 16 ordinary counts, with inner and outer both ordered 00,01,10,11, are
+
+    1   9   9  13
+    3  15  11  15
+    3  15  11  15
+    1   9   9  13.
+
+Thus the nonzero outer choice gives at least 9. Reinserting a 00 pair between the inner board and this one exceptional outer pair cannot decrease H. Indeed, using outer labels (X,Y) and inserted labels (x,y), prepend x unless the old Hamilton path starts at X, in which case insert x immediately after X. Append y unless the resulting path ends at Y, in which case insert y just before Y. The arcs exist: x dominates all old inner vertices, y loses to them, X→x,y→Y, and X→y and x→Y. Each result recovers the original path by deletion. Insert the intermediate 00 pairs one at a time just inside the exceptional pair, in their required order. All subsequent outer additions are monotone by the earlier injection. Therefore at every order this family misses 5 and 7 as ordinary counts, even though its reflected counts include them. This argument does not exclude either count in other self-converse families.
