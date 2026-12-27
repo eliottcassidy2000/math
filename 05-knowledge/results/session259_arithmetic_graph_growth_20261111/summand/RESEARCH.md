@@ -66,7 +66,7 @@ Examples:
 
 - `{2,3}`: holes `{1,4,6}`, h=3, F=6.
 - `{3,5}`: holes `{1,2,4,6,7,9,10,12,15}`, h=9, F=15.
-- `{2,b}`, odd b>=3: holes are1 and the even numbers4,6,...,2b. Hence h=b, F=2b. Every odd n>=b is present, and every even n>=2b+2 is present.
+- `{2,b}`, odd b>=3: the holes are the odds 1,3,...,b−2 and the evens 4,6,...,2b. Thus h=3(b−1)/2 and F=2b. Repeated addition of 2 to b gives every odd n>=b. The least new even value is b+(b+2), after which every even value is present.
 
 ### General gcd and the seed1 boundary
 
@@ -117,7 +117,7 @@ For every N>=2F, summing (S4) yields
 
 Proof: each deleted parent u contributes N−u to the first summed term; every weak unordered pair of holes contributes once to the second, and all such sums are at most2F. The total correction count is h(h+1)/2.
 
-So a two-seed startup cost survives as an exact linear deficit in total witness storage, not merely as a finite list of absent vertices. For `{2,3}`, h=3,q=11, giving total `floor((N−1)^2/4)−3N+17` for N>=12. For `{2,b}` with b odd, q=b(b+1)−1, giving the analogous explicit formula with h=b.
+So a two-seed startup cost survives as an exact linear deficit in total witness storage, not merely as a finite list of absent vertices. For `{2,3}`, h=3,q=11, giving total `floor((N−1)^2/4)−3N+17` for N>=12. For `{2,b}` with odd b>=3, the first (b−1)/2 odd numbers contribute ((b−1)/2)² and the even holes contribute b(b+1)−2. Use q=b(b+1)−2+((b−1)/2)² and h=3(b−1)/2. The [correction](../../../../01-canon/MISTAKES.md#2026-12-27--odd-holes-before-the-second-seed) also applies to the example in §2.
 
 The minimal existence certificate is radically cheaper than this full witness store. For any finite target cutoff, select ONE legal parent pair for each nonseed vertex of C. Values strictly increase along every dependency, so these selected pairs form a valid acyclic construction DAG with exactly `|C intersect [1,N]|−2` gates when N>=b. This is minimal when the output set must include every nonseed retained vertex and each addition creates one value. In contrast all legal cospans cost quadratically many records. This does not compute a shortest single-target addition circuit, nor does it preserve robustness or count all representations. One-parent-pair selection preserves constructibility and loses alternative witnesses and fault tolerance.
 

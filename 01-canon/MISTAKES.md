@@ -4,6 +4,18 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-27 — Odd holes before the second seed
+
+**Corrected.** At `9582a9d51a3`, the examples in §§2 and 4 of the
+[strict summand note](../05-knowledge/results/session259_arithmetic_graph_growth_20261111/summand/RESEARCH.md)
+counted only 1 among the odd holes of `{2,b}`. Repeated addition of 2
+starts at the odd seed b. Every smaller positive odd is missing.
+The first failure b=5 has holes 1,3,4,6,8,10, hence h=6 and q=32.
+For odd b≥3 the corrected count is 3(b−1)/2 and the sum is
+b(b+1)−2+((b−1)/2)². At b=7 these give 9 and 63.
+The closure and counting formulas (S1), (S2), (S6) stand. The
+original experiment already counted the full complement.
+
 ## 2026-12-24 — A record in a suffix need not dominate the prefix
 
 **Corrected.** In the first proof of [the TASEP cut lift, (2)](../05-knowledge/results/tasep_schubert_20261224/LIFT.md#the-merge)
