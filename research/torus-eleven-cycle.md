@@ -314,8 +314,9 @@ $a_{3^r}\equiv(-1)^r\bmod3$. For each fixed source, the least total
 mass of a nonnegative integer edge primitive of the walk imbalance
 is $11a_{3^{k-1}}$ for a positive multiplier and $22|a_{3^{k-1}}|$
 for a negative one. This follows by scaling the two primitives of
-minimum zero. It also separates walks from Hamiltonian paths, which
-forbid repeats.
+minimum zero. The [exterior-algebra calculation](torus-eleven-wedge.md)
+gives the exact correction for Hamiltonian paths, the associated
+arc-flip polynomial and a returning gain of two.
 
 ## 5. Primes, regular polygons and fields of definition
 
