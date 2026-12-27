@@ -1,0 +1,55 @@
+# Exact chi-square and TV cutoff window for the signed rational carry bank
+
+Let q=4^p−σ3^p, σ∈{1,−1}, r=4/3 modulo q. Consider the fair-bit geometric residue bank of [the rational-mixing theorem](https://github.com/eliottcassidy2000/math/commit/49e9d10b983502034ed8ccb363c326c73e29cf8a), after k full p-bit periods. Write D_p for the one-period Fourier modulus of a signed adjacent carry dipole. Its limit is D=cos(π/4) product_(j≥0) cos((π/16)(3/4)^j)=0.676503889..., and D_p/D=1+O((3/4)^p).
+
+**Theorem.** Along any sequence p→∞, k integer, with pD_p^(2k)→u∈(0,∞), chi-square relative to uniform tends to exp(2u)−1, and total variation tends to 2Φ(sqrt(u/2))−1. The leading cutoff is at k=log p/(-2 log D)≈1.279370893 log p periods. For pD_p^k→v∈(0,∞), the sum of absolute nontrivial Fourier coefficients tends to exp(2v)−1; for even k this is the exact maximum relative pointwise error after a deterministic translation. The two error scales differ by a factor two. This is a fair-bit residue law, NOT a convergence statement for ordinary Collatz.
+
+The [independent source-by-source tail audit](https://github.com/eliottcassidy2000/each-problem/commit/1bec4ec8d7e28201d3abc1db1ef245e18ac8c5a2) and [independent Hermite projection proof](https://github.com/eliottcassidy2000/each-problem/commit/060752139c57ae18383832a66fc0eb0310aac14c) give complementary arguments. Here we give half-gap intervals and elementary symmetric sectors.
+
+## 1. Isolated carry cost
+
+Let h=3/4. For a character the centered phases e_i∈(−1/2,1/2) and integer carries c_i satisfy c_i=3e_(i+1)−4e_i, e_(i+p)=σe_i, |c_i|≤3. Extend with the inherited seam sign. The unique bounded inverse is e_i=−(1/4) sum_(j≥0) h^j c_(i+j). Carry words identify characters. Conversely any integer carry word with the same twist has a rational solution with denominators dividing q, by the cyclic/twisted integer matrix of determinant magnitude q. If its phases are central it is a literal character.
+
+The action is sum Ψ(e_i), Ψ(x)=−log|cos πx|. Let V equal min(Ψ,2) in the central interval and equal 2 outside; it is even, Lipschitz and Ψ≥V there. An isolated finite nonzero carry train has inverse response z on the infinite integer line with |z|≤3. We have V≥(2/9)z² on that range and the exact energy
+||z||²=(1/7) sum_(i,j) c_i c_j h^|i−j|,
+also ||c||²≤49||z||². Thus the isolated cost always dominates 2s/441 for s nonzero carries.
+
+Write a=−log D. An isolated signed adjacent opposite unit pair has one peak ±1/4 and opposing geometric tail from 1/16; its cost is exactly a. Every other isolated cluster has a positive uniform gap above a. If any |z|>1/2, its capped cost is 2>a. Otherwise V≥π²z²/2. Four or more carry squares cost at least 2π²/49>a; to see strictness without a numerical assumption, bound −log cos x≤x² sec²(π/16)/2 for |x|≤π/16, sum the geometric tail, and obtain a<.397 while 2π²/49>.4. For one unit carry the energy is 1/7; two equal signs cost ≥2/7; opposite signs at distance d≥2 cost (2/7)(1−h^d)≥1/8. Three unit carries with the minority sign in the middle have energy (3−2x−2y+2xy)/7≥9/56 with x,y≤h; with the minority sign at an end the bound is 3/14; all-same signs cost ≥3/7. All of these give a strict action gap. In particular a non-dipole cluster costs ≥a+δ+c s for fixed δ,c>0, combining its strict gap with the bounded-range linear energy cost. The actual centered word without clustering always costs at least π²s/98.
+
+## 2. Uniform cluster estimate and the exact chi-square sum
+
+Take G=ceil(C log log p) with C large enough so k h^G=o(1). Break the nonzero cyclic carry positions at gaps ≥G. If a long gap is present, choose the cut in it and represent each cluster by its lifted range [l,r₀]. Assign the disjoint window [l−floor(G/2),r₀] to that cluster. This works also through the original antiperiodic seam by changing signs of wrapped copies.
+
+For i in its window, other future clusters are at least r₀+G−i from that site. The inverse filter bounds contamination by 3h^(r₀+G−i), and summing over the window gives ≤12h^G. The isolated tail before the window has |z_i|≤3h^(l−i), so its discarded V cost is O(h^G) by the quadratic behavior at zero. Lipschitz comparison gives a loss O(h^G) PER CLUSTER, independently of its number of carries. Every argument used absolute values and thus respects the twisted seam.
+
+Let g(χ) be the one-period Fourier modulus and let ν satisfy pD_p^ν→w>0. At a specified cluster start the sum of possible signed dipole activities is at most 2exp(−ν(a−O(h^G)))=(2w+o(1))/p. All other shapes at that start have total activity at most
+sum_(s≥1) (6G)^s exp(−ν(a+δ+cs−O(h^G))) = o(1/p).
+Here ν∼log p/a; the exponential penalty beats the number of internal gaps and integer labels. Choose unordered distinct starting positions; dropping all other compatibility conditions only increases the sum. Thus the total including the trivial character is bounded by (1+(2w+o(1))/p)^p+o(1). If no long gap exists then s≥p/G and the global energy bound gives ≤7^p exp(−νπ²p/(98G))=o(1).
+
+For a fixed j, choose j distinct adjacent dipoles, mutually separated by G+2 and with arbitrary signs. There are (1+o(1))2^j p^j/j! distinct carry words. Their exact responses are in the central interval because at each site one peak dominates and the other tails are O(h^G). The sum-of-isolated-actions approximation now works in both directions (ordinary log-cos is Lipschitz on this smaller phase range; unassigned gaps have small squared tails), yielding total action ja+O_j(h^G). Their distinct character contributions tend to (2w)^j/j!. Summing fixed sectors then increasing their number proves
+sum_(χ≠1) g(χ)^ν → exp(2w)−1.
+Use ν=2k for chi-square by Parseval; use ν=k for the absolute coefficient sum. For even k the centered law has nonnegative Fourier coefficients: each period has a real cos product, with its sign raised to an even power, while the negative seam merely reverses the phases. Consequently the maximum relative error equals the coefficient sum at zero.
+
+## 3. Exact fixed-moment relation test
+
+Let ξ_j be the p translated dipole frequencies, and let Y_j be their Fourier modes multiplied by the actual coefficient phase under the bank. The negative modes are conjugate. All p signed pairs are distinct for p≥3: a base dipole frequency is a unit, and 4^d±3^d for 0<d<p cannot be divisible by q. Set µ=D_p^k and X_j=µ(Y_j+conj Y_j).
+
+In a product of a fixed number m of signed dipole modes, a trivial combined character means the sum E_i of their original lifted phases is integer at every i and |E_i|≤m/2. On a carry-free stretch 3E_(i+1)=4E_i over integers. If the stretch length exceeds log₃(m/2), integer divisibility forces all its entries to be zero. Group the named starts at a sufficiently large constant isolation radius depending on m (including the two-site carry support). Every long gap is now a zero cut: extend each cluster by zeros, respecting the inherited twist. By uniqueness of the bounded solution this is precisely the sum character of that cluster. Hence each cluster is individually trivial. A singleton is impossible; a two-factor cluster is necessarily opposite identical signed frequencies. This covers the seam exactly, rather than by a peak approximation.
+
+Therefore S_p=sum_j(Y_j+conj Y_j)/sqrt(2p) tends under uniform to a standard normal Z by fixed moments: the only leading even-m configurations are pair cancellations, with each pairing having (1+o(1))(2p)^(m/2) choices and canceling phases. All nonpairings have at most floor((m−1)/2) freely chosen cluster positions and O_m(1) local patterns. The odd moments vanish asymptotically. Gaussian moment determinacy finishes the argument.
+
+## 4. Likelihood from elementary symmetric sectors
+
+For every fixed j, the elementary symmetric polynomial E_j(X_0,...,X_(p−1)) approximates the well-separated j-dipole sector of the actual density in L²(U). To prove this first restrict to sites pairwise separated by G+2. The signed sets determine distinct characters via their carry words. Add their real lifted phase representatives BEFORE evaluating the individual Bernoulli factor exp(π i x)cos(πx), rather than centering the sum twice. On the small-phase range the same O_j(h^G) geometric interaction estimate shows the full complex Fourier coefficient equals the product of the individual coefficients times 1+o(1), uniformly after k periods. The L² error is o(1) times O(p^j µ^(2j)), hence vanishing.
+
+Second, the omitted close-site terms of E_j have L² norm tending to zero. Squaring and applying the exact relation test of section 3, all leading pairings must match the two named j-tuples. A required close pair loses one free site, giving O_j(p^(j−1)G) choices. Nonpairing terms have O_j(p^(j−1)) choices. The squared amplitude is O(p^(−j)), so both contributions vanish. The twist causes no extra cancellations.
+
+Now sum X_j→sqrt(2u)Z in law; sum X_j²=2pµ²+µ² sum(Y_j²+conj Y_j²)→2u in probability by doubled-character orthogonality (q odd), with error variance O(pµ^4). All higher power sums vanish since p(2µ)^m→0 for m≥3. Newton identities give the joint finite-degree limits of E_j as the coefficients of exp(sqrt(2u)Z t−u t²).
+
+The squared norms of the actual separated j-sectors converge to (2u)^j/j!, with disjoint Fourier supports. The matched chi-square limit now bounds the squared L² tail after J sectors by sum_(j>J)(2u)^j/j!+o(1); this tends to zero as J increases. Hermite orthogonality gives the identical tail for the limiting generating function, whose sum at t=1 is exp(sqrt(2u)Z−u). Therefore the full likelihood under uniform converges in distribution to that lognormal variable. Bounded second moments from the exact chi-square estimate give uniform integrability. The limiting TV is 1/2 E|exp(sqrt(2u)Z−u)−1|=2Φ(sqrt(u/2))−1.
+
+## Verification and scope
+
+The above statements are analytic. Independently evaluated 698,994 Fourier characters for both signs at p=3..9. Except for small plus-sign p=3,4, the adjacent-dipole orbits already maximize; finite chi-square values need not be close to their limiting profiles and were not used in the proof. The normalized example sequence gives the standard lattice rounding of k through the parameter u.
+
+The [lattice-gas dictionary](https://github.com/eliottcassidy2000/math/commit/bb4b25f1b9791286371cd99b376a3d9aa934f5de), [Fredholm logarithms](https://github.com/eliottcassidy2000/math/commit/58ef3967b451589ea4ab9e1d5140b5dbc6099114), and [literal boundary subspace](https://github.com/eliottcassidy2000/math/commit/731b1f75b71ae0d398f06a2d234db88d76788871) provide the transferable ideas: keep the connected action separate, count actual named components, and compare Fourier sectors before summing. The original [Chung–Diaconis–Graham separating statistic](https://fanchung.ucsd.edu/mypaps/fanpap/88walks.pdf) is a primary precedent for the translated-mode test; here the carry-lattice polymer computation and full likelihood coefficients identify the window. Exact support at much shorter length is a different observable, and no actual Collatz escape/convergence conclusion is implied.
