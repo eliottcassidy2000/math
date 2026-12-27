@@ -60,7 +60,7 @@ The remaining single-prime cases are $A=3,5$. Direct multiplication gives the ta
 
 ## The Moore test is exactly the same divisor test
 
-For odd $t>1$ put $d=(t^2+3)/4$. The nonprincipal eigenvalues in the diameter-two Moore calculation are $(-1\pm t)/2$. Indeed $A_G^2+A_G=(d-1)I+J$ for the adjacency matrix $A_G$, by the unique paths of length at most two. From the order $1+d^2$ and zero trace the multiplicities must satisfy
+For odd integers $t>1$ put $d=(t^2+3)/4$. The nonprincipal eigenvalues in the diameter-two Moore calculation are $(-1\pm t)/2$. Indeed $A_G^2+A_G=(d-1)I+J$ for the adjacency matrix $A_G$, by the unique paths of length at most two. From the order $1+d^2$ and zero trace the multiplicities must satisfy
 $$
  f+g=d^2,\qquad t(f-g)=d(d-2).
 $$

@@ -135,6 +135,10 @@ def shells():
             a, b = b, b + u*a
         assert gcd(*(values[n, u] - values[n, 1] for n in range(41))) == u - 1
     assert [values[n, u] for n, u in [(4, 1), (3, 2), (2, 6), (1, 18)]] == [8, 8, 8, 2]
+    for n in range(41):
+        assert 5 * values[n, 56] == 3 * values[n, 2]**3 + 2 * (-7)**n
+        assert values[n, 6] * 5 == 4 * 3**n + (-2)**n
+    print("Closed forms at weights 6 and 56 through N=40")
     print("All shell and ball coefficients through D=40. Diagonals N=0..40 at u=1,2,3,6,18,36,56")
 
 

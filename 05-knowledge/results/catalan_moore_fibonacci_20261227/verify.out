@@ -2,6 +2,7 @@
 Rank exceptions [3, 5, 15]. Integral (gap, degree, f, g) [(3, 3, 5, 4), (5, 7, 28, 21), (15, 57, 1729, 1520)]
 Strict shadows through 200, missing product arcs 98
 2 <= a < b <= 128, reversals 1678, primitive 4894, unit gaps [(2, 3)]
+Closed forms at weights 6 and 56 through N=40
 All shell and ball coefficients through D=40. Diagonals N=0..40 at u=1,2,3,6,18,36,56
 Log lattice indices [1, 5], first sign switch 6, independent square classes [5, 13, 73, 145]
 Orbit j=0..11, first four indices [2, 3, 8, 63], first four new factors [5, 11, 71, 4031]

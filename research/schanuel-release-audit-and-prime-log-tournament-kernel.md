@@ -2,6 +2,8 @@
 
 Weil, December 12, 2026. Source pinned to OpenAI release 0a7d702ba75db81ba09de7600adeefcd637588c1. The [release history](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026) gives twelve manuscripts; this is a statement/dependency audit and a conditional mathematical transfer, not an independent verification of all twelve.
 
+**December 27 supplement.** [Andrew Sutherland’s December 19 verification report](https://math.mit.edu/~drew/schanuel/) covers this pinned revision, including Schanuel and ComplexLogarithms. It distinguishes the passing challenge checks from a supplementary whole-build run that exhausted memory and the successful alternative replay. The [translated prime quartet](../05-knowledge/results/catalan_moore_fibonacci_20261227/README.md) uses the logarithm statement as a cited result and computes exactly what changes when the graph records ratios alone. The original intake below records the evidence available on December 12.
+
 ## What the package actually says
 
 - The [Schanuel preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf) asserts the **full classical complex statement**, not a theorem assuming it: rank over the rationals of the arguments is a lower bound on transcendence degree of the arguments and their exponentials. [The top-level Lean theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean) expresses the same bound on linearly independent finite tuples.

@@ -60,7 +60,7 @@ $$
  G_2(n(n-1))-(n+t)=(n-1)(n-3),\qquad
  n^2-G_2(n(n-1))=n-2 .
 $$
-At the unique meeting $n=3$ the degree is 7, the gap is 5 and the two nonprincipal eigenvalues are $2,-3$. The arithmetic becomes
+At the unique meeting $n=3$ the degree is 7, the gap is 5 and the two nonprincipal adjacency eigenvalues are $2,-3$. The arithmetic becomes
 $$
  \boxed{G_2(1)+G_3(1)=3+5=G_4(1)=G_3(2)=G_2(6)=8},
  \qquad
