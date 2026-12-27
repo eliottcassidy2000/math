@@ -1,0 +1,5 @@
+Group order 80640 rectangle parity checked on every element
+Even derangements (tag, e) {(0, 8): 2520, (0, 14): 5760, (3, 8): 10080, (3, 20): 2520}
+Seed centralizer 32 candidates 3400 7812 third-choice orbits 63
+Excluded 37 compatible same-bank maps with >=0 common opposite choices. Nodes 878764, opposite-size prunes 0.
+Excluded 28 compatible same-bank maps with >=20 common opposite choices. Nodes 38850335, opposite-size prunes 27084514.
