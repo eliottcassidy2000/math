@@ -1,0 +1,9 @@
+Ordered distance-two pairs by S=2, R=3 and common count [((2, 2, 2), 24), ((2, 3, 4), 24), ((3, 2, 4), 24), ((3, 3, 3), 48)]
+Five-sheet base transport order 60
+quotient sheets 1 vertices 20 roots 2 profile [(5, 12), (6, 8)]
+quotient sheets 2 vertices 40 roots 2 profile [(5, 24), (6, 16)]
+quotient sheets 3 vertices 60 roots 2 profile [(5, 36), (6, 24)]
+quotient sheets 4 vertices 80 roots 2 profile [(5, 48), (6, 32)]
+quotient sheets 5 vertices 100 roots 2 profile [(5, 60), (6, 40)]
+quotient sheets 10 vertices 200 roots 2 profile [(5, 120), (6, 80)]
+Reconstructed 336 internal edges from the missing pairs.
