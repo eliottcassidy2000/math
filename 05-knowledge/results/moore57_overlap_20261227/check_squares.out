@@ -1,0 +1,6 @@
+matching losses at 32 and 33 [] [(16, 20)]
+extra polygon primes through n=30 [(2, 7), (4, 19)]
+prime by trial division, 1 <= n <= 65535
+65536 quartic degree 6 primes 5862 error times 10^6 rounded up 461
+99991 quartic degree 6 primes 8750 error times 10^6 rounded up 295
+250000 quartic degree 6 primes 20099 error times 10^6 rounded up 115

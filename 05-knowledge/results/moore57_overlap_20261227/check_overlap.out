@@ -1,0 +1,11 @@
+degree 3 rowpar {0}
+Ledges {0} Lwedges {1}
+cycle dimension 6 K rank 5 H rank 11 total wedges 30
+rank T 8
+degree 7 rowpar {0}
+Ledges {0} Lwedges {1}
+cycle dimension 126 K rank 125 H rank 819 total wedges 1050
+rank T 44
+Rectangular recovery constants verified for h=1..71
+degree 3 deletion cases 90
+degree 7 deletion cases 210
