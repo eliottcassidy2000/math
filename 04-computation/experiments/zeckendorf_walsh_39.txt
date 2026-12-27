@@ -1,0 +1,18 @@
+First repeated hole count, seeds and first moments: 9 [(2, 7, 63), (3, 5, 66)]
+Walsh corner determinants: [4, -32, 4096]
+Affine dependencies, start and dimension: [(1, 3), (2, 3), (3, 3), (4, 2), (5, 2), (6, 1), (7, 1), (8, 1), (9, 1), (14, 1)]
+Equal starts, rank on ghosts: [(1, 15), (2, 16), (3, 16), (4, 20), (5, 20), (6, 25), (7, 25), (8, 25), (9, 25), (14, 25)]
+Fibonacci increments 16,6,3, gcd 1. Mixed (4,5) determinant: -1
+One-axis determinants: [(2, 0), (3, -11), (5, -1), (6, -4), (8, -8), (15, -1), (18, 0), (36, -5)]
+Start 5, mixed square determinant 4 and rank mod two 23
+Marked words verified through depth 12
+Identical axes, binary ranks: [(16, 4), (18, 18), (20, 34)]
+Line-admissible: 224 out of 3136
+Odd |det|, ranks at 3,7,29, frequency: [((147, 15, 15, 16), 4), ((783, 14, 16, 15), 4)]
+Local dimensions over Q: [(0, 40), (1, 116), (2, 64), (3, 4)]
+Four largest local spaces together have rank 6 over Q
+Four local frames, determinant: -1
+Pooled frames 3 and 4, unimodular row indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 28, 30]
+Two families of mod-seven tests, ranks 3 + 3 = 6
+Six cut determinant, rotation rank: 49 3
+All normalized labelings: [(0, 18), (15, 2), (30, 2), (49, 2), (57, 2), (66, 2), (121, 2)]
