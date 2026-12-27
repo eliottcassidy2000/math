@@ -73,3 +73,18 @@ console.log(hist,A.growth,A.color.filter(c=>c===A.color[y]).length,B.growth);
 ```
 
 Archive lenses: the [edge-direction fourth moment](https://github.com/eliottcassidy2000/math/blob/e74c6ba37c32c91ff74c333b53326485c3676962/research/regular-tournament-frame-fourth-moment-exact-minimum-edge-directions.md) recovers the same physical coordinate directions using metric data, which are not used here; [false dependence after projection](https://github.com/eliottcassidy2000/math/commit/bcbdbf95fe64e6974093414dfa7971f7b714932e) warns that a coarse invariant needs a literal witness, supplied here by two pins; [principal self-converse paths](https://github.com/eliottcassidy2000/math/commit/1f59048a8255dcf3cd1959aeb40ff839cc37979c) keeps the symmetry type of a named carrier separate from optimization on the graph.
+
+## Distance markers are a different resource
+
+An independent Paley-root refinement found the same automorphism group in the parallel discussion. The two pins above use a different root orbit. Two pins for **color refinement** do not mean their two distances distinguish the vertices.
+
+At seven sites an explicit distance-only resolving set of size 21 is
+```
+1872568,1437926,566580,26154,1166933,646355,969486,1646106,756396,1528028,
+1958349,1393080,553827,478603,1500039,1530571,1156773,830762,930218,1618610,138802
+```
+Breadth-first distances to these masks give 2,640 distinct vectors. They were found by greedily minimizing the number of pairs of indistinguishable boards, using as a candidate pool the 128 indices floor(j·2640/128), j=0,…,127, in the order of the replay above. After 19 and 20 anchors there remain respectively six and two unresolved pairs. No minimality claim is made.
+
+More generally the number of singleton distance markers required to resolve the entire n-site graph is Ω(n²/log n), even though a much smaller graph automorphism base might exist. The diameter is at most binom(n,2)/3: for two regular boards the discrepancy in the orientation of the first board is a balanced digraph, and decomposing its arcs into disjoint directed cycles gives a legal path of at most that many flips. The vertex count is at least 2^(t²), where t is the greatest odd integer at most n/3. To see it, start with the cyclic ordinal composition of three regular t-site blocks. On the three blocks use the t² directed triangles with site indices (a,b,a+b mod t). These triangles are pairwise edge-disjoint; independently reversing any subset preserves regularity and gives different boards. To reach order n add zero, two or four vertices. A two-vertex extension of a regular odd-order b-site tournament preserving all its arcs is obtained by adding x→y, choosing (b−1)/2 old sites to lose to x and beat y, and assigning the opposite pattern to the others. Each old vertex gains exactly one win and both new ones have score (b+1)/2. Thus the independent bank injects into the required score fiber.
+
+A marker gives at most diameter+1 possible integers. Taking logs proves the bound. This obstructs a bounded number of raw singleton distances as a **vertex decoder**; it does not rule out recovering facets using distance distributions, whole marked sets, or iterative refinement.
