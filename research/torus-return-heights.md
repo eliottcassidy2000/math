@@ -1,5 +1,11 @@
 # An unbounded family of level-11 returns with controlled starting heights
 
+**Follow-up.** [New starting states and ternary digits](torus-return-digits.md)
+fill the three classes missed in Section 6. That obstruction remains
+valid for the preparations in this note. An unbounded family exhibits
+a separate obstruction to exact equality even after the congruences
+are solved.
+
 **PROVED with FINITE-EXACT certificates.** Write $H$ for the number of
 directed Hamiltonian paths. Keep the two 13-vertex boards from
 [the level-11 wedge](torus-eleven-wedge.md#5-exactly-one-pair-of-heights-survives-a-return-with-gain-two)
