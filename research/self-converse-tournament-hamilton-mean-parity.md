@@ -36,3 +36,12 @@ Relative to the J_n permutations in the main type, the number of choices with s 
 ## Small exact check
 
 Enumerate matchings on the path positions and compute each nonzero relative weight as 2^(number of paired distinct edge orbits), discarding matchings where a paired edge maps to the same positional direction. At n=2,...,10 the numerator totals are 1,4,3,19,17,130,117,1135,1037; the corresponding J_n are 1,3,3,15,15,105,105,945,945.
+
+## The second-order parity split
+
+The same tail bound with d≥3 makes the remainder O(n^−3). The d=1 exchanged-pair term simplifies to (n−4)/[(n−1)(n−3)] for even n and (n−5)/[n(n−2)] for odd n. Their second coefficients are 0 and −3. The self term at odd n is exactly 1/n. At d=2 the two exchanged pairs contribute 1/(2n²)+O(n^−3) in either parity. Odd order adds two more terms, each 1/n²+O(n^−3): one four-edge self-run, or a two-edge self-run and an exchanged pair. Thus the sharpened class means are
+```
+even: 1 + 1/n + 1/(2n²) + O(n^−3),
+odd:  1 + 2/n − 1/(2n²) + O(n^−3),
+```
+in units of μ_n. The same second-order factor applies to the unnormalized self-converse sum displayed above.
