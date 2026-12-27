@@ -70,3 +70,17 @@ p_*(sin²(θ/2)) = 2 |Σ u_j exp(ijθ)|² − 1.
 For completeness let d_k=(1/π)∫_0^π (1−cos kθ) sin(θ/2)^(−1−s)dθ with s=−2a. Conditional strict negative definiteness on the grid follows by integrating minus the squared Fourier polynomial of a zero-sum real vector; a nonzero polynomial cannot vanish on the whole interval. For every grid probability v, the polynomial 2|Σ v_j exp(ijθ)|²−1 is admissible and has −L_n value −F+2Σ v_iv_j d_|i−j|. The explicit u attains the sharp dual bound, hence is the unique maximizing grid probability. Since u is all-positive, its potential is constant by the first variation; subtracting u times the mass then proves optimality even among signed or complex mass-one grid vectors, using the Hermitian version of strict conditional negative definiteness. The ground case follows by the limit or directly from linear distance.
 
 As a local check of the kernel, its second differences equal (4/π)c_k, where c_k=∫_0^π sin(θ/2)^(2h) cos(kθ)dθ. Integrate the derivative of sin(θ/2)^(2h+1) against cos((k+1/2)θ): both boundary terms vanish and the product identities give c_(k+1)=(k−h)c_k/(k+h+1). Consequently c_k<0 for k≥1 at h>0. This is an explicit concavity recurrence compatible with the equilibrium, independent of the quadrature proof.
+
+## Reading individual signed atoms from the spectral factor
+
+Let U(z)=Σu_j z^j be the normalized beta-binomial factor for m≥1. All m zeros z_j are simple on the unit circle, since they are exp(2i arccos y_j) for the m Gegenbauer zeros y_j. Put t_j=|1−z_j|²/4 and D_j=|U'(z_j)|². The exact positive mass at the site t_j, before coalescing the reflected sites, is
+```
+B_j = L_n(t) / ( t_j D_j Σ_i (1/D_i) ).
+```
+Add contributions with the same t_j. The atom at zero is F−Σ_j B_j. This formula applies by the limit also at h=0, where U(z)=(1+z^m)/2. It keeps all angular sites until the final physical projection.
+
+Proof: Gaussian quadrature on y in [−1,1] with the weight (1−y²)^a/π pushes under t=1−y² to the positive w(t)dt quadrature used above, since an input of degree at most m−1 becomes a polynomial of degree at most 2m−2. In the even case it folds into k Gaussian sites and in the odd case the unpaired y=0 gives the right-Radau site 1. Denote the unmerged Gaussian weights by W_j. In the [Christoffel–Darboux quadrature formula](https://dlmf.nist.gov/3.5), W_j is a common positive constant divided by C_m'(y_j) C_(m−1)(y_j). The Gegenbauer derivative identity
+```
+(1−y²) C_m'(y) = −m y C_m(y) + (m+2h−1) C_(m−1)(y)
+```
+(obtainable by differentiating the generating function) makes W_j proportional to 1/[(1−y_j²) C_m'(y_j)²]. Differentiating U(e^(iθ))=e^(imθ/2) C_m(cos(θ/2))/C_m(1) at its zero shows D_j=t_j C_m'(y_j)²/(4C_m(1)²). Thus W_j is proportional to 1/D_j. Its sum is L_n(t), and undoing the input division by t gives B_j=W_j/t_j.
