@@ -54,3 +54,9 @@ For seven tested branches take one as $A$. Collect all $56\cdot4$ lines at the c
 In the one-branch version two lines through different centers $x,x'$ of $A$ have at most $m$ common members, all common neighbors of the centers. Sharing an edge $yz$ would give $\lambda(y,z)\ge104-m$, excluded. The four lines at any one center already intersect just there.
 
 In both versions each of the 224 lines uses one point per branch and the lines share no edges. Their edge count is exactly $224\binom{53}{2}=2968\cdot208/2$. They partition $M$. Apply [the uncolored theorem](COLOR.md) to recover the internal adjacency and parallel classes and complete the graph.
+
+## Why the three-tip comparison matters
+
+A local counterexample to using only coverage consists of four disjoint 52-cliques, with one member of each in each group. Transpose two matching destinations between groups 0 and 1. Every vertex still has degree 51 and exactly one neighbor in each other group. With group $i$ labelled $4i,\ldots,4i+3$, swap the images of 0 and 1. Then $0,4,9,10,11$ are independent. The first two select the same vertex 8 in group 2 and fail the selector test. This is a local graph example, with no claim that it arises from a candidate exterior. The missing information is whether the unique contacts chosen at a third group agree with the direct pair.
+
+Run `python3 -B check_stars.py | diff -u check_stars.out -`. The two positive controls use all 52 choices of base group in the four-clique example before the swap and in its degree-57 variant with complete joins between cyclically neighboring groups. The latter reaches the 29-test branch of the procedure. The [output](check_stars.out) also checks the thresholds in [two-line propagation](TWO.md) and the arithmetic for [closed sets](FIELD.md).

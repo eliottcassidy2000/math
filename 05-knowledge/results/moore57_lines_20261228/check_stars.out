@@ -1,0 +1,5 @@
+plain bases 52 max selector tests 1
+max bases 52 max selector tests 29
+One swapped matching, independent tips [0, 4, 9, 10, 11]
+Closed sizes 4 through 17, orders [35, 70]
+Unconstrained candidate count after nullspace elimination 20726199
