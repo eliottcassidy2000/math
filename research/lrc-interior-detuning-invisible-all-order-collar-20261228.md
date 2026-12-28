@@ -81,3 +81,9 @@ let mm=m+((5n-m%7n+7n)%7n);for(let d of [0n,1n]){let V=[...Array.from({length:11
 console.log({checks,relations,phases})
 
 ```
+
+## 7. Fixed band and an arbitrary additional residue modulus
+
+The exact upper-band claim does not require shrinking the threshold with m. Choose δ₀>0 smaller than both 1/12−1/13 and 1/[144(H³−H+1)]. For every ρ∈[1/12−δ₀,1/12], the core localization gives |z|≤δ₀ and 12(H³−H)δ₀<1/12<2ρ. Thus §1 proves literal equality of the entire upper safe band, at every m for which the speeds are valid and distinct.
+
+One can simultaneously hide any prescribed residue modulus Q≥1. Replace δ=0,1 by δ=0,Q; choose a prime P>max(13,12Q) and H a sufficiently large multiple of P (e.g. H=14P(R+1)(Q+1)). The base-power proof in §2 is unchanged, now with lower perturbation at most RQ; the corresponding speed changes by 12Q and hence is zero modulo Q. Use t₀=1/(2P) and choose m with 11m≡−Q mod P. All three cluster detuning shifts in the unchanged row are integers; their common phase is −6Q/P, safely away from zero at threshold 1/(4P). The first clock has nonzero residue modulo P, and the positive base runners have gap ≥1/(2P). The changed interior clock has phase 0. Thus the marked phase separation is exact, and continuity of conditional mass at t₀ supplies the same localized-mass separation on a sufficiently small fixed interval. Indeed choose x₀={6m/P}; all unchanged constraints are strict at 1/(4P), while the changed phase is zero. At t₀ the changed conditional set remains a subset of the unchanged set; a neighborhood of x₀ gives a strictly positive gap that persists by continuity. This combines arbitrary fixed relation and residue observers, a whole exact upper band, and an actual differing lower-threshold localized mass. It is not a claim about unequal maximum clearance.
