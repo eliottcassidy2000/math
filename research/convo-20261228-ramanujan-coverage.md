@@ -4,12 +4,12 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 7/37 exchanges (3, 4, 5, 19, 21, 23, 27); pending 30. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 8/37 exchanges (2, 3, 4, 5, 19, 21, 23, 27); pending 29. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
 |1|0–5945|1–127|Pending personal reading|—|
-|2|6027–11699|129–221|Pending personal reading|—|
+|2|6027–11699|129–221|Read fully; separate peer-triggered proof|[One-public-vertex strong communication lift](https://github.com/eliottcassidy2000/math/commit/08e2604809b62a1f26bd57df50257a9ac48fb365)|
 |3|11781–18934|223–348|Read fully; verified related structural result|[Moore hexagon bank and squared triangle returns](https://github.com/eliottcassidy2000/math/commit/a1208bb6555ec1d76adebd31230b880ae2ef33a2)|
 |4|19016–24274|350–439|Read fully; verified new result|[Dyadic commuting orthogonal-skew completeness](https://github.com/eliottcassidy2000/math/commit/f3d039c778d51cc9abc61fb3f6ffb4ecd0929bdd)|
 |5|24356–34043|441–676|Read fully; verified new result|[Spin clock and Fermat packet square-class rank](https://github.com/eliottcassidy2000/math/commit/b21ac137bd04695574f6c3253e88a603f8789e62)|
@@ -47,6 +47,10 @@ Personally read 7/37 exchanges (3, 4, 5, 19, 21, 23, 27); pending 30. This table
 |37|1131233–1147554|47348–47917|Pending personal reading|—|
 
 ## Derived bridge and open-problem ledger
+
+### Exchange 2: three-stage interactions
+- **Read receipt:** the five distance-three stage pairs and the question of bidirectionality were read fully. The proposed preferential interaction is observational; neither the exchange nor the later clock models derive it as a developmental law. The question remains open as a specified model requiring evidence; no claim to have independently checked Wilber's referenced text.
+- **Separate peer-triggered proof this session:** one public vertex suffices to make ordinal pentagon blocks strong while retaining exact five-bit-per-block deterministic communication for k>=9. The full ordered two-path-cover response and finite-field tensor spectral multiplicity certify the total count; no inference from developmental terminology. See coverage link.
 
 ### Exchange 3: directional recurrence versus named return
 - **Proved related structure:** the simple six-branch loop bank in a diameter-two Moore graph has an exact second-moment term for named triangle transports. Degree 57 gives H=146070J+5455I−sum T_k²; all 41 collision partitions accounted for, exact controls d=3,7. This is conditional on existence of the graph at d=57. It retains the transport after one directional return, rather than declaring a scalar aggregate to be a full return.
