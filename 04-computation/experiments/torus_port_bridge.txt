@@ -2,11 +2,14 @@ selector blocks (65, 249856, 53711, 15210) (65, 249856, 164879, 15210)
 distinct disjoint continued intervals at one Q* 4096
 gcd pairs against square modulus [(1, 1), (1, 1597), (1, 2550409), (1597, 1), (2550409, 1)]
 neutral step sign and sieve checks passed
-leading difference 111168 104256 unit test 198
+genuine wrapped E 588616 804120
+raw difference 111168 104284 grid 4
+compensated difference 111168 104256 unit test 198
 primitive local direction 193 181 excluded band 111691 111711
 prefix tests passed at powers 2, 3, 11
 geometric difference identity 192 formal layouts
 modulus, ratio, first full length, preceding size 1597 1308 13 1547
 modulus, ratio, first full length, preceding size 2550409 2079005 26 2550407
 modulus, ratio, first full length, preceding size 53558589 53087185 30 53555269
+compensated flip budget 54
 arc reversals for the common tail 5 7 total 12

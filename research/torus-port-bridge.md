@@ -1,5 +1,13 @@
 # A common physical second register on both sides of the prescribed answer
 
+**CORRECTED after b57ccb2ffc.** The former twelve-flip assertion
+at the full modulus and its 576-grid derivation are **SUPERSEDED**.
+The old replay dropped the first complementary start of a nonempty
+singleton word. The genuine twelve-flip version uses modulus $2K_p/27$
+and grid 4. The 576-grid version with modulus $2K_p$ uses fourteen
+additional neutral edits and at most 54 flips. The two constructions
+use different prefix prescriptions. See the [correction ledger](../01-canon/MISTAKES.md).
+
 **PROVED with FINITE-EXACT inputs.** The equation for a one-arc join
 of rooted ports is $ab+2cV=p$. A physical port records the ordinary
 height and the height with every entrance into the mark permitted.
@@ -57,7 +65,10 @@ $$
 The paired right boards can be strong, on a common number of vertices
 within each lane for this partner. The witnesses include a matching
 of at least $p^\nu$ lower and upper ports at **flip distance at
-most twelve**, with the same mark and the same corrections. Each is itself the centre of a
+most 54**, with the same mark. Alternatively, with $K_p/27$ in
+place of $K_p$ in the first-register congruence and error formula,
+one obtains distance at most **twelve**. The restrictions on the
+arithmetic target $(b,V)$ are unchanged. Each is itself the centre of a
 physical Fano tree of depth $\gg\log p$ at this same $V$ in the
 unscaled lane. Consequently the corresponding joined heights are
 $p+2aK_p e$ and $7p+14aK_p e$ for the **same** signed integer
@@ -248,12 +259,14 @@ $\nu=\delta\log 2/(32\log L)$.
 Increasing the number $J$ of neutral alternatives with $E_*=42$
 by one changes $b'$ by $-26g/65$ and fixes $V$. This is the
 [exact neutral step](torus-vector-fano.md#4-realizing-the-centers-by-paired-tournaments),
-a unit modulo $K$ since $g$ has support in $5,13,23$. Use a common tail on both sides. Keep $\lfloor r/3\rfloor$
+a unit modulo $K$ since $g$ has support in $5,13,23$. Use a common tail except for the indicated neutral correction. Keep $\lfloor r/3\rfloor$
 wrapped switches entirely free, then arrange the remaining
 switches in consecutive pairs $B_0 B_1$, leaving a spare fixed
 switch if needed. For each such initial choice use
 $n/3\le J\le2n/3$ giving $b'\equiv b\bmod189$ on the lower side.
-The prefix below ensures this holds on the upper side too. We preserve
+The prefix and compensation below ensure this on the upper
+side too. For the raw version the upper side is only asserted
+to agree modulo seven at this step. We preserve
 that congruence and achieve the growing power of 1597 by swapping
 within the consecutive pairs. The distinct free prefixes give
 at least $p^\nu$ different results per side.
@@ -295,11 +308,11 @@ the $42DQ^i$ swaps.
 **Matching both branches by the same corrections.** Take $U$
 to be the entire tail after the leading $W$ and write $Q_0$
 for the complementary-end reading of the initial singleton prefix.
-The change $W_0\to W_1$ has
+The **raw** change $W_0\to W_1$ has
 
 $$
- \Delta P=111168,\quad \Delta E=154674-50418=104256,\quad
- \Delta b'=111168 V_U-13\cdot104256g_U.                 \tag{1}
+ \Delta P=111168,\quad \Delta E=154674-50390=104284,\quad
+ \Delta b'=111168 V_U-13\cdot104284g_U.                 \tag{1}
 $$
 
 For clarity, the $E$ data follow by the same ordinal composition
@@ -310,7 +323,34 @@ between the leading switches, the last singleton of the prefix
 is untagged, so $S_{\rm pre}=0$ kills precisely its contribution.
 Both switches have $S_*=65$. Thus (1) is exact for every common tail.
 
-Fix a lift of $t$ and hence $V\bmod K_p$ as above. To kill (1)
+**Correction and choice of versions.** In composing singletons
+the full-path complementary start is that of the first singleton.
+In particular $U_8(15)$ starts untagged. Thus the cross term
+$S_C(1-T_{*,U_8(15)})$ is zero. The previous replay started with
+a fictitious empty profile, replacing this term by 28. The corrected
+wrapped $E$ readings are 588616 and 804120. Their difference
+215504 still cancels in all adjacent pair exchanges.
+
+In the raw case $111168$ is divisible by nine, while $104284$
+and $13g_U$ are units modulo three. Thus (1) **never** vanishes
+even modulo three on this family. One can impose it modulo
+$K_p/27$ by prescribing $V_U\equiv13(104284/111168)g_U$ there,
+using the prefix equation below. The numerator in the corresponding
+$Z_*$ test is $(L-G)104284+(G+R-L)111168\equiv1200\bmod1597$,
+a unit. The common corrections below can set the lower register
+modulo $2K_p$ and hence both registers modulo $2K_p/27$.
+
+For full matching take fourteen **fewer** neutral high-$E$ letters
+on the upper side, so its counter is $J-14$. The resulting increase
+is $14\cdot26g_U$. The new leading difference is exactly
+$$
+ 111168 V_U-13\cdot104256g_U .                               \tag{1a}
+$$
+The common wrapped-site translations are unchanged, since neither
+$g_U$ nor $V_U$ changes under neutral edits. Use the inner interval
+$[n/3+14,2n/3]$ for the lower counter to retain both Fano margins.
+
+Fix a lift of $t$ and hence $V\bmod K_p$ as above. To kill (1a)
 modulo $K_p$, put $M_p=K_p/9$ and require
 
 $$
@@ -409,7 +449,7 @@ six and eight. They have the same parity.
 
 ## Twelve flips in the metagraph
 
-The two results for the same tail are close in the **ordinary**
+In the raw version the two results for the same tail are close in the **ordinary**
 flip metagraph, in each lane. Keep all labels outside the 15
 positions of $W$ and keep the mark. Only internal arcs in these
 positions and their contacts with the mark can differ. There is a
@@ -437,10 +477,16 @@ or the congruence. The number twelve here is a comparison budget.
 The [twelve forest variables](torus-forest-pentagon.md) instead
 come from a relative incidence matrix.
 
-## What a replacement inside the twelve flips would have to do
+In the compensated version keep the same twelve comparisons
+and also change fourteen neutral letters. The $E=40$ core in order
+$(0,3,1,2,5,4,6)$ differs from the $E=42$ core in its given order
+in three comparisons including the attachments. Thus $12+14\cdot3=54$
+is an upper bound, with no assertion of minimality.
+
+## What a local replacement would have to do
 
 There is a sharp extra arithmetic restriction on this approach.
-Keep the singleton prefix and the entire tail $U$ fixed. Allow
+In the compensated version keep the singleton prefix and the tail $U$ fixed except for neutral counter changes. Allow
 **any** tagged tournament $M$ in place of the raw $W$, still
 composed by ordinal sum, even allowing its size to change. Require
 the same $V$ and first register congruent to $b$ modulo $2K_p$.
@@ -452,9 +498,7 @@ $$
 $$
 
 This is necessary, with no sufficiency assertion. It limits every
-intermediate tournament on the specified twelve-flip walk that
-retains the two conditions, because all those flips are internal
-to the raw block or change its contacts with the mark.
+replacement of the raw block and any number of complete neutral exchanges retaining the two conditions. No such assertion is made about partial edits inside a neutral letter.
 
 Indeed $V$ is between $49Tf_M f_U$ and $62Tf_M f_U$, so
 $f_M\le62F/49$. In particular all local registers are bounded
@@ -474,19 +518,27 @@ integer, before any modular argument.
 The tail starts with a fully tagged singleton, so $T_{*,U}=0$.
 The initial prefix has $S_{\rm pre}=0$. Thus, measuring changes
 relative to $W_0$, the exact first-register difference is
-$\Delta P V_U-13g_U\Delta(E_*+S_*)$. The leading congruence (1)
+$\Delta P V_U-13g_U(\Delta(E_*+S_*)+2\Delta J)$.
+Here $\Delta J$ is measured from the lower counter and the neutral
+step applies since $g_M=G$. The leading congruence (1a)
 and the intermediate congruence both hold modulo
 $1597^{\lfloor\gamma\sqrt{\log p}\rfloor}$. Eliminating $V_U$
 and cancelling the units $13g_U$ and $576$ gives
 
 $$
- 181\Delta P-193\Delta(E_*+S_*)\equiv0
+ 181\Delta P-193(\Delta(E_*+S_*)+2\Delta J)\equiv0
  \pmod {1597^{\lfloor\gamma\sqrt{\log p}\rfloor}} .
 $$
 
 The left side is bounded, so this time the quotient **does**
 vanish. The primitive direction is $(193,181)$ since
 $(111168,104256)=576(193,181)$. This proves the grid statement.
+
+In the raw version use (1) instead, with the reduced modulus.
+Now $(111168,104284)=4(27792,26071)$ and the identical elimination
+gives the grid $b_-+j(b_+-b_-)/4$. This applies in particular along
+the twelve-flip walk when $V$ and the reduced congruence survive.
+The two grids are relative to their respective endpoints.
 
 In particular one can keep all the multiplicity conclusions while
 excluding **every** such middle replacement for a subfamily.
@@ -502,7 +554,8 @@ $F(Ty-I)=53711+193j+G P_U/f_U+o(1)$ by the slope formula.
 It applies uniformly since $f_M\ge2^{|M|}$ bounds replacement
 size, so only a fixed finite alphabet was added. The final variable
 term lies in $[0,65]$ before the vanishing error. Thus the
-displayed interval is impossible. This obstruction concerns the
+displayed interval is impossible. In the raw case the $P$ step
+is $27792=144\cdot193$, so the same exclusion holds. This obstruction concerns the
 fixed exterior and the indicated subfamily only. It leaves open
 both changes of exterior and the unrestricted metagraph rank test.
 

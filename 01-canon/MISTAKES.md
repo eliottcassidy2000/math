@@ -4,6 +4,23 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-27 — Empty words do not have a complementary start
+
+**CORRECTED** in [the moving-root bridge](../research/torus-port-bridge.md)
+and [its replay](../04-computation/experiments/torus_port_bridge.py).
+At b57ccb2ffc the fold for singleton tags started with a fictitious
+empty seven-register profile. Already one untagged singleton should
+have complementary start one. The rule $T_{AB}=T_Ag_B$ requires
+nonempty $A$, and starting with zero locks in zero. On $U_8(15)$
+this adds a spurious 28 to $E(W_0)$. Its correct value is 50390.
+Hence the raw difference uses 104284, which is a unit modulo three,
+and cannot vanish modulo 27. Its primitive grid has four subdivisions.
+The twelve-flip move survives modulo twice seven times the power
+of 1597. Fourteen additional high-to-low neutral exchanges restore
+the former 104256 difference and the 576 subdivision argument with
+at most 54 flips. Start a nonempty fold with its first letter and
+test both singleton markings, then recompute the wrapped profiles.
+
 ## 2026-12-27 — Both directions of a Moore switch consume capacity
 
 **Corrected during the search.** The preliminary exterior-class price test

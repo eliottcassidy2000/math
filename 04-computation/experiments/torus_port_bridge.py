@@ -95,17 +95,31 @@ def translations():
     v = 49*l+13*(h+y)
     # Compute E data by composition on the frozen 65 profiles.
     def tagged_word(z, n=8):
-        r = (1, 1, 0, 0, 0, 0, 0)
+        assert n > 0
+        r = None
         for i in range(n):
             q = (z >> i) & 1
-            r = full(r, (1, 2, 1-q, q, 1-q, q, 0))
+            letter = (1, 2, 1-q, q, 1-q, q, 0)
+            r = letter if r is None else full(r, letter)
         return r
 
+    assert tagged_word(1, 1) == (1, 2, 0, 1, 0, 1, 0)
+    assert tagged_word(15)[5] == 1
     w0 = full((65, 976, 206, 570, 28, 52, 40), tagged_word(15))
     w1 = full(tagged_word(234), (65, 976, 911, 0, 65, 0, 846))
-    assert w0 == (65, 249856, 53711, 15210, 65, 52, 50418)
+    assert w0 == (65, 249856, 53711, 15210, 65, 52, 50390)
     assert w1 == (65, 249856, 164879, 15210, 65, 0, 154674)
     dp, de = w1[2]-w0[2], w1[6]-w0[6]
+    tag = tagged_word(0, 1)
+    wrapped = [full(tag, full(w, tag)) for w in (w0, w1)]
+    print('genuine wrapped E', wrapped[0][-1], wrapped[1][-1])
+    assert wrapped[1][-1]-wrapped[0][-1] == 215504
+    assert de == 104284 and gcd(dp,de) == 4 and gcd(dp,7*m)==1
+    assert ((L-G)*de+(G+R-L)*dp)%1597==1200
+    assert de%9 == 1
+    # Fourteen fewer high-E neutral letters on the upper side.
+    de_raw = de
+    de -= 28
     assert gcd(K, dp) == 9 and de % 9 == 0
     assert ((L-G)*(de//9)+(G+R-L)*(dp//9)) % 1597 == 198
     # S of the prefix must be zero, otherwise T of W enters the difference.
@@ -114,8 +128,9 @@ def translations():
         low, high = (full(pre, full(block, tail)) for block in [w0, w1])
         assert low[3] == high[3]
         delta = 62*(high[2]-low[2])-13*(high[6]-low[6])
-        assert (delta == dp*v-13*de*h) == bool(last)
-    print("leading difference", dp, de, "unit test", 198)
+        assert (delta == dp*v-13*de_raw*h) == bool(last)
+    print("raw difference", dp, de_raw, "grid", gcd(dp, de_raw))
+    print("compensated difference", dp, de, "unit test", 198)
     assert gcd(dp, de) == 576 and (dp//576, de//576) == (193, 181)
     lo = w0[2]+300*193+80
     hi = lo+20
@@ -179,6 +194,13 @@ def distance():
     lo = edits((4, 6, 3, 5, 0, 1, 2), 17, 21)
     hi = edits((4, 6, 2, 3, 5, 0, 1), 127, 120)
     assert (lo, hi) == (5, 7)
+    p = (0, 3, 1, 2, 5, 4, 6)
+    other = (2, 20, 33, 7, 45, 75, 31)
+    cost = sum(((rows[p[i]] >> p[j]) ^ (other[i] >> j)) & 1
+               for i in range(7) for j in range(i+1,7))
+    cost += sum(((17 >> p[i]) ^ (33 >> i)) & 1 for i in range(7))
+    assert cost == 3 and lo + hi + 14*cost == 54
+    print("compensated flip budget", lo+hi+14*cost)
     print("arc reversals for the common tail", lo, hi, "total", lo+hi)
 
 
