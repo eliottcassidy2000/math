@@ -1,0 +1,6 @@
+prefix P, Q, deletion class 38557944809417796530110 38381833163542431939262 25537961282253225700237
+pooled inventories, first alternative (seed,w,u,v,x) 1791327 (169418071724914579, 1, 1, 20, 78)
+remaining inventories, minimum number of 65s 76 24
+accepted edges by ordinary factor [(1, 48327), (5, 8524), (65, 11676)]
+surviving prefixes, distinct projections 48 1
+modulus, forced residue of normalized error 497745340030349688137123548984527587890625 318644812890625

@@ -9,6 +9,24 @@ square-root exponent in the first register.
 centers the search on a physical slope and gives the remaining
 small-interval question.
 
+## Two developments with different choices of the free register
+
+* **Choose the free register with the prescribed prime.** The
+  [complementary binary crossing](torus-palindrome-exterior.md)
+  gives a joined error at most $p^{3/10+o(1)}$ on a prescribed side
+  while preserving nested replacements and divisibility by $65^d$.
+  It uses smaller left ports, subpolynomial precision and a fixed
+  ordinary modulus.
+* **Keep the integer from Section 8.** The
+  [exact local spectrum](torus-fixed-spectrum.md) gives just 31
+  readings across all six certified types. The
+  [divisor test](torus-left-pin.md) also forces the left return.
+  [Changing the rooted seed](torus-seed-pin.md) still forces
+  $e/65^8=1$ modulo $65^{15}$ near the target under the stated
+  deletion and singleton conditions. The
+  [padding argument](torus-spectrum-padding.md) transports the
+  original gap to unbounded sizes without asserting primality.
+
 ## Statement
 
 Use $\delta,c_0$ and the left ports of the

@@ -1,0 +1,2 @@
+odd product lists 22627 8245 only G survives 27 bits
+first-letter candidates (d,P,Q), all excluded [(0, 209, 702), (0, 272, 702), (1, 435, 428), (4, 613, 496)]
