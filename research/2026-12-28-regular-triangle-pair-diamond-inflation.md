@@ -47,3 +47,45 @@ console.log([3,5,7,9,11,13,15,17,19].map(n=>test(n,500)))
 ```
 
 Separately, the canonical positive Pfaffian-ray weighting of 50,000 sampled nine-site and 15,000 eleven-site tournament switching classes produced no nonreal triangle-packing polynomial (all cubic discriminants positive, lower-degree cases separately obey the quadratic disjointness bound). This is only a sample, not a proof of real-rootedness. Canonical ray and weighted triangle formula do not solve the unweighted blow-up case. In order11 the largest primitive weight seen was183.
+
+## Additional direct inflation replay and canonical-ray sample
+
+Direct 4-subset diamond counts on 160 regular module boards, 119 unequal-fiber, maximum order35, exactly matched the inflation formula. Fibers were internally regular carousel tournaments (zero diamonds); their contributions were computed explicitly rather than dropped. No assertion about real roots is made.
+```js
+function checkInflation(tries=120){
+ let state=123451;const rng=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state>>>31};
+ let ok=0,unequal=0,maxW=0;
+ for(let tr=0;tr<tries;tr++){
+ let n=tr%2===0?5:7,F=(1<<n)-1,A=Array.from({length:n},()=>new Int8Array(n));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){A[i][j]=rng()?1:-1;A[j][i]=-A[i][j]}
+ let pf=(s)=>{if(!s)return 1;let a=s&-s,i=31-Math.clz32(a),t=s^a,z=0,d=1;for(let r=t;r;r&=r-1){let b=r&-r,j=31-Math.clz32(b);z+=d*A[i][j]*pf(t^b);d=-d}return z};let p=Array.from({length:n},(_,i)=>(i&1?-1:1)*pf(F^(1<<i))),gcd=(a,b)=>b?gcd(b,a%b):a,g=p.reduce((a,b)=>gcd(a,Math.abs(b)),0),w=p.map(x=>Math.abs(x)/g),W=w.reduce((a,b)=>a+b,0);if(W>45)continue;
+ let Q=A.map((row,i)=>Array.from(row,(v,j)=>v*Math.sign(p[i])*Math.sign(p[j]))),B=[],loc=[];for(let i=0;i<n;i++)for(let j=0;j<w[i];j++){B.push(i);loc.push(j)}let S=B.map((i,a)=>B.map((j,b)=>i!==j?Q[i][j]:a===b?0:((loc[b]-loc[a]+w[i])%w[i]<=(w[i]-1)/2?1:-1)));
+ if(S.some(row=>row.reduce((s,v)=>s+v,0)!==0))throw Error('not regular');let D=0,formula=0;
+ for(let i=0;i<W;i++)for(let j=i+1;j<W;j++)for(let k=j+1;k<W;k++)for(let l=k+1;l<W;l++)D+=Math.abs(S[i][j]*S[k][l]-S[i][k]*S[j][l]+S[i][l]*S[j][k])===3;
+ for(let i=0;i<n;i++)formula+=w[i]*(w[i]*w[i]-1)/24*(W-w[i]);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<n;l++)if(Math.abs(Q[i][j]*Q[k][l]-Q[i][k]*Q[j][l]+Q[i][l]*Q[j][k])===3)formula+=w[i]*w[j]*w[k]*w[l];
+ if(D!==formula)throw Error('diamond inflation');ok++;unequal+=new Set(w).size>1;maxW=Math.max(maxW,W)
+ }return {tries,ok,unequal,maxW}
+}
+console.log(checkInflation(160));
+```
+
+Reproducible signed-Pfaffian switching-ray sample (not uniform over unlabeled classes). A negative cubic discriminant is a nonreal witness. For degree at most two the weighted triangle-free disjointness graph has weighted edge sum <= total vertex weight squared /4 by Motzkin–Straus.
+```js
+function scan(n,tries,seed=936529){
+ let state=seed>>>0;const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state>>>31};
+ let best=null,counts={positive:0,negative:0,zero:0},wmax=0,found=null;const F=(1<<n)-1;
+ function pc(x){let k=0;for(;x;x&=x-1)k++;return k}
+ for(let rep=0;rep<tries;rep++){
+ let A=Array.from({length:n},()=>new Int8Array(n));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let s=rnd()?1:-1;A[i][j]=s;A[j][i]=-s;}
+ let pf=new Int32Array(1<<n),seen=new Uint8Array(1<<n);pf[0]=1;seen[0]=1;
+ function P(s){if(seen[s])return pf[s];let a=s&-s,i=31-Math.clz32(a),t=s^a,sign=1,z=0;for(let r=t;r;r&=r-1){let b=r&-r,j=31-Math.clz32(b);z+=sign*A[i][j]*P(t^b);sign=-sign}seen[s]=1;return pf[s]=z}
+ let p=Array.from({length:n},(_,i)=>(i&1?-1:1)*P(F^(1<<i))),gcd=(a,b)=>b?gcd(b,a%b):a,g=p.reduce((a,b)=>gcd(a,Math.abs(b)),0),w=p.map(x=>Math.abs(x)/g),r=Array(n).fill(0);wmax=Math.max(wmax,...w);
+ for(let i=0;i<n;i++){let t=0;for(let j=0;j<n;j++){let s=A[i][j]*Math.sign(p[i])*Math.sign(p[j]);t+=s*w[j];if(s===1)r[i]|=1<<j}if(t)throw Error("pfaffian sign")}
+ let C=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)if((r[i]>>j&1)===(r[j]>>k&1)&&(r[j]>>k&1)===(r[k]>>i&1))C.push([1<<i|1<<j|1<<k,BigInt(w[i])*BigInt(w[j])*BigInt(w[k])]);
+ let a=0n,b=0n,c=0n;for(let [x,v]of C)a+=v;for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++)if(!(C[i][0]&C[j][0])){b+=C[i][1]*C[j][1];let u=C[i][0]|C[j][0];for(let k=j+1;k<C.length;k++)if(!(C[k][0]&u))c+=C[i][1]*C[j][1]*C[k][1]}
+ let d=b*b*a*a-4n*c*a*a*a-4n*b*b*b-27n*c*c+18n*c*b*a, type=d<0n?"negative":d>0n?"positive":"zero";counts[type]++;if(d<0n){found={n,rep,r,p,w,c:[1,String(a),String(b),String(c)],disc:String(d)};break}
+ let ratio=Number(d)/(Number(a)**6);if(!best||ratio<best.ratio)best={r,w,c:[1,String(a),String(b),String(c)],disc:String(d),ratio};
+ }
+ return {n,tries,counts,wmax,found,best}
+}
+console.log(scan(9,50000));console.log(scan(11,15000,2599));
+```
