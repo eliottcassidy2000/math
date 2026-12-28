@@ -57,3 +57,15 @@ let checks=0;for(let n=1;n<=5;n++)for(let j=1;j<2**n;j++){let w=j.toString(2).pa
 ```
 
 The [August 1 archive's distinction between group actions and symbolic shifts](https://github.com/eliottcassidy2000/math/blob/7aa86d85a019c1b5744e217af7c38e608234b470/agents/broadcast/MSG-2975-from-klein-2026-08-01-klein-s428-stop-work----arxiv.md) is relevant: this is ordinary formal-language theory, not group soficity or undecidability. The previous [physical collision-time automatic-state barrier](https://github.com/eliottcassidy2000/math/commit/584125e8ac0c2277228d311333aa046dec1a40d2) concerns infinite positive trajectories with a growth bound, while this classification concerns existential finite endpoint witnesses. Three-level distinction: finite prefix legality, congruence or clopen terminal predicate, exact height or nonclopen terminal predicate. No ordinary Collatz proof.
+
+## DFA replay
+Exact endpoint-coset transition and acceptance checks against literal positive inverse endpoints across 24,552 words and arbitrary clopen unions through precision4. Partition refinement confirms single-cylinder minimum state counts 3,9,27,81,243,729 at precisions1 through6.
+```js
+function terminalDFA(a,R,nonempty=true){
+ const q=3**a,proc=[0];for(let j=1;j<=a;j++)for(let r=1;r<3**j;r++)if(r%3)proc.push([j,r]);
+ let idx=new Map(proc.map((s,i)=>[String(s),i])),tr=[],acc=[];
+ for(let s of proc){if(s===0){tr.push([0,idx.get("1,2")]);acc.push(nonempty);continue}let [j,r]=s,p=3**j,k=Math.min(j+1,a),P=3**k;tr.push([idx.get(String([j,(r*(p+1)/2)%p])),idx.get(String([k,((3*r+1)*(P+1)/2)%P]))]);acc.push(R.some(t=>t%p===r))}
+ return {proc,tr,acc}
+}
+for(let a=1;a<=6;a++){let {proc,tr,acc}=terminalDFA(a,[1]);let color=acc.map(Number);for(;;){let m=new Map,co=color.map((c,i)=>{let k=[c,color[tr[i][0]],color[tr[i][1]]].join(",");if(!m.has(k))m.set(k,m.size);return m.get(k)});if(new Set(co).size===new Set(color).size){color=co;break}color=co;}console.log(a,proc.length,new Set(color).size)}
+```
