@@ -4,13 +4,13 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 2/37 exchanges (5, 19); pending 35. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 3/37 exchanges (3, 5, 19); pending 34. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
 |1|0–5945|1–127|Pending personal reading|—|
 |2|6027–11699|129–221|Pending personal reading|—|
-|3|11781–18934|223–348|Pending personal reading|—|
+|3|11781–18934|223–348|Read fully; verified related structural result|[Moore hexagon bank and squared triangle returns](https://github.com/eliottcassidy2000/math/commit/a1208bb6555ec1d76adebd31230b880ae2ef33a2)|
 |4|19016–24274|350–439|Pending personal reading|—|
 |5|24356–34043|441–676|Read fully; verified new result|[Spin clock and Fermat packet square-class rank](https://github.com/eliottcassidy2000/math/commit/b21ac137bd04695574f6c3253e88a603f8789e62)|
 |6|34125–46390|678–1029|Pending personal reading|—|
@@ -47,6 +47,10 @@ Personally read 2/37 exchanges (5, 19); pending 35. This table will be updated a
 |37|1131233–1147554|47348–47917|Pending personal reading|—|
 
 ## Derived bridge and open-problem ledger
+
+### Exchange 3: directional recurrence versus named return
+- **Proved related structure:** the simple six-branch loop bank in a diameter-two Moore graph has an exact second-moment term for named triangle transports. Degree 57 gives H=146070J+5455I−sum T_k²; all 41 collision partitions accounted for, exact controls d=3,7. This is conditional on existence of the graph at d=57. It retains the transport after one directional return, rather than declaring a scalar aggregate to be a full return.
+- **Open:** an actual developmental law or geometric proof of the asserted individual/collective causal link; a coupled branch-matching contradiction for Moore degree 57. Neither follows from the periodic clock.
 
 ### Exchange 5: orthogonal readings and the hidden sheet
 - **Proved:** quaternionic eight-stage state g=(1+e1e2)/sqrt(2) with g^4=-1, two perpendicular vector readings, n+3 is the reversed quarter-turn but has the opposite spin sign from n-1. No equivariant sign section or nonzero linear intertwiner to the directional chart; full real Clifford module dimension at least four. Quadratic observer attains the directional projection.
