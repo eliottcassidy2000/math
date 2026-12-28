@@ -1,0 +1,18 @@
+d 7 t 4 multiset 84 spread 8 orbits 1 remain 1 least gap x10000 -265737
+  representative 0 1 2 4
+d 8 t 4 multiset 120 spread 0 orbits 0 remain 0
+d 14 t 4 multiset 560 spread 0 orbits 0 remain 0
+d 8 t 5 multiset 330 spread 115 orbits 10 remain 10 least gap x10000 -1140000
+  representative 0 0 1 2 4
+  representative 0 0 1 2 5
+  representative 0 0 1 2 6
+d 14 t 5 multiset 2379 spread 280 orbits 10 remain 10 least gap x10000 -725739
+  representative 0 1 2 3 7
+  representative 0 1 2 4 7
+  representative 0 1 2 4 8
+d 28 t 5 multiset 30303 spread 0 orbits 0 remain 0
+d 28 t 6 multiset 186381 spread 42432 orbits 640 remain 492 least gap x10000 -1094305
+  representative 0 1 2 3 7 14
+  representative 0 1 2 3 7 15
+  representative 0 1 2 3 7 16
+d 56 t 6 multiset 3478761 spread 185928 orbits 1348 remain 0 least gap x10000 17121
