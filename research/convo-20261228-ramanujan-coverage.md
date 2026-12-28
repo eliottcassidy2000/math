@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 6/37 exchanges (3, 4, 5, 19, 23, 27); pending 31. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 7/37 exchanges (3, 4, 5, 19, 21, 23, 27); pending 30. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -28,7 +28,7 @@ Personally read 6/37 exchanges (3, 4, 5, 19, 23, 27); pending 31. This table wil
 |18|522917–561662|20770–22504|Pending personal reading|—|
 |19|561744–586350|22506–23636|Read fully; verified new result|[Eleven-sheet cycle labels and action obstruction](https://github.com/eliottcassidy2000/math/commit/977eeddd889c2fc0210cec9b23005e86e76052fc)|
 |20|586432–610883|23638–24820|Pending personal reading|—|
-|21|610965–642841|24822–26359|Pending personal reading|—|
+|21|610965–642841|24822–26359|Read fully; verified new result|[Persistent table quotient density and Fermat selector](https://github.com/eliottcassidy2000/math/commit/1aa809fc22898379457bb698b3e775e69b5d53de)|
 |22|642923–670413|26361–27713|Pending personal reading|—|
 |23|670495–698788|27715–28930|Read fully; verified new result|[General defect rank and ternary tree nullity](https://github.com/eliottcassidy2000/math/commit/bd8aac1c569ca4dbb8168cbf7c697d3d91296658)|
 |24|698870–737948|28932–30699|Pending personal reading|—|
@@ -65,6 +65,11 @@ Personally read 6/37 exchanges (3, 4, 5, 19, 23, 27); pending 31. This table wil
 - **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
 - **Verified source status:** the independent Dec 19 Schanuel Lean verification report matches the formal classical statement and gives passing checks; its one-process full native kernel replay ran out of memory, while lean4lean passed. The exchange's nine-number independence deduction follows from the theorem. [Primary report](https://math.mit.edu/~drew/schanuel/).
 - **Pending:** genuine joint integer port realization for Chan–Pak rather than arithmetic representation; degree-57 Moore existence; relationship of the Fibonacci unit switch to general sequence dynamics; whether opposite sum/product shifts transfer to an exact family of tournament ports. No proof claimed.
+
+### Exchange 21: signed table overlap / Fermat and square-shell boundaries
+- **Proved:** exact finite-horizon natural density spectrum for common signed-table gcd, P_L=sum C_e f_e^L with f_e=2^-e/(1−2^-2e) and odd-divisor Möbius transform of 1−phi(2^e+1)/(2^e+1). First coefficients 1/3,1/5,0,1/17,2/33,4/65; missing third reflects repeated prime support. Dyadic conditioned limit is 1−phi(F_r)/F_r, equal to 1/F_r iff prime. Retaining an e>=3 mark for one step, or e=2 for three, pays the next first-loss step in the 7/4 tariff; arbitrary gaps remain unpriced.
+- **Verified boundaries:** single-step gcd and deterministic persistence descent were already archived. Octal/Jacobi classification aggregates CRT signs; quartic isometry is only dyadic. Square-shell rank and smoothing are reductions, not a Legendre proof; prime/composite coincidence family needs prime occupancy.
+- **Open:** uniform odd-factor replacement control along actual positive orbits; Fermat completeness, Legendre, Chan–Pak and general square-valued Q construction.
 
 ### Exchange 23: binary square, ternary defects and odd tower
 - **Proved:** for every graph E of equal-bit defects, with M=I+Adj(E), rank(A+A^t)=rank M−(rank M mod2). For forest E the exact three-state elimination and EGF compute all ranks. Sharp single-tree nullity bound floor((n−3)/2) for n>=5; uniform Cayley-tree nullity density 0.02933402052, with convergence in probability and L1. Replayed 18,249 trees through n7.
