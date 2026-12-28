@@ -41,6 +41,8 @@ $$
 $$
 The center cofactor is the product $1\cdot(-3)\cdot(-7)=21$ of the three path determinants. Thus $\det C=-71$ and the nullity modulo 71 is one. The matching expansion gives $1-6\cdot4+9\cdot16-3\cdot64=-71$. With short-arm magnitude $a$ instead, the determinant becomes $13-21a^2$. For $a=0,1,2$ it is $13,-8,-71$. The last case distinguishes the double contact that the two-swap question alone could not separate from zero.
 
+There are exactly three ways up to reversal to attach a new leaf to $P_6$. Put $f_n=\det(I+2A(P_n))$, so $f_0=f_1=1$ and $f_n=f_{n-1}-4f_{n-2}$. Attachment at position $i$ has determinant $f_6-4f_{i-1}f_{6-i}$. The three cofactors are $33,5,21$ and the determinants are $-119,-7,-71$. Thus exactly the central attachment selects 71. The [other forest convention](FOREST.md) gives $21=\det(I+L(P_4))$ and $4\cdot13=\det(I+L(Y_5))$ for the same two integers in $13-4\cdot21$. This last agreement compares different matrices. The exchange proof uses the adjacency recurrence.
+
 ## Two copies sharing the path compare two exterior branches
 
 Assume now the six known pair projections of a legal chart and the linear mixed equations $LN+ND+N=J$ in [block notation](../moore57_six_20261227/PROJECTOR.md), where that note uses $D$ for the marked adjacency. This ensures exactly one direct or two-step route whenever one endpoint is in a marked branch and the other in a different branch. In particular a marked leaf and a different leaf have at most one common neighbor among the leaves, also when in the same branch by the matching rule.
@@ -68,3 +70,13 @@ Then $R$ kills both tree vectors. Subtraction leaves just $-42(d_j-d_k)$, so $Rd
 Thus 2,860 pairs of genuine local exchanges suffice, without requiring one global exchange. This criterion separates the combinatorial part of the switch from its spectral part. The permutation of slots exchanges two particular vectors. It need not preserve graph adjacency.
 
 **Reproduction.** Run `python3 -B check_exchange.py | diff -u check_exchange.out -`. The [output](check_exchange.out) covers the tree enumeration, the kernel, contact decoder and counting inequalities. The route argument is a proof for all candidate charts satisfying the stated mixed hypotheses.
+
+## A two-swap version without mixed assumptions
+
+For comparison there is an exact variant that works even before the mixed equations are imposed. Choose one anchor and use its tables to give the same labels $0$ through $55$ to each branch. Set $d_{i,t}=e_{i,0}-e_{i,t}$ for $1\le t\le55$. Choose any derangement $\pi$ of those 55 nonzero labels. A choice respecting the [eleven five-cycles](../moore57_energy_20261227/PHASE.md) is to use the cited alphabet and let $\pi(t)=57t$ modulo 71. This is a coordinate choice on the anchor, with no equivariance demanded of any other table.
+
+For each nonanchor branch $j$ and each $t$ take the two swaps on the indicated pairs, with the anchor indexed by $a$. The two pairs share exactly one matching contact, at zero. The compression has all four entries one. Thus the candidate for an exchange is
+$$
+                  w=d_{a,t}-d_{j,\pi(t)} .
+$$
+An actual exchange on this input is equivalent to $Rd_{a,t}=Rd_{j,\pi(t)}$. For a fixed $t$ require it for every $j$. This common output vanishes on the anchor because $R_{aa}=0$ and on every other branch because $R_{jj}=0$. As $t$ varies the inputs on every branch are bases. Thus $R=0$ as before. The 3,080 specified exchanges suffice on every reciprocal permutation assignment, with a single anchor. This version works in characteristic zero as well. The seven-swap version uses a determinant which is nonzero over the reals.
