@@ -49,6 +49,44 @@ In particular the Lambert estimate is too high in u (and too low in z) for all s
 \]
 Take logarithms and Taylor expand at U, using the already proved u_n−U=O(U/n). The logarithmic derivative of the leading factor is −1+1/(U−1), which gives the displayed displacement. For n=10,000 the numeric u is 12.3305866487, the Lambert value is 12.3310327777, and the corrected value is 12.3305855852. The numbers are diagnostic, not inputs to the proof.
 
+## Peak profile beyond the leading window
+
+Peers independently obtained the leading asymmetric profile ([Transfer](https://github.com/eliottcassidy2000/each-problem/commit/b6b24617a268db90aba3c2619d2d4f877a5b3dc1)). At the exact maximum \(u_n\), the first shape correction is
+\[
+ 2n\{Q_{\max}-Q((u_n+y)/n)\}
+ = f(y)+\frac{g(y)}{U-1}+O_K(U^2/n),\qquad
+ f(y)=y+e^{-y}-1,\quad g(y)=(y+1)e^{-y}-1
+\]
+uniformly on compact y-intervals \(K\), also after one differentiation. Indeed the exact multiplier from above gives
+\[
+ 2n Q((U+y)/n)= n-U-y-\frac{U+y}{U-1}e^{-y}+O_K(U^2/n).
+\]
+The remainder is uniform in C¹ by differentiating the exact quotient. Replacing U by the actual center u_n in the bounded offsets costs O_K(U/n); subtract the value at y=0. The normalized variance difference correspondingly satisfies
+\[
+ \frac{4n}{U+y}\bigl(\operatorname{Var}_C-\operatorname{Var}_P\bigr)
+ = e^{-y}-1+\frac{y e^{-y}}{U-1}+O_K(U^2/n).
+\]
+This follows by \(z\partial_z=-\tanh(t/2)\partial_t\) and the differentiated gap profile. In particular the two leading shapes, the level curve and its slope, are not obtained by fitting a symmetric quadratic over an entire O(1) window.
+
+At a fixed positive drop \(a/(2n)\) from the peak, there are two levels, by all-even strict unimodality. Their offsets are
+\[
+ y_{n,\pm}=y_\pm-\frac{g(y_\pm)}{(U-1)(1-e^{-y_\pm})}
+           +O_a(U^{-2}+U^2/n),\qquad
+ y_\pm=1+a+W_{0,-1}(-e^{-1-a}).
+\]
+Choose the principal branch for the positive offset and the lower branch for the negative one. The compact profile brackets each simple root before Taylor expansion. Unlike a symmetric-width estimate, these retain which side has higher fugacity; that is the negative-y side.
+
+If only the peak height is wanted, the same calculation with one more term gives
+\[
+ Q_{\max}=\frac12-\frac{U+1+1/(U-1)}{2n}
+        +\frac{U^2+4U}{8n^2}+O(U^3/n^3).
+\]
+At U, use \(b(U/n)=1/2-U/(2n)+U^2/(8n^2)+O(U^3/n^3)\) and
+\(E_n(U/n)=U/[2n(U-1)]-U/(2n^2)+O(U^2/n^3)\).
+Replacing U by \(u_n\) costs O(U²/n³) by stationarity at \(u_n\) and the bounded \(O(1/n)\) second derivative with respect to u on this window.
+
+Analogy sources: [rare reverse Rule 30 bridge](https://github.com/eliottcassidy2000/math/blob/4cf4feeb03dd65ab7715a6b727561d3d55413803/05-knowledge/results/littlewood_rule30_asymmetric_reveal_boundary_layer_20261212.md) keeps a correction within its own moving scaling regime; [the thirteen-runner constraint-state map](https://github.com/eliottcassidy2000/math/blob/4cf4feeb03dd65ab7715a6b727561d3d55413803/00-navigation/LRC-LENS-MAP.md) distinguishes the two literal endpoints from a width alone; [the frequent-reveal strip proof](https://github.com/eliottcassidy2000/math/blob/4cf4feeb03dd65ab7715a6b727561d3d55413803/05-knowledge/results/riemann_rule30_frequent_reveal_global_one_sided_bridge_optimum_20261212.md) separates uniform profile control from uniform derivative control. None carries over as a theorem about those original systems.
+
 ## Finite exact replay
 
 In the following JavaScript replay replace the final text call with console.log if running it directly. Clear positive denominators from the cycle-minus-path variance difference. Its numerator has just one coefficient sign change for all 127 orders tested, so Descartes' rule proves uniqueness on this finite range.
