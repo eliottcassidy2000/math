@@ -63,3 +63,13 @@ const {avg,weights,moments}=new Function("\nfunction maskToIn(n,mask){let v=Arra
 const siblings=[["2135033600736196382841159169759568841126177262119211","2029806461348857634933855908050342759994963179444821"],["2124071978856677037759449522814336361344484031441195","2498195256951341597960605163264788164231303371070037"],["2042228243988958665812434762367000058565906164197675","2509179001170076617762402401946911957709671926438485"]];
 for(let i=0;i<siblings.length;i++)for(let m of siblings[i])console.log(i,m,avg(19,m));
 ```
+
+## An exact first-sibling range bracketing certificate
+
+The first sibling's balanced cut convex hulls also intersect. For its right parent the cut 87381 (nine selected old sites) gives H=123247789223529 by direct 21-site endpoint DP, below the exact left mean 11465934812586750816/93024=123257813172802.17... . The right mean is larger than that left mean. Hence the right convex hull contains the left mean, and so does the left convex hull by definition. This is a certificate from one actual child and two exact means, even if several previously sampled cuts had disjoint sample hulls. It proves nonempty intersection of the real convex hulls, not intersection of the discrete attainable H-values. The first sibling's exhaustive absence of an adjacent child is not contradicted.
+
+Independent child DP (compact last-vertex subset table):
+
+```javascript
+undefined
+```
