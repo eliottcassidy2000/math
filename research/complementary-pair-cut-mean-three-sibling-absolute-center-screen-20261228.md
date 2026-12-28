@@ -71,5 +71,7 @@ The first sibling's balanced cut convex hulls also intersect. For its right pare
 Independent child DP (compact last-vertex subset table):
 
 ```javascript
-undefined
+function Hchild(n,mask,S){let N=n+2,ins=Array(N).fill(0),k0=0,M0=BigInt(mask);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++,k0++)if((M0>>BigInt(k0))&1n)ins[j]|=1<<i;else ins[i]|=1<<j;for(let i=0;i<n;i++)if(S>>i&1){ins[i]|=1<<n;ins[n+1]|=1<<i}else{ins[n]|=1<<i;ins[i]|=1<<(n+1)}ins[n+1]|=1<<n;let M=1<<N,K=1<<(N-1),D=new Float64Array(N*K),bases=Array.from({length:N},(_,v)=>v*K),low=Array.from({length:N},(_,v)=>(1<<v)-1),hi=low.map(x=>~x);function idx(s,v){return bases[v]+(s&low[v])+((s&hi[v])>>1)}
+let all=M-1;for(let s=1;s<M;s++)for(let a=s;a;a&=a-1){let b=a&-a,v=31-Math.clz32(b),r=s^b,id=idx(r,v);if(!r){D[id]=1;continue}let good=r&ins[v],sum=0;for(;good;good&=good-1){let ub=good&-good,u=31-Math.clz32(ub);sum+=D[idx(r^ub,u)]}if(!Number.isSafeInteger(sum))throw Error('unsafe');D[id]=sum}let ans=0;for(let v=0;v<N;v++)ans+=D[idx(all^(1<<v),v)];if(!Number.isSafeInteger(ans))throw Error('unsafe result');return ans}
+console.log(Hchild(19,'2029806461348857634933855908050342759994963179444821',87381));
 ```
