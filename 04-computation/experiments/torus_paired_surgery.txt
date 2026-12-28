@@ -1,0 +1,10 @@
+Paired seed offsets after P and K verified
+Rows ((589625153, 2735934164992), (594969277, 2777298915328), (588138875, 2718543794176), (585767307, 2711959785472))
+Differences [(5344124, 41364750336), (-1486278, -17390370816), (-3857846, -23974379520)] determinant -31456779646795776
+AJBJBJBBJABAJBJ prime 98877984264541448919959433636136328609333559733155129800151497
+Multiplier 1 unique positive register solution, absent from both old seeds
+Multiplier 7 unique positive register solution, absent from both old seeds
+AJBJBJBBJAABJBJ prime 98877984264541892586524505944709034552556457090490801201783241
+Multiplier 1 unique positive register solution, absent from both old seeds
+Multiplier 7 unique positive register solution, absent from both old seeds
+Checked suffixes of all even widths 0 through 12 5461

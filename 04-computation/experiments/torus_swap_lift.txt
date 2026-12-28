@@ -1,0 +1,7 @@
+Three-block x/7 residues, minimum, maximum, within-class gcd 729 25 51 729
+One leading block covers the three lifts of 23. Two cover all 243 classes.
+Independent check of the three extremal cells
+Blocks, base, min, max, first minimizing pair, min/max/total empty cells
+7 23 0 21 23 88 49908 51100 4094487
+8 23 9 85 4451 1737156 0 0 0
+8 0 9 83 1080 2075997 0 0 0
