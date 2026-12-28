@@ -1,0 +1,12 @@
+Degree 2 and 3 positives and triangle rejection passed
+Hoffman-Singleton, 50 roots, every subset of k marked branches
+1 [('stalled', 350)] excess, rounds, single, capacity [(360, 0, 0, 0)]
+2 [('stalled', 1050)] excess, rounds, single, capacity [(60, 0, 0, 0)]
+3 [('complete', 1750)] excess, rounds, single, capacity [(0, 1, 36, 0)]
+4 [('complete', 1750)] excess, rounds, single, capacity [(0, 1, 18, 0)]
+5 [('complete', 1050)] excess, rounds, single, capacity [(0, 1, 6, 0)]
+6 [('complete', 350)] excess, rounds, single, capacity [(None, 0, 0, 0)]
+7 [('complete', 50)] excess, rounds, single, capacity [(None, 0, 0, 0)]
+One star with six edges, rounds, single, capacity 9 83 1
+A56 four stars stalled excess 3102183
+S56 four stars stalled excess 3101634
