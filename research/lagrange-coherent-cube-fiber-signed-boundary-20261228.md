@@ -12,6 +12,14 @@ by orienting and collecting the face orbits D of a representative C. Positions s
 
 Neither chain theory has intrinsic 2-primary homology in positive degrees (nor 2-primary torsion in degree zero). Average any contraction to the all-zero vertex over H, dividing by |H|, over the integers localized at 2. The contraction becomes equivariant and descends to either chain model. This does not exclude 2-primary effects when different fibers and extra edges are glued.
 
+## The support-by-support gcd, not only the full subset
+
+The basis 0, v=1−0, e used below splits the *whole cubical* coinvariant complex as a direct sum over H-orbits of supports S. The summand is the oriented subset complex on S under its setwise stabilizer H_S. It is therefore the support-specific number
+
+    g_S = gcd{|O| : O is an H_S-orbit of vertices in S},
+
+for nonempty S, that kills its homology, and its own H_(|S|−1) is exactly Z/g_S. Indeed, wedging with the sum of the basis vectors on an H_S-orbit contracts multiplication by that orbit size. A Bézout combination gives the gcd. The highest boundary is the vector of orbit sizes in the signed coatom basis, and rational acyclicity makes its target kernel rank one; division by the gcd gives the primitive generator. This recovers [the peer's full-support calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1798445658389409) when S contains every coordinate, but the other supports matter in the whole cube. For example, C3 on three moving coordinates and one fixed coordinate has an acyclic full-support summand, yet the moving three-coordinate summand still contributes H2=Z/3. Such C3 fibers already occur with four pairs in the source census. This is why the existence of a fixed pair cannot by itself contract the whole oriented orbit cube integrally.
+
 ## A genuine odd torsion distinction
 
 If H=C_p cyclically rotates exactly p coordinates, p an odd prime, then
