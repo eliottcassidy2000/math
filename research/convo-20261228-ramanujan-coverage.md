@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 1/37 exchanges (19); pending 36. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 2/37 exchanges (5, 19); pending 35. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -12,7 +12,7 @@ Personally read 1/37 exchanges (19); pending 36. This table will be updated afte
 |2|6027–11699|129–221|Pending personal reading|—|
 |3|11781–18934|223–348|Pending personal reading|—|
 |4|19016–24274|350–439|Pending personal reading|—|
-|5|24356–34043|441–676|Pending personal reading|—|
+|5|24356–34043|441–676|Read fully; verified new result|[Spin clock and Fermat packet square-class rank](https://github.com/eliottcassidy2000/math/commit/b21ac137bd04695574f6c3253e88a603f8789e62)|
 |6|34125–46390|678–1029|Pending personal reading|—|
 |7|46472–64791|1031–1641|Pending personal reading|—|
 |8|64873–86585|1643–2413|Pending personal reading|—|
@@ -47,6 +47,11 @@ Personally read 1/37 exchanges (19); pending 36. This table will be updated afte
 |37|1131233–1147554|47348–47917|Pending personal reading|—|
 
 ## Derived bridge and open-problem ledger
+
+### Exchange 5: orthogonal readings and the hidden sheet
+- **Proved:** quaternionic eight-stage state g=(1+e1e2)/sqrt(2) with g^4=-1, two perpendicular vector readings, n+3 is the reversed quarter-turn but has the opposite spin sign from n-1. No equivariant sign section or nonzero linear intertwiner to the directional chart; full real Clifford module dimension at least four. Quadratic observer attains the directional projection.
+- **Proved arithmetic bridge:** a rational norm-one rotation has a rational unit lift iff its norm square-class is trivial. Primitive Fermat orientation switches with k distinct packets and r odd exponents give 2^(r-1) quotient charges, fibers 2^(k-r); minimal simultaneous normalized lift-field degree 2^(r-1), doubled if quarter-turn required. A fixed normalized lift field cannot realize nonzero-charge switches for infinitely many coprime Fermat indices.
+- **Open:** uniform proper switch for all remaining Fermat numbers; genuine developmental KO/K construction rather than clock analogy; joint tournament-port realization of the charge. See linked proof in coverage table.
 
 ### Exchange 19: operation change retaining parent marks
 - **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
