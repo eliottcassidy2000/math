@@ -23,3 +23,11 @@ Indeed the coefficient of u^d in E[(1+u)^J] is E binom(J,d). Its K=d term is the
 For d<K≤r/2, g increases by at least r/2−1 per step, and the binomial quotient grows by at most r per step. Thus this portion is exponentially small in r relative to the leading term. For K>r/2 the exponent gap is Ω(r²), dominating the entire 2^r combinatorial count. The same estimate at d+1 gives E binom(J,d+1)=o(E binom(J,d)). Since binom(J,d)≤(d+1)binom(J,d+1) on J>d, the factorial moment gives the claimed tail. On J=d a nonsingleton component would make the marked union K>d, whose contribution was already negligible.
 
 For example, Pr(J≥1)~r 2^(−s)4^(−(r−1)). At d=2 the leading pair probability is twice the product of the two individual singleton-free probabilities: their shared crossing block must be unrestricted (probability 1/8), not two independent tests of probability 1/4. Hence the limiting rare-tail hierarchy does not come from treating the r singleton marks as independent.
+
+## First correction and the exceptional missing order
+
+Write w_K=binom(r,K) 2^(−sK) 4^(−K(r−K)) 8^(−binom(K,2)). For fixed d≥2 the stronger expansion is
+    Pr(J≥d) = w_d + binom(d,2) w_(d+1) + o(w_(d+1)).
+For d=1 it is instead w_1+2w_3+o(w_3): the w_2 term is identically zero.
+
+For the K=d+1 polynomial the only relevant graphs are the edgeless graph and the binom(d+1,2) single-edge graphs. The sum of coefficients of z^j for j≥d in (z−1)^(d+1) is 1−(d+1)=−d, while it is 1 in (z−1)^d. Thus the net coefficient is binom(d+1,2)−d=binom(d,2). At d=1, G_2(u)=u²+u and G_3(u)=u³+3u²+4u give 0 and +2 by setting u=−1 and subtracting the constant probability. Terms with larger fixed K, and the whole remaining tail, are exponentially smaller relative to the last retained w_K: use the same g(K) ratio argument as above, with a harmless factor at most 2^K from the sum of absolute coefficients of (z−1)^c. This confirms that the single-component cancellation is exceptional, not a general missing second order.
