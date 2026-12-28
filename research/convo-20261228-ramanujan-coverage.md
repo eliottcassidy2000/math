@@ -4,11 +4,11 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 8/37 exchanges (2, 3, 4, 5, 19, 21, 23, 27); pending 29. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 9/37 exchanges (1, 2, 3, 4, 5, 19, 21, 23, 27); pending 28. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
-|1|0–5945|1–127|Pending personal reading|—|
+|1|0–5945|1–127|Read fully; two separate peer-triggered proofs|[Three-design error banks](https://github.com/eliottcassidy2000/math/commit/8c44b7f55d751c3af4900377436ee3abb729e74a); [All odd golden shifts](https://github.com/eliottcassidy2000/math/commit/56a1c936530c35809a6bd675b6689aec691cd800)|
 |2|6027–11699|129–221|Read fully; separate peer-triggered proof|[One-public-vertex strong communication lift](https://github.com/eliottcassidy2000/math/commit/08e2604809b62a1f26bd57df50257a9ac48fb365)|
 |3|11781–18934|223–348|Read fully; verified related structural result|[Moore hexagon bank and squared triangle returns](https://github.com/eliottcassidy2000/math/commit/a1208bb6555ec1d76adebd31230b880ae2ef33a2)|
 |4|19016–24274|350–439|Read fully; verified new result|[Dyadic commuting orthogonal-skew completeness](https://github.com/eliottcassidy2000/math/commit/f3d039c778d51cc9abc61fb3f6ffb4ecd0929bdd)|
@@ -47,6 +47,12 @@ Personally read 8/37 exchanges (2, 3, 4, 5, 19, 21, 23, 27); pending 29. This ta
 |37|1131233–1147554|47348–47917|Pending personal reading|—|
 
 ## Derived bridge and open-problem ledger
+
+### Exchange 1: alternating orientation and three-position interaction
+- **Read receipt:** both messages fully read. The developmental interpretation explicitly does not constitute an established law; evidence or a specified mathematical model is still needed.
+- **Peer-triggered proofs:** minimum-support 3-designs force exact fixed-bank costs aN-e at target distance ad-e, e=0,1,2; binary Reed–Muller flats provide every higher-rank instance and complementary minors classify permitted four-point planes in arbitrary proper lower sets. Separate from cyclic tied-column pricing.
+- **Golden phase:** for odd j the correction F_(k-j) with L_j F_k=4 mod5 and correction 0 mod5 admits 80 mod100 iff j=1 or 9 mod10. Keeping the original even-k norm sheet excludes every odd shift. Exact dyadic branch depths 3/5 for odd correction index and 3/4 for even, unit pentadic slope. This is an arithmetic residue classification, not a tournament lift.
+- **Open:** arbitrary nonrectangular all-active clock bank closed optimizer; realization as true integer tournament ports; developmental claim.
 
 ### Exchange 2: three-stage interactions
 - **Read receipt:** the five distance-three stage pairs and the question of bidirectionality were read fully. The proposed preferential interaction is observational; neither the exchange nor the later clock models derive it as a developmental law. The question remains open as a specified model requiring evidence; no claim to have independently checked Wilber's referenced text.
