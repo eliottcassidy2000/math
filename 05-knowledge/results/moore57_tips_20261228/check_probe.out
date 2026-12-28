@@ -1,0 +1,16 @@
+Order, rooted shapes with >=4 children, 71 hits 5 1 0
+Order, rooted shapes with >=4 children, 71 hits 6 2 0
+Order, rooted shapes with >=4 children, 71 hits 7 5 0
+Order, rooted shapes with >=4 children, 71 hits 8 12 0
+Order, rooted shapes with >=4 children, 71 hits 9 31 0
+Order, rooted shapes with >=4 children, 71 hits 10 77 0
+Order, rooted shapes with >=4 children, 71 hits 11 202 1
+Determinant, center cofactor 1065 -99
+Signed target, unique reading 35 (1, 1, 1, 1, 1)
+Signed target, unique reading -30 (1, 1, 1, 1, 1)
+Node, short distances, forbidden choices at most 6 4 27
+Node, short distances, forbidden choices at most 7 5 30
+Node, short distances, forbidden choices at most 9 6 33
+Node, short distances, forbidden choices at most 8 3 44
+Node, short distances, forbidden choices at most 10 3 49
+Node, short distances, forbidden choices at most 5 5 50
