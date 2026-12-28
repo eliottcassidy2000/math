@@ -24,3 +24,17 @@ To compare the actual nerve inclusion, shrink all open arcs slightly to closed a
 ## Check on a literal family
 
 For speeds 1,...,j with j>=4, the maximum is h=1/(j+1), and the equality points are exactly t=a/(j+1) with gcd(a,j+1)=1. Indeed the j+1 circle points 0,t,...,jt have a gap at most 1/(j+1), and equality forces every gap equal; the step must then generate that regular polygon. The relative rank is therefore Euler's totient of j+1 (four for speeds 1,2,3,4). This is a check on the inclusion and makes no claim about classification of all equality rows or exclusion of a strict cover.
+
+## All arithmetic-progression contact levels, not just the maximum
+
+The entire contact ledger for speeds 1,...,j is given by the Farey gaps of order j. If a/b<c/d are consecutive in that sequence, on the open gap one has exactly
+
+    f(t)=min(b t-a, c-d t).
+
+To verify this without assuming the minimizing speed, use bc-ad=1. Every integer vector (u,v) with v>0 is m(a,b)+n(c,d) for integral m,n. For a zero u/v at or to the left of a/b, n<=0 and m>=1; on the gap, v t-u=m(bt-a)-n(c-dt)>=bt-a. For a zero at or to the right of c/d the symmetric inequality gives |vt-u|>=c-dt. All zeros of the indicated speeds lie outside the open Farey gap, so the two endpoint speeds attain the envelope.
+
+It follows that every gap contributes exactly one two-sided contact, at its mediant (a+c)/(b+d) and height 1/(b+d). There are no other two-sided contacts at any positive threshold. Thus at height 1/s the integral relative rank is
+
+    #{b : s-j <= b <= j, gcd(b,s)=1},  j+1<=s<=2j-1,
+
+and zero otherwise. Each allowed ordered coprime pair (b,s-b) gives exactly one Farey gap in [0,1], by the unique solution of bc-ad=1 with 0<=a<b, and the standard neighbor test b+d>j. The number at the top height 1/(j+1) reduces to phi(j+1). At j=4 the rank is four at 1/5, zero at 1/6, and two at 1/7. Below the top height the boundary of each contact joins the two open components it closes; contracting earlier-closed gaps gives the full merge graph, not merely the count of new contacts.
