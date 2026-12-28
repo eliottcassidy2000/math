@@ -1,0 +1,17 @@
+overlap sizes 47 through 52, centers at least [1645, 734, 485, 370, 303, 260]
+missing 72 lower 1903 upper 1908
+  centers 1903 margin -163
+  centers 1904 margin -84
+  centers 1905 margin -64
+  centers 1906 margin -42
+  centers 1907 margin -18
+  centers 1908 margin 8
+missing 73 lower 1917 upper 1908
+missing 74 lower 1930 upper 1961
+missing 148 lower 2613 upper 2597
+missing 149 lower 2619 upper 2597
+missing 150 lower 2625 upper 2650
+  centers 2625 margin -102
+  centers 2626 margin -24
+  centers 2627 margin 28
+missing 151 lower 2631 upper 2650
