@@ -1,0 +1,12 @@
+spectral, walk and lifting constants checked
+e 0 graphs 1 q 0 24 except [23] deficit 24 72
+e 1 graphs 1 q 0 20 except [] deficit 28 68
+e 2 graphs 6 q 0 17 except [] deficit 30 64
+e 3 graphs 13 q 0 15 except [] deficit 30 60
+e 4 graphs 28 q 0 13 except [] deficit 30 56
+e 5 graphs 36 q 0 12 except [] deficit 28 52
+e 6 graphs 45 q 0 12 except [11] deficit 24 48
+e 7 graphs 28 q 2 10 except [] deficit 24 40
+e 8 graphs 15 q 4 9 except [] deficit 22 32
+e 9 graphs 4 q 6 9 except [] deficit 18 24
+graphs 177
