@@ -1,0 +1,5 @@
+Marked events P Q 113 86
+Multipliers inside (0.952,1.005) and equal to 1 modulo 13
+Low 20 bits, exact local gap 190814 5051337/75776 1263185/18944
+All-pairs CRT checks 91 direction 27792 26071
+All-pairs CRT checks 91 direction 193 181

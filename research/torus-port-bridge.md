@@ -28,6 +28,25 @@ discarded end-of-first-path coordinate $Q_*$ from the
 [ordinal selectors](../05-knowledge/results/chanpak_core_offsets_and_fiber_grammar_20261114/ORDINAL_SELECTOR.md)
 to change a slope without changing a single unit of the second register.
 
+## What changing the exterior achieves
+
+The identity $ab+2cV=p$ is imposed on the arithmetic target. To
+realize it with the paired left port, it suffices to construct **one**
+right tournament at $(b,V)$. The results below use different
+quantifiers, so their conclusions cannot be combined at an arbitrary
+fixed partner.
+
+| What is fixed in advance | What is proved |
+|---|---|
+| Three exterior layouts | [Six exact prime examples](torus-exterior-hits.md) with zero common error. Three lie between marks 300 and 301 of the raw bracket subdivided into 576 equal parts. Two pairs differ by one eighth-block swap. The prime values are outputs. |
+| Any sufficiently large prime, with the ternary address | [Growing nesting depth at one integer V](torus-changing-tail.md). Each new bracket is inside the preceding geometric gap between marks 268 and 269 of 576. The final first-register error is $p^{1/2+o(1)}$. |
+| Also a binary subinterval of the old gap | [A second bracket there](torus-exterior-address.md), using a factor $1+2^t$ to change the bits after the prefix. A further polynomial modulus can be imposed on one side. |
+| A specified initial switch string | [Simultaneous 5-adic and 13-adic targeting](torus-saturated-errors.md). The error differences have overall gcd one, even though their residues have restricted support. |
+| A bounded portion of the exterior | [The extended grid and a suffix restriction](torus-exterior-grid.md) show why this may leave too few possibilities. |
+
+The exact examples only address the first row. The other rows do
+not give a uniform zero.
+
 ## Statement
 
 Put $m=1597^2$, $K=27\cdot7\cdot m$ and

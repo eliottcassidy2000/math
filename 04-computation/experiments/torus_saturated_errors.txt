@@ -1,0 +1,8 @@
+sites, support modulo 65^d, 5^d, 13^d 1 2 2 2
+sites, support modulo 65^d, 5^d, 13^d 2 4 4 4
+sites, support modulo 65^d, 5^d, 13^d 3 8 8 8
+sites, support modulo 65^d, 5^d, 13^d 8 256 256 256
+sites, support modulo 65^d, 5^d, 13^d 12 4096 4096 4096
+16-bit forward modulo 65 and reverse modulo 21 35 62
+CRT cases 320
+three-group cases 582 two-group constant control passed

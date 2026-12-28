@@ -1,0 +1,5 @@
+factor sieve period 2895686640 two-cover binomial checks 59
+all interior 16-bit cells 6552
+forbidden-band cell 29297 copies 7 low bits of w 433
+raw simultaneous meshes and hostile controls 6
+compensated simultaneous meshes and hostile controls 6

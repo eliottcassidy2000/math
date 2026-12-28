@@ -1,0 +1,9 @@
+uncompensated lattice constant -874464199 grid denominator 4
+lattice constant -6121248 grid denominators 576 18432
+low-bit reversal controls through width 10
+modulus, reduced modulus, ratio, constant 482027301 53558589 47311934 -64159568
+two tails and independent profile [0, 0, 0]
+deleting the first exchange [92714839, 373271263]
+19-slot signed solutions 3 including the zero vector
+unique nontrivial signs up to negation 1 -1 0 -1 1 -1 0 -1 1 -1 -1 0 -1 0 1 1 0 1 1
+comparison budget 168
