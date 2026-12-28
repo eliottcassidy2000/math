@@ -28,6 +28,16 @@ Put J=Σ_v [G_2(T−v)−2H(T−v)], where G_2 counts two ordered paths partitio
 
 One old-order DP stores the number of permutations of each subset ending at a named vertex, with bad-gap count 0,1,2. This gives H,B_1,B_2 and H(T[A]) for every A. Count every G_2(T−v) by one complementary-subset convolution, O(n2^n) additions. All computations together are O(n²2^n) time and O(n2^n) storage. For n=19 all six DP counts and convolution totals fit exactly in JavaScript safe integers, verified at every state and subtotal; final rational numerators use BigInt.
 
+## Closed five-register formula (no slot enumeration needed)
+
+For n=2m+1≥5 put a=m(m+1)/(n(n−1))=(m+1)/(2n) and f=2(m)_2(m+1)_2/(n)_4=m(m+1)/(2n(n−2)). These are respectively the adjacent internal two-slot weight and the separated internal two-slot weight. The other slot weights are: same internal slot a, same terminal slot (m+1)/n, adjacent endpoint/internal pair 2a, nonadjacent endpoint/internal pair a, and both terminals m/n. Thus normalized W_0=(4n−3)a+((n−2)(n−3)/2)f+2(m+1)/n+m/n; W_1=5a+(n−4)f; W_1edge=W_1+f; W_2near=a; W_2far=f. Here normalized means divided by D.
+
+Use B_1=G_2−(n+1)H and B_2=G_3−(n+1)B_1−binom(n+2,2)H from the ordered-color insertion transform. Substitution yields the compact exact formula
+\[
+\boxed{\overline F_T=(3f-1/n)H(T)+3(a-f)G_2(T)+fG_3(T)+2f\sum_v H(T-v)+(a-f)\sum_v G_2(T-v).}
+\]
+All coefficients are positive for n≥5. This identifies exactly five ordinary card registers sufficient for the absolute mean. Unlike the complete quartic bank it forgets where the cuts are, but unlike a residue chart it retains their actual average count. All six 19-site numerators below independently agreed with this closed formula.
+
 ## Exact sibling means
 
 Using the corrected order-17 masks
