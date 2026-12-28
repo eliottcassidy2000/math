@@ -1,0 +1,4 @@
+Cubic cover: 224 vertices, 14 per class/label, girth 6
+zero 3/4-class hexagons: 0 72 local counts: [(6, 24), (9, 32)]
+nonzero 3/4-class hexagons: 84 0 local counts: [(3, 168)]
+Total hexagons: 156
