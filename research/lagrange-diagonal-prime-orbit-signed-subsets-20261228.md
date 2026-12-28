@@ -3,9 +3,9 @@
 Let p be an odd prime and let G = C_p rotate r disjoint p-element sets in synchrony. Grade the exterior chain complex by subset size, with differential contraction by the all-ones augmentation, and take integral coinvariants. Let C be the graded coinvariant complex for one regular p-orbit.
 
 The integral answer is a direct sum of shifted copies of C, up to chain homotopy: one copy C[pk] for each k-subset of the r−1 orbits other than a chosen reference orbit. Thus its torsion multiplicity polynomial is
-[
-(1+z^p)^{r-1}(z^2+z^4+cdots+z^{p-1}),
-]
+$
+(1+z^p)^{r-1}(z^2+z^4+\cdots+z^{p-1}),
+$
 where each coefficient counts copies of Z/p in the indicated grade and there is no free homology. In particular for triples the answer is (Z/3)^{binom(r−1,k)} in grade 2+3k. The independent-rotation calculation has different support: 2r through 3r−1; it is not the same orbit computation.
 
 ## Integral splitting
@@ -28,3 +28,9 @@ Direct signed-mask boundary elimination over F_p and F_101 for (p,r)=(3,1),(3,2)
 - [Signed dihedral orbit count](https://github.com/eliottcassidy2000/abstract-structures/commit/915747a217e121812e3dc33c6d6117d3dbb110ea): transport signs must be tracked before identifying orbit representatives.
 - [Duad permutation modules](https://github.com/eliottcassidy2000/math/commit/100d2ccb578015b96790f94b27ef2ef690fcbbb4): prime-order fixed and moving pieces behave differently; here the latter are contractible rather than merely invisible in a count.
 - [Petersen repair orbit signs](https://github.com/eliottcassidy2000/math/commit/d6929d48f43e78223f2eacf4a99df76306ce81e1): a fixed support and the action on its orientation line are distinct data.
+
+## Composite synchronization: a stabilizer recursion
+
+For odd m in place of p, the same change of basis works. Every W-subset orbit with stabilizer K contributes a copy of the reference P complex taken modulo K, shifted by the subset size. This follows from [x ⊗ gK] ↦ [g^(-1)x]_K. There is no orientation character on K because its order is odd. If |K|=d then the restriction of P to K is m/d synchronized regular d-orbits. Proper nontrivial stabilizers thus reduce composite synchronization to strictly smaller rotation orders. This does not by itself compute the single-regular-orbit composite complex.
+
+For two 9-orbits, W is one regular 9-orbit. Its only proper nontrivial stabilizers occur at grades 3 and 6, each a single orbit with K=C3. In each case the unshifted contribution is the three-triple diagonal torsion polynomial z²(1+z³)². Thus the new intermediate-stabilizer contributions are (z³+z⁶)z²(1+z³)², in addition to the two shifted copies (grades 0 and 9) of the single-orbit C9 complex. Free subset orbits contribute no homology.
