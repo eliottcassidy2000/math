@@ -47,6 +47,26 @@ fixed partner.
 The exact examples only address the first row. The other rows do
 not give a uniform zero.
 
+### Simultaneous precision after changing the exterior
+
+The [shared-prefix construction](torus-curved-prefix.md) makes both
+errors at every depth divisible by the same polynomial-size power of
+65. Curvature in the final choice of binary word gives a first-register
+error below the square-root scale by a fixed power. Its
+[finite examples](torus-curved-prefix.md#8-exact-zeros-and-a-sharp-one-unit-miss)
+include a 359-digit prime with minimum $|e|=65^8$ on a specified
+family, alongside an exact prime hit with the same $V$ and left port.
+
+Three complementary statements keep the choices separate.
+
+* The [joint address theorem](torus-joint-addresses.md) prescribes
+  independent error residues at many levels before selecting $V$.
+* The [65-letter construction](torus-full-digits.md) has all lifts on
+  one fixed $V$. The target's real location still depends on the chosen word.
+* The [moving suffix estimate](torus-moving-suffix.md) bounds the
+  fraction of good partners in the older long progressions, even
+  if both the core and the last binary word can change.
+
 ## Statement
 
 Put $m=1597^2$, $K=27\cdot7\cdot m$ and

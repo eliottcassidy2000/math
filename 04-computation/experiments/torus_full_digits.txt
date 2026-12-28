@@ -1,0 +1,7 @@
+compact, residues and distinct descriptions 65 83
+description for residue zero (P, i, core, tag, x, y) (15846633477619896171451170116549008845, 26, 0, 12, 42138604, 95069089022347766225849950)
+residues after increasing Q by one 20
+padded (g, f, Q) 65 43531054627531776372277722068209601659673772032 21825792319529368814057348099337782935804125652
+two-digit residues, unit and multiplier five 4225 845
+two-digit residues, unit and multiplier five 4225 845
+tag-free sliding increment modulo 65 7
