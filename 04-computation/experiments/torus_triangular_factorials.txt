@@ -1,0 +1,9 @@
+Integer square roots through 767. Triangular [1, 3, 5] Brocard [4, 5, 7]
+Last open indices for exponent 2 then 7/4, in pairs [113, 114, 48, 49]
+Upper bound on e times product for 174 primes 994508
+803-prime log2 upper bound in units 2^-52 112587762516650767 < 112589990684262400
+Modular tests through 1000000 using the next 24 primes through 1000291
+Survivors. Triangular [1, 3, 5] Brocard [4, 5, 7]
+Last index still open under the weighted comparison 6428
+Solutions by n for the 5040 divisors through n = 6428 [93, 95, 79, 33, 25, 6, 4, 2]
+Total 337 last two [(8, 416, 4095), (8, 678300, 165375)]

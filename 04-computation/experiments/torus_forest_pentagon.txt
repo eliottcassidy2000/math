@@ -1,0 +1,18 @@
+All positive mediators [(5, 20, 16), (5, 31, 18)]
+omitted edges, pinned determinant magnitude, number of binary reads, matching sum
+(0, 1) 1 4096 338
+(0, 2) 1 4096 494
+(0, 3) 1 4096 455
+(0, 4) 0 2048 455
+(1, 2) 0 2048 325
+(1, 3) 0 2048 351
+(1, 4) 1 4096 364
+(2, 3) 0 2048 416
+(2, 4) 1 4096 468
+(3, 4) 1 4096 403
+P4 to S4 defect [0, 0, 1, 9, 28, 35, 16, 2]
+Marked routes agree on an integral basis modulo 2550409
+order 15 4-11 reversed False delta(c3,c5) [((0, 0), 512), ((0, 1), 512), ((1, 0), 512), ((1, 1), 512)]
+order 15 4-11 reversed True delta(c3,c5) [((0, 0), 1024), ((1, 1), 1024)]
+order 16 4-11 reversed False delta(c3,c5) [((0, 0), 2048)]
+order 18 4-11 reversed False delta(c3,c5) [((0, 0), 1024), ((0, 1), 1024)]
