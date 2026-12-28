@@ -74,4 +74,3 @@ $$
 An odd cyclic binary word has an even number of changes. Consequently $k=1,3,5$, giving $C_6,C_8,C_{10}$. There are respectively $2\binom54=10$, $2\binom52=20$, $2\binom50=2$ chord assignments. A literal five-cycle of schedules is impossible. Coherence requires the commutations to be identified.
 
 **FINITE-EXACT controls.** Run `python3 -B check_metagraph.py | diff -u check_metagraph.out -`. The [checker](check_metagraph.py) tests all $10^3$ ordered triangle triples and the 32 chord orientations. Separately it tests single-comparison transport on all merged tournament classes of orders three through six, using relabellings and arc reversals only. No total number of Hamiltonian paths is computed for any node. [Output](check_metagraph.out).
-

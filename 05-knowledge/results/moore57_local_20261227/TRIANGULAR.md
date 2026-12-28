@@ -93,4 +93,3 @@ $$
 For the last step $n>8(\log_2 n)^2$ throughout this range. Either way $p\mid Y_1$. Conversely no prime of $L$ divides $Y$, hence none divides $Y_1$. Only 3 is left undetermined, since the cubic term $DY_1^3$ can tie the linear term at 3. This proves the claimed quotient.
 
 **Reproduction.** Run `python3 -B check_triangular.py | diff -u check_triangular.out -` here with assertions enabled and a C++17 compiler. The [script](check_triangular.py) uses rational bounds for the logarithms, integer comparisons in the small radical tests, and a temporary executable for the modular sieve.
-
