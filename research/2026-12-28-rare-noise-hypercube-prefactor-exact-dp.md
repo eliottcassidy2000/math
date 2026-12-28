@@ -4,7 +4,7 @@ The [rare-noise endpoint theorem](https://github.com/eliottcassidy2000/each-prob
 
 ## Complete minimizer criterion for a fixed optimum height
 
-Let h=2m be the number of marked vertices, H a compatible unit-edge optimal height and a=−H normalized so min a=0. Write a_1≤...≤a_h for its sorted values and S_low=Σ_(i≤m)a_i. A compatible order π on the vertices must respect the oriented edges increasing in a. A score-error vector z is feasible if q_t=z_{π_t}+a_{π_t} is strictly increasing. (Here a=−H is the actual target: equivalently q_t=z_{π_t}−H_{π_t}.) For the L1 objective, it is cleaner to set the target values to a=H with sign chosen so that the compatible order is increasing in a and q_t=z_{π_t}+a_{π_t}; this is exactly the same equation z−H using a=−H. Thus z_{π_t}=q_t−a_{π_t}.
+Let h=2m be the number of marked vertices, H a compatible unit-edge optimal height and a=−H normalized so min a=0. Write a_1≤...≤a_h for its sorted values and S_low=Σ_(i≤m)a_i. A compatible order π on the vertices must respect the oriented edges increasing in a. A score-error vector z is feasible if q_t=z_{π_t}−H_{π_t}=z_{π_t}+a_{π_t} is strictly increasing, so z_{π_t}=q_t−a_{π_t}.
 
 For every optimal receipt q_t must equal t+c for a single integer c. To see this, for any strictly increasing q, sorting the target a can only decrease the cost Σ|q_t−a_{π_t}| (absolute-value rearrangement). Put b_t=a_t−t, which is nonincreasing since the height levels are consecutive and increments in the sorted list are 0 or1. Then q_t−t=y_t is nondecreasing. Opposite-index pairing gives
     |b_i−y_i|+|b_(h+1−i)−y_(h+1−i)|
