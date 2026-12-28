@@ -20,6 +20,12 @@ The four missing tetrahedra with all faces in L have vertices listed below, in t
     266837211 267361743 267365883 267376607
     266837211 266837231 266837595 267361743
 
+## Degree-two spherical lifts and their parity
+
+Each of the four tetrahedral boundaries has an eight-triangle coherent lift. The signed forced-edge graph is a negative 4-cycle and the two other pairs allow both relative signs. Each of those opposite pairs gives a four-edge boundary cycle upstairs; the eight triangles between them form an annulus. For each such boundary cycle, exactly one of its two same-orbit diagonals is an actual source edge, so two triangular caps can be added on each side. All vertex links in the resulting source complex are cycles. It is a sphere with (V,E,F)=(8,18,12). The oriented fundamental chain maps to twice the tetrahedral boundary in L; the four cap triangles degenerate to edges. The midpoints of the two cap diagonals are the fixed points of the involution on this source sphere. This gives degree two on fundamental classes, not a claim that the simplicial map is a covering inside the caps.
+
+In fact each of the four target classes is nonzero in coker H2(X)→H2(L), and their span in that cokernel has at least two independent order-two directions. Work over F₂ first: send each source triangle to its folded target triangle, or zero if degenerate. Choose one source triangle for each target and build a basis of the kernel of this linear map: every degenerate triangle, plus the sum of each other lift with its chosen lift. A target cycle lifts to a source cycle iff the boundary of its chosen lift belongs to the span of the boundaries of those kernel generators. This is also the homology test because every boundary of a liftable target tetrahedron lifts to the boundary of a source tetrahedron. There are 21,890 source triangles, 10,832 image triangles, and 11,058 kernel generators (194 degenerate). Their F₂ boundary matrix has rank 10,626. The four target boundaries reduce to four nonzero residuals spanning rank two. Integral liftability would imply mod-two liftability, while the capped sources explicitly lift their doubles, proving the assertions. All four targets nonetheless become boundaries in Y, so these are *not* surviving full-fold torsion witnesses.
+
 ## Reproducible exact replay (plain JavaScript)
 
 ```js
@@ -75,7 +81,7 @@ function model(nMax){
  return charts;
 }
 function absolute(data){
-const {rev,adj,leaders,tri,tet,unlift,reps}=data;
+const {rev,adj,leaders,tri,tet,unlift,reps,sq}=data;
 
 const adjS=adj.map(a=>new Set(a)), ul=new Set(unlift);
 function lift(s){const p=[];function ck(j){if(j===s.length)return true;const a=leaders[s[j]],b=rev[a];for(const x of a===b?[a]:[a,b])if(p.every(y=>adjS[x].has(y))){p.push(x);if(ck(j+1))return true;p.pop();}return false;}return ck(0);}
@@ -104,6 +110,46 @@ if(summary.V!==6880 || summary.E!==91161 || summary.FV!==3528 || summary.FE!==45
    summary.gap!==4 || summary.piv!==152 || summary.remaining!==0 ||
    String(report.y)!=="451,0" || String(report.l)!=="284,0" || String(report.lg)!=="288,0")
   throw Error("rank certificate");
+
+function parity(D,gaps){
+ const {rev,adj,leaders}=D;const A=adj.map(x=>new Set(x)), orbit=rev.map((v,i)=>Math.min(i,v)), ti=new Map(D.tri.map((t,i)=>[t.map(x=>leaders[x]).join(),i]));
+ const eid=new Map;for(let a=0;a<A.length;a++)for(const b of A[a])if(a<b)eid.set(a*A.length+b,eid.size);
+ let first=new Map(),extra=[],all=0,deg=0;function xor(C,a){for(const x of a)if(C.has(x))C.delete(x);else C.add(x);}
+ for(let a=0;a<A.length;a++)for(const b of A[a])if(b>a)for(const c of A[b])if(c>b&&A[a].has(c)){
+   all++;const C=[eid.get(a*A.length+b),eid.get(a*A.length+c),eid.get(b*A.length+c)],lab=[orbit[a],orbit[b],orbit[c]].sort((a,b)=>a-b);
+   if(lab[0]===lab[1]||lab[1]===lab[2]){extra.push(new Set(C));deg++;continue;}
+   const k=ti.get(lab.join());if(k===undefined)throw Error("invalid triangle");
+   if(!first.has(k))first.set(k,C);else{const r=new Set(C);xor(r,first.get(k));extra.push(r);}
+ }
+ const piv=new Map;function reduce(C,insert){while(C.size){let c=Infinity;for(const x of C)c=Math.min(c,x);if(!piv.has(c)){if(insert)piv.set(c,C);return C;}xor(C,piv.get(c));}return C;}
+ for(const C of extra)reduce(C,true);
+ const residual=[];for(const T of gaps){let a=new Set;for(let i=0;i<4;i++){const k=ti.get(T.filter((_,j)=>i!==j).join());xor(a,first.get(k));}residual.push([...reduce(a,false)]);}
+ const before=piv.size;for(const r of residual)reduce(new Set(r),true);
+ return [all,first.size,deg,extra.length,before,...residual.map(r=>r.length),piv.size-before];
+}
+function validateCaps(D,cols){
+ const A=D.adj.map(x=>new Set(x)), rev=D.rev;
+ function cap(T){
+const tri=[];const O=new Map(T.flatMap((v,i)=>[[v,i],[rev[v],i]]));const faces=T.map((_,i)=>T.filter((_,j)=>i!==j));
+for(let f of faces)for(let s=0;s<8;s++){const l=f.map((v,i)=>s>>i&1?rev[v]:v);if(l.every((a,i)=>l.slice(i+1).every(b=>A[a].has(b))))tri.push(l.sort((a,b)=>a-b));}
+const gaps=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){let a=T[i],b=T[j];if(A[a].has(b)&&A[a].has(rev[b])){const [x,y]=A[a].has(rev[a])?[a,b]:[b,a];if(!A[x].has(rev[x])||A[y].has(rev[y]))throw Error("cap");gaps.push([D.reps[x],D.reps[y]]);for(const z of [y,rev[y]])tri.push([x,rev[x],z].sort((a,b)=>a-b));}}
+const E=new Map(),links=new Map();for(let i=0;i<tri.length;i++)for(let j=0;j<3;j++){let a=tri[i][j],e=tri[i].filter((_,k)=>k!==j);let k=e.join();if(!E.has(k))E.set(k,[]);E.get(k).push([i,j%2?-1:1]);if(!links.has(a))links.set(a,[]);links.get(a).push(e);}
+if([...E.values()].some(p=>p.length!==2))throw Error("edges");
+for(const l of links.values()){const Vs=[...new Set(l.flat())],S=new Set([Vs[0]]);for(let j=0;j<Vs.length;j++)for(let [a,b] of l)if(S.has(a)||S.has(b)){S.add(a);S.add(b);}if(S.size!==Vs.length||Vs.some(v=>l.filter(e=>e.includes(v)).length!==2))throw Error("link");}
+const ori=new Map([[0,1]]);for(let j=0;j<tri.length;j++)for(const [[a,s],[b,t]] of E.values()){if(ori.has(a)){const z=-ori.get(a)*s*t;if(ori.has(b)&&ori.get(b)!==z)throw Error("orientation");ori.set(b,z);}else if(ori.has(b))ori.set(a,-ori.get(b)*s*t);}
+if(ori.size!==tri.length)throw Error("connectedness");
+const push=[0,0,0,0];for(let i=0;i<tri.length;i++){let a=tri[i].map(x=>O.get(x));if(new Set(a).size===3){let j=[0,1,2,3].find(x=>!a.includes(x));let inv=a.reduce((c,v,i)=>c+a.slice(i+1).filter(w=>w<v).length,0);push[j]+=ori.get(i)*(inv%2?-1:1);}}
+return {counts:[links.size,E.size,tri.length],gaps,push};}
+ return cols.map(cap);
+}
+const corners=report.gaps.map(B=>B.map(a=>data.leaders.find(x=>data.reps[x]===a)));
+const caps=validateCaps(data,corners);
+if(caps.some(q=>String(q.counts)!=="8,18,12" || q.push.some((v,i)=>v!==q.push[0]*(i%2?-1:1)) || Math.abs(q.push[0])!==2))
+ throw Error("sphere-cap certificate");
+const read=parity(data,corners);
+if(String(read)!=="21890,10832,194,11058,10626,5,4,5,4,2")
+ throw Error("parity-rank certificate");
+
 ```
 
 Archive perspectives: [self-line law](https://github.com/eliottcassidy2000/math/blob/6cb892f2cb39cf37057a0d2aaa992a4e45574c3f/00-navigation/SESSION-LOG.md#L9523-L9528) distinguishes fixed objects from paired orbit counts; [cube antipodal quotient](https://github.com/eliottcassidy2000/math/blob/6cb892f2cb39cf37057a0d2aaa992a4e45574c3f/00-navigation/SESSION-LOG.md#L36869-L36874) motivates separating the label quotient from the subsequent flag completion; [Baer near-miss](https://github.com/eliottcassidy2000/math/blob/6cb892f2cb39cf37057a0d2aaa992a4e45574c3f/00-navigation/SESSION-LOG.md#L63771-L63776) warns against identifying carriers from scalar counts. The [independent order-eight edge census](https://github.com/eliottcassidy2000/each-problem/commit/d12055fe43565db414458675c50b92b4578b3a44) also verifies the base count; none of its Hamilton data enters these chain computations.
