@@ -31,3 +31,17 @@ Write w_K=binom(r,K) 2^(−sK) 4^(−K(r−K)) 8^(−binom(K,2)). For fixed d≥
 For d=1 it is instead w_1+2w_3+o(w_3): the w_2 term is identically zero.
 
 For the K=d+1 polynomial the only relevant graphs are the edgeless graph and the binom(d+1,2) single-edge graphs. The sum of coefficients of z^j for j≥d in (z−1)^(d+1) is 1−(d+1)=−d, while it is 1 in (z−1)^d. Thus the net coefficient is binom(d+1,2)−d=binom(d,2). At d=1, G_2(u)=u²+u and G_3(u)=u³+3u²+4u give 0 and +2 by setting u=−1 and subtracting the constant probability. Terms with larger fixed K, and the whole remaining tail, are exponentially smaller relative to the last retained w_K: use the same g(K) ratio argument as above, with a harmless factor at most 2^K from the sum of absolute coefficients of (z−1)^c. This confirms that the single-component cancellation is exceptional, not a general missing second order.
+
+## Positivity at every threshold and every union size
+
+Let F(x)=Σ 2^binom(k,2)x^k/k!, and A(x)=1−1/F(x). For d≥1 the contribution to Pr(J≥d) at union size K is w_K K![x^K] H_d(A(x)), where
+
+    H_d(y)=1−(1−y) Σ_(j=0)^(d−1) [−log(1−y)]^j/j!.
+
+Indeed the component exponential formula gives F(x)^(z−1); subtracting its z^0 through z^(d−1) terms from its evaluation at z=1 gives exactly H_d. The derivative telescopes:
+    H_d'(y)=[−log(1−y)]^(d−1)/(d−1)!.
+Thus H_1(y)=y, and for d≥2 each coefficient of y^k with k≥d is strictly positive, all lower ones zero.
+
+The reciprocal-series induction gives A(x)=x+0x²+Σ_(k≥3)a_k x^k with a_k>0. For completeness, if g_k=2^binom(k,2)/k!, then a_k=g_k−Σ_(i<k)a_i g_(k−i) (i≥1). Rewrite g_k as (g_k/g_(k−1)) Σ_(i<k) a_i g_(k−1−i), by the previous coefficient identity. Since g_k/g_(k−1)=2^(k−1)/k is nondecreasing, each difference in the new sum is nonnegative by induction. The i=1 difference is strictly positive for k≥3. This is the d=1 positivity mechanism; the composition above propagates it to all d.
+
+Consequently for every d≥2, every union size K≥d has strictly positive weight in the tail expansion; d=1,K=2 is the only missing weight above the respective leading size. This is coefficientwise positivity after grouping by union size, not positivity of arbitrary fixed-graph inclusion-exclusion summands.
