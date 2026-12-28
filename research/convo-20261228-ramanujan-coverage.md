@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 3/37 exchanges (3, 5, 19); pending 34. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 4/37 exchanges (3, 5, 19, 27); pending 33. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -34,7 +34,7 @@ Personally read 3/37 exchanges (3, 5, 19); pending 34. This table will be update
 |24|698870–737948|28932–30699|Pending personal reading|—|
 |25|738030–773508|30701–32335|Pending personal reading|—|
 |26|773590–799419|32337–33420|Pending personal reading|—|
-|27|799501–823532|33422–34423|Pending personal reading|—|
+|27|799501–823532|33422–34423|Read fully; verified new result|[Minimal Collatz credit and algebraic physical witness tail](https://github.com/eliottcassidy2000/math/commit/1c4454b3e7c721bc568cf6dfcaaf3c63d4ae39aa)|
 |28|823614–848874|34425–35598|Pending personal reading|—|
 |29|848956–877576|35600–36950|Pending personal reading|—|
 |30|877658–912762|36952–38186|Pending personal reading|—|
@@ -61,6 +61,11 @@ Personally read 3/37 exchanges (3, 5, 19); pending 34. This table will be update
 - **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
 - **Verified source status:** the independent Dec 19 Schanuel Lean verification report matches the formal classical statement and gives passing checks; its one-process full native kernel replay ran out of memory, while lean4lean passed. The exchange's nine-number independence deduction follows from the theorem. [Primary report](https://math.mit.edu/~drew/schanuel/).
 - **Pending:** genuine joint integer port realization for Chan–Pak rather than arithmetic representation; degree-57 Moore existence; relationship of the Fibonacci unit switch to general sequence dynamics; whether opposite sum/product shifts transfer to an exact family of tournament ports. No proof claimed.
+
+### Exchange 27: signed dyadic tree and fixed-sign credit
+- **Proved:** the pointwise least credit for Phi(Tu)-Phi(u)<=4k-7 is M(u)=sup_m(7m-4K_m), finite everywhere iff Collatz. Haar tail has algebraic generating function, q_a~0.93177995618 rho^-a, rho^7-2rho^4+1=0, rho>1. Exact first-hit cylinders transfer to actual positive starts through a<c log_2 X for fixed c<0.4864, and every proposed credit necessarily has divergent critical exponential mean in each fixed compatible progression.
+- **Verified boundaries:** Fano/ternary/CRT marks, mixed-sign parent contraction and unit-denominator Catalan classification are separate finite identities. The actual tournament children and fixed-sign universal credit are not established. The peer's intact homogeneous-module doubling and finite valuation-bank obstructions restrict constructions, not the conjectures themselves.
+- **Open:** physical everywhere finite credit; a marked bilayer tournament lift, and the relation between these two open conditions beyond their common arithmetic address.
 
 ## Coverage discipline
 
