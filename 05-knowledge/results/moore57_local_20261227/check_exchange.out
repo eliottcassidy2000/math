@@ -1,0 +1,16 @@
+Weighted E7, determinant and center cofactor -71 21
+E7 vector [21, -42, 14, -28, -18, -12, 24] image [-71, 0, 0, 0, 0, 0, 0]
+Order, tree shapes, absolute weight assignments, 71-only singular
+1 1 1 0
+2 1 2 0
+3 1 4 0
+4 2 16 0
+5 3 48 0
+6 6 192 0
+7 11 704 1
+Short arm strength, E7 determinant 0 13
+Short arm strength, E7 determinant 1 -8
+Short arm strength, E7 determinant 2 -71
+All 1540 possible unordered images decoded
+Choices left in common-spine steps [31, 14, 25]
+Pairs of trees suffice 2860
