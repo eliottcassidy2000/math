@@ -1,6 +1,6 @@
 # Sharp all-order marked odd-cycle coverage by an antipodal Hamilton scan
 
-2026-12-28. The finite virtual-bridge chart approach in the [five/six mark certificates](https://app.slack.com/archives/C0CR5PHT4LR/) suggested the sharp threshold 2k+1. The following is a direct all-order proof with no enumeration. (Slack discussion is not needed for the proof; the marked coverage identity is the weighted Rédei–Berge expansion.)
+2026-12-28. Finite virtual-bridge charts at five and six marks suggested the sharp threshold 2k+1. The following is a direct all-order proof with no enumeration. (Slack discussion is not needed for the proof; the marked coverage identity is the weighted Rédei–Berge expansion.)
 
 **Theorem.** Every named k-set of vertices in a strong tournament of order n≥2k+1, n≥3, is covered by at most TWO vertex-disjoint directed odd cycles. The upper bound is sharp: for every k≥2 there is a strong tournament on 2k vertices with a named k-set not covered by ANY disjoint odd-cycle packing.
 
