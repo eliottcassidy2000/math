@@ -1,0 +1,11 @@
+Allowed nonempty blocks 224
+Zero blocks [[-7, -2, 5], [-5, 2, 7]]
+One partition minimum 3
+Four local partitions [4, 4, 5, 5] joint minimum 18
+Minimum guaranteed plurality margin with outside points 2
+Mutual neighbors 0 first event 2/7 adjusted contribution 117/385
+Mutual neighbors 1 first event 17/56 adjusted contribution 2833/9240
+Mutual neighbors 2 first event 34/105 adjusted contribution 727/2310
+Mutual neighbors 3 first event 7/20 adjusted contribution 73/220
+Mutual neighbors 4 first event 2/5 adjusted contribution 62/165
+Expected forest labels at least 936/55 probes 38
