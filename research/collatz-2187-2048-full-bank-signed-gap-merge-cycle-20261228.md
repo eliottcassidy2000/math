@@ -1,0 +1,37 @@
+# Full 330-word 2187/2048 grammar: bounded gaps at arbitrary absolute height, with exact merger and periodic exceptions
+
+This extends the [30 ballot-word pair gap sieve](https://github.com/eliottcassidy2000/math/commit/6f99591243626524a8c989c595403fd8332c734d) to every one of the 54,285 pairs of length-11, seven-odd shortcut words, including words whose prefix multiplier drops below one. The endpoint multiplier a/b=2187/2048 is the same. Let Δ>0 be the difference of the two integer affine offsets, v=v2(Δ), δ=Δ/2^v. The 330 offsets lie between 2059 and 32944; 10,663 distinct positive differences and 6,469 distinct odd parts occur, max Δ=30,885.
+
+**Theorem.** Two distinct positive integer seeds following the *same fixed two-word grammar forever at aligned block boundaries*, with initial absolute gap
+\[
+0<D\le 2^v 2048^8,
+\]
+must merge on their first block. Such a coalescence is possible exactly when a divides Δ and the initial difference is Δ/a with larger seed taking smaller B. Without merging, no infinite pair in the bound exists. In particular the universal separation fence 2^88 applies to every one of the 54,285 grammars, but it does not exclude an isolated infinite orbit.
+
+## Full normalized signed gap and its exact bounded-state possibilities
+
+Fix the original named order of the seeds (do not reorder after a crossing). Their signed gap at checkpoint j is D_j. At each step bD_(j+1)=aD_j+εδ_0 with δ_0=Δ, ε∈{-1,0,1}. If an infinite pair exists, b^K D_(j+K)=a^K D_j+Δ·integer for every K. Taking 11K≥v proves 2^v|D_j at every checkpoint, even if v>11. The normalized signed gap d_j=D_j/2^v satisfies b d'=a d+εδ with δ odd. The three residues of εδ modulo b are distinct for any such δ, so all feasible transitions are deterministic. If |d|>δ/(a−b), |d'|>|d| and sign is preserved. Thus any recurrent bounded nonzero cycle lies in |d|≤δ/139≤222. Since this tiny interval has diameter< b/2, the three admissible residue classes (zero and opposite odd multiples of a^{-1}δ) meet it in at most zero and two opposite nonzero values. Zero has only its zero self-loop. Consequently nonzero cycles are either fixed (δ=139|d|) or sign reversing (δ=4235|d|). At every such nonzero state ε is nonzero, forcing the two original named word bits. Hence infinite physical cycles force eventually periodic affine words. A period of L blocks maps x↦(a^L x+C)/b^L with C>0, so indefinite iteration on positive integers makes a^L−b^L times x plus C divisible by every b^(jL); it must be zero, contradicting positivity.
+
+The only merge from a nonzero d is a|d|=δ and ε pointing toward zero. A two-block-or-later first merge would require a predecessor of |d|=δ/a. Its equation implies a^2|δ: a²d_prev=(±b−aε)δ, numerator coefficient coprime to a. But δ<a², so that cannot occur. Therefore first merges are exactly the one-block joins, realized by the unique residue of the selected lower word; adding the fixed gap automatically places the upper seed in the other residue. A positive residue progression gives actual positive pairs. There are 169 such word pairs (Δ=2187,4374,6561,8748,10935 with multiplicities 110,39,6,7,7). Separate fixed/sign-reversing normalized cycle conditions occur for 370 and 8 word pairs respectively, though none produces an infinite positive pair.
+
+## Universal wheel replay
+
+Use the δ=1 cylinder tree from the ballot proof. With K=8 it has 3^8=6561 leaves and 9841 total visited nodes. A leaf carries r,u with seed r+b^K t and endpoint u+a^K t. For each odd δ take the positive representative d=δr mod b^K (use b^K for zero). The endpoint is δu+a^K(d−δr)/b^K. For each of 6,469 odd δ and every leaf iterate the unique feasible signed digit, stopping if either no digit works, zero is reached, or a bounded signed state repeats. The digit is derived via the congruence of a d mod b against 0,±δ mod b, **not** ±δ as literal integers, since δ can exceed b.
+
+Exact results: 42,443,109 records; 42,443,060 fail (42,380,957 complete 8 normalized transitions; 62,024 complete 9; 79 complete 10; none completes 11), 3 merge, and 46 recurrent (44 fixed points, 2 sign-reversing cycles). Merge odd-gap records are (2187,1), (6561,3), (10935,5). The positive representatives of the sign-reversing cycles have δ=4235 and 12705. A nonzero recurrent cycle is physically impossible by the preceding affine period obstruction. The count starts from a positive gap and keeps signs; using absolute gap at each transition without a label would lose the forced periodic-word conclusion. The finite length cutoff describes next-gate-closed normalized states; it is not a finite length assertion for all physical trajectories.
+
+The universal wheel checks only normalized gaps ≤2^88. Enlarging K would extend the height cutoff but does not eliminate the unbounded signed residue inverse limit or prove Collatz. The all-height merger/cycle eliminations are separate mathematical statements. Earlier [same-grammar rail ratio](https://github.com/eliottcassidy2000/math/commit/42eecd2baf59f5f2b03fa7d8c7abe3ce61093272), [three-spacing carry](https://github.com/eliottcassidy2000/math/commit/5cb35ac5a5bb6a49f982d2d3ed377b5d42da73c4), and [Plasma pinned source](https://github.com/plasma-ai/collatz/tree/356812b5f350b4c518d42897b2b8d17495ff7754) separate physical coalescence, common-word feasibility, and fixed seed survival.
+
+### Exact JavaScript
+
+```javascript
+
+let W=[];for(let mask=0;mask<2048;mask++){let k=0,b=0,w="";for(let j=0;j<11;j++){let bit=(mask>>j)&1;w+=bit;if(bit){k++;b=3*b+(1<<j)}}if(k===7)W.push({w,b})}let G=new Set;for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++){let x=Math.abs(W[i].b-W[j].b);if(!x)throw Error('duplicate');while(x%2===0)x/=2;G.add(x)}
+let a=2187n,B=2048n,K=8;function inv(a,m){let [x,y,u,v]=[a,m,1n,0n];while(y){let f=x/y;[x,y]=[y,x%y];[u,v]=[v,u-f*v]}if(x!==1n)throw Error('not unit');return (u%m+m)%m}
+let mod=1n,c=1n,states=[[0n,0n]],visits=1;for(let j=0;j<K;j++){let z=inv(a*c%B,B),next=[];for(let [r,u] of states)for(let e of [-1n,0n,1n]){let d=((-(a*u+e)*z)%B+B)%B;let num=a*(u+c*d)+e;if(num%B)throw Error('inverse');next.push([r+mod*d,num/B])}states=next;mod*=B;c*=a;visits+=states.length}
+let count=0,dead=0,merged=0,cyclic=0,max=0,leaders=[],hist={},mergeGaps=[],cycleGaps=[],cycleLengths={};for(let odd of G){let p=BigInt(odd),rp=p%B,rm=B-rp,cap=p/139n;for(let [r,u] of states){let start=(r*p)%mod;if(start===0n)start=mod;let d=p*u+c*((start-p*r)/mod),steps=K,seen=null;count++;let status='dead';while(true){if(d===0n){status='merge';break}if(d<=cap&&d>=-cap){if(!seen)seen=new Map;if(seen.has(d)){status='cycle';let len=steps-seen.get(d);cycleLengths[len]=(cycleLengths[len]||0)+1;break}seen.set(d,steps)}
+let z=(a*d)%B;if(z<0n)z+=B;let e=z===0n?0n:z===rp?-p:z===rm?p:undefined;if(e===undefined)break;let x=(a*d+e)/B;if((d>cap||d< -cap)&&!(x>d&&d>0n||x<d&&d<0n))throw Error('escape');d=x;steps++;if(steps>1000)throw Error('long')}
+if(status==='merge'){merged++;mergeGaps.push([odd,String(start)])}else if(status==='cycle'){cyclic++;cycleGaps.push([odd,String(start)])}else{dead++;hist[steps]=(hist[steps]||0)+1;if(steps>max){max=steps;leaders=[]}if(steps===max)leaders.push([odd,String(start)])}}}
+console.log({K,mod:String(mod),total:count,visits,distinctOdd:G.size,dead,merged,cyclic,hist,max,leaders:leaders.slice(0,10),leaderCount:leaders.length,cycleLengths,mergeGaps:mergeGaps.slice(0,10),cycleGaps:cycleGaps.slice(0,10)})
+
+```
