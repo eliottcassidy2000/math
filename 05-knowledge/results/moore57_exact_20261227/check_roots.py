@@ -25,17 +25,21 @@ print("Largest interior degree q with q^2 < 2(57-q)",
       max(q for q in range(57) if q*q < 2*(57-q)))
 
 n, gap = 57*55, 209
-def loss(edges):
+def loss(edges, common=gap):
     lower = 113*n - 2*57*56 + 4*edges
     r = next(z for z in range(gap, n+1, 2) if 225*z >= lower)
-    # Increasing r by two increases the ratio 71^(r-q)/15^(r-gap).
-    q = next(z for z in range(gap, r+1, 2) if p**(r-z) <= 15**(r-gap))
+    # Increasing r by two increases the ratio 71^(r-q)/15^(r-common).
+    q = next(z for z in range(gap, r+1, 2) if p**(r-z) <= 15**(r-common))
     return r, q, (q+gap)//2, (q-gap)//2
 
 assert loss(0) == (1547, 697, 453, 244)
 print("shared edges | real rank, field rank, losses from 14 and 56")
 for shared in [0, 56, 56*56, 218*56]:
     print(shared, loss(shared))
+aligned = loss(218*56, gap+2*220)
+assert aligned == (1765, 1057, 633, 424)
+print("With four common stars and 649 fixed sign dimensions", aligned)
+print("Pure exterior losses", aligned[2]-220, aligned[3]-220)
 
 
 def small_graph(d, tables):

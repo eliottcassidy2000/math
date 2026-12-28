@@ -56,7 +56,28 @@ $$
  \boxed{\dim V-\dim(V\cap W')\ge453,\qquad
         \dim W-\dim(W\cap V')\ge244 .}
 $$
-For two solutions in identical four-star labels we can take $c\ge218\cdot56$ and get **493 and 284**. These bounds apply to crossing the two roots. For [preservation of the same root](SEPARATION.md) the question is different and identical solutions have zero loss.
+
+### Restriction to the unknown exterior
+
+For two solutions in identical four-star labels $c\ge218\cdot56$ gives $r\ge1765$. We can also improve the arithmetic gain. Over the reals, the 220-dimensional marked contrast space $E$ has $Xv=X'v$ for $v\in E$. Thus the projections of $E$ into the two eigenspaces are shared by the two solutions. Each such projection is injective on $E$, since a marked-only eigenvector at 7 or $-8$ would be an eigenvector of a cubic adjacency at the same eigenvalue, impossible over the reals. Consequently the common negative space has dimension at least 220 and the common positive space has dimension at least $220+209$. The difference 209 follows by taking the orthogonal complement of the sum of the two positive spaces. These common spaces contribute eigenvalues $-15,+15$ of $D$.
+
+We can therefore replace $15^{209}$ in the divisibility argument by $15^{649}$. This gives
+$$
+ 71^{r-q}\le15^{r-649},\qquad q\ge1057,
+ \qquad \text{losses at least }633,\ 424 .
+$$
+This argument takes the shared dimensions over the reals before reducing the integer characteristic polynomial. It does not require the marked projection to stay injective modulo 71.
+
+Now impose zero coordinates on the four marked branches in either eigenspace over $\mathbb F_{71}$. This costs at most 220 dimensions per space. For such vectors $D$ also vanishes on the marked coordinates of the output, since the marked rows agree and $Xv$ is a multiple of $v$. In the [four-star notation](../moore57_six_20261227/PROJECTOR.md) these input vectors on the exterior belong to $\ker N^t$. In particular
+$$
+ \boxed{\begin{aligned}
+ \operatorname{rank}_{71}(D|_{V\cap E^\perp})&\ge413,\\
+ \operatorname{rank}_{71}(D|_{W\cap E^\perp})&\ge204 .
+ \end{aligned}}
+$$
+The output spaces are separate because $D$ sends $V$ into $V'$ and $W$ into $W'$ by the projection formula. Thus at least 617 independent failures occur entirely on exterior contrasts.
+
+These bounds apply to crossing the two roots. For [preservation of the same root](SEPARATION.md) the question is different and identical solutions have zero loss.
 
 On eleven letters the two torus dimensions are five and five. The imbalance on the Moore graph already prevents an invertible global exchange. The argument above also prevents confining all the failure to the 209 excess dimensions. A choice of different coordinate permutations on different branches is covered, as is a common permutation powering operation on five-cycles. There is no claim that the Moore equation itself requires such an exchange.
 
