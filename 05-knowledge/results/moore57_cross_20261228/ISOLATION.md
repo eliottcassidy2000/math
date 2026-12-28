@@ -22,7 +22,7 @@ Let $K$ have rows indexed by the 3,080 ordered pairs $(i,j)$ of different slots 
 $$
                         C=K^t S K
 $$
-is exactly the [inverse-return matrix](../moore57_tips_20261228/OVERLAP.md#A-conservation-law-on-every-pair-of-branches), possibly with the forward and inverse conventions both reversed. This is symmetric with row sum 56. Its diagonal counts twice the triangle transpositions.
+is exactly the [inverse-return matrix](../moore57_tips_20261228/OVERLAP.md#a-conservation-law-on-every-pair-of-branches), possibly with the forward and inverse conventions both reversed. This is symmetric with row sum 56. Its diagonal counts twice the triangle transpositions.
 
 For a Fano deletion $Q$ the other 51 indices split as follows. Let $Z$ be the six rigid zero rows, $X_i$ the seven rigid shift-$i$ rows and $Y_i$ the eight rigid shift-$(-i)$ rows for $i=1,2,4$. These counts follow by subtracting $T$ and the identity from eight of each shift. Reversal negates the shift. Therefore
 

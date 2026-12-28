@@ -41,3 +41,13 @@ $$
 The quadratic product reads the unknown class relation while the cubic tests whether its proposed classes really are perfect codes. The trace argument uses real symmetric operators after the integer lift.
 
 The argument works in other orders $q$ with the same two coordinate lists, girth condition and $q-1$ proposed classes, replacing 56 by $q$ and 54 by $q-2$. For the exact integer equation the sufficient residual size is $(s-1)s\le q$. The modular shortcut additionally needs a modulus larger than the nonedge target.
+
+## A smaller residue test on exactly those rows
+
+Once girth is checked, one can replace the 47 rows of the cubic test by **2,538 individual congruences**. For each of the 47 representatives $u$, choose any 54 of the 55 other members $v$ in $C_u$ and require
+$$
+                     (R^2)_{uv}=56\pmod{71}.
+$$
+Indeed the left side is an intersection cardinality of two 56-sets. It must equal 56 over the integers, so all 55 tested rows including $u$ have the same support. The one remaining member $w$ of $C_u$ sees all these 55 points by symmetry and itself by the diagonal. Its row is forced too. Thus $C_u$ is a full class, since its members have pairwise disjoint closed neighborhoods of size 55 covering all 3,080 cells. This gives the preceding 47-class argument. The test still requires building $R$ and checking the ordered lists and girth.
+
+For clarity, there is also a simple three-cell test **without adding the identity**. On arbitrary ordered candidates, require every principal submatrix of $R$ of order at most three to be positive semidefinite. Its unit diagonal and integral entries force each off-diagonal entry into $\{0,1,-1\}$. An entry of $1$ or $-1$ forces equal or opposite rows by testing each third coordinate. Opposite rows are impossible by the row sums. Thus $R$ partitions the cells into classes of size 56, giving [the same reconstruction](W.md). Conversely any completion passes. The point of the [eleven-cell theorem](W_LOCAL.md) is that it tolerates a **different** matrix $R+I$ and supplies a strictly larger spectral interval.
