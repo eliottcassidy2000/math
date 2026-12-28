@@ -1,0 +1,12 @@
+Envelope cases 120 minimum slack 49477304968
+Mean upper bound 1523951/102 floor 14940
+Local edge configurations 44226
+m range | a b | C | floor of bound on D at left and right
+641 1300 | 12 1 | 8528/57 | 76662 26163
+1300 1700 | 22 10 | -2436/19 | 19973 19549
+1700 2050 | 30 10 | -13028/21 | 19913 20392
+2050 2280 | 34 10 | -33772/37 | 20178 19122
+2280 2352 | 36 10 | -35320/33 | 19353 18780
+Lower bound on stall 18780
+Success proportion at least 391609/1915560
+Extra tables 517 remaining 861
