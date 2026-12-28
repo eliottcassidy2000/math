@@ -1,0 +1,8 @@
+local plain 4+1 groups 0 3+2 groups 0
+local max 4+1 groups 0 3+2 groups 0
+local twist 4+1 groups 0 3+2 groups 52
+local drop 4+1 groups 2 3+2 groups 50
+incidence only, anchors 0 1 lines recovered 224
+incidence only, anchors 5 31 lines recovered 224
+incidence only, anchors 51 52 lines recovered 224
+Hoffman-Singleton three-mask unions on missing edges 126000
