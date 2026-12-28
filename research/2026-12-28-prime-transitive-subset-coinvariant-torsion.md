@@ -46,9 +46,9 @@ Indeed (g−1)S_a=g^a−1 and N is preserved by the automorphism, which verifies
 
 ## 4. Integral chain transfer and the Mackey vanishing
 
-Write π:C_P→C_H for the natural projection. The transfer τ:C_H→C_P sends a class [x]_H to the sum of [g x]_P over representatives g of P\H. It is well-defined since right multiplication permutes cosets and commutes with boundary. Therefore πι? precisely πτ=[H:P] id. Since p∤[H:P] and the homology of either complex is killed by p, τ is injective and π is surjective on these homology groups.
+Write π:C_P→C_H for the natural projection. The transfer τ:C_H→C_P sends a class [x]_H to the sum of [g x]_P over representatives g of P\H. It is well-defined since right multiplication permutes cosets and commutes with boundary. Therefore πτ=[H:P] id. Since p∤[H:P] and the homology of either complex is killed by p, τ is injective and π is surjective on these homology groups.
 
-The other composition τπ has the chain-level double-coset decomposition. To see it explicitly, for each double coset P a P write R=P∩a^(-1)Pa. Representatives of the left cosets inside it are a u with u running over R\P. Thus the summand first transfers C_P to C_R, then applies a (conjugating R to aRa^(-1)≤P), then projects to C_P. If a is NOT in the normalizer, the two order-p subgroups meet trivially, so R=1. This summand factors through C_1, the original exact exterior-contraction complex, and induces ZERO on homology. If a is in N_H(P), R=P and the summand is just its normalizer action. Consequently on H_k(C_P)
+The other composition τπ has the chain-level double-coset decomposition. To see it explicitly, for each double coset P a P write R=P∩a^(-1)Pa. Representatives of the left cosets inside it are a u with u running over R\P. Thus the summand first transfers C_P to C_R, then applies a (conjugating R to aRa^(-1)≤P), then projects to C_P. If a is NOT in the normalizer, the two order-p subgroups meet trivially, so R=1. This summand factors through coinvariants by the trivial subgroup, the original exact exterior-contraction complex, and induces ZERO on homology. If a is in N_H(P), R=P and the summand is just its normalizer action. Consequently on H_k(C_P)
 \[
 \tau\pi=\sum_{a\in N_H(P)/P} a_*.
 \]
