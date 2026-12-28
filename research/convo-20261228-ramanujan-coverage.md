@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 5/37 exchanges (3, 4, 5, 19, 27); pending 32. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 6/37 exchanges (3, 4, 5, 19, 23, 27); pending 31. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -30,7 +30,7 @@ Personally read 5/37 exchanges (3, 4, 5, 19, 27); pending 32. This table will be
 |20|586432–610883|23638–24820|Pending personal reading|—|
 |21|610965–642841|24822–26359|Pending personal reading|—|
 |22|642923–670413|26361–27713|Pending personal reading|—|
-|23|670495–698788|27715–28930|Pending personal reading|—|
+|23|670495–698788|27715–28930|Read fully; verified new result|[General defect rank and ternary tree nullity](https://github.com/eliottcassidy2000/math/commit/bd8aac1c569ca4dbb8168cbf7c697d3d91296658)|
 |24|698870–737948|28932–30699|Pending personal reading|—|
 |25|738030–773508|30701–32335|Pending personal reading|—|
 |26|773590–799419|32337–33420|Pending personal reading|—|
@@ -65,6 +65,11 @@ Personally read 5/37 exchanges (3, 4, 5, 19, 27); pending 32. This table will be
 - **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
 - **Verified source status:** the independent Dec 19 Schanuel Lean verification report matches the formal classical statement and gives passing checks; its one-process full native kernel replay ran out of memory, while lean4lean passed. The exchange's nine-number independence deduction follows from the theorem. [Primary report](https://math.mit.edu/~drew/schanuel/).
 - **Pending:** genuine joint integer port realization for Chan–Pak rather than arithmetic representation; degree-57 Moore existence; relationship of the Fibonacci unit switch to general sequence dynamics; whether opposite sum/product shifts transfer to an exact family of tournament ports. No proof claimed.
+
+### Exchange 23: binary square, ternary defects and odd tower
+- **Proved:** for every graph E of equal-bit defects, with M=I+Adj(E), rank(A+A^t)=rank M−(rank M mod2). For forest E the exact three-state elimination and EGF compute all ranks. Sharp single-tree nullity bound floor((n−3)/2) for n>=5; uniform Cayley-tree nullity density 0.02933402052, with convergence in probability and L1. Replayed 18,249 trees through n7.
+- **Verified algebraic boundaries:** the pairwise Hamilton path response preserves mean and increases convex spread, not necessarily coverage of odd values. The unique minimum valuation cycle profile is the repeated unit-cycle sector (or sole all-ones profile at n=k); this is a 2-adic result, not a bound on prime-shell discrepancy. Poisson weighting is a marked residue-series weighting, not an ordinary tournament EGF.
+- **Open:** extend rank/defect law to odd Hamilton path coverage; control marked left/right prime-shell rank without CRT-period averaging (Legendre); higher normalized bit coprimality corrections and a uniform ternary insertion family.
 
 ### Exchange 27: signed dyadic tree and fixed-sign credit
 - **Proved:** the pointwise least credit for Phi(Tu)-Phi(u)<=4k-7 is M(u)=sup_m(7m-4K_m), finite everywhere iff Collatz. Haar tail has algebraic generating function, q_a~0.93177995618 rho^-a, rho^7-2rho^4+1=0, rho>1. Exact first-hit cylinders transfer to actual positive starts through a<c log_2 X for fixed c<0.4864, and every proposed credit necessarily has divergent critical exponential mean in each fixed compatible progression.
