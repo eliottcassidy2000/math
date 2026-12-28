@@ -24,7 +24,7 @@ Writing cyc for the sum of products over directed Hamilton cycles (permutations 
 \frac{N^N}{(N-1)!}\operatorname{cyc}D(z)
 =(N/n)^N R_n(z).
 \]
-Delete the separator from a cyclic order to see this directly. For real z∈[0,1], Proposition 5.1 of Alexander Divoux and Shouda Wang, [A determinant approximation for dense doubly stochastic matrices](https://arxiv.org/html/2610.23755v1), applies: the entry bounds and vanishing operator norm give the required spectral and flatness conditions. Its determinant approximation, expanded by trace series (the terms of order ≥3 are o(1), since ||B||_F is bounded and ||B||→0), yields e^(1+z²) for the normalized cycle sum. Since (N/n)^N→e, this gives R_n(z)→e^(z²) on the real interval.
+Delete the separator from a cyclic order to see this directly. For real z∈[0,1], Proposition 5.1 of Alexander Divoux and Shouda Wang, [The Maximum Number of Hamiltonian Cycles in Tournaments](https://arxiv.org/html/2610.23755v1), applies: the entry bounds and vanishing operator norm give the required spectral and flatness conditions. Its determinant approximation, expanded by trace series (the terms of order ≥3 are o(1), since ||B||_F is bounded and ||B||→0), yields e^(1+z²) for the normalized cycle sum. Since (N/n)^N→e, this gives R_n(z)→e^(z²) on the real interval.
 
 A real interval limit alone does NOT imply a derivative limit at 1. We give the missing complex bound separately; no positivity assumption is extended to complex matrices without proof.
 
