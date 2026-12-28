@@ -42,6 +42,10 @@ If a nonsingleton module contains r, it must contain entire connected link compo
 
 The lower bound and this construction coincide, with component sizes 2t_i, so the logarithmic base and exact constant are sharp at the extremal orders.
 
+## Sharp sign ambiguity, not merely maximum number of components
+
+Fix the *named* link graph of the constructed board. Each component K_(t_i,t_i) admits an automorphism exchanging its two shores. For the last component with one missing edge, choose an exchanging bijection that swaps the two endpoints of that missing edge. Apply any subset of the k independent exchanging permutations, fixing the root and all other components, as a relabeling of the tournament. Each resulting board is prime and regular, keeps exactly the same named rooted link graph and the same named scores, but realizes the chosen independent shore signs. Every assignment of shore signs occurs, since the link component is connected and hence its bipartition is unique up to exchange. There are precisely 2^k different labeled shore assignments, or 2^(k−1) modulo simultaneous global converse. Consequently the rooted link needs at least k−1 additional binary bits in the worst case at these exact extremal orders to recover the shore assignment modulo global converse; conversely that many sign bits suffice. This concerns shore assignment only, not named orientation within the shores or orientation reconstruction up to arbitrary relabeling (indeed the witnesses here are relabelings).
+
 ## Exact replay and archive
 
 Constructed and directly checked n=5,15,45,135, all scores m, exact link component lists [4], [4,10], [4,10,30], [4,10,30,90]. Independent prime test by deterministic module closure of every pair (10,105,990,9045 pairs): a vertex distinguishing two already-closed members must be included in every module containing the initial pair; iteratively close against one fixed member. Every pair closes to the full vertex set. The proof does not rely on finite checks.
