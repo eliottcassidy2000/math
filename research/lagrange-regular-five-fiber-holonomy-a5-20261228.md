@@ -1,0 +1,15 @@
+# The regular five-site score fiber has full alternating direction holonomy
+
+Use the [unique-square transport](https://github.com/eliottcassidy2000/each-problem/commit/411794d7ac52f5fd7030621f2c781b8113349580) on the graph of regular labeled five-site tournaments. Along adjacent u,v, send the incident direction v at u to the direction u at v. Send every other neighbor w of u to the unique common neighbor of v and w other than u. The group acting on the five directions at one root by transport along all closed walks is **A5**. The ten squares through the root already generate it.
+
+## Every return is even
+
+At any vertex of the fiber, the five legal triangles have an arc-overlap graph which is a 5-cycle (all boards are relabelings of the [regular interval tournament](https://github.com/eliottcassidy2000/math/commit/7815f6d292c9be6afb6ca59ab9f42812647a89aa)). This gives a canonical orientation of the five-element direction set: every order obtained by going round its overlap cycle has the same sign, because rotations and reflections of a pentagon are even as permutations of its vertices.
+
+The tournament relabeling action is transitive on move edges: it is transitive on boards, and the rotations of each regular board act transitively on its five legal triangles. Thus it suffices to test the parity of transport on one edge in these canonical orientations. Use the lexicographic arc bit-mask convention in the linked proof, root 76 and adjacent 105. In overlap-cycle orders the source neighbors are [105,202,326,284,556] and the target neighbors [76,217,313,355,613]. Transport maps the source list to [76,217,355,313,613], a single transposition relative to the target list. Every edge is therefore odd in the canonical orientations. All closed walks are even length by arc-mask parity, and every return permutation is consequently even.
+
+## The rooted squares give every three-element support
+
+At root 76 list the legal triangles in overlap-cycle order [013,023,024,124,134]. Rotation has two orbits on unordered generator pairs: adjacent or nonadjacent in this overlap cycle. For the representative adjacent pair (013,023), the square is 76-105-217-202-76; its return fixes labels 013,023 and cycles the three other labels. For the nonadjacent pair (013,124) the square is 76-105-313-284-76, with return again cycling exactly the three other labels. For a compact check using the common ordered list of neighbors [105,202,284,326,556], the two return permutations in zero-based image notation are [0,1,4,2,3] and [0,4,2,1,3]. These follow by the common-neighbor transport rule and the directed-triangle bit test in the linked proof.
+
+Rotation therefore supplies a 3-cycle on the complementary support of each of the ten pairs. Reversing loops supplies inverses, so the square returns generate the group of all even permutations, as claimed. In particular the five-sheet direction lift is connected. For the frame lift tracking the entire bijection of five directions, there are exactly two components, each of size 24·60=1440. These claims concern this one score fiber, not the general transport group on arbitrary fibers.
