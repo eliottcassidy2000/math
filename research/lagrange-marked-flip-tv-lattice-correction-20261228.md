@@ -30,3 +30,9 @@ The Δp_s difference in turn is −σ^(−4)φ'''(w)+O(k^(−5/2)). In the first
 The 19/12 consists of +2 from s=k−2, −1/4 from the local Edgeworth term, and −1/6 from the centered difference. The second-difference summand then contributes −5/2 to the relative coefficient, yielding −11/12−2δ_k² for q_k versus p_k. Finally a=(k³/3)4^(−k)(1−3/k+O(k^(−2))) supplies the remaining −3. This is the next term of the [leading marked law](https://github.com/eliottcassidy2000/math/commit/56af6c6d92e075f5175e22e1b55e500fe022555d).
 
 Numerical spot checks of the exact telescoped expression at k=100,300,1000,3000,10000,30000 reproduce the bounded rounding fluctuations; no fit is used in the proof.
+
+## The correction across orders
+
+When k is sampled uniformly from 1 through K, the phase δ_k is asymptotically uniform on [−1/2,1/2], with interval discrepancy O(K^(−1/2)). Indeed, on a complete shell j≤sqrt(k/2)<j+1, restricting the fractional part to [a,b) means counting integers in [2(j+a)²,2(j+b)²); this gives 4j(b−a)+O(1), compared with 4j+O(1) in the whole shell. Summing over j and discarding the incomplete last shell costs O(sqrt K) integers. Replacing floor(sqrt(k/2))+1 by h differs only at k=2j²−1, again O(sqrt K) exceptions.
+
+In the normalization TV/[φ(1)4^(−k)] = 2k²−C_k k, the limiting distribution of C_k is 47/6+U² with U uniform on [0,1]. In particular the limiting range of subsequential coefficients is [47/6,53/6], the average coefficient is 49/6, and the limiting CDF at 47/6+x is sqrt(x) for 0≤x≤1. This phase distribution is over tournament orders, not random arc endpoints.
