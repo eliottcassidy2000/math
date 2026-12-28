@@ -1,0 +1,6 @@
+Forward/reverse support 21 65 1365 of 1365
+Forward/reverse support 21 15 105 of 315
+Direction 27792 26071 error classes modulo 4225 [0, 0, 0, 0]
+Direction 27792 26071 error classes modulo 4225 [1, 4224, 0, 42]
+Direction 193 181 error classes modulo 4225 [0, 0, 0, 0]
+Direction 193 181 error classes modulo 4225 [1, 4224, 0, 42]

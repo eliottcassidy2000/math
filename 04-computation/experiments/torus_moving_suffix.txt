@@ -1,0 +1,5 @@
+admissible carry readings 48006
+full dyadic blocks for q below, equal, above q0 504 168 648
+interval tests including wrap and equality 108
+exponents in hundredths, address -17 -30 -18 -52
+exponents in hundredths, nested -65 -150 -70 -170
