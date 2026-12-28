@@ -1,0 +1,46 @@
+# First dyadic seam bit of transitive tournament inflation: marked intersecting cycles
+
+Let T be any tournament on n≥1 named base sites. Replace base i by a transitive fiber of size t_i=2^k u_i, u_i positive integer, with all between-fiber arcs prescribed by T. Suppose k≥1 and every t_i≥k+4. Let B_i count unordered pairs of simple directed cycles of T whose intersection consists exactly of i, without restricting their lengths. Then
+```
+H(T[t_i]) ≡ 1 + 2^(k+3) Σ_i u_i B_i  (mod 2^(k+4)).
+```
+In particular uniform transitive 2^k inflation for k≥3 gives H≡1 mod2^(k+3), and the first possible nonzero bit measures the one-vertex cycle-overlap parity. For base order≤4 this bit is always zero. At five sites it can be nonzero; a two-triangle seam provides a literal witness. This is an arbitrary-base theorem, not an assertion about all fibers of size two or four; the small-fiber corrections from even j terms are distinct.
+
+## Run polynomial and modulo expansion
+Compress any directed Hamilton path of the inflated board into its maximal runs within old fibers. The resulting directed base word has every label occurring at least once, no consecutive equal labels, and r_i occurrences of i. Assigning physical vertices to the r_i ordered nonempty runs inside the transitive fiber has count A(t_i,r_i)=r_i! S(t_i,r_i), where S is Stirling's partition number: each run is ordered uniquely by the transitive orientation. Equivalently
+A(t,r)=Σ_{j=0}^r (−1)^(r−j)binom(r,j) j^t.
+The lift weight of the base word is ∏_i A(t_i,r_i). Every actual Hamilton path is represented once.
+
+Work modulo M=2^(k+4). The even-j terms vanish because t≥k+4. With q_j=(j²−1)/8 for odd j, elementary binomial squaring gives j^(2^k)≡1+2^(k+2)q_j mod M, for k≥1; raising to u preserves this expansion since products of two correction terms vanish mod M. Hence
+A(t,r)≡b_r+2^(k+2)u d_r mod M,
+b_r=(−2)^(r−1), d_r=Σ_{j odd≤r}(−1)^(r−j)binom(r,j)q_j.
+Here d_1=d_2=0, d_3=1, d_4≡0 mod4. Terms with two corrections vanish because 2(k+2)≥k+4.
+
+## Exact baseline
+The sum over full-support directed base words of ∏b_(r_i) is 1 in the 2-adic ring. Indeed for any induced subset U with adjacency matrix A and m sites, I+2A=J+S where S=A−A^T is skew. The I+2A matrix is invertible over the 2-adics. If m odd, det S=0 and the rank-one determinant lemma implies 1ᵀ(I+2A)^(-1)1=1. If m even, S is invertible (mod2, it is J+I with square I), its skew inverse gives 1ᵀS^(-1)1=0, and the rank-one update yields 1ᵀ(I+2A)^(-1)1=0. The weighted sum of all nonempty supported words on U at walk weight −2 per step-symbol is −2 times that scalar. Inclusion-exclusion over U to require all n labels gives (−2)^n; dividing by (−2)^n produces the asserted baseline. Equivalently this works by convergent 2-adic series, not truncation of a divergent real sum. For fixed finite t_i all corrections are finite mod M too, since A(t,r)=0 for r>t and b_r=0 mod M for sufficiently large r.
+
+## Only three visits at one marked label survive the next bit
+A single corrected fiber i has factor 2^(k+2); after division the other baseline weights supply 2 per additional visit beyond the first (up to sign). If the other total number of repeats is ≥2, the term is zero at precision M. If exactly one other label j repeats twice, the r_i−1 internal blocks between consecutive visits to i are all distinct: identical repeated blocks would need to be singletons j (the only other repeated label), and then i→j→i would be a directed 2-cycle. Swapping two internal blocks preserves every legal arc and every count; for r_i≥3 this fixed-point-free pairing contributes another factor two. Together with the other baseline factor two the term vanishes. For r_i≤2 the correction itself vanishes.
+
+If there are no other repeats, the r_i−1 internal blocks have disjoint nonempty named supports, and permuting them yields a free symmetric-group action. For r_i≥5 its factorial is divisible by four, killing the correction modulo M; r_i=4 is killed by d_4, and r_i≤2 by d_1,d_2. Thus only r_i=3 with every other label once remains, with correction coefficient d_3=1. Let W_i be the number of such directed words. The two internal blocks are rooted directed cycles meeting only at i, in either order. The exterior prefix and suffix, with the one remaining i, are exactly a directed Hamilton path of the complementary induced tournament. Conversely choose the unordered rooted cycles and any complementary Hamilton path, split that path at i and insert the two cycles in either order. This is a literal integer bijection, including when the complementary tournament has one vertex. Consequently
+W_i/2=Σ_{unordered C,D: C∩D={i}} H(T−((C∪D)\{i})) ≡ B_i mod2
+by Rédei on each nonempty complement. Substituting gives the stated bit exactly. The proof retains actual directed cycle multiplicity; cycles may have even length.
+
+## Independent modular word replay
+Evaluate the exact surjection weights via modular powers, then use a memoized directed-base-word recursion on the vector of visit counts and terminal label, pruning only using the minimum remaining 2-adic valuation of final weights. Independently enumerate rooted cycles and pairs with disjoint nonroot masks. All 1,096 labeled boards at n=3,4,5 tested with k=3,4 (2,192 exact comparisons), plus 532 unequal-fiber tests with k=1…4 and t_i≥k+4. The parity counts for uniform fibers are zero at order 3 or4, and 304 of 1,024 at five.
+```javascript
+function adj(n,m){let A=Array.from({length:n},()=>Array(n).fill(0)),p=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let b=m>>p++&1;A[i][j]=b;A[j][i]=1-b}return A}function B(A){let n=A.length,out=[];for(let i=0;i<n;i++){let masks=[];function dfs(v,S){if(v!==i&&A[v][i]&&((S&(S-1))&( (S&(S-1))-1)))masks.push(S^(1<<i));for(let j=0;j<n;j++)if(!(S>>j&1)&&A[v][j])dfs(j,S|1<<j)}dfs(i,1<<i);let b=0;for(let j=0;j<masks.length;j++)for(let k=j+1;k<masks.length;k++)if(!(masks[j]&masks[k]))b^=1;out.push(b)}return out}
+function pow(a,t,M){let r=1n;a=BigInt(a);for(let j=BigInt(t);j;j>>=1n,a=a*a%M)if(j&1n)r=r*a%M;return r}
+function choose(n,k){let r=1n;for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);return r}
+function weights(t,M){let a=[0];for(let r=1;r<=t;r++){let s=0n;for(let j=0;j<=r;j++)s+=((r-j)%2?-1n:1n)*choose(r,j)*pow(j,t,BigInt(M));a[r]=Number((s%BigInt(M)+BigInt(M))%BigInt(M))}while(a.length>1&&!a[a.length-1])a.pop();return a}
+function modH(A,ts,k){let n=A.length,M=1<<(k+4),W=ts.map(t=>weights(t,M)),cap=W.map(a=>a.length-1),min=W.map(a=>{let s=Array(a.length),b=k+4;for(let i=a.length-1;i>=0;i--){let v=a[i],l=v?31-Math.clz32(v&-v):k+4;b=Math.min(b,l);s[i]=b}s[0]=0;return s}),count=Array(n).fill(0),stride=[1];for(let i=1;i<n;i++)stride[i]=stride[i-1]*(cap[i-1]+1);let memo=new Map;function go(last,code){let key=code*n+last;if(memo.has(key))return memo.get(key);let lo=0,weight=1;for(let i=0;i<n;i++){lo+=min[i][count[i]];weight=weight*W[i][count[i]]%M}if(lo>=k+4)return 0;let val=count.every(v=>v>0)?weight:0;for(let i=0;i<n;i++)if(A[last][i]&&count[i]<cap[i]){count[i]++;val+=go(i,code+stride[i]);val%=M;count[i]--}memo.set(key,val);return val}let h=0;for(let i=0;i<n;i++){count[i]++;h=(h+go(i,stride[i]))%M;count[i]--}return h}
+let hist={},checks=0;for(let n=3;n<=5;n++){let c=0;for(let m=0;m<1<<(n*(n-1)/2);m++){let A=adj(n,m),b=B(A);let s=b.reduce((a,v)=>a^v,0);c+=s;for(let k of [3,4]){let ts=Array(n).fill(1<<k),h=modH(A,ts,k),expected=1+(s<<(k+3));if(h!==expected)throw Error("mismatch "+[n,m,k,h,expected,b]);checks++}}hist[n]=c}console.log({checks,hist});
+```
+After the functions above, an independent unequal-fiber bank:
+```javascript
+let count=0;for(let n=3;n<=5;n++)for(let m=0;m<(1<<(n*(n-1)/2));m+=n===5?17:1){let A=adj(n,m),b=B(A);for(let k=1;k<=4;k++){let unit=1<<k;let ts=Array.from({length:n},(_,i)=>unit*(Math.ceil((k+4)/unit)+((m+3*i)%3)));let bit=b.reduce((x,y,i)=>x^((ts[i]/unit&1)*y),0),h=modH(A,ts,k),e=1+(bit<<(k+3));if(h!==e)throw Error("unequal "+[n,m,k,ts,h,e,b]);count++}}console.log({count})
+```
+All five-site examples with odd B seam attain the k+3 valuation for equal 2^k fibers, k≥3. An explicit base has full lex forward mask 10 (0→2,0→4 forward, all other arcs backward), with two triangles meeting at 0. No three-site base can attain that bit because two directed cycles through one vertex need at least five base sites.
+
+## Typed bridges and boundary
+[Physical onset of disjoint cycle pairs](https://github.com/eliottcassidy2000/math/commit/b66eb408775ab49f6558e8fd25e759adc8978a81), [shared-endpoint pieces](https://github.com/eliottcassidy2000/math/commit/15fcf38e15836b9bcb7b661e0f108e28ec0ae943), [Rédei telescoping](https://github.com/eliottcassidy2000/math/commit/43e4ca54032283f98fd55a9fe700c9dea7312b9e) preserve the exact marked seam. [Small even-fiber formula](https://github.com/eliottcassidy2000/math/commit/c3f4c3a32a69de3b8e3f2bb806a4f7dcf8c7e5f5) supplies a separate correction when the even-j terms do not vanish; [Paley mod-four flatness](https://github.com/eliottcassidy2000/math/commit/ed7f84ba6d17190af1e37b301633643a9df4d729) is about edge sensitivity at doubled order, not these absolute bits. The result is an exact dyadic obstruction to a specific transitive inflation architecture, not an all-tournament Hamilton coverage or Chan–Pak theorem.
