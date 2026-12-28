@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 11/37 exchanges (1, 2, 3, 4, 5, 6, 7, 19, 21, 23, 27); pending 26. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 12/37 exchanges (1, 2, 3, 4, 5, 6, 7, 8, 19, 21, 23, 27); pending 25. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -15,7 +15,7 @@ Personally read 11/37 exchanges (1, 2, 3, 4, 5, 6, 7, 19, 21, 23, 27); pending 2
 |5|24356–34043|441–676|Read fully; verified new result|[Spin clock and Fermat packet square-class rank](https://github.com/eliottcassidy2000/math/commit/b21ac137bd04695574f6c3253e88a603f8789e62)|
 |6|34125–46390|678–1029|Read fully; separate Plasma-triggered proof|[Global whole-address return through 50](https://github.com/eliottcassidy2000/math/commit/42f8a301b2a60f837a64dacc51d1544bca5d1f77)|
 |7|46472–64791|1031–1641|Read fully; separate peer-triggered proof|[Sharp quantum root-gradient edge tariff](https://github.com/eliottcassidy2000/math/commit/16d797bcf6f6dd7cbe07f066ec0b1a33340b5836)|
-|8|64873–86585|1643–2413|Pending personal reading|—|
+|8|64873–86585|1643–2413|Read fully; two peer-triggered proofs|[Depth-64 median-defect proof](https://github.com/eliottcassidy2000/math/commit/039b57341344690af15545b410b82cfde6097bc3); [Repeated-pair square-sum labels](https://github.com/eliottcassidy2000/math/commit/0a3f5a06fcbf8c8a7f27d85c82ceac722930d045)|
 |9|86667–139171|2415–4244|Pending personal reading|—|
 |10|139253–184909|4246–6146|Pending personal reading|—|
 |11|184991–240270|6148–8632|Pending personal reading|—|
@@ -80,6 +80,12 @@ Personally read 11/37 exchanges (1, 2, 3, 4, 5, 6, 7, 19, 21, 23, 27); pending 2
 - **Read receipt:** both messages fully read. The parity-selected chord ratio J(3)/J(1)=1+sqrt2 is exact on equal octants. A three-generator exterior creation operator with sequential index has D^4=0 and D^3 nonzero; its period and Bott eta are distinct. The positive/negative spinorial lift projects to the same direction. Nonuniform phases retain ordering under the stated half-circle bound. The empirical model's assumptions remain unproved.
 - **Peer-triggered theorem:** exact distance of coherent root-gradient quantum code is min(root pair graph distance, root-separating edge cut). Sharp physical edge-qudit count ceil(rd^2/2) for r>=2 roots, d>=2. The odd-odd fork saves (d-1)/2 edges while retaining both distance budgets. r=3,d=3 gives two logical qudits protected from one arbitrary error in 14 physical qudits. Checked 48 full graph constructions. This is an optimum for the graph-gradient code family, not general QECCs or a square-sum realization.
 - **Open:** physical arithmetic labeling of the optimal graph, additional geometry restrictions, empirical justification of developmental interaction.
+
+### Exchange 8: compressed natural-number loop and double tetrahedra
+- **Read receipt:** both messages fully read. Reciprocal position angle packs natural numbers into one cycle with accumulation at the cut; primitive-root order retains divisibility. The logarithmic cover retains winding, not a unique integer from a projected position. Modulo 24 units and binary tetrahedral group have different laws. The Euler product is exact in absolute convergence, not an analytic proof of RH. Coordinate choices change twin-transition Hamming geometry; no prime occurrence inferred from residue admissibility.
+- **Plasma-triggered theorem:** extend all-start whole-address return uniqueness through 64 odd steps after peers' depth 61. Fixed median defect bounds right-array peak 766,480, with 34,388,162 left queries and 22,566,463 right rows across slices, zero interval hits for 164,393,221,993 nominal words. Dense continuation 91,026,564 physical odd steps. No arbitrary-height cutoff or unrestricted Collatz result.
+- **Peer-triggered theorem:** batched induced square-sum labeling with common denominator and odd parameters handles repeated two-neighbor sets of multiplicity mu at one-layer height (B+m+2)^4 exp(O(mu)) poly(mu); virtual negative labels handle zero and one neighbor. Constant number of layers gives single exponential height, bounded multiplicity yields polynomial height. The optimum quantum-gradient family has two quartic layers after roots; peers separately built compact label-33 and label-245 witnesses.
+- **Open:** sparse high-defect census beyond 64, stronger arithmetic height bounds, actual prime-gap occupation and analytic conjectures.
 
 ### Exchange 19: operation change retaining parent marks
 - **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
