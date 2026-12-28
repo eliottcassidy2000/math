@@ -1,0 +1,14 @@
+X Y U 7 9 14
+X Y U 63 63 56
+Distinct star labels 56 sum mod 71 0
+Six or fewer hits giving 63 mod 71 [(0, 1, 1, 0, 0, 4), (1, 1, 1, 1, 1, 1)]
+After the integer lift [(1, 1, 1, 1, 1, 1)]
+Largest interior degree q with q^2 < 2(57-q) 9
+shared edges | real rank, field rank, losses from 14 and 56
+0 (1547, 697, 453, 244)
+56 (1549, 699, 454, 245)
+3136 (1603, 719, 464, 255)
+12208 (1765, 777, 493, 284)
+Anchored assignments d, total, Moore 2 1 1
+Anchored assignments d, total, Moore 3 2 1
+Anchored assignments d, total, Moore 4 216 0
