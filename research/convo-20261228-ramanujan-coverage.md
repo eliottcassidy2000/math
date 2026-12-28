@@ -1,0 +1,58 @@
+# Conversation corpus — personal reading and proof ledger
+
+Source: authorized conversation attachment, 37 user/assistant exchanges, 74 blocks, 1,147,554 UTF-16 code units as returned by the text connector; 47,917 lines; stable FNV-1a-64 digest over UTF-16 code units d98bdc428884af6c. The original file is held in the authorized discussion rather than copied to this repository. Offsets are zero-based half-open; source lines are one-based. Read receipts mean both messages in an exchange were read in full, not just their headings or a peer report. Separator lines carry no substantive material. Order deliberately varies; all pending exchanges must ultimately be read. An open-problem entry remains separate from a read receipt.
+
+## Coverage
+
+Personally read 1/37 exchanges (19); pending 36. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+
+|Exchange|Character range|Line range|Receipt|Result|
+|---:|---:|---:|---|---|
+|1|0–5945|1–127|Pending personal reading|—|
+|2|6027–11699|129–221|Pending personal reading|—|
+|3|11781–18934|223–348|Pending personal reading|—|
+|4|19016–24274|350–439|Pending personal reading|—|
+|5|24356–34043|441–676|Pending personal reading|—|
+|6|34125–46390|678–1029|Pending personal reading|—|
+|7|46472–64791|1031–1641|Pending personal reading|—|
+|8|64873–86585|1643–2413|Pending personal reading|—|
+|9|86667–139171|2415–4244|Pending personal reading|—|
+|10|139253–184909|4246–6146|Pending personal reading|—|
+|11|184991–240270|6148–8632|Pending personal reading|—|
+|12|240352–284378|8634–10457|Pending personal reading|—|
+|13|284460–337996|10459–12643|Pending personal reading|—|
+|14|338078–391310|12645–14910|Pending personal reading|—|
+|15|391392–437903|14912–16829|Pending personal reading|—|
+|16|437985–481436|16831–18886|Pending personal reading|—|
+|17|481518–522835|18888–20768|Pending personal reading|—|
+|18|522917–561662|20770–22504|Pending personal reading|—|
+|19|561744–586350|22506–23636|Read fully; verified new result|[Eleven-sheet cycle labels and action obstruction](https://github.com/eliottcassidy2000/math/commit/977eeddd889c2fc0210cec9b23005e86e76052fc)|
+|20|586432–610883|23638–24820|Pending personal reading|—|
+|21|610965–642841|24822–26359|Pending personal reading|—|
+|22|642923–670413|26361–27713|Pending personal reading|—|
+|23|670495–698788|27715–28930|Pending personal reading|—|
+|24|698870–737948|28932–30699|Pending personal reading|—|
+|25|738030–773508|30701–32335|Pending personal reading|—|
+|26|773590–799419|32337–33420|Pending personal reading|—|
+|27|799501–823532|33422–34423|Pending personal reading|—|
+|28|823614–848874|34425–35598|Pending personal reading|—|
+|29|848956–877576|35600–36950|Pending personal reading|—|
+|30|877658–912762|36952–38186|Pending personal reading|—|
+|31|912844–946201|38188–39446|Pending personal reading|—|
+|32|946283–977459|39448–40679|Pending personal reading|—|
+|33|977541–1014425|40681–42225|Pending personal reading|—|
+|34|1014507–1054734|42227–44239|Pending personal reading|—|
+|35|1054816–1102281|44241–46174|Pending personal reading|—|
+|36|1102363–1131151|46176–47346|Pending personal reading|—|
+|37|1131233–1147554|47348–47917|Pending personal reading|—|
+
+## Derived bridge and open-problem ledger
+
+### Exchange 19: operation change retaining parent marks
+- **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
+- **Verified source status:** the independent Dec 19 Schanuel Lean verification report matches the formal classical statement and gives passing checks; its one-process full native kernel replay ran out of memory, while lean4lean passed. The exchange's nine-number independence deduction follows from the theorem. [Primary report](https://math.mit.edu/~drew/schanuel/).
+- **Pending:** genuine joint integer port realization for Chan–Pak rather than arithmetic representation; degree-57 Moore existence; relationship of the Fibonacci unit switch to general sequence dynamics; whether opposite sum/product shifts transfer to an exact family of tournament ports. No proof claimed.
+
+## Coverage discipline
+
+Record verified proofs and finite checks separately from analogies. A claim about an already open conjecture needs its precise statement and independent source check. Track actual objects, operations, preserved invariants, lost data and next decisive test. No private transcript text or discussion identifiers are included here. This is the personal reading ledger, not a replacement for other collaborators' own coverage.
