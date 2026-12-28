@@ -23,6 +23,11 @@ Write $G=65$, $U_s(x)$ for a transitive word of $s$ singletons
 with complementary bits read low first. Then $g=1$, $f=2^s$,
 $P=2^s-1-\operatorname{rev}_s(x)$ and $Q=x$.
 
+The [two realizations per digit](torus-neutral-digits.md)
+use longer letters to supply one independent integer correction at
+each site. For a given odd target, five tests count the exact hits
+within that family, including the case of an empty fiber.
+
 ## An elementary construction
 
 Let $C^+$ be the fully tagged 65 core of the selector, with

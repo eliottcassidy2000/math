@@ -11,6 +11,11 @@ of left ports and the extra 65-power precision here are subpolynomial.
 **OPEN.** The new construction gives a nearby nonzero error on a
 prescribed side. It does not give exact attainment of the chosen prime.
 
+A [one-level variant](torus-neutral-digits.md#prescribing-the-prime-first)
+uses the same crossing with an extra binary choice in every digit.
+It gives a growing interval of consecutive integer quotients while
+retaining the joined error bound.
+
 ## Statement
 
 Take $N=\log p$ and choose $t$ with

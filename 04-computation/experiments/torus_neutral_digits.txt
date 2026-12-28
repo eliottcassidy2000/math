@@ -1,0 +1,7 @@
+sites, lifts, two-cover bits 65 130 780
+two-site slopes, V count 4225 1
+d, B, quotients, centered marked hits 13 1 [1, 0, -1] 1716
+empty fibers one step beyond either end 2
+d, B, quotients, centered marked hits 75 7 [1, 0, -1] 3446310324346630677300
+empty fibers one step beyond either end 2
+changes for one quotient unit at full K 2410136505
