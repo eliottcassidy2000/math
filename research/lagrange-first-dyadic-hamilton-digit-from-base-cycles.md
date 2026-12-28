@@ -1,0 +1,21 @@
+# First dyadic Hamilton digit of transitive inflation
+
+Let T have transitive fibers of positive even sizes t_i. For S a set of base vertices let hc(S) count directed Hamilton cycles on T[S] modulo rotation (zero for |S|<3). Then
+```
+H(T[t_i]) ≡ 1 + 4 Σ_S hc(S) · |{i∈S:t_i=2}|   (mod 8).
+```
+In particular for uniform doubles H(T[2]) ≡ 2H(T)−1 (mod 8). If all t_i are multiples of 2^k with k≥2, the first candidate bit at 2^(k+1) always vanishes: H≡1 mod 2^(k+2). The higher k≥3 run-word result is a separate, stronger vanishing statement; the point here is the explicit base reader at k=1.
+
+## Parity of the cycle in a fixed occupancy
+
+In an induced transitive fiber choose two consecutive physical vertices. They have the same adjacency to every other remaining vertex. On directed Hamilton cycles, exchange their names if they are not adjacent in the cyclic word; this is a fixed-point-free involution (a nontrivial rotation cannot fix the other names). If adjacent they occur in their forced directed order and contract bijectively to one vertex. This proves that parity of the directed Hamilton cycle count depends only on the *occupied base support*, not multiplicities. Apply iteratively until each fiber has size one. Supports of size below three have no directed cycle even before contraction; with three or more supported fibers contraction never encounters a two-vertex exception.
+
+## Single-cycle digit
+
+Use the peer's single-cycle reduction H≡1+2C_1 mod 2^(k+2), with C_1 the number of physical odd directed cycles. It also follows directly from the odd-cycle packing expansion: an ordered r-pack occupancy has at least one odd bin per cycle; an affected row contributes at least k to the multinomial valuation. Two affected rows contribute ≥k+1, and four odds in one row contribute ≥k+1 by the first carry being at least two and all later carries below bit k being at least one. Thus r≥3 contributes nothing at the target order, since rows have even total and hence even numbers of odd bins, and the multiplier 2^r/r! adds at least one bit. For r=2, unequal cycle columns cancel in pairs after division by 2^k. If equal, the multinomial in each occupied row is binom(t_i,2m_i)binom(2m_i,m_i). Some m_i is odd; that row contributes at least (k−1)+1=k by choosing 2m_i from t_i and then splitting in half. At least one other occupied row contributes a further bit from its nonzero central binomial (a cycle cannot live in one transitive fiber). This rules out the two-pack term modulo 2^(k+2).
+
+For C_1/2^k mod 2, exactly one occupied row has odd multiplicity m_i. Its binomial weight divided by 2^k is odd iff v2(t_i)=k and binom(t_i−1,m_i−1) is odd, since m_i is odd. The count of such odd m_i for an eligible row is 2^(popcount(t_i−1)−1) by Lucas: choose a submask of t_i−1 with its last bit zero. This count is odd iff t_i=2, the case k=1. In all other occupied rows the weights contributing odd parity are the nonzero submasks of t_j. Since t_j is even, every such submask is even, and their number 2^popcount(t_j)−1 is odd. The resulting mixed occupancy is of odd total size as required. By the contraction lemma all contribute the same parity hc(S). This proves the formula. For uniform doubles, the weight |S| selects odd base supports in parity, and the odd-cycle packing expansion on T gives H(T)≡1+2 times that parity modulo 4.
+
+Checks by direct path DP on the directed triangle base: sizes (2,2,2),(2,4,4),(4,4,4),(2,2,6),(6,4,6) give H modulo 8 equal to 5,5,1,1,1. Sizes (4,4,4),(4,4,8) give 1 modulo 16.
+
+Archive context: [connected overlap correction](https://github.com/eliottcassidy2000/each-problem/commit/61e49d7b61ee41164093f687265656efde3d9117) keeps repeated named cycle supports rather than compressing them indiscriminately; [five-point deck/first six-site defect](https://github.com/eliottcassidy2000/each-problem/commit/5e6d6fb2573d0f5dd14a74b8f77dc19affee540c) shows why a named support can be essential even when a smaller aggregate deck ties; [complementary six-site triangle pairs](https://github.com/eliottcassidy2000/math/commit/1aaf0ab0a55a14fabcb46559d5a3176287a4e2d2) keeps actual disjointness when the two-cycle term survives at higher precision. This is a count congruence for transitive-tournament modules only.
