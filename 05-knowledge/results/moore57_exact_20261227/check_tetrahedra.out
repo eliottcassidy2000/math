@@ -1,0 +1,37 @@
+support 119 max surplus times 12 -5111
+support 120 max surplus times 12 -4236
+support 121 max surplus times 12 -3305
+support 122 max surplus times 12 -2330
+support 123 max surplus times 12 -1295
+support 124 max surplus times 12 -212
+support 125 max surplus times 12 667
+coverage equality pairs [(0, 11), (55, 0)]
+no flat set. defect per root, gap, Petersen cap 54554 8865025 257400975
+half-size 3 models 1 nullities {(0, 0): 1}
+half-size 4 models 4 nullities {(0, 0): 4}
+half-size 5 models 3 nullities {(2, 2): 3}
+half-size 6 models 9 nullities {(0, 0): 9}
+half-size 7 models 5 nullities {(0, 0): 5}
+half-size 8 models 12 nullities {(0, 0): 12}
+half-size 9 models 10 nullities {(0, 0): 10}
+half-size 10 models 15 nullities {(0, 0): 6, (2, 2): 9}
+half-size 11 models 9 nullities {(0, 0): 9}
+half-size 12 models 25 nullities {(0, 0): 25}
+half-size 13 models 11 nullities {(0, 0): 11}
+half-size 14 models 21 nullities {(0, 0): 21}
+half-size 15 models 21 nullities {(0, 0): 6, (0, 4): 3, (2, 2): 12}
+half-size 16 models 28 nullities {(0, 0): 28}
+half-size 17 models 15 nullities {(0, 0): 15}
+half-size 18 models 36 nullities {(0, 0): 21, (0, 2): 6, (2, 2): 6, (4, 0): 3}
+half-size 19 models 17 nullities {(0, 0): 17}
+half-size 20 models 39 nullities {(0, 0): 15, (2, 2): 21, (4, 0): 3}
+half-size 21 models 29 nullities {(0, 0): 29}
+half-size 22 models 33 nullities {(0, 0): 33}
+half-size 23 models 21 nullities {(0, 0): 21}
+half-size 24 models 57 nullities {(0, 0): 57}
+half-size 25 models 28 nullities {(0, 0): 12, (2, 2): 15, (6, 6): 1}
+half-size 26 models 39 nullities {(0, 0): 39}
+half-size 27 models 37 nullities {(0, 0): 37}
+half-size 28 models 53 nullities {(0, 0): 53}
+connected orders {(2, 14, 14): 3, (2, 28, 28): 3, (4, 7, 28): 6, (4, 14, 28): 6, (7, 28, 28): 15, (14, 14, 14): 5, (14, 28, 28): 15}
+dimension bounds and profile counts {(0, 0): 271, (0, 1): 4, (0, 2): 5, (0, 4): 1, (1, 1): 7, (2, 0): 6, (2, 2): 15, (3, 0): 2, (3, 3): 1, (4, 0): 1, (4, 4): 1}

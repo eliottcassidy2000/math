@@ -1,0 +1,16 @@
+Local tests per certificate (including multiplicities) 75951
+ a   b   from    to    b*C     floor(lower bound on 2D)
+ 6   1    256   623      9620/57    21506
+14   1    624  1110     -2444/57    21392
+22   3   1111  1490     -6708/19    21548
+28   3   1491  1791         -676    21191
+33   3   1792  2025    -56732/57    21213
+36   2   2026  2169    -23140/19    21199
+38   2   2170  2254      -4108/3    21163
+39   2   2255  2294    -27508/19    21180
+40   7   2295  2348    -84500/57    21156
+39  40   2349  2808    -25940/23    16220
+46  20   2809  2967    -21108/11    16212
+Full support, necessary low count at D <= 8105 1598 or more, excluded
+All even real ranks 190..2968 force rank >= 124 mod 71
+Distance >= 8106 removed edges, >= 145 changed exterior tables

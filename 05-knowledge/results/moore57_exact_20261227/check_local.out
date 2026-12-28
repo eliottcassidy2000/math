@@ -1,0 +1,6 @@
+Positive support sizes tested: 3080
+Excluded by degree and occupancy: 1049
+Minimum lower bound: 3014
+Support sizes giving it: [3013, 3014]
+Unordered cycles through a leaf: 83160
+Total moved companion occurrences at least: 165770
