@@ -30,3 +30,11 @@ For K_(a,b), distance is one across its bipartition and two within it between di
     k(K_(a,b)) = floor((a+b)²/4) - max(a,b).
 
 This includes K_(1,3) with k=1, C4 with k=2, and K_(2,3) with k=3, matching the independent rare-noise replay. A path has zero cost by consecutive heights. Conversely zero cost requires all heights distinct, so a connected zero-cost graph is a path. The transport maximum is a balanced partition problem, not a claim of polynomial-time evaluation for arbitrary F.
+
+## Even cycles: a tent bound
+
+For the cycle C_(2m), m>=2, the maximum median spread is ceil(m²/2), so k(C_(2m))=floor(m²/2). Distance from one vertex attains equality (the sorted heights contain 0 and m once and each intermediate level twice).
+
+To bound an arbitrary unit-height profile, center it at the midpoint of its two middle heights. If this midpoint is a half integer, there are m positive and m negative sites. Each run of L same-sign sites is bounded in absolute height by the tent min(i,L+1-i)-1/2, since the adjacent opposite sign bounds both ends. This sums to (L²+[L odd])/4, a superadditive function of L. Each sign contributes at most one such tent of length m, and the combined bound is ceil(m²/2).
+
+If the midpoint is an integer, there are at least two zero sites and each sign has at most m sites. A run of L sites now contributes at most g(L)=floor((L+1)²/4), the full integer tent. It is superadditive and its first differences are nondecreasing. Given the two sign counts at most m and total at most 2m-2, their sum of tent bounds is at most g(m)+g(m-2)=ceil(m²/2). This proves the bound in both cases. Exhausting all balanced signed edge words of cycles C4 through C16 gives costs 2,4,8,12,18,24,32, in agreement with the proof.
