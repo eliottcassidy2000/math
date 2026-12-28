@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 9/37 exchanges (1, 2, 3, 4, 5, 19, 21, 23, 27); pending 28. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 10/37 exchanges (1, 2, 3, 4, 5, 6, 19, 21, 23, 27); pending 27. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -13,7 +13,7 @@ Personally read 9/37 exchanges (1, 2, 3, 4, 5, 19, 21, 23, 27); pending 28. This
 |3|11781–18934|223–348|Read fully; verified related structural result|[Moore hexagon bank and squared triangle returns](https://github.com/eliottcassidy2000/math/commit/a1208bb6555ec1d76adebd31230b880ae2ef33a2)|
 |4|19016–24274|350–439|Read fully; verified new result|[Dyadic commuting orthogonal-skew completeness](https://github.com/eliottcassidy2000/math/commit/f3d039c778d51cc9abc61fb3f6ffb4ecd0929bdd)|
 |5|24356–34043|441–676|Read fully; verified new result|[Spin clock and Fermat packet square-class rank](https://github.com/eliottcassidy2000/math/commit/b21ac137bd04695574f6c3253e88a603f8789e62)|
-|6|34125–46390|678–1029|Pending personal reading|—|
+|6|34125–46390|678–1029|Read fully; separate Plasma-triggered proof|[Global whole-address return through 50](https://github.com/eliottcassidy2000/math/commit/42f8a301b2a60f837a64dacc51d1544bca5d1f77)|
 |7|46472–64791|1031–1641|Pending personal reading|—|
 |8|64873–86585|1643–2413|Pending personal reading|—|
 |9|86667–139171|2415–4244|Pending personal reading|—|
@@ -70,6 +70,11 @@ Personally read 9/37 exchanges (1, 2, 3, 4, 5, 19, 21, 23, 27); pending 28. This
 - **Proved:** quaternionic eight-stage state g=(1+e1e2)/sqrt(2) with g^4=-1, two perpendicular vector readings, n+3 is the reversed quarter-turn but has the opposite spin sign from n-1. No equivariant sign section or nonzero linear intertwiner to the directional chart; full real Clifford module dimension at least four. Quadratic observer attains the directional projection.
 - **Proved arithmetic bridge:** a rational norm-one rotation has a rational unit lift iff its norm square-class is trivial. Primitive Fermat orientation switches with k distinct packets and r odd exponents give 2^(r-1) quotient charges, fibers 2^(k-r); minimal simultaneous normalized lift-field degree 2^(r-1), doubled if quarter-turn required. A fixed normalized lift field cannot realize nonzero-charge switches for infinitely many coprime Fermat indices.
 - **Open:** uniform proper switch for all remaining Fermat numbers; genuine developmental KO/K construction rather than clock analogy; joint tournament-port realization of the charge. See linked proof in coverage table.
+
+### Exchange 6: pointed cycle, weights, and modular addresses
+- **Read receipt:** both messages fully read. Cut eight-label interval splits step-3 into chains of lengths 3,3,2; closed step-3 orbit has period eight; joint modulo-3 and modulo-8 address has period 24. The only twin-prime midpoint exceptional to 6 divisibility is 4, not 2 or 8. Exponential reparametrization converts a Zipf weight to a geometric-type weight but does not identify empirical measures without their Jacobian. Nilpotence and periodicity remain separate.
+- **Plasma-triggered proof:** whole starting address strict multiple return with no intermediate odd checkpoint below start is unique at lengths through 50, (47,19,425), factor 9. A height bound by fixed (r,K) slice plus sparse terminal-odd residue census removes arbitrary seed cutoff. 87,433,307 physical transitions, 335,987 exceptional-sector words, no outside candidate. No arbitrary-depth or Collatz conclusion.
+- **Open:** a derivation rather than an encoding of the three-position interaction; uniform integer control of evolving whole-address return lengths.
 
 ### Exchange 19: operation change retaining parent marks
 - **Proved:** exact linear labeling of the 11 apex-cycle masks by the Catalan exponent torus kernel; 120 weight systems, all omit one redundant parity coordinate; no nonidentity affine torus sheet action descends to affine XOR on the compressed chart. Faithful transported linear action requires ten binary dimensions. See proof above and [atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/435c33a4de2879c673e6b0c3352d0557fc21b1a5).
