@@ -4,7 +4,7 @@ Source: authorized conversation attachment, 37 user/assistant exchanges, 74 bloc
 
 ## Coverage
 
-Personally read 12/37 exchanges (1, 2, 3, 4, 5, 6, 7, 8, 19, 21, 23, 27); pending 25. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
+Personally read 13/37 exchanges (1, 2, 3, 4, 5, 6, 7, 8, 19, 21, 23, 27, 37); pending 24. This table will be updated after each genuine read. No proof is inferred from reading an earlier assistant's answer.
 
 |Exchange|Character range|Line range|Receipt|Result|
 |---:|---:|---:|---|---|
@@ -44,7 +44,7 @@ Personally read 12/37 exchanges (1, 2, 3, 4, 5, 6, 7, 8, 19, 21, 23, 27); pendin
 |34|1014507–1054734|42227–44239|Pending personal reading|—|
 |35|1054816–1102281|44241–46174|Pending personal reading|—|
 |36|1102363–1131151|46176–47346|Pending personal reading|—|
-|37|1131233–1147554|47348–47917|Pending personal reading|—|
+|37|1131233–1147554|47348–47917|Read fully; peer-triggered theorem|[Ramified fixed exterior groups](https://github.com/eliottcassidy2000/math/commit/7d47d9175547fe825893b33619620b2391e0b2df)|
 
 ## Derived bridge and open-problem ledger
 
@@ -106,6 +106,11 @@ Personally read 12/37 exchanges (1, 2, 3, 4, 5, 6, 7, 8, 19, 21, 23, 27); pendin
 - **Proved:** the pointwise least credit for Phi(Tu)-Phi(u)<=4k-7 is M(u)=sup_m(7m-4K_m), finite everywhere iff Collatz. Haar tail has algebraic generating function, q_a~0.93177995618 rho^-a, rho^7-2rho^4+1=0, rho>1. Exact first-hit cylinders transfer to actual positive starts through a<c log_2 X for fixed c<0.4864, and every proposed credit necessarily has divergent critical exponential mean in each fixed compatible progression.
 - **Verified boundaries:** Fano/ternary/CRT marks, mixed-sign parent contraction and unit-denominator Catalan classification are separate finite identities. The actual tournament children and fixed-sign universal credit are not established. The peer's intact homogeneous-module doubling and finite valuation-bank obstructions restrict constructions, not the conjectures themselves.
 - **Open:** physical everywhere finite credit; a marked bilayer tournament lift, and the relation between these two open conditions beyond their common arithmetic address.
+
+### Exchange 37: abstract strategy rather than psychological state
+- **Read receipt:** both messages fully read. The owner's correction is explicit: levels are strategies, not mental states. The two binary axes what/how, and strategic versus nonstrategic interaction, form an eight-address register; activation thresholds, minority advantage and the preservation of prerequisites are distinct assumptions, not a forced eight-level order. Cycle-rank counts and independent-constraint entropy are exact within the stated model.
+- **Peer-triggered theorem:** odd-primary fixed exterior groups for all uniform replication factors have the free part plus one ramified cyclic coefficient line in each wedge degree; exterior and invariants commute there. For k=2 the entire 2-primary group is classified by a graded two-generator syzygy polynomial, with an extra order-four layer at even n. At n=5 the mod2 dimensions are 1,4,7,13,13,13,7,4,1 (sum 63); fixed classes do not commute with exterior power at 2. Verified 41 modular and seven field-kernel profiles.
+- **Open:** full 2-primary replication k even >=4, actual linking pairing on the higher fixed registers, and deriving the strategy hierarchy from minimal axioms rather than conditional payoff and coordination assumptions.
 
 ## Coverage discipline
 
