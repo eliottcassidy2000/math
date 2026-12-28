@@ -1,0 +1,22 @@
+vertices, edges, rooted determinant, pairs, defect 12 9 9240 30 0
+vertices, edges, rooted determinant, pairs, defect 15 12 157248 56 1
+vertices, edges, rooted determinant, pairs, defect 15 12 149760 55 2
+replacement 11 valid at k=5..7 [21, 45]
+replacement 12 valid at k=5..7 [44]
+path parameter, first zero, preceding term 14 6 70
+path parameter, first zero, preceding term 56 34 70
+path parameter, first zero, preceding term 7 34 70
+path parameter, first zero, preceding term -8 4 1
+scan roots [14, 66, 70]
+record profiles 19876 through 24259796886124800
+highly composite
+ranks [(19, 5040, 60), (28, 55440, 120), (91, 293318625600, 5040)]
+first multiple 157248 (47, 8648640)
+first multiple 149760 (105, 8995104518400)
+first multiple 256 (105, 8995104518400)
+superabundant
+ranks [(19, 5040, 60), (24, 55440, 120)]
+first multiple 157248 (37, 8648640)
+first multiple 149760 (98, 24259796886124800)
+first multiple 256 (98, 24259796886124800)
+Ninth superior record 55440
