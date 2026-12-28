@@ -75,3 +75,13 @@ function Hchild(n,mask,S){let N=n+2,ins=Array(N).fill(0),k0=0,M0=BigInt(mask);fo
 let all=M-1;for(let s=1;s<M;s++)for(let a=s;a;a&=a-1){let b=a&-a,v=31-Math.clz32(b),r=s^b,id=idx(r,v);if(!r){D[id]=1;continue}let good=r&ins[v],sum=0;for(;good;good&=good-1){let ub=good&-good,u=31-Math.clz32(ub);sum+=D[idx(r^ub,u)]}if(!Number.isSafeInteger(sum))throw Error('unsafe');D[id]=sum}let ans=0;for(let v=0;v<N;v++)ans+=D[idx(all^(1<<v),v)];if(!Number.isSafeInteger(ans))throw Error('unsafe result');return ans}
 console.log(Hchild(19,'2029806461348857634933855908050342759994963179444821',87381));
 ```
+
+## Independent hull witnesses on all three sibling pairs
+
+The following direct 21-site DP results show all three independently, without relying on a projected residue:
+
+* First pair: left cut 511 = 123245703867943; right cut 87381 = 123247789223529. Left mean 123257813172802.17... and larger right mean give overlap at least [123247789223529,123257813172802] on integer endpoints of the real hull.
+* Second pair: left cut 511 = 123255611393261; right cut 87381 = 123253801949925. Together with left mean below both and right mean above both, the real hull intersection contains [123253801949925,123255611393261].
+* Third pair: right cut 87381 = 123273633825245 lies below the exact left mean 123278057231923.10... , while the right mean is higher; hence both real hulls contain that exact rational left mean.
+
+The cut values are actual Hamilton counts; the bracket endpoints are not all attained. This independently certifies real-range overlap for all three, not adjacency or value equality. The exact 21-site child DP above can evaluate all these masks and cuts.
