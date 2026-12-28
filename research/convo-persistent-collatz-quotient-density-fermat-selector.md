@@ -64,4 +64,10 @@ The existing deterministic descent bound remains separate: a retained q>3 forces
 - [Fermat square-class lift](https://github.com/eliottcassidy2000/math/commit/b21ac137bd04695574f6c3253e88a603f8789e62) retains Gaussian ownership after a proper factor is named. Here a conditioned density coefficient can detect whether prime support is nontrivial but cannot construct a uniform proper factor.
 - [Algebraic credit tail](https://github.com/eliottcassidy2000/math/commit/1c4454b3e7c721bc568cf6dfcaaf3c63d4ae39aa) uses finite dyadic cylinders for a first-hit debt. Both density statements keep the actual physical prefix and require a separate all-path upper bound.
 
+
+
+### Paying the first lost mark (credit bridge)
+
+A run of L retained steps for q>3 with least half-order e has credit sum at least (4e−7)L in the proposed 7/4 tariff. The first step on which q disappears has j>=1, costing at worst 3. Thus the whole run plus its first loss has net credit >=(4e−7)L−3. If e>=3, even one retained step pays the loss; for e=2 (the prime 5 case) three retained steps suffice. This bound is deterministic, independent of the height or cofactor, and on any collection of *disjoint* retained-run-plus-loss intervals their credits add without duplication. It does not provide a decomposition of every orbit into such intervals: the gaps and the e=1 rail (q=3) remain unpriced. In particular replacing one prime owner with another cannot be counted as free credit merely because both endpoint overlaps are large. This answers the local first-loss question without inserting a fictitious common factor after its loss.
+
 The transcript's quartic 2-adic isometry, octal Jacobi labels, powers-of-four square-sum lifts, dyadic fruit obstruction and square-shell tensor sieve are distinct finite or conditional statements. In particular the square-root classification by prime Jacobi signs fails for composites, and no Legendre proof follows from the sieve rank or fourth-power smoothing. The unsolved step here is whether replacement of persistent prime owners can be controlled together with actual positive height. Neither Collatz nor Fermat completeness is established.
