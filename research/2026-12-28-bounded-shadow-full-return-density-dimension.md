@@ -197,3 +197,14 @@ console.log(calcShadow(100));
 ```
 
 The archive's two-completion distinction is preserved: any countable subset of actual integer addresses has zero mass under the real-typical address measure; such a set could still be nonempty, and these dimension/ergodic results do not exclude a single positive divergent orbit. In particular HYP-9164 remains open.
+
+## Certified renewal root replay and primary source distinction
+
+As in the old S14, [Flatto–Lagarias–Pollington, Acta Arithmetica 70 (1995), 125–147](https://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7023.pdf) concern fractional parts with a fixed rational power p/q, not the adaptive halving itinerary. The present renewal system uses an exact boundary orbit with a variable return gap; neither its full real invariant density nor the address dimension invokes FLP as an integer exclusion.
+
+```js
+let zP=1n,zQ=1n,A=[],acc=0;const gcd=(a,b)=>b?gcd(b,a%b):a;for(let n=0;n<50;n++){let p=3n*zP-2n*zQ,q=4n*zQ,j=0;while(3n*p<=2n*q){p*=3n;q*=2n;j++}let g=gcd(p,q);zP=p/g;zQ=q/g;acc+=j+2;A.push(acc)}
+function signBound(t,den,A){let max=A.at(-1)+1,S=0n;for(let a of A)S+=t**BigInt(a+1)*den**BigInt(max-a-1);let base=S+t*den**BigInt(max-1)-den**BigInt(max);let hiNum=base*(den**5n-t**5n)+t**BigInt(max+5);return [base<0n?-1:base>0n?1:0,hiNum<0n?-1:hiNum>0n?1:0]}
+let den=10n**15n,low=0n,high=den;while(high-low>1n){let t=(low+high)/2n,[sign,upper]=signBound(t,den,A);if(upper<0)low=t;else if(sign>0)high=t;else throw Error('tail too wide')}
+console.log(String(low),String(high),signBound(low,den,A),signBound(high,den,A));
+```
