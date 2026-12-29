@@ -36,7 +36,10 @@ has a Gaussian limit, including when [both angular conditions hold at
 every depth](torus-hardy-shared-chain.md). A [signed convolution
 criterion](torus-hardy-convolution.md) isolates the pointwise
 question, and a [shell countermodel](torus-hardy-shells.md)
-shows the limits of using fixed local prime data.
+shows the limits of using fixed local prime data. With the signed
+readings retained, [Fourier recovery](torus-hardy-recovery.md)
+determines all the integer shell counts through $R^{1/3-\epsilon}$
+on the adaptive returns.
 
 ## The three observables
 

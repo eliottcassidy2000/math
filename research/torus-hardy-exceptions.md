@@ -107,6 +107,10 @@ $L$. For a fixed approximation, disjoint digit windows are
 independent, so only $O(L)$ pairs contribute to the variance
 of the unnormalized sum. This proves (2).
 
+The [coefficient recovery theorem](torus-hardy-recovery.md)
+uses the signed readings on this same $D$. Its rigidity conclusion
+excludes certain edits that the estimates (2) and (3) permit.
+
 ## Two equivalent targets for the rare roots
 
 Set $k=\lfloor(\log_2\log R)/10\rfloor$. Each of the following
