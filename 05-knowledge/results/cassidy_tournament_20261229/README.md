@@ -43,6 +43,8 @@ $$
 $$
 for an unbounded subsequence of the angular denominators $q=1,80,2001,2081,\ldots$. The second moment proves this for $q=1$. Taking a $2q$-th root divides the exponent loss by $2q$. The missing estimate controls exceptional positive imbalances at unbounded orders. The final section there gives an explicit remaining floor sum over $X^{1/4}$ to approximately $\sqrt X$.
 
+[The analytic third problem](ZETA.md) extends the same one-sided grid and fixed-allowance equivalence to the zeta mean-square error using two cited estimates. It connects the concurrent [return-grid note](../../../research/torus-hardy-grid.md) and the [geodesic variance convention](../../../research/torus-cassidy-constant.md), whose distinct $80.0388716759\ldots$ matches the literal digit prefix. Both conventions agree on the first 25 returns and the minimum of 80 first-harmonic samples.
+
 ## Inheritance and checks
 
 The main target is the one-sided Hardy comparison. The arithmetic side calculation keeps the four prime coordinates, and the geometric one keeps height. The closest mechanism is the [two-switch rooted cycle](../../../research/torus-jacobi-tower.md#two-signs-and-three-vertices-after-a-root). The [marked-shell example](../named_shell_hall_pairing_gauss_20261208.md) warns that a good mean over all translations can hide the centered phase. The repaired distinction between a decimal and a unique rule is retained here. The [earlier first-four-prime geometry](../understand_2357_s90bl.out) motivates the choice of motions. The [complete subgroup principle](../../../00-navigation/META-PATTERNS.md#demodulate-then-average-a-complete-subgroup) is used on the four signs. Keeping the height rather than averaging over it first makes the two equators recoverable.
