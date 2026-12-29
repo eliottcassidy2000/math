@@ -1,0 +1,9 @@
+Shell sizes and multiplicities: [(6, 4), (8, 3), (12, 3), (24, 18), (30, 3), (32, 1), (36, 2), (48, 16), (54, 1), (56, 1), (72, 7), (84, 1), (96, 7), (120, 1)]
+Sorted three-group sizes not rejected among 171 triples: [(8, 12, 36)]
+Unsplit size, c, split vertices, split shells: 30 3 915 11
+Unsplit size, c, split vertices, split shells: 54 3 1324 16
+Unsplit size, c, split vertices, split shells: 56 5 1289 15
+Unsplit size, c, split vertices, split shells: 84 5 1658 23
+Unsplit size, c, split vertices, split shells: 120 5 1723 25
+Unsplit size, c, split vertices, split shells: 72 3 695 7
+If both 50 and 75 are unsplit: at least 2010 vertices in at least 30 split shells.
