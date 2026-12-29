@@ -1,0 +1,29 @@
+direct shells and 400-squared cancellations through m = 5000
+no witness among multipliers 1..25, for k through 2000 [400, 800, 1200, 1600, 2000]
+exponent pair and b 94971/435968 530939/871936 871936/94971
+pointwise input, upper order, tenth moment excess 131/416 262/27 1/52
+pointwise input, upper order, tenth moment excess 209/670 836/83 0
+rho80 0.996939139550014668371844851365959663969955001
+variance 0.003051491583291047221333640017043592274698583
+variance normalization 1.000485895949495991700829310647291575285975362
+variance turn 80.038871675959679336066344851783326022878029001
+hyperbolic turn 79.961166062546144282290361623840711972142678285
+turn error to infinite analogue < 10^-80
+1-rho 0.00306086044998533162815514863404033603
+last consecutive, first disagreement 25 6203
+multiplier, minimizing index, certified lower > .003 90711621345935 59
+multiplier, minimizing index, certified lower > .003 30858073592295 751
+acceptance density 0.024911376669993952655264
+disagreement density in (.04858159995, .04858159998)
+root, depth, index, gates, floor, 160000 times filter
+327 0 327 (False, False) 1 301797
+327 1 2616000 (False, False) 160192 -3463547
+2059 0 2059 (True, True) 11 54797
+2059 1 16472000 (False, False) 1862600 -15402819
+6203 0 6203 (True, False) 50 269329
+6203 1 49624000 (False, False) 8104266 -15129859
+18532 0 18532 (True, True) 217 -1900879
+18532 1 148256000 (True, True) 34871803 6625105
+18533 0 18533 (True, True) 217 -1900783
+18533 1 148264000 (False, False) 34874312 -9295651
+first shared root with shared child starting at 327 18532 148256000

@@ -23,6 +23,21 @@ exponent losses. No priority claim is made for the limit theorem.
 For prior individual distribution results see
 [Lau's account of the divisor law](https://hkumath.hku.hk/~yklau/p/11.pdf).
 
+## Higher moments and recursive tests
+
+The [adaptive depth test](torus-hardy-exceptions.md) forces many
+exceptional chains if Hardy fails. Their ordinary chain energies
+concentrate, and the missing bound concerns the rare roots alone.
+For the disk component, the [moment estimates](torus-hardy-moments.md)
+give untrimmed convergence for $0<p<262/27$ and angular agreement
+of averages at growing moment orders. The [peak count](torus-hardy-peaks.md)
+explains the endpoint. The [recursive sum](torus-hardy-chain.md)
+has a Gaussian limit, including when [both angular conditions hold at
+every depth](torus-hardy-shared-chain.md). A [signed convolution
+criterion](torus-hardy-convolution.md) isolates the pointwise
+question, and a [shell countermodel](torus-hardy-shells.md)
+shows the limits of using fixed local prime data.
+
 ## The three observables
 
 In the [classical analytic triple](https://doi.org/10.4213/rm10162e),
