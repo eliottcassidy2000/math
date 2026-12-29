@@ -41,6 +41,16 @@ readings retained, [Fourier recovery](torus-hardy-recovery.md)
 determines all the integer shell counts through $R^{1/3-\epsilon}$
 on the adaptive returns.
 
+The [signed pair test](torus-hardy-pairs.md) preserves the growth
+exponent of each untrimmed moment on the rare roots. Its
+[six-label counterpart](torus-hardy-primitive.md) imposes full
+Gaussian primitivity. Three localizations of the recovery argument
+use [nearby angular readings](torus-hardy-window.md),
+[physical gap moments](torus-hardy-local.md), or
+[small readings near a descendant](torus-hardy-descendant.md).
+These differ in both the input measurements and the achievable
+precision.
+
 ## The three observables
 
 In the [classical analytic triple](https://doi.org/10.4213/rm10162e),

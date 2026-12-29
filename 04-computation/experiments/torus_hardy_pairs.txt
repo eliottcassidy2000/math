@@ -1,0 +1,10 @@
+all ordered pairs of labels 1..64 at K = 1, 2, 4, 8 verified
+distinct labels 25,50 with K = 1 and with no sieve 112 144
+x, h, dilations, active labels 64 8 1 5
+K, all, after deleting width-one contacts 1 49/4 -16
+K, all, after deleting width-one contacts 3 33/4 -24
+K, all, after deleting width-one contacts 9 49/4 -24
+x, h, dilations, active labels 2 1/8000 4 15
+K, all, after deleting width-one contacts 1 605468238699/160000000000 -11762231/160000000000
+K, all, after deleting width-one contacts 3 605469102099/160000000000 -10899423/160000000000
+K, all, after deleting width-one contacts 9 605933350099/160000000000 -10899423/160000000000

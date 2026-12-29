@@ -8,6 +8,12 @@ conjecture is equivalent to a high-moment bound on just the rare
 remainder, or to a weaker counting requirement than eventual absence.
 Both requirements remain **OPEN**.
 
+The [signed pair theorem](torus-hardy-pairs.md) transfers both
+the exceptional count criterion and all moment growth exponents
+to distinct pairs of shell labels at the very same roots.
+The [one-sided recovery theorem](torus-hardy-window.md) uses only
+nearby shared readings and can omit the peak itself.
+
 ## An adaptive choice of depth that preserves every power-sized peak
 
 Use [the normalized disk error and both turns](torus-hardy-moments.md#setup-and-main-estimates).
