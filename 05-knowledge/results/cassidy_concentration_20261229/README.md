@@ -30,6 +30,8 @@ The difference $\delta-\delta_*$ exceeds $10^{-6}$. These estimates hold for the
 
 The order $2\pi$ is a real absolute moment. The first large integer order from the [angular denominators](../cassidy_tournament_20261229/ANGLE.md#the-boundary-at-2000) is $2\cdot80=160$. The argument above does **not** establish that grid estimate.
 
+[The return version](RETURN.md) uses the concurrent adaptive angular samples. Only the quadratic weight needs the spectrum, recoverable from a larger block. All higher powers can be put on averages of the physical readings. The missing estimate is (1) there.
+
 ## What happens at 160
 
 [The local limit](FOURIER.md) treats every fixed order $2q$ with $q\ge73$. It measures gaps between two sums of $q$ square roots weighted by actual sum-of-two-squares counts. The leading near-resonance term cancels in a smooth physical window. The absolute error from this calculation still grows too rapidly with $q$.
