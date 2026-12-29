@@ -20,6 +20,11 @@ depending only on $n\bmod24$. This second family encompasses every
 binary function of the Jacobi symbols with nonzero numerators of the
 form $\pm2^a3^b$ for nonnegative $a,b$.
 
+The [two angular normalizations](torus-cassidy-constant.md)
+give the same initial run through 2000 and provably different
+return sets. The [Hardy grid](torus-hardy-grid.md) uses both
+returns to sample the circle, divisor and zeta discrepancies.
+
 ## Two signs and three vertices after a root
 
 Take the [two-switch board](../05-knowledge/results/chanpak_reciprocity_pentagon_gate_20261205/README.md).
