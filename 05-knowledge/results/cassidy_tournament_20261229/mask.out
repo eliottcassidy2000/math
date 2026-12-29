@@ -1,0 +1,10 @@
+X = 80 D,G,E,H = 368 62 49 62
+R00,R10,R01,R11 = 80 148 69 75
+X = 2000 D,G,E,H = 15518 1573 1211 1518
+R00,R10,R01,R11 = 3642 5310 3353 3503
+All four signs agree at every integer cutoff from 1 through 2000
+R00 fixed points 66 69 70 72 76 77 79 80
+R10 fixed points 1 2
+R01 fixed points 126 132
+R11 fixed points 91 94 95 96 101 104
+R00 omitting 3 fixed points 270 277 283
