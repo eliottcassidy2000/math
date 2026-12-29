@@ -20,12 +20,12 @@ $$
  \tag{1}
 $$
 
-Periodize the smooth compactly supported $f_t$ on the square lattice and evaluate its absolutely convergent Fourier series at the origin. The two full sums are exactly equal. To truncate, at $0\le v=|y|\le R/2$ integrate first in the radius. The radial phase derivative is at least $t-v$. After $s=\sqrt M u$ the bound is $O_B(M^{-1/4}(R\sqrt M)^{-B})$ for every $B$. For $v>R/2$ use the [fixed-order Bessel expansion with remainder](https://dlmf.nist.gov/10.17#i) through $B$ terms. Each sign of its term of order $j$ gives, by radial integration by parts, at most
+Periodize the smooth compactly supported $f_t$ on the square lattice and evaluate its absolutely convergent Fourier series at the origin. The two full sums are exactly equal. To truncate, at $0\le v=|y|\le R/2$ integrate first in the radius. The radial phase derivative is at least $t-v$. After $s=\sqrt M u$ the radial measure $s^{-1/2}ds$ supplies $M^{1/4}$ and the bound is $O_B(M^{1/4}(R\sqrt M)^{-B})$ for every $B$. For $v>R/2$ use the [fixed-order Bessel expansion with remainder](https://dlmf.nist.gov/10.17#i) through $B$ terms. Each sign of its term of order $j$ gives, by radial integration by parts, at most
 $$
- C_{B,D} M^{-1/4}(v\sqrt M)^{-1/2-j}
+ C_{B,D} M^{1/4}(v\sqrt M)^{-1/2-j}
                     (1+\sqrt M|t\pm v|)^{-D},\qquad 0\le j<B.
 $$
-The remainder costs $O_B(M^{-1/4}(v\sqrt M)^{-1/2-B})$. Sum over lattice sites. There are $O(R^2)$ in $v\le12R$, and outside the kept shell the decay factor is $O(R^{-\sigma D})$. Beyond $12R$ use $|t\pm v|\gg v$ and dyadic annuli. Taking $B,D$ large proves (1), including the omitted origin.
+The remainder costs $O_B(M^{1/4}(v\sqrt M)^{-1/2-B})$. Sum over lattice sites. There are $O(R^2)$ in $v\le12R$, and outside the kept shell the decay factor is $O(R^{-\sigma D})$. Beyond $12R$ use $|t\pm v|\gg v$ and dyadic annuli. Taking $B,D$ large proves (1), including the omitted origin.
 
 ## An erasure estimate for arbitrary coefficients
 

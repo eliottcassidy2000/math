@@ -4,6 +4,16 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-29 — The radial Jacobian in a physical band
+
+**CORRECTED** in [the shell reconstruction](../05-knowledge/results/cassidy_same_shells_20261229/ERASURES.md#physical-readings).
+At 7f457289b1 the radial integral assigned $M^{-1/4}$ to
+$s^{-1/2}ds$ after $s=\sqrt M u$. The differential adds $\sqrt M$,
+giving $M^{1/4}$, as one also sees by integrating from $\sqrt M$ to
+$2\sqrt M$. The arbitrary-order tail estimates and recovery are unchanged.
+At the shell itself the Bessel amplitude now gives $R^{-1/2}$ per
+point, the scale used in [the mixed expansion](../05-knowledge/results/cassidy_same_shells_20261229/SQUARES.md).
+
 ## 2026-12-27 — Empty words do not have a complementary start
 
 **CORRECTED** in [the moving-root bridge](../research/torus-port-bridge.md)
