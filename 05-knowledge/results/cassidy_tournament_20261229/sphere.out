@@ -1,0 +1,5 @@
+Thresholds certified for 2000, 2001, 2080, 2081 and the first harmonic.
+X, ball, axis, diagonal: 80 2969 249 151
+X, ball, axis, diagonal: 2000 374709 6293 3643
+Both slicings and central sections agree through 2000
+Floating diagnostic only: derivative samples agree to 1e-8 through degree 80 on the listed grids.

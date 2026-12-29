@@ -1,0 +1,11 @@
+Omitting 3: last equality 283, last weak inequality 284.
+R(n) = n: 66 69 70 72 76 77 79 80
+R(n) = diagonal: 1 1929 1965 1966 1978 1979 2000
+Last weak inequalities: 80 2000
+n R(n) diagonal(n) sectors(n)
+80 80 150 25
+81 84 150 25
+1999 3640 3642 607
+2000 3642 3642 607
+2001 3647 3642 607
+Tail: diagonal(n) / n < 19/10 < R(n) / n for n >= 5000.
