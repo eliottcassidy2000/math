@@ -1,0 +1,7 @@
+s = 0 edges = 8311 induced degrees = [(2, 12), (4, 306)]
+s = 1 edges = 8309 induced degrees = [(0, 1), (2, 10), (4, 307)]
+s = 2 edges = 8307 induced degrees = [(0, 2), (2, 8), (4, 308)]
+s = 3 edges = 8307 induced degrees = [(0, 3), (2, 6), (4, 309)]
+No triangles or squares. All branch pairs partial matchings.
+Twelve full marks, 12 x 52 signed edges, zero signed neighbor sums.
+918 exterior rows have all six marked routes.
