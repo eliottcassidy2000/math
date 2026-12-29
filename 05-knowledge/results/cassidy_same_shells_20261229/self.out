@@ -1,0 +1,6 @@
+J=0, indices 1 through 160, 37 traces, 5 determinants
+trace 0: 3 7 11 19 23 31 43 47 59 67 71 79 83 103 107 127 131 139 151
+trace 1: 2
+trace 2: 5 13 17 29 37 41 53 61 73 89 97 101 109 113 137 149 157
+determinants: {2: 0, 3: -1, 5: 1, 7: -1, 11: -1}
+all 160 recovered shell counts agree with direct enumeration
