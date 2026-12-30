@@ -1,0 +1,12 @@
+lattice coefficients through 4096 and 3 local tensor identities through degree 24
+excluded [2] thresholds (1, 1, 1, 1) retained 1416 of 14641
+excluded [2] thresholds (12, 12, 8, 8) retained 264 of 14641
+excluded [2, 5] thresholds (1, 1, 1, 1) retained 264 of 14641
+non-removable triple (1040, 1768, 1105) minor determinant 1
+squared norm on (256, 272) 34
+squared norm on (1024, 1056) 69
+squared norm on (4096, 4160) 137
+squared norm on (16384, 16512) 271
+squared norm on (65536, 65792) 511
+symbolic dilation zeros through 27 [0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+endpoint arithmetic for q = 80 through 399

@@ -23,6 +23,18 @@ exponent losses. No priority claim is made for the limit theorem.
 For prior individual distribution results see
 [Lau's account of the divisor law](https://hkumath.hku.hk/~yklau/p/11.pdf).
 
+## Prime factors and signed correlations
+
+The [prime-factor restriction](torus-hardy-prime-factors.md)
+removes tuples beyond the square-class test. It works both in
+the order-160 expansion and in the [exact Gaussian sieve](torus-hardy-euler.md)
+on pairs or quartets near each exceptional root. The
+[autocorrelation test](torus-hardy-autocorrelation.md) uses only
+one comparison at each Cassidy scale, with no variable band cutoff.
+A separate [Mellin test](torus-hardy-mellin.md) locates the
+unresolved signed correlation at heights between $R$ and $R^{3/2}$
+up to fixed factors. The deterministic upper bounds remain open.
+
 ## Higher moments and recursive tests
 
 The [adaptive depth test](torus-hardy-exceptions.md) forces many
