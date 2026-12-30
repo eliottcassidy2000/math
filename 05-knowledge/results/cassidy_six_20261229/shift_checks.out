@@ -1,0 +1,5 @@
+log_M d 0 intermediate and high margins 0 9/5600
+log_M d 1/8 intermediate and high margins 7/128 37/800
+tails -37/8 -1/2
+worst connected component from size 3 -37/320
+new high cutoff and block inequalities passed
