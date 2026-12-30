@@ -1,0 +1,9 @@
+slack lower bounds in units of 1e-15 (low, high): 10814 335
+power at R=M^(41/40): 1107529/575400 gain 29/143850
+signed kernel: even moments 0 through 24 vanish, 26 survives
+tent endpoints, 14 centers and 15 open cells: passed
+disk lattice enumeration, both Euler directions, and 3 slot divisors through 8192
+10 balanced returns, dyadic rebanding control through M=2^16: passed
+4-slot projection control (not order 160), M=4096, L=13, floor H = 67
+104976 ordered words: [('near', 1368), ('other', 2808), ('pass', 11304), ('repeated', 89496)]
+same product, ordinary separation switches: passed

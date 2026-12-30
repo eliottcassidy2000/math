@@ -31,6 +31,12 @@ the order-160 expansion and in the [exact Gaussian sieve](torus-hardy-euler.md)
 on pairs or quartets near each exceptional root. The
 [autocorrelation test](torus-hardy-autocorrelation.md) uses only
 one comparison at each Cassidy scale, with no variable band cutoff.
+The [two endpoint estimates](torus-hardy-edges.md) give strict
+gains at every fixed even order from 160 upward. In the remaining
+[thin-interval test](torus-hardy-coprime.md) one may require that
+the whole product of labels be squarefree and that the labels
+avoid close ratios of powers of 2 and 5. One parity of finite
+blocks is tested on each successive scale.
 A separate [Mellin test](torus-hardy-mellin.md) locates the
 unresolved signed correlation at heights between $R$ and $R^{3/2}$
 up to fixed factors. The deterministic upper bounds remain open.
