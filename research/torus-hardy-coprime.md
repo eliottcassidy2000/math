@@ -30,6 +30,8 @@ $$
      a=2\beta/67+2\cdot10^{-12},\qquad
      b=1-\beta/77-5\cdot10^{-14}.
 $$
+One may instead use $b=1-\beta/76.88$ by the
+[refined site estimate](torus-hardy-sites.md#restoring-the-full-range-and-the-signed-sum).
 For larger even orders take $a=\beta/(q-13)$,
 $b=1-\beta/(2(q-3))$. In either case the full moment is
 unconditionally within budget with **strict slack** for $M\le X^a$

@@ -32,7 +32,10 @@ on pairs or quartets near each exceptional root. The
 [autocorrelation test](torus-hardy-autocorrelation.md) uses only
 one comparison at each Cassidy scale, with no variable band cutoff.
 The [two endpoint estimates](torus-hardy-edges.md) give strict
-gains at every fixed even order from 160 upward. In the remaining
+gains at every fixed even order from 160 upward. The
+[site estimate](torus-hardy-sites.md#untrimmed-moments-across-all-bands)
+gives the untrimmed band budget through order 6.35 and improves
+the high endpoint at 160. In the remaining
 [thin-interval test](torus-hardy-coprime.md) one may require that
 the whole product of labels be squarefree and that the labels
 avoid close ratios of powers of 2 and 5. One parity of finite

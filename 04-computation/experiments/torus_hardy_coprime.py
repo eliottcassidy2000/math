@@ -194,7 +194,58 @@ def tuples():
     print("same product, ordinary separation switches: passed")
 
 
+def site_margins():
+    S = F("1.0605")
+    margins = []
+    for i in range(9980, 10605):
+        lo, hi = F(i, 10000), F(i+1, 10000)
+        alpha = max(F(".031"), hi-1+F(".00001"))
+        B = (1+2*S+8*alpha+5*lo-28*alpha)/2
+        length = F("3.8")+2*S-B
+        h_min = F(3, 4)*length/(length+F(3, 2))
+        assert h_min > F(3, 8) > 6*alpha
+        assert 2*alpha < min(lo, B-S)
+        mass = B/2-S-4*alpha-F(1, 2)
+        deriv = min((5*lo-B)/14-2*alpha, (B-F("2.25")-S)/2-2*alpha,
+                    (4*lo-B+S)/14-alpha, lo/8-2*alpha)
+        kernel = (1-hi+alpha)/2
+        assert mass >= F(".00066") and deriv > 0 and kernel >= F(".000005")
+        margins.append((mass, deriv, kernel))
+    print(len(margins), "rows, minimum mass, derivative, kernel margins:",
+          *(min(col) for col in zip(*margins)))
+    height = 2+4*S
+    assert F("1.9")/28+S*F(57, 140) < F(1, 2)
+    assert height == F("6.242")
+    power = max((160-height)/80, F(29, 20))
+    y = beta_max/F("76.88")
+    assert (80-height/2)*y < beta_min and (157*y-1)/2 < beta_min
+    assert power == F("1.921975")
+    cross = F(3, 130)/(F(433, 65)-height)
+    assert cross == F(50, 909)
+    assert F("6.35329288") < height+beta_min/cross < height+beta_max/cross < F("6.35329289")
+    assert (F("6.36")-3)*F(27, 208) < F(1, 2)
+    print("height crossover", cross, "untrimmed budget through order 6.35")
+    print("site exponent", height, "power at R=M^(41/40)", power)
+    counts = Counter()
+    for size in range(1, 11):
+        for row in product("ELU", repeat=size):
+            if "LU" in "".join(row):
+                continue
+            empty = row.count("E")
+            runs = sum(side != "E" and (not j or side != row[j-1])
+                       for j, side in enumerate(row))
+            cost = runs + (0 if row[-1] == "L" else 2)
+            assert cost <= 2*empty+3
+            if row[-1] == "L":
+                r = size+1
+                assert (r-1)+(r-2) == 2*r-3
+            counts[row[-1]] += 1
+    assert all(counts[t] for t in "LUE")
+    print("mirror sequences, 1 through 10 pairs by last state:", sorted(counts.items()))
+
+
 if __name__ == "__main__":
+    site_margins()
     budget()
     euler()
     tuples()

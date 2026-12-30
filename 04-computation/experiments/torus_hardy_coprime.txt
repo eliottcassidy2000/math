@@ -1,3 +1,7 @@
+625 rows, minimum mass, derivative, kernel margins: 33/50000 33/350000 1/200000
+height crossover 50/909 untrimmed budget through order 6.35
+site exponent 3121/500 power at R=M^(41/40) 76879/40000
+mirror sequences, 1 through 10 pairs by last state: [('E', 10945), ('L', 10945), ('U', 6765)]
 slack lower bounds in units of 1e-15 (low, high): 10814 335
 power at R=M^(41/40): 1107529/575400 gain 29/143850
 signed kernel: even moments 0 through 24 vanish, 26 survives

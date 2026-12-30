@@ -11,7 +11,9 @@ $$
  \quad\text{or}\quad
  M\ge R^{1-\beta/77-10^{-13}} .\quad}                              \tag{1}
 $$
-The gains beyond the previous limiting exponents are small. The
+The [refined site argument](torus-hardy-sites.md) further extends
+the second range to $M\ge R^{1-\beta/76.88}$. The gains beyond
+the previous limiting exponents are small. The
 proof gives a strict saving before the subpower losses, including
 at the two displayed endpoints. The middle estimate is **OPEN**.
 
