@@ -1,0 +1,6 @@
+('.998', '1.054', '.055') kernel 1/2000 derivative 7/3000 mass 11/200
+('1.054', '1.0697', '.0699') kernel 1/10000 derivative 1/1875 mass 63/2500
+('1.0697', '1.0739', '.074') kernel 1/20000 derivative 11/60000 mass 17/1000
+('1.0739', '1.075', '.0751') kernel 1/20000 derivative 1/12000 mass 37/2500
+site exponent 63/10 band error 1537/800
+side patterns through 12 pairs 196416

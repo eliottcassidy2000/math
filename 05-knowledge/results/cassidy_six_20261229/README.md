@@ -4,8 +4,9 @@
 
 ## The circle
 
-**PROVED.** At $R=M^{41/40}$, with $R$ the radius and $M$ a dyadic spectral scale, the error exponent on $M$ in [the smoothed fourteen counts](../cassidy_near_zero_20261229/EXPANSION.md) decreases from 1.925 to **1.9225**, up to arbitrary epsilon. This is an exponent of the normalized remainder, not an exponent of the circle discrepancy. The target here is about **0.006274764**.
+**PROVED.** At $R=M^{41/40}$, with $R$ the radius and $M$ a dyadic spectral scale, the error exponent on $M$ in [the smoothed fourteen counts](../cassidy_near_zero_20261229/EXPANSION.md) decreases from 1.925 to **1.92125**, up to arbitrary epsilon. This is an exponent of the normalized remainder, not an exponent of the circle discrepancy. The target here is about **0.006274764**.
 
+* [FULLTURN](FULLTURN.md) gives the strongest count, with $TV^{-6.3}$ in the second term. It builds on the [concurrent 6.242 proof](../../../research/torus-hardy-sites.md) by grouping the bottom with its adjacent run, splitting the central bin and using the reciprocal exponent pair $(1/9,13/18)$. The $2\pi$ moment on the original shell grid now has an arbitrarily small exponent loss.
 * [SITES](SITES.md) bounds the number of $1/\sqrt M$-separated sites of height $V\ge1$ in length $T$ by $M^\epsilon(\sqrt M V^{-2}+TV^{-31/5})$ up to a constant. Taking differences twice converts a squared distance to a product of two differences. Grouping consecutive reflected scale intervals prevents a loss growing with the number of scales.
 * [BUDGET](BUDGET.md) gives the remainder, the enlarged high-band range and the new $31/5$ grid moment. The [derivative-only argument](ERROR.md) independently gives $1.9247984011\ldots$ and explains the earlier cubic saving.
 * [SHIFTS](SHIFTS.md) integrates the [concurrent squarefree-product reduction](../../../research/torus-hardy-coprime.md). At order 160, in bands $M\le R\le M^{1.03}$, the signed test may now discard every pair with $|vm_i-um_j|\le M^{9/16}$ for the prescribed ratios, including equal scales. It uses a common smooth average. This equivalent test still needs cancellation on the surviving factorizations.
@@ -27,7 +28,7 @@ The common research move is to retain both endpoints before taking absolute valu
 The proofs are written arguments. The exact computations check the indicated inequalities, profiles and margins. From this directory run
 
 ```sh
-for file in powers scales shift_checks check_six marks
+for file in powers scales turn shift_checks check_six marks
 do
     python3 -B "$file.py" | diff -u "$file.out" - || exit 1
 done
