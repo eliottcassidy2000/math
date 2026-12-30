@@ -1,0 +1,12 @@
+shell size multiplicities [(6, 4), (8, 3), (12, 3), (24, 18), (30, 3), (32, 1), (36, 2), (48, 16), (54, 1), (56, 1), (72, 7), (84, 1), (96, 7), (120, 1)]
+possible gained sites per row <= 2652
+candidate five-site sets per row <= 530
+candidate six-site sets per row <= 2492880
+one placement, d=5, one chart, upper bound in millionths 563273
+three placements, all d, one chart, upper bound in 10^-14 2819
+charts across all roots 1283782500
+three placements, all d, all charts, upper bound in millionths 36184
+four placements, one incidence, upper bound in billionths 21
+four placements, 395010 incidences, upper bound in millionths 8203
+seven placements, branch transversals, upper bound in billionths 121
+eight placements, arbitrary 52-subsets, upper bound in millionths 92678
