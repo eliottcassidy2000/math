@@ -11,3 +11,5 @@ prime assignments 32 actual r2 slots 32 joint tests 1024
 disjoint vs shared 29, expected multiplier: 1 5
 balanced dilations j=0..10, direct r2 check j=0..2
 toy conditional means: 243 colorings, 8 terms, deterministic branch 0 2 0 0 0
+shift model: 14 updates, 21 conditional norm tests at r=8 and p=2,4,8
+3 group sizes and product errors checked, cap threshold 262/27 excess at 10 4/131

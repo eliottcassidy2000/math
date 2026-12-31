@@ -42,7 +42,9 @@ The criterion follows from (1) and the
 [rectangle argument](torus-hardy-positive.md#why-the-cap-tests-hardy).
 A failure of the bound for the disk by a fixed power on these caps
 would be visible in **every** such color on the same caps, up to a
-subpower loss. No alignment of the maximizing times is asserted.
+subpower loss. No alignment of the maximizing times is asserted here. By
+[regrouping the colors](torus-hardy-synchronized.md), we can
+also force near equality at one common point.
 
 ## A uniform comparison in expectation
 

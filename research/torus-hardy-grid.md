@@ -47,7 +47,12 @@ assignment the [prime selection argument](torus-hardy-positive.md)
 gives a median criterion at order 160 and a two-sided comparison
 at all even orders. A [deterministic coloring](torus-hardy-colors.md)
 gives many disjoint supports with the same growth exponents.
-Cancellation on one such support at unbounded orders is still open.
+The [grouped colors](torus-hardy-synchronized.md) preserve a common
+phase near one maximum and approximate entire moments by integrals
+with a separate prime set in every slot. With the cutoff $t\sqrt M\le X$
+the untrimmed budget holds through $262/27$. The
+[single growing order](torus-hardy-synchronized.md#a-single-growing-order-is-enough)
+criterion remains open.
 
 A separate [Mellin test](torus-hardy-mellin.md) locates the
 unresolved signed correlation at heights between $R$ and $R^{3/2}$

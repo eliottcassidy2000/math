@@ -1,4 +1,4 @@
-"""Exact finite checks for torus-hardy-mirrors.md and torus-hardy-positive.md.
+"""Exact finite checks for the Hardy mirrors, positive, colors and synchronized notes.
 
 Run from repository root with python3 -B. No numerical oscillatory sums
 or random draws. These checks do not test the unbounded Hardy inequality.
@@ -179,8 +179,62 @@ def colors():
     print("toy conditional means: 243 colorings, 8 terms, deterministic branch", *prefix)
 
 
+def synchronized():
+    # Rational finite shift model. Keep also the slots with exponents 2
+    # to test the factor inverse, including cancellation of repeated primes.
+    ell = (1009, 1013, 1021)
+    lam = [F(2, x) for x in ell]  # toy amplitudes small enough for Taylor
+    q = [F(1, 2), F(1, 3), F(1, 4)]
+    r, delta = 8, F(1, 3)
+    domain = list(product(range(3), repeat=3))
+
+    def vec(prefix):
+        coeff = [l * prefix[i] / q[i] if i < len(prefix) else l
+                 for i, l in enumerate(lam)]
+        return {e: (0 if max(e) > 1 else prod(x**d for x, d in zip(coeff, e)))
+                for e in domain}
+
+    def shift(v, i):
+        return {e: (v[e[:i] + (e[i]-1,) + e[i+1:]] if e[i] else 0) for e in domain}
+
+    f = vec(())
+    def moment(v, p):
+        return sum(abs(v[e]-f[e])**p + abs(delta*v[e])**p for e in domain)**(r//p)
+
+    for i in range(3):
+        c = lam[i] / (1-lam[i])
+        assert (1+2*c/(delta*q[i]))**(r-2) <= 2
+        for prefix in product(range(2), repeat=i):
+            g = vec(prefix)
+            one = shift(g, i)
+            two = shift(one, i)
+            update = {e: lam[i]*one[e] - lam[i]**2*two[e] for e in domain}
+            children = [vec(prefix+(bit,)) for bit in (0, 1)]
+            for bit, child in enumerate(children):
+                assert all(child[e] == g[e] + (bit/q[i]-1)*update[e] for e in domain)
+            for p in (2, 4, 8):
+                lhs = (1-q[i])*moment(children[0], p) + q[i]*moment(children[1], p)
+                assert lhs <= moment(g, p) * (1+4*r*(r-1)*c*c/(q[i]*delta**2))
+
+    for n in (2**48, 2**96, 2**192):
+        u = n.bit_length()
+        b, k = n//u, u**10
+        groups = b*b//k
+        assert 2*u <= groups and groups*k <= b*b
+        assert (1+F(1,u*u))**(2*u)-1 <= F(3,u)
+    a, b = F(1, 10), F(4, 15)
+    assert (a/b, 2+2/b) == (F(3, 8), F(19, 2))
+    assert 2+2/b+4*(F(1, 2)-a/b) == 10
+    p0 = 2 + 1/(F(131, 208)-F(1, 2))
+    assert p0 == F(262, 27) and (10-p0)/p0 == F(4, 131)
+    print("shift model: 14 updates, 21 conditional norm tests at r=8 and p=2,4,8")
+    print("3 group sizes and product errors checked, cap threshold", p0,
+          "excess at 10", (10-p0)/p0)
+
+
 if __name__ == "__main__":
     margins()
     mirrors()
     positive()
     colors()
+    synchronized()
