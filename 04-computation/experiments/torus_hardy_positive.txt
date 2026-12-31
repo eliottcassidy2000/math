@@ -1,0 +1,13 @@
+rows 857 min width 19449/40000
+minimum slack (length, Bourgain, 2nd derivative, F, mass, 5 alpha, k=5)
+1/200000 37/1400000 2587/25000 69/50000 13/100000 2707/40000 291/1400000
+site exponent 15837/2500 slope 6250/94791 model signed exponent 384163/200000
+fixed budget threshold in (6.42764544, 6.42764545)
+high endpoint denominator 76.84: both terms have strict slack
+thinning exponents checked through multiplicity 160
+mirror words avoiding LU, lengths 1..11: 75023
+first old accounting above 2+5e (word, old, new, cap): LE 8 6 7
+prime assignments 32 actual r2 slots 32 joint tests 1024
+disjoint vs shared 29, expected multiplier: 1 5
+balanced dilations j=0..10, direct r2 check j=0..2
+toy conditional means: 243 colorings, 8 terms, deterministic branch 0 2 0 0 0

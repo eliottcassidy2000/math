@@ -40,6 +40,15 @@ the high endpoint at 160. In the remaining
 the whole product of labels be squarefree and that the labels
 avoid close ratios of powers of 2 and 5. One parity of finite
 blocks is tested on each successive scale.
+
+The [reflected runs estimate](torus-hardy-mirrors.md) extends
+the untrimmed band budget through 6.42. For the all-positive
+assignment the [prime selection argument](torus-hardy-positive.md)
+gives a median criterion at order 160 and a two-sided comparison
+at all even orders. A [deterministic coloring](torus-hardy-colors.md)
+gives many disjoint supports with the same growth exponents.
+Cancellation on one such support at unbounded orders is still open.
+
 A separate [Mellin test](torus-hardy-mellin.md) locates the
 unresolved signed correlation at heights between $R$ and $R^{3/2}$
 up to fixed factors. The deterministic upper bounds remain open.
