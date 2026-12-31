@@ -1,0 +1,7 @@
+Same shell with replacement 5707/275282 overlap cost at most 3473/500
+center, rows, faults at most 5 5 0 failure upper in millionths 506
+center, rows, faults at most 6 4 0 failure upper in millionths 2752
+center, rows, faults at most 6 5 3 failure upper in millionths 46973
+center, rows, faults at most 6 6 6 failure upper in millionths 4794
+combined failure upper in millionths 974842
+guaranteed changes 2667 both ends 37
