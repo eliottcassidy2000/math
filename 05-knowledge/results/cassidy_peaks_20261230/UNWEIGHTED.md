@@ -84,3 +84,21 @@ For a deterministic finite version, take the first outcome in lexicographic orde
 At a maximizing row the right side of (4) is $o(A)$ whenever $A$ exceeds a fixed positive power of $j$. This proves (2). Under Hardy (4) instead gives the required upper bounds. Failure of Hardy forces polynomially high smooth peaks by disk truncation, and (2) violates even the one-sided test on the bounded-gap return sequence. This proves (1).
 
 **What remains.** The independent draws account for only the last $O(\sqrt{\log j})$ in normalized error. A bias in the conditional mean persists on all the lists. Ruling that bias out uniformly in $h$ requires cancellation in the arithmetic signs.
+
+## One allocation with private primes even across scale ranges
+
+**PROVED strengthening.** The [concurrent grouping of a fixed coloring](../../../research/torus-hardy-synchronized.md) suggests an additional option. Here the integer labels allow us to allocate **different primes to different ranges of tables permanently**. We can still have $(\log j)^{1-o(1)}$ separate lists in each range. The agreement criterion (1), the $20\sqrt X$ size bound and the synchronization (2) all continue to hold almost surely. Use the following parameters in place of the first sampling rule. The finite search above concerns that original rule.
+
+Index the ranges by integers $l\ge64$. Put
+$$
+ L=2^l,\qquad 2^{L/2}< j\le2^L,\qquad
+ \Lambda=L l^6,\quad K=\left\lfloor L/l^{10}\right\rfloor,\quad
+ Y=16L^4/l^8 .
+$$
+For each split prime $p$ make **one** independent draw. The possible outcomes are pairs $(l,i)$ with $Y<p\le32\cdot 2^{4L}$ and $1\le i\le K$, plus a discard outcome. Assign probability $\Lambda/\sqrt p$ to each such pair. These probabilities fit. Indeed $K\Lambda\le L^2/l^4$ and successive bounds going backwards have ratio at most $(l/(l-1))^4/4<1/2$. If there is an eligible range, sum up to the last one. The probability used is at most $2L^2/(l^4\sqrt p)<1/2$ there. The remaining probability is assigned to discarding.
+
+For each pair $(l,i)$ take the nonunit squarefree products up to $32\cdot2^{4L}$ formed entirely from its allocated primes. Retain each independently with probability $(2/\Lambda)^{\omega(m)}$. This gives lists fixed over the **whole** indicated range of $j$. Two different pairs share no prime, including when their first indices differ. For any given pair, before rounding the inverse weight per included prime is now $\sqrt p/\Lambda$. After rounding the marginal inclusion probability is still $2^{\omega(m)}/\sqrt m$.
+
+To prove the claims, the product bound (4) of [ALIGNED](ALIGNED.md#the-common-sampling-argument) uses only $a_p\le\sqrt p/\Lambda$ for the inverse probability and independence across primes for one fixed list. Use $a_p=\sqrt p/\Lambda$, $s=2L$, $w=l^2$. The product logarithm remains $O(s/l)$ since $\log\log(32\cdot2^{4L})=O(l)$. The support argument here uses (3) above, which only requires the bounded starting maximum and $Y/(\log j)^2\to\infty$. No estimate of the count of smooth numbers through $Y$ is needed. The Euler change costs $\exp(O(Y^{1/4}))=\exp(O(L/l^2))=j^{o(1)}$. All error probabilities are still summable over $j$ and the $K$ lists, regardless of dependencies between tables. This proves the strengthening.
+
+In particular the same prime need never witness peaks at two different ranges. This rules out any argument that a sparse representation of **every** high peak must repeatedly use a common prime. The proof still allows a bias carried by many unrelated primes.
