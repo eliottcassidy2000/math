@@ -1,6 +1,6 @@
 # How many exceptional rows survive?
 
-**PROVED.** Keep all [integer rows](INTEGER.md), including every $j$ whether or not the return condition holds. Let $p=63/10$, and on $H\le h<2H$ put
+**PROVED.** Keep all [integer rows](INTEGER.md), including every $j$ whether or not the return condition holds. Let $p=6.3348=15837/2500$, and on $H\le h<2H$ put
 $$
              X_0=j^{11}/H,\qquad T=\sqrt{jH}.
 $$
@@ -10,21 +10,21 @@ $$
  \frac1H\sum_h(\sqrt{|Q(j,h)|}-C_0)_+^p
        &\ll_\epsilon j^\epsilon X_0^{-1/2},\\
  \frac1H\sum_h |Q(j,h)|^{p/2}
-       &\ll_\epsilon j^\epsilon X_0^{-63/146}.
+       &\ll_\epsilon j^\epsilon X_0^{-15837/36674}.
  \end{aligned}                                                     \tag{1}
 $$
 Here $x_+=\max(x,0)$. In particular at height $V\ge2C_0$ there are at most
-$O_\epsilon(j^\epsilon H/(\sqrt{X_0} V^{6.3}))$ rows with $|Q|\ge V^2$. The estimate includes the absolute value after imposing the common squarefree-product restriction. A single row exceeding every subpower along a sequence is still possible under (1).
+$O_\epsilon(j^\epsilon H/(\sqrt{X_0} V^{6.3348}))$ rows with $|Q|\ge V^2$. The estimate includes the absolute value after imposing the common squarefree-product restriction. A single row exceeding every subpower along a sequence is still possible under (1).
 
 ## A variable sharp cutoff
 
-For $B$ dyadic, $1\le B\ll R$, the [full-turn moment bound](../cassidy_six_20261229/FULLTURN.md#integration) gives
+For $B$ dyadic, $1\le B\ll R$, the [refined site estimate (2)](../../../research/torus-hardy-mirrors.md#changes-to-the-site-proof) gives
 $$
     \frac1R\int_{R/2}^{3R}|S_B(s)|^p\,ds\ll_\epsilon R^\epsilon B^{-1/2}.
                                                                     \tag{2}
 $$
 Indeed for heights above 1 the two terms in the separated count cost at most
-$O_\epsilon(R^\epsilon(1+\sqrt B V^{p-2}/R))$ per dyadic height after multiplying by $\sqrt B$. The latter ratio is subpower since $V\ll_\epsilon R^{27/208+\epsilon}$ by the bound used there and $V\ll B^{1/4}$. More explicitly $\sqrt B\le\sqrt R$ alone need not suffice here. Use also $B\ll_\epsilon R^{1+\epsilon}/V^2$ from the [physical estimate](../cassidy_concentration_20261229/MIXED.md#two-exact-arithmetic-inputs), giving $R^{-1/2+\epsilon}V^{p-3}$ with $(p-3)27/208<1/2$. Below height 1 use the second moment in that same estimate. Fixed changes of radius range follow by a finite covering and, for $B$ comparable to or larger than the local radius by a bounded factor, the [short-radius bound](../cassidy_near_zero_20261229/TENT.md#physical-normalization) and second moment. Under Hardy the supremum itself is $\ll_\epsilon R^\epsilon$ by disk convolution.
+$O_\epsilon(R^\epsilon(1+\sqrt B V^{p-2}/R))$ per dyadic height after multiplying by $\sqrt B$. The latter ratio is subpower since $V\ll_\epsilon R^{27/208+\epsilon}$ by the bound used there and $V\ll B^{1/4}$. Use also $B\ll_\epsilon R^{1+\epsilon}/V^2$ from the [physical estimate](../cassidy_concentration_20261229/MIXED.md#two-exact-arithmetic-inputs), giving $R^{-1/2+\epsilon}V^{p-3}$ with $(p-3)27/208<1/2$. Below height 1 use the second moment in that same estimate. Fixed changes of radius range follow by a finite covering and, for $B$ comparable to or larger than the local radius by a bounded factor, the [short-radius bound](../cassidy_near_zero_20261229/TENT.md#physical-normalization) and second moment. Under Hardy the supremum itself is $\ll_\epsilon R^\epsilon$ by disk convolution.
 
 Write
 $$
