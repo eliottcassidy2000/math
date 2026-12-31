@@ -1,0 +1,5 @@
+Intervals 32 endpoint types 1175 cases 37600
+Minimum dual margin 3388393/4637500
+Local supply bound verified
+Pairs tested, after degree, boundary, cut 323360 292046 211633 164737
+None survives clipped demand at D <= 8599
