@@ -8,7 +8,7 @@ Let $C$ be [Cassidy's constant](../../../research/torus-cassidy-constant.md), $\
 $$
                         1-\cos(2\pi j/C)\le\delta.                 \tag{1}
 $$
-One may also impose the [second return condition](../../../research/torus-hardy-grid.md#addition-in-the-sampling-coordinate) or simply use all $j$. Only bounded gaps are used. The integer $j$ will approximate a twelfth root involving **both** radius and band, not the original radius index.
+One may also impose the [second return condition](../../../research/torus-hardy-grid.md#a-thinner-test-using-both-turns) or simply use all $j$. Only bounded gaps are used. The integer $j$ will approximate a twelfth root involving **both** radius and band, not the original radius index.
 
 For each such $j$ form the finite set of integer rows and their real cutoffs
 $$
@@ -67,7 +67,7 @@ $$
 $$
 All constants are independent of $j$. The same argument works on the multiples of any single row index.
 
-For squarefree $D$ let $f[D](m)=f(m)[D\mid m]$. At $p\mid D$ its multiplier relative to $f$ is $2z/(1+2z)$, or the sequence is zero. Thus by (4),
+For squarefree $D$ let $f[D]\,(m)=f(m)[D\mid m]$. At $p\mid D$ its multiplier relative to $f$ is $2z/(1+2z)$, or the sequence is zero. Thus by (4),
 $$
      |T_{f[D]}(h)|\le A_j\prod_{p\mid D}\frac2{p^{3/4}-2}.
 $$
