@@ -16,7 +16,7 @@ $$
 $$
 Then
 $$
- \boxed{\ 
+ \boxed{
  \left|\int_J D_i(s)D_a(s)\,ds
       -[i=a]\sum_{m\in\mathcal L_i\cap(X/2,2X]} |J_m|\right|
            \ll \sqrt X W .\ }                                      \tag{1}
