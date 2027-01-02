@@ -18,9 +18,10 @@ colors absent from that vector. This gives three equivalent tests.
 
 **OPEN.** The needed subpower bound for the positive vector in
 the large eigenspaces remains unproved. The
-[four-difference bound](torus-hardy-divisor-shifts.md) gives a
-limsup at most $162/1603$ on all three tests with the normalization
-below.
+[angular resonance count](torus-hardy-angular-resonance.md) gives a
+limsup at most $297/2945$ on all three tests with the normalization
+below. The [fixed-order entropy test](torus-hardy-alignment.md)
+is equivalent to Hardy and involves the spectator groups alone.
 
 ## Probability and complement
 

@@ -52,11 +52,13 @@ phase near one maximum and approximate entire moments by integrals
 with a separate prime set in every slot. With the cutoff $t\sqrt M\le X$
 the untrimmed budget holds through $262/27$. The
 [single growing order](torus-hardy-synchronized.md#a-single-growing-order-is-enough)
-criterion remains open. The [divisor-shift estimate](torus-hardy-divisor-shifts.md)
-lowers the upper bound for that limsup to $162/1603$.
+criterion remains open. The [resonance count](torus-hardy-angular-resonance.md)
+lowers the upper bound for that limsup to $297/2945$.
 The [two-factor test](torus-hardy-spectator.md) compresses it to
 large eigenvalues determined by disjoint primes and includes
 all dilations $80^a2000^b$ in the coprime-pair version.
+The [entropy criterion](torus-hardy-alignment.md) replaces testing
+the vector by measuring the concentration of the other prime groups.
 
 A separate [Mellin test](torus-hardy-mellin.md) locates the
 unresolved signed correlation at heights between $R$ and $R^{3/2}$

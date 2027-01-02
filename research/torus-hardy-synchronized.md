@@ -318,8 +318,8 @@ $$
 $$
 The preceding argument bounds the limsup by $27/262$, using
 only the pointwise bound and $\mu(\mathcal H_X)\ll X\log X$.
-The [four-difference estimate](torus-hardy-divisor-shifts.md)
-lowers this to $162/1603$. The [two-factor criterion](torus-hardy-spectator.md)
+The [angular resonance count](torus-hardy-angular-resonance.md)
+lowers this to $297/2945$. The [two-factor criterion](torus-hardy-spectator.md)
 keeps the same exponent using a positive matrix and the
 complementary prime set.
 For a direct proof of the equivalence, Hardy gives
