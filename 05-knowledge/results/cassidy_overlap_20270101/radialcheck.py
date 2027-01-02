@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 
 theta = F(27, 208)
-alpha = F(1188, 11765)
+alpha = F(297, 2945)
 half, mid, end = F(1, 2), F(3, 5), F(2, 3)
 
 def width(m, r):
@@ -38,8 +38,8 @@ for s in (F(0), F(1, 20), turn, F(81, 832), alpha):
     assert w == exponent(s)
     assert w > 2*s
     print("Height exponent, largest band, width, gap", s, m, w, w-2*s)
-assert exponent(alpha) == F(201, 905)
-assert exponent(alpha)-2*alpha == F(237, 11765)
+assert exponent(alpha) == F(657, 2945)
+assert exponent(alpha)-2*alpha == F(63, 2945)
 
 # In z=s/d variables the two lower bounds meet at 1 and vanish at 2.
 left = 1-F(1, 6)

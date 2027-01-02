@@ -16,7 +16,7 @@ Let $s_{n,p}$ be the success probability. Equivalently one can use a second disj
 $$
                    \boxed{\quad s_{n,p}\ge \tfrac12+4\sigma_n-o(1).\quad}             \tag{1}
 $$
-The estimate is uniform in the allowed choices and the origin of the partition. At the current upper endpoint $1188/11765$ a sequence attaining that exponent would require accuracy at least $0.9039-o(1)$. This is a consequence of hypothetical saturation. No such sequence is known.
+The estimate is uniform in the allowed choices and the origin of the partition. At the [angular upper endpoint](../../../research/torus-hardy-angular-resonance.md) $297/2945$ a sequence attaining that exponent would require accuracy at least $0.9033-o(1)$. The [shorter prediction interval](WIDTH.md#one-bit-near-the-upper-endpoint) increases the required accuracy there to $0.9962-o(1)$. This is a consequence of hypothetical saturation. No such sequence is known.
 
 ## Why the exponent one quarter appears
 

@@ -28,10 +28,10 @@ $$
    \begin{cases}
       (15-20\sigma)/56,&0\le\sigma\le1/20,\\
       1/4,&1/20\le\sigma\le81/832,\\
-      1-208\sigma/27,&81/832\le\sigma\le1188/11765 .
+      1-208\sigma/27,&81/832\le\sigma\le297/2945 .
    \end{cases}                                                      \tag{3}
 $$
-The last endpoint uses [the shifted-divisor cap bound](../cassidy_bias_20261231/TURN.md). At that endpoint $B=201/905$, still larger than $2\sigma$ by $237/11765$. A uniformly positive overlap at $W_*$ is **OPEN**.
+The last endpoint uses [the angular resonance bound](../../../research/torus-hardy-angular-resonance.md). At that endpoint $B=657/2945$, still larger than $2\sigma$ by $63/2945$. The [narrower displacement](WIDTH.md#a-narrower-overlap-test) cuts the gap there to $281/182590$. A uniformly positive overlap at $W_*$ is **OPEN**.
 
 The main gains are an estimate for the derivative of the **amplitude** of a high power, and retaining the actual bandwidth and radius of a disk peak when deleting small primes. The first gains a square root of the order over a direct derivative of the product. The second restricts the true displacement width on almost all the biased mass.
 

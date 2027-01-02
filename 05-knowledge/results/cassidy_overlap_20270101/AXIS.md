@@ -5,7 +5,7 @@ $$
          |S_M(t)|+|U_M(t)|\ll_\epsilon
                     (2F)^{207/2050+\epsilon}.
 $$
-The previous joint exponent was $1188/11765$. This improvement uses the same radius input $27/208$ throughout. In particular it does not depend on the preprint discussed in [UNIT](UNIT.md#the-tenth-order-implication).
+This improves the joint exponent $1188/11765$ of TURN. The concurrent [angular resonance argument](../../../research/torus-hardy-angular-resonance.md) gives the stronger $297/2945$ and is used for the endpoint calculations in [WIDTH](WIDTH.md). This improvement uses the same radius input $27/208$ throughout. In particular it does not depend on the preprint discussed in [UNIT](UNIT.md#the-tenth-order-implication).
 
 At the earlier off-balance bottleneck, applying Poisson summation on the shorter divisor lost the factor $B/A$ in a specific term of the stationary-phase bound. The longer direction can have small curvature. We show that the directions where this matters occupy few angles, then move the determinant cutoff on just those directions.
 
@@ -15,7 +15,7 @@ Retain the [dyadic factorization](../cassidy_bias_20261231/TURN.md#the-range-and
 $$
  m_0=1366/3075,\qquad d_0=31/3075,\qquad l=56/31 .
 $$
-We have $3m_0-1=33d_0$, $(27/208)(1-m_0/2)=\alpha$. Outside $4\alpha\le m\le m_0$ use the absolute or disk bound. For $u\ge ld$ use the same fifth derivative estimate as in TURN. On the remaining range use exactly the two schedules of TURN, including the [exceptional second shifts](../cassidy_bias_20261231/TURN.md#treating-the-exceptional-second-shifts) on $u\le d/2$. The [rational margins](axischeck.out) suffice there and everywhere else except
+We have $3m_0-1=33d_0$, $(27/208)(1-m_0/2)=\alpha$. Outside $4\alpha\le m\le m_0$ use the absolute or disk bound. For $u\ge ld$ use the same fifth derivative estimate as in TURN. On the remaining range use exactly the two schedules of TURN, including the [exceptional second shifts](../cassidy_bias_20261231/TURN.md#treating-the-exceptional-second-shifts-immediately) on $u\le d/2$. The [rational margins](axischeck.out) suffice there and everywhere else except
 $$
              11/25\le m\le m_0,\qquad 7d/4\le u\le ld .             \tag{1}
 $$
