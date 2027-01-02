@@ -6,4 +6,5 @@ balanced hostile controls: first-order Taylor, W^1/4/A, W^(-1/2) all fail
 mixed derivative, Hessian, angular discriminants, Taylor gcd: passed
 hostile angular zero: multiplicity exactly 2
 toy spectator tests: 256 relative ratios straddle one
+dilation cost below 1004087/10440125 valuation pairs 441
 rank-one coherent controls: N=2^4,...,9^4

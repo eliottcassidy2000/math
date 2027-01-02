@@ -318,6 +318,10 @@ $$
 $$
 The preceding argument bounds the limsup by $27/262$, using
 only the pointwise bound and $\mu(\mathcal H_X)\ll X\log X$.
+The [four-difference estimate](torus-hardy-divisor-shifts.md)
+lowers this to $162/1603$. The [two-factor criterion](torus-hardy-spectator.md)
+keeps the same exponent using a positive matrix and the
+complementary prime set.
 For a direct proof of the equivalence, Hardy gives
 $\|S\|_\infty=X^{o(1)}$, which implies (7) by (2), the supremum
 Euler comparison and the volume bound. Conversely (7) and (2)

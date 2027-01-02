@@ -107,6 +107,14 @@ def toy():
     lo = ((1-Q(1, u*u))/(1+Q(1, u*u)))**(2*u-2)
     assert lo <= min(ratios) < 1 < max(ratios) <= 1/lo
     print("toy spectator tests:", len(ratios), "relative ratios straddle one")
+    x, y = Q(1, 26), Q(1, 290)
+    assert 26**4 < 80**3 and 290**4 < 2000**3
+    cost = 1/((1-x)**2*(1-y)) + 3*y/((1-x)*(1-y)**2) - 1
+    assert cost == Q(1004087, 10440125) < Q(97, 1000)
+    lifts = {(4*(a+b), a+3*b) for a,b in product(range(21), repeat=2)}
+    assert len(lifts) == 21**2 and 80*2000 == 20**4
+    assert all((8*j, 4*j) in lifts for j in range(21))
+    print("dilation cost below", cost, "valuation pairs", len(lifts))
     # A constant Gram kernel and a flat vector N^(-3/4).
     for t in range(2, 10):
         n = t**4
