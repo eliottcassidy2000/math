@@ -93,3 +93,29 @@ Indeed dominate the error by twice the sum of the indicators, separate their mea
 The term $(X/T)^{5/6}$ decays on the rows witnessing power-sized peaks. Indeed the first-harmonic argument in [the sign test](../cassidy_peaks_20261230/INTEGER.md#isolating-the-first-harmonic) produces a row with $\sqrt{jh}\sim t$ and $X_h\asymp M$ up to fixed factors. A peak of height $V\ge t^\kappa$ obeys $V\ll_\epsilon t^\epsilon(t/M)^{1/2}$ by [the physical estimate](../cassidy_concentration_20261229/MIXED.md#two-exact-arithmetic-inputs). For the subsequent Euler comparison take the maximum only over multiples of that row. The same comparison holds since all its shifts are multiples. The [prime selection estimate](../cassidy_peaks_20261230/ALIGNED.md#the-common-sampling-argument) likewise holds with the maximum over multiples at every individual row. This follows from the divisor expansion, with unchanged summable probabilities. Choose a maximizing multiple and then use the same rounding estimate. Multiplication by $d$ increases $\sqrt{jh}/X_h$ by $d^{3/2}$. Hence on these synchronized witnesses $T/X\ge V^2t^{-o(1)}$ up to constants. Also $X$ grows by a fixed power since the list sizes bound each normalized imbalance by $O(X^{1/4})$.
 
 The covariance integral can still be large enough to accommodate an exceptional peak on the natural radius scale $X^{-1/2}$. Equation (1) loses the factor of the interval length as it approaches zero. Controlling those very short intervals remains unresolved.
+
+## Eliminating the sampling term with centered increments
+
+**PROVED strengthening.** Even at $T\asymp X$, where the unsigned jump argument in (3) loses a constant, there is cancellation. For $R\ge W$, uniformly on the original integer grid,
+$$
+ \boxed{\quad
+ \frac1{N\sqrt X}\left|\sum_h D_i(h)D_a(h)\right|
+ \ll X^{-1/8}\log(2X) + (W/R)^{1/3}
+                    \qquad (i\ne a).\quad}                          \tag{5}
+$$
+This includes any replacement of the sampling radius on a cell by another radius within $O(\Delta)$ of that cell, holding the labels fixed. For instance at $T\asymp X$ there is power cancellation on $N\ge X^{3/4+\eta}$ rows for any fixed $\eta>0$.
+
+The key is that for a **constant** shift $\tau$ the periodic increment $\sigma(x+\tau\sqrt m)-\sigma(x)$ has mean zero for every $m$. Its profile can depend on $m$. The proof by absolute inverse gaps above still works because it uses only the uniform bound on Fourier coefficients for each separate label. Applied to a difference between two shifts $\tau,\tau'$ with $|\tau-\tau'|\ll\Delta/B$ it gives
+$$
+ \left\|X^{-1/4}\sum_m [s\in J_m]
+  \left(\sigma((s+\tau)\sqrt m)-\sigma((s+\tau')\sqrt m)\right)
+       \right\|_2^2 \ll \delta/B+W/R .                              \tag{6}
+$$
+Use one list at a time and the same radius probability measure as above. On the diagonal the difference is supported on arcs of length $O(\delta/B)$ modulo one, so its mean square on a label interval has integrated bound $O((\delta/B)|J_m|+1/\sqrt X)$ before normalization.
+
+The shift actually used may depend arbitrarily on $s$, but it is common to all active labels at that $s$. Cover the possible shifts by $[-C\Delta,C\Delta]$. Approximate each by the nearest multiple of $C\Delta/2^r$ for $0\le r\le b$. Start with shift zero. At level $r$ there are $O(2^r)$ possible increments from the previous approximation, differing by $O(\Delta/2^r)$. Bound the square of the selected increment pointwise by the sum of the squares for all possible increments. Equation (6) therefore bounds its norm by $O(\sqrt\delta+\sqrt{2^rW/R})$. By the triangle inequality the combined norm through level $b$ is
+$$
+       O\big((1+b)\sqrt\delta+\sqrt{2^bW/R}\big).
+$$
+
+Put $B=2^b$. To allow the residual shift use indicators of $O(\delta/B)$ neighborhoods of the jumps at each of the $O(B)$ terminal shifts. Their constant part, for **any selected shift**, has normalized size $O(X^{1/4}\delta/B)=O(1/B)$ since $T\gg X$. Charge it once before summing squares. Each centered part has squared norm $O(\delta/B+W/R)$ as in (6), by bounded variation and the same diagonal estimate. Thus the last step costs $O(1/B+\sqrt\delta+\sqrt{BW/R})$ in norm. Taking $B$ dyadic comparable to $\min(X,(R/W)^{1/3})$ and using $\delta\ll X^{-1/4}$ proves a bound $O(X^{-1/8}\log(2X)+(W/R)^{1/3})$ on the norm of the entire sampling error. The continuous sums have bounded normalized second moments when $R\ge W$, so (1) and Cauchy–Schwarz give (5).
