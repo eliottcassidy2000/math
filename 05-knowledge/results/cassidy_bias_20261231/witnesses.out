@@ -1,0 +1,18 @@
+Reduced Latin squares, orbits 9408 40
+Maximal family sizes and frequencies [(1, 2340), (2, 6380), (3, 528), (4, 160)]
+Histogram states and transitions 532 16710
+Local cost in trillionths [701125419031, 8036074011, 103640303, 17434928, 4544159, 1546678, 176664]
+Center, misses, faults, upper in millionths 5 4 0 3021
+Center, misses, faults, upper in millionths 6 5 6 3378
+Center, misses, faults, upper in millionths 6 3 0 697755
+Center, misses, faults, upper in millionths 6 4 0 2
+Center, misses, faults, upper in millionths 6 4 1 332
+Center, misses, faults, upper in millionths 6 4 2 24402
+Center, misses, faults, upper in millionths 6 4 3 796617
+Center, misses, faults, upper in millionths 6 4 4 12389341
+Center, misses, faults, upper in millionths 6 4 5 95596448
+Branch threshold, selected, upper in millionths 18 7 24056
+Hard-event upper in millionths 950273
+Expected excess upper in millionths 3339893
+Complete failure upper in millionths 999389
+Visible pairs, changed readings overall, per branch 39 2735 12
