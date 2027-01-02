@@ -1,0 +1,11 @@
+Shell probabilities in trillionths, upper [1000000000000, 20731468095, 844690829, 50740893, 3995316, 386670, 44166]
+Gain-star leaf bounds in trillionths 5932577 1922174
+Gain-star failure upper in millionths 3606
+Expected weighted tuple count, upper 3218727
+155 misses, upper in millionths 42796
+Deficit endpoint tests, worst m,a, upper in millionths 212 77 0 42787
+164 unchanged, upper in millionths 38931
+Joint failure upper in millionths 996675
+Changed readings, favorable centers, branches, labels per erased coordinate 2805 2422 44 46
+Visible cycles, erased-only cycles 19376 9688
+Cut comparisons and minimum missing cost (cost, deletions, classes) 567 (550, 5, 12)
