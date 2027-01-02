@@ -1,0 +1,10 @@
+Band, maximum width 0 0
+Band, maximum width 1/2 1/4
+Band, maximum width 3/5 1/4
+Band, maximum width 2/3 15/56
+Height exponent, largest band, width, gap 0 2/3 15/56 15/56
+Height exponent, largest band, width, gap 1/20 3/5 1/4 3/20
+Height exponent, largest band, width, gap 9/95 154/285 1/4 23/380
+Height exponent, largest band, width, gap 81/832 1/2 1/4 23/416
+Height exponent, largest band, width, gap 1188/11765 402/905 201/905 237/11765
+Overlap coefficient in units of sqrt(2)/pi 13/12
