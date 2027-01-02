@@ -1,0 +1,9 @@
+width, radius, exponent, saving: 710/1603 1248/1603 162/1603 31/3206
+10th excess, sharp sign exponent: 48/1603 324/3175
+outer margins HB6 and HB5: 4217/96180000 111/2564800
+four vertices, minimum of each terminal margin: 0 11/32060 507/12824 181/16030 373/32060
+balanced hostile controls: first-order Taylor, W^1/4/A, W^(-1/2) all fail
+mixed derivative, Hessian, angular discriminants, Taylor gcd: passed
+hostile angular zero: multiplicity exactly 2
+toy spectator tests: 256 relative ratios straddle one
+rank-one coherent controls: N=2^4,...,9^4

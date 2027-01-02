@@ -64,7 +64,7 @@ because the positive-frequency coefficient is $1/2$. The width-normalized weight
 Let $\alpha=810/1861$, $\gamma=189/1861$ and
 $$
              d=\alpha/4-\gamma=27/3722,\qquad
-        \gamma'=\frac{\gamma}{1-d}=\frac{1755}{17144},\qquad
+        \gamma'=\frac{\gamma}{1-d}=\frac{378}{3695},\qquad
                           X_*=F^{\alpha/(1-d)}.
 $$
 Use the [majorant and minorant of the sign](../cassidy_peaks_20261230/INTEGER.md#necessity-of-the-integer-test) with

@@ -4,6 +4,16 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2027-01-02 — Reusing a harmonic crossover fraction
+
+**CORRECTED** in [the sign calculation](../05-knowledge/results/cassidy_bias_20261231/BITS.md#cost-of-retaining-the-original-sharp-sign).
+At b95067d55d one intermediate display equated $\gamma/(1-d)$
+to $1755/17144$ despite using $\gamma=189/1861$ and $d=27/3722$.
+Substitution gives $378/3695$, already correct in the statement and
+[exact check](../05-knowledge/results/cassidy_bias_20261231/capbits.py).
+Recompute the transformed fraction when updating the input pair.
+No estimate depended on the stale value.
+
 ## 2026-12-29 — The radial Jacobian in a physical band
 
 **CORRECTED** in [the shell reconstruction](../05-knowledge/results/cassidy_same_shells_20261229/ERASURES.md#physical-readings).
